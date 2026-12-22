@@ -788,7 +788,7 @@ recurring	离线	offline
 recurring	告警	alarm	
 recurring	工作量	effort	
 recurring	安保	security	
-recurring	防护	defense	
+recurring	防护	defense	"safeguards" for a developer's safety framework (chapter 35)
 recurring	外泄	exfiltration	
 recurring	安全案例	safety case	
 recurring	英国 AI 安全研究所	UK AI Security Institute	
@@ -798,3 +798,8 @@ recurring	评分	grading	"scoring" for the first step of the validity argument
 recurring	分数	score	
 recurring	判定为成功	judged successful	
 recurring	每次试验	per trial	
+recurring	维护者注	maintainer's note	settled in Part VI
+recurring	题面	task text	settled in Part VI
+recurring	截断点	cutoff	settled in Part VI
+recurring	张三	John Smith	a made-up user name
+recurring	配置档位	configuration tier	settled in Part VI

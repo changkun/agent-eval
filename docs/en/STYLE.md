@@ -134,3 +134,11 @@ hand back. If it was given to you:
 
 Appendices D, E, G, H and I are partly written by a generator. What to do for each is in
 `docs/en/GENERATED.md`. Never write a generated table by hand.
+
+## Settled while translating
+
+- The rows of a business scenario's table: Construct; Task distribution; Environment;
+  Configuration of the system under test; Grading method; Metrics; Number of trials;
+  Statistical method; Audience of the report.
+- Dollar amounts are "N dollars": two `$` signs on a line would be read as a formula.
+- A quotation whose original wording you do not have is reported speech without quotation marks.
