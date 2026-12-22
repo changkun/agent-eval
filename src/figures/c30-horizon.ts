@@ -16,7 +16,7 @@
 // slope −0.597, 60.4 min; Claude Opus 4.6: 3.912, −0.412, 719 min). The 50% horizon is
 // 2^(−intercept / slope) minutes.
 //
-// The interval is the book's recomputation of METR's hierarchical bootstrap: families
+// The interval is this book's recomputation of METR's hierarchical bootstrap: families
 // drawn with replacement, then tasks within each drawn family, then each task's runs
 // redrawn as Bernoulli trials at its observed share; 1,000 draws, seeded. The band is the
 // pointwise 2.5% and 97.5% of the fitted curves, the bar on the 50% line the percentiles
@@ -238,14 +238,14 @@ const labels = {
     describe: "{model}，人类用时不超过 {cap}的任务：50% 时间跨度 {h}，95% 区间{range}。",
   },
   en: {
-    x: "Time a human expert takes (log scale)", y: "Success share",
-    task: "one task's success share", dropped: "task above the cap, not fitted", fit: "logistic fit", band: "bootstrap 95% band",
+    x: "Time a human expert takes (log scale)", y: "Proportion of successes",
+    task: "one task's proportion of successes", dropped: "task above the cap, not fitted", fit: "logistic fit", band: "bootstrap 95% band",
     cap: "longest task kept",
     read: "{model}, the {n} tasks a human finishes within {cap}, {long}. The fitted 50% horizon is {h}, with a bootstrap 95% interval {range}{ratio}. {tail}",
     ratio: "; the upper end is {r} times the point estimate",
     long: "{k} of them 8 hours or longer", long8: "{k} of them exactly 8 hours", noLong: "none of them 8 hours or longer",
     rangeIn: "from {lo} to {hi}", rangeOut: "from {lo} to beyond the longest task",
-    pubIn: "METR's published interval is {plo} to {phi}; the book's recomputation is close to it.",
+    pubIn: "METR's published interval is {plo} to {phi}; this book's recomputation is close to it.",
     pubOut: "METR's published interval is {plo} to {phi}; its upper end also lies beyond the longest task.",
     beyondTail: "The upper end lies beyond the longest task kept, so the interval says only that the horizon is at least about {lo}, not how long it could be.",
     pointTail: "The point estimate itself lies beyond the longest task kept: it is the curve extrapolated.",

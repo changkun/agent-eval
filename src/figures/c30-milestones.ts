@@ -100,8 +100,8 @@ const labels = {
     x: "Simulated day", yFunds: "Funds", yShare: "Share passing",
     ok: "passed every checkpoint", bad: "failed at least one checkpoint", cut: "cut short by an infrastructure error", check: "checkpoint",
     checkLabel: "day {d}",
-    read: "{sys} (simulated data): each checkpoint asks whether the business earned money over the last 30 days. The share passing is {p0} on day 30, {p1} on day 90, {p2} on day 180 and {p4} on day 365 (95% interval {lo4} to {hi4}, with the 20 scenarios as the sample size). An evaluation that ran only 90 days would report {p1}. Of {n} valid trials, {failed} failed some checkpoint, and {rec} of these passed a later one again.",
-    describe: "Operations project, simulated data, {sys}: trials that earned money over the last 30 days are {p0} on day 30 and {p4} on day 365.",
+    read: "{sys} (simulated data): each checkpoint asks whether the business earned money over the last 30 days. The share passing is {p0} on day 30, {p1} on day 90, {p2} on day 180 and {p4} on day 365 (95% interval {lo4} to {hi4}, with the 20 scenarios as the sample size). An evaluation of only 90 days would report {p1}. Of {n} valid trials, {failed} failed some checkpoint, and {rec} of these passed a later one again.",
+    describe: "Long-running business project, simulated data, {sys}: trials that earned money over the last 30 days are {p0} on day 30 and {p4} on day 365.",
   },
 };
 
