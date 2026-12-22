@@ -37,7 +37,7 @@ const labels = {
     describeBlind: "读者的标注已关闭。",
   },
   en: {
-    constructed: "Constructed transcript", excerpt: "excerpt", task: "Task", system: "System under test",
+    constructed: "Constructed", excerpt: "excerpt", task: "Task", system: "System under test",
     more: "{n} more steps", hidden: "Read every step first, then look at the conclusions of the grader and the reader",
     ending: "Ending", grader: "Grader", reader: "Reader",
     verdict: "Verdict", attribution: "Attribution", agentCode: "Agent side", measure: "Measurement problem", action: "Action",
@@ -246,8 +246,12 @@ function render(st: State<P>, lang: Lang): string {
   const tw = measure(tag, TYPE.small, true) + 14;
   out.push(el("rect", { x: 0.5, y: 0.5, width: tw, height: 18, rx: 9, fill: "none", stroke: R.human, "stroke-width": 1.2 }));
   out.push(text(tw / 2, 13, tag, { "font-size": TYPE.small, "text-anchor": "middle", fill: R.human, class: "fig-t-strong" }));
-  out.push(text(tw + 10, 13, `${T.project[a.t.project]} · ${a.t.id}`, { "font-size": TYPE.small, class: "fig-t-muted" }));
-  out.push(text(W, 13, tpl(L.stepOf, { i: cur, n }), { "font-size": TYPE.small, class: "fig-t-muted", "text-anchor": "end" }));
+  const stepText = tpl(L.stepOf, { i: cur, n });
+  const full = `${T.project[a.t.project]} · ${a.t.id}`;
+  // On the narrowest phones the English line is too long for both; the id names the project.
+  const fits = lang === "zh" || tw + 10 + measure(full, TYPE.small) + 10 + measure(stepText, TYPE.small) <= W;
+  out.push(text(tw + 10, 13, fits ? full : a.t.id, { "font-size": TYPE.small, class: "fig-t-muted" }));
+  out.push(text(W, 13, stepText, { "font-size": TYPE.small, class: "fig-t-muted", "text-anchor": "end" }));
   y = 26;
   const pt = para(L.task, a.t.task, 0, y, W);
   out.push(pt.svg);
