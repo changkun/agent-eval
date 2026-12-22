@@ -60,7 +60,7 @@ const labels = {
   en: {
     pass: "Pass", undecided: "Inconclusive", block: "Block",
     prob: "Probability of each verdict", x: "True change: new minus anchor version (points)", margin: "−margin", here: "true change",
-    nights: "Thirty nights at this true change (simulated)", y2: "95% interval of the difference (points)", night: "Night",
+    nights: "Thirty nights at this true change (simulated)", y2: "Difference (points)", night: "Night",
     read: "{who} ({n} tasks, {k} trials each, σ_ε = {s}): standard error {se} points, half-width {hw}. At a true change of {d} points: pass {pp}, inconclusive {pu}, block {pb}; {err}. Of the thirty nights below, {np} pass, {nu} are inconclusive and {nb} block. With the anchor version rerun each night, the two versions run {trials} trials: at 100k to 1M tokens a trial, about {tlo} to {thi} tokens; at an average of 10.5 minutes a trial in the simulated data of the coding project, about {hrs} machine-hours.",
     coding: "The coding project", other: "The chosen setting",
     errFb: "false block rate {v}", errFp: "false pass rate {v}", errNone: "the drop is within the margin, so neither verdict is an error",
