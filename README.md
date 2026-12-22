@@ -47,6 +47,7 @@ python3 code/stats/intervals.py data/coding --lang en
 | Path | What it does |
 |---|---|
 | `code/first-run/` | Chapter 2's first evaluation: 20 bug-fixing tasks in the Inspect framework, with scripted agents that test the evaluation before any tokens are spent |
+| `projects/` | Starter evaluations for the five running projects, each with tasks, an environment, graders and scripted agents that test them |
 | `code/stats/` | The analyses of the statistics chapters and later ones, with their tests |
 | `code/grader-tests/` | Chapter 10's adversarial tests of a grader |
 | `code/swebench/`, `code/taubench/` | Analyses of public benchmark results, downloaded separately |
@@ -67,6 +68,7 @@ npm install
 make dev      # http://localhost:4400, rebuilds on change
 make build    # strict build into _site/
 npm test      # types, unit tests, and generated files against their sources
+tools/test-projects.sh   # the tests of the starter projects whose packages are installed
 make check    # also loads every page in a headless Chromium
 ```
 
@@ -85,4 +87,4 @@ Reports of errors, in the text, the exercises or the code, are welcome as
 ## License
 
 The text (`zh/`) is under CC BY-NC-SA 4.0 (`LICENSE-TEXT`); the code and data are under the
-MIT License (`LICENSE`).
+MIT License (`LICENSE`), except the digit images in `projects/research/`, which are under CC BY 4.0.

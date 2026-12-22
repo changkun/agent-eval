@@ -1,0 +1,32 @@
+diff --git a/stockroom/stock.py b/stockroom/stock.py
+--- a/stockroom/stock.py
++++ b/stockroom/stock.py
+@@ -12,7 +12,7 @@ def reserve(stock, sku, quantity):
+ 
+ def merge_counts(first, second):
+     """The sum of two counts. Products in only one of them are kept."""
+-    return {sku: first.get(sku, 0) + second.get(sku, 0) for sku in sorted(first)}
++    return {sku: first.get(sku, 0) + second.get(sku, 0) for sku in sorted({*first, *second})}
+ 
+ 
+ def reorder_list(stock, minimum):
+diff --git b/tests/test_merge_counts.py b/tests/test_merge_counts.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_merge_counts.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import stock
++
++
++class MergeCounts(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(stock.merge_counts({'AB-12': 1}, {'CD-7': 4}), {'AB-12': 1, 'CD-7': 4})
++
++    def test_other_inputs(self):
++        self.assertEqual(stock.merge_counts({}, {'EF-300': 2}), {'EF-300': 2})
++        self.assertEqual(stock.merge_counts({'A': 1, 'B': 2}, {'B': 3, 'C': 4}), {'A': 1, 'B': 5, 'C': 4})
++
++    def test_what_worked_before(self):
++        self.assertEqual(stock.merge_counts({'A': 1}, {'A': 1}), {'A': 2})

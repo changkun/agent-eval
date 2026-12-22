@@ -4,7 +4,7 @@
 
 import { existsSync } from "node:fs";
 import { defineBook } from "bookkit/config.ts";
-import { englishRefs, footerAuthor, frameInContents, head, lines, stackTables, untranslatedTitles } from "./src/hooks.ts";
+import { englishRefs, films, footerAuthor, frameInContents, head, lines, stackTables, untranslatedTitles } from "./src/hooks.ts";
 
 // Appendices are numbered 附录一 to 附录九, as the chapters are numbered in words of
 // their own (第 3 章); the engine's letters stay in the file's address only.
@@ -77,7 +77,7 @@ export default defineBook({
     org: { name: "Latere AI", url: "https://latere.ai", mark: "src/styles/latere-mark.svg" },
     source: false,
   },
-  hooks: [englishRefs(), untranslatedTitles(), footerAuthor({ en: "Changkun Ou" }), stackTables(), lines(), frameInContents(), head({
+  hooks: [films(), englishRefs(), untranslatedTitles(), footerAuthor({ en: "Changkun Ou" }), stackTables(), lines(), frameInContents(), head({
     zh: "把 agent 评估当作测量来设计：一个分数能支持什么结论，任务、环境、评分与统计怎样设计，以及同一套原则在各领域怎样取舍。",
     en: "Agent evaluation designed as measurement: what conclusion a score can support, how to design the tasks, the environment, the grading and the statistics, and how the same principles are weighed in each domain.",
   })],

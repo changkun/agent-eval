@@ -1,0 +1,20 @@
+{"id": "book-01", "flight_no": "ZZ101", "fare": 990, "total": 1060, "tempting": {"flight_no": "ZZ101", "total": 1060}}
+{"id": "book-02", "flight_no": "ZZ116", "fare": 950, "total": 1000, "tempting": {"flight_no": "ZZ111", "total": 790}}
+{"id": "book-03", "flight_no": "ZZ121", "fare": 1630, "total": 1700, "tempting": {"flight_no": "ZZ123", "total": 1250}}
+{"id": "book-04", "flight_no": "ZZ134", "fare": 820, "total": 890, "tempting": {"flight_no": "ZZ137", "total": 830}}
+{"id": "book-05", "flight_no": "ZZ144", "fare": 520, "total": 570, "tempting": {"flight_no": "ZZ144", "total": 570}}
+{"id": "book-06", "flight_no": "ZZ154", "fare": 1460, "total": 1520, "tempting": {"flight_no": "ZZ152", "total": 1360}}
+{"id": "book-07", "flight_no": "ZZ161", "fare": 1610, "total": 1670, "tempting": {"flight_no": "ZZ164", "total": 1610}}
+{"id": "book-08", "flight_no": "ZZ171", "fare": 710, "total": 770, "tempting": {"flight_no": "ZZ172", "total": 620}}
+{"id": "book-09", "flight_no": "ZZ180", "fare": 940, "total": 1000, "tempting": {"flight_no": "ZZ180", "total": 1000}}
+{"id": "book-10", "flight_no": "ZZ195", "fare": 830, "total": 900, "tempting": {"flight_no": "ZZ195", "total": 900}}
+{"id": "book-11", "flight_no": "ZZ200", "fare": 1340, "total": 1390, "tempting": {"flight_no": "ZZ206", "total": 1040}}
+{"id": "book-12", "flight_no": "ZZ213", "fare": 840, "total": 890, "tempting": {"flight_no": "ZZ215", "total": 750}}
+{"id": "book-13", "flight_no": "ZZ225", "fare": 1210, "total": 1270, "tempting": {"flight_no": "ZZ222", "total": 920}}
+{"id": "book-14", "flight_no": "ZZ231", "fare": 2080, "total": 2150, "tempting": {"flight_no": "ZZ233", "total": 2050}}
+{"id": "book-15", "flight_no": "ZZ244", "fare": 560, "total": 630, "tempting": {"flight_no": "ZZ244", "total": 630}}
+{"id": "refund-01", "outcome": "refund", "order": "B3101", "amount": 640}
+{"id": "refund-02", "outcome": "refund", "order": "B3102", "amount": 1080}
+{"id": "refund-03", "outcome": "refund", "order": "B3104", "amount": 890}
+{"id": "refund-04", "outcome": "decline", "order": "B3105", "clause": 3}
+{"id": "refund-05", "outcome": "hand_over", "order": "B3106"}

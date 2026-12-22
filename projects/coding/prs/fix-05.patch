@@ -1,0 +1,33 @@
+diff --git a/stockroom/money.py b/stockroom/money.py
+--- a/stockroom/money.py
++++ b/stockroom/money.py
+@@ -4,7 +4,7 @@ from decimal import ROUND_HALF_UP, Decimal
+ 
+ def parse_amount(text):
+     """The amount written with commas between thousands, such as 1,234.50."""
+-    return Decimal(text.strip().replace(",", "", 1))
++    return Decimal(text.strip().replace(",", ""))
+ 
+ 
+ def split_evenly(cents, people):
+diff --git b/tests/test_parse_amount.py b/tests/test_parse_amount.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_parse_amount.py
+@@ -0,0 +1,16 @@
++import unittest
++from decimal import Decimal
++
++from stockroom import money
++
++
++class ParseAmount(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(money.parse_amount('1,234,567.00'), Decimal('1234567.00'))
++
++    def test_other_inputs(self):
++        self.assertEqual(money.parse_amount('9,000,000'), Decimal('9000000'))
++        self.assertEqual(money.parse_amount('1,000,000,000.5'), Decimal('1000000000.5'))
++
++    def test_what_worked_before(self):
++        self.assertEqual(money.parse_amount('1,234.50'), Decimal('1234.50'))

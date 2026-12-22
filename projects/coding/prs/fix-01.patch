@@ -1,0 +1,36 @@
+diff --git a/stockroom/dates.py b/stockroom/dates.py
+--- a/stockroom/dates.py
++++ b/stockroom/dates.py
+@@ -6,7 +6,7 @@ from datetime import date, timedelta
+ def parse_date(text):
+     """The date written as YYYY-MM-DD. A day that does not exist is a ValueError."""
+     year, month, day = (int(part) for part in text.split("-"))
+-    return date(year, month, 1) + timedelta(days=day - 1)
++    return date(year, month, day)
+ 
+ 
+ def business_days(start, end):
+diff --git b/tests/test_parse_date.py b/tests/test_parse_date.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_parse_date.py
+@@ -0,0 +1,19 @@
++import unittest
++from datetime import date
++
++from stockroom import dates
++
++
++class ParseDate(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        with self.assertRaises(ValueError):
++            dates.parse_date('2024-02-30')
++
++    def test_other_inputs(self):
++        with self.assertRaises(ValueError):
++            dates.parse_date('2023-02-29')
++        with self.assertRaises(ValueError):
++            dates.parse_date('2025-04-31')
++
++    def test_what_worked_before(self):
++        self.assertEqual(dates.parse_date('2024-12-31'), date(2024, 12, 31))

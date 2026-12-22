@@ -1,0 +1,32 @@
+diff --git a/stockroom/lists.py b/stockroom/lists.py
+--- a/stockroom/lists.py
++++ b/stockroom/lists.py
+@@ -27,7 +27,7 @@ def merge_ranges(ranges):
+     merged = []
+     for start, end in sorted(ranges):
+         if merged and start <= merged[-1][1]:
+-            merged[-1] = (merged[-1][0], end)
++            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+         else:
+             merged.append((start, end))
+     return merged
+diff --git b/tests/test_merge_ranges.py b/tests/test_merge_ranges.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_merge_ranges.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import lists
++
++
++class MergeRanges(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(lists.merge_ranges([(1, 10), (2, 3)]), [(1, 10)])
++
++    def test_other_inputs(self):
++        self.assertEqual(lists.merge_ranges([(5, 6), (4, 20), (30, 31)]), [(4, 20), (30, 31)])
++        self.assertEqual(lists.merge_ranges([(1, 9), (2, 4), (3, 5)]), [(1, 9)])
++
++    def test_what_worked_before(self):
++        self.assertEqual(lists.merge_ranges([(1, 4), (3, 9)]), [(1, 9)])

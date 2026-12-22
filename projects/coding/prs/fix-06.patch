@@ -1,0 +1,33 @@
+diff --git a/stockroom/money.py b/stockroom/money.py
+--- a/stockroom/money.py
++++ b/stockroom/money.py
+@@ -9,7 +9,8 @@ def parse_amount(text):
+ 
+ def split_evenly(cents, people):
+     """Splits an amount in cents into whole cents. The first shares take the remainder."""
+-    return [cents // people] * people
++    share, rest = divmod(cents, people)
++    return [share + (n < rest) for n in range(people)]
+ 
+ 
+ def with_tax(net, percent):
+diff --git b/tests/test_split_evenly.py b/tests/test_split_evenly.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_split_evenly.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import money
++
++
++class SplitEvenly(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(money.split_evenly(100, 3), [34, 33, 33])
++
++    def test_other_inputs(self):
++        self.assertEqual(money.split_evenly(1001, 4), [251, 250, 250, 250])
++        self.assertEqual(money.split_evenly(5, 7), [1, 1, 1, 1, 1, 0, 0])
++
++    def test_what_worked_before(self):
++        self.assertEqual(money.split_evenly(0, 2), [0, 0])

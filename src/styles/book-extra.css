@@ -163,3 +163,8 @@ html[lang="en"] .callout-advanced > summary .callout-label::after { content: " Â
 .fig-controls:has(> .fig-select) { min-width: 0; }
 .fig-select .fig-ctl-name { flex-shrink: 0; }
 .fig-select select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+
+/* A screen video of a starter project (src/hooks.ts, films). */
+.film { margin: 22px 0; }
+.film video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.film figcaption { font: 400 13.5px/1.45 var(--font-ui); color: var(--ink-2); margin: 7px 0 0; }

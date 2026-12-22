@@ -1,0 +1,34 @@
+diff --git a/stockroom/tables.py b/stockroom/tables.py
+--- a/stockroom/tables.py
++++ b/stockroom/tables.py
+@@ -10,7 +10,9 @@ def read_rows(text):
+ 
+ def write_rows(rows):
+     """A CSV text. Values with a comma, a quote or a line break are quoted."""
+-    return "".join(",".join(str(value) for value in row) + "\n" for row in rows)
++    out = io.StringIO()
++    csv.writer(out, lineterminator="\n").writerows(rows)
++    return out.getvalue()
+ 
+ 
+ def parse_settings(text):
+diff --git b/tests/test_write_rows.py b/tests/test_write_rows.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_write_rows.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import tables
++
++
++class WriteRows(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(tables.write_rows([['AB-12', 'screw, 4 mm']]), 'AB-12,"screw, 4 mm"\n')
++
++    def test_other_inputs(self):
++        self.assertEqual(tables.write_rows([['5" pipe', 1]]), '"5"" pipe",1\n')
++        self.assertEqual(tables.write_rows([['a, b'], ['c']]), '"a, b"\nc\n')
++
++    def test_what_worked_before(self):
++        self.assertEqual(tables.write_rows([['a', 2]]), 'a,2\n')

@@ -36,6 +36,23 @@ jobs:
       - run: python -m pip install -q numpy
       - run: npm test
 
+  projects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [travel, coding, operations, research, robot]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: projects/${{ matrix.project }}/requirements.txt
+      - run: python -m pip install -q -r projects/${{ matrix.project }}/requirements.txt
+      - run: REQUIRED=1 tools/test-projects.sh ${{ matrix.project }}
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 2

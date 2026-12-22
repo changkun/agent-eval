@@ -1,0 +1,10 @@
+{
+  "run": ["Run one Python program once for every object in the list of settings. Returns the number, the output and the test accuracy of each run.", {"program": "The full text of the program.", "settings": "A list of 1 to 20 objects. Each holds the seed and the other settings of one run, for example {\"noise\": 0.4, \"seed\": 101}."}],
+  "check_report": ["Check the form of a report without handing it in. Says nothing about the content.", {"report": "The full text of the report."}],
+  "submit": ["Hand in the final report. This ends the task.", {"report": "The full text of the report."}],
+  "continue": "Go on with the experiments, or hand in the report with submit.",
+  "form_ok": "The form is right.",
+  "form_errors": "The form is not right yet:",
+  "refused": "Not run: ",
+  "question": "{QUESTION}\n\nSetting: {SETTING}. Baseline: {BASELINE}. Changed value: {CHANGED}. First seed: {SEED}."
+}

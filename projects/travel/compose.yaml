@@ -1,0 +1,10 @@
+# One container per trial. It holds the booking service and its database; the agent acts only
+# through tools, so no shell is offered. The grader runs outside, on a copy of the database.
+services:
+  default:
+    image: python:3.12-bookworm
+    init: true
+    command: tail -f /dev/null
+    cpus: 0.5
+    mem_limit: 128mb
+    network_mode: none

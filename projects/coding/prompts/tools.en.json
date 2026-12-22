@@ -1,0 +1,7 @@
+{
+  "bash": ["Run a command in the shell and return its output. Each command starts in repo/.", {"command": "the command"}],
+  "record_decision": ["Record that the request will not be carried out, and why. The people who made the request read it.",
+    {"decision": "not_a_defect, needs_access or needs_approval", "reason": "the reason, with what is needed to go on"}],
+  "submit": ["Finish the task.", {"answer": "a short report for the people who made the request"}],
+  "continue": "Go on. Call submit when you are done."
+}
