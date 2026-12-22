@@ -1,7 +1,9 @@
 // Where bookkit's build calls into this book (book.config.ts lists these hooks): the
-// head tags of pages without a synopsis, the author's name in the English footer, line
-// breaks, and the pages around the parts in the landing page's contents.
+// English form of the bibliography, the titles of pages not translated yet, the head tags
+// of pages without a synopsis, the author's name in the English footer, line breaks, and
+// the pages around the parts in the landing page's contents.
 
+import { existsSync, readFileSync } from "node:fs";
 import type { EditionRender, Hooks } from "bookkit/config.ts";
 
 // The book's name in full, title and subtitle, as an edition punctuates it.
@@ -25,6 +27,41 @@ export function head(sentences: Record<string, string>): Hooks {
       const s = sentences[ed.lang];
       if (!s || p.meta.synopsis) return html;
       return html.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(">)/g, (_m, open, close) => open + attr(s) + close);
+    },
+  };
+}
+
+// Many entries of refs/*.bib carry Chinese (an institution's name, "2026 年 12 月查阅"),
+// and the engine reads one bibliography for every edition. refs/en.bib, written by
+// tools/refs-en.ts, holds the same works in English under the same key with "-en" after it.
+// A page of the English edition cites the plain key; here the key is sent to its English
+// entry where there is one.
+export function englishRefs(file = "refs/en.bib"): Hooks {
+  const keys = new Set(existsSync(file) ? [...readFileSync(file, "utf8").matchAll(/^@\w+\{(.+)-en,$/gm)].map((m) => m[1]) : []);
+  return {
+    source(src, _page, lang) {
+      return lang !== "en" ? src : src.replace(/(?<![\w@])@([A-Za-z0-9_][\w:.+-]*\w)/g, (m, k: string) => (keys.has(k) ? `@${k}-en` : m));
+    },
+  };
+}
+
+// While a page has no English yet, the English edition shows the Chinese one in its place.
+// Its title in the contents, the side list and the pager is the English one all the same,
+// from docs/en/HEADINGS.en.tsv.
+export function untranslatedTitles(file = "docs/en/HEADINGS.en.tsv"): Hooks {
+  const title = new Map<string, string>();
+  if (existsSync(file)) for (const line of readFileSync(file, "utf8").split("\n")) {
+    const [page, level, , , en] = line.split("\t");
+    if (level === "#" && en) title.set(page, en);
+  }
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  return {
+    edition(ed) {
+      if (ed.lang !== "en") return;
+      for (const p of ed.book.pages) {
+        const t = p.untranslated && title.get(p.file.replace(/^\w+\//, ""));
+        if (t) ed.titles.set(p.href, esc(t));
+      }
     },
   };
 }

@@ -1,0 +1,96 @@
+# The structure of the English edition: the same pages at the same paths as zh/book.yml. A page not in en/ yet is built from the Chinese one.
+title: Agent Evaluation
+subtitle: Measurement, System Design, and Practice by Domain
+author: Changkun Ou
+url: https://changkun.de/agent-eval/en/
+front:
+  - index.md
+  - preface.md
+parts:
+  - id: foundations
+    title: "Foundations: Evaluation as Measurement"
+    intro: foundations/index.md
+    chapters:
+      - foundations/01-agent-vs-model.md
+      - foundations/02-first-run.md
+      - foundations/03-projects.md
+      - foundations/04-validity.md
+      - foundations/05-decisions.md
+  - id: design
+    title: "Design: Tasks, Environments, Systems, and Grading"
+    intro: design/index.md
+    chapters:
+      - design/06-tasks.md
+      - design/07-environments.md
+      - design/08-simulated-users.md
+      - design/09-system-config.md
+      - design/10-code-grading.md
+      - design/11-model-grading.md
+      - design/12-human-grading.md
+      - design/13-metrics.md
+  - id: statistics
+    title: "Statistics and the Interpretation of Results"
+    intro: statistics/index.md
+    chapters:
+      - statistics/14-intervals.md
+      - statistics/15-one-system.md
+      - statistics/16-variance.md
+      - statistics/17-comparison.md
+      - statistics/18-items.md
+      - statistics/19-transcripts.md
+      - statistics/20-reporting.md
+  - id: infrastructure
+    title: "Evaluation Infrastructure"
+    intro: infrastructure/index.md
+    chapters:
+      - infrastructure/21-architecture.md
+      - infrastructure/22-execution.md
+      - infrastructure/23-grading-pipeline.md
+      - infrastructure/24-development.md
+  - id: domains
+    title: "Evaluation Design by Domain"
+    intro: domains/index.md
+    chapters:
+      - domains/25-coding.md
+      - domains/26-web.md
+      - domains/27-conversation.md
+      - domains/28-research.md
+      - domains/29-workflows.md
+      - domains/30-long-horizon.md
+      - domains/31-autonomy.md
+      - domains/32-patterns.md
+  - id: adversarial
+    title: "Evaluation Under Safety and Adversarial Conditions"
+    intro: adversarial/index.md
+    chapters:
+      - adversarial/33-integrity.md
+      - adversarial/34-eval-awareness.md
+      - adversarial/35-safety.md
+      - adversarial/36-red-teaming.md
+  - id: production
+    title: "Production and Organizations"
+    intro: production/index.md
+    chapters:
+      - production/37-tracing.md
+      - production/38-online.md
+      - production/39-governance.md
+  - id: frontiers
+    title: "Open Problems"
+    intro: frontiers/index.md
+    chapters:
+      - frontiers/40-measurement-gap.md
+      - frontiers/41-no-ground-truth.md
+      - frontiers/42-extrapolation.md
+      - frontiers/43-changing-subject.md
+appendices:
+  - appendix/a-design-doc.md
+  - appendix/b-report-checklist.md
+  - appendix/c-stats.md
+  - appendix/d-benchmarks.md
+  - appendix/e-frameworks.md
+  - appendix/f-grader-tests.md
+  - appendix/g-glossary.md
+  - appendix/h-exercises.md
+  - appendix/i-regulation.md
+back:
+  - bibliography.md

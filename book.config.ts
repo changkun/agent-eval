@@ -1,9 +1,10 @@
 // What this book tells bookkit, the engine in a checkout beside this repository
-// (../bookkit; its README documents every key). The structure of the edition is
-// zh/book.yml; this file holds the rest.
+// (../bookkit; its README documents every key). The structure of each edition is
+// <lang>/book.yml; this file holds the rest.
 
+import { existsSync } from "node:fs";
 import { defineBook } from "bookkit/config.ts";
-import { footerAuthor, frameInContents, head, lines, stackTables } from "./src/hooks.ts";
+import { englishRefs, footerAuthor, frameInContents, head, lines, stackTables, untranslatedTitles } from "./src/hooks.ts";
 
 // Appendices are numbered 附录一 to 附录九, as the chapters are numbered in words of
 // their own (第 3 章); the engine's letters stay in the file's address only.
@@ -12,7 +13,8 @@ const appendixZh = (n: string) => `附录${HAN[n.charCodeAt(0) - 65] ?? n}`;
 
 export default defineBook({
   bookkit: "5ea40835fd5f7c1f9a897cf8b4d6fc819e7222ee",
-  editions: ["zh"],
+  // The Chinese edition is the original; the English one is built once it has a book.yml.
+  editions: existsSync(new URL("./en/book.yml", import.meta.url)) ? ["zh", "en"] : ["zh"],
   original: "zh",
   cover: "src/cover.ts",
   css: ["src/styles/book-extra.css"],
@@ -44,8 +46,21 @@ export default defineBook({
         return title;
       },
     },
+    // Chapters, sections and Appendix A to I are named as the engine names them in English.
+    en: {
+      callout: { case: "Case", principle: "Question and principle", advanced: "Advanced", scenario: "Scenario" },
+      untranslated: "This page is not translated yet. The Chinese original is shown below.",
+      pagerLabel: (kind: string, num: string, title: string, roman?: string) => {
+        if (kind === "part") return `Part ${roman}: ${title}`;
+        if (kind === "chapter") return `Chapter ${num}: ${title}`;
+        if (kind === "appendix") return `Appendix ${num}: ${title}`;
+        return title;
+      },
+    },
   },
-  checks: { status: true, brief: false },
+  // While the translation is under way a page en/ lacks is built from the Chinese one and
+  // says so; `python3 tools/parity.py --complete` is what fails on such a page.
+  checks: { status: true, brief: false, translated: false },
   // A link from a chapter to a file of this repository (the scripts under code/, the
   // data under data/) becomes a page of the site showing the file.
   sources: true,
@@ -62,7 +77,8 @@ export default defineBook({
     org: { name: "Latere AI", url: "https://latere.ai", mark: "src/styles/latere-mark.svg" },
     source: false,
   },
-  hooks: [footerAuthor({ en: "Changkun Ou" }), stackTables(), lines(), frameInContents(), head({
+  hooks: [englishRefs(), untranslatedTitles(), footerAuthor({ en: "Changkun Ou" }), stackTables(), lines(), frameInContents(), head({
     zh: "把 agent 评估当作测量来设计：一个分数能支持什么结论，任务、环境、评分与统计怎样设计，以及同一套原则在各领域怎样取舍。",
+    en: "Agent evaluation designed as measurement: what conclusion a score can support, how to design the tasks, the environment, the grading and the statistics, and how the same principles are weighed in each domain.",
   })],
 });
