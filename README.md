@@ -13,8 +13,8 @@ Read it at **https://changkun.de/agent-eval/**. It is written in Chinese.
 
 ## Contents
 
-43 chapters in eight parts, and nine appendices. Each chapter opens with a dated public case
-and ends with a design exercise, done on one of five running projects: a coding agent, a
+43 chapters in eight parts, and nine appendices. Most chapters open with a dated public
+case and end with a design exercise, done on one of five running projects: a coding agent, a
 travel booking agent, an agent that runs a small business, a research agent, and a household
 robot.
 
