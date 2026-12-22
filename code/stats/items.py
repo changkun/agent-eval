@@ -52,13 +52,16 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 import dataset
+import lang
 from lang import by_lang
 
 FIT_BOOT = 5000  # 参数自助法的重抽次数：p 值的最小单位 1/5001 要远小于 0.05 / 题目数
@@ -520,6 +523,16 @@ def simulate(items: int, systems: int, trials: int, sd_theta: float = 0.55, inte
     return {key: float(np.mean(v)) for key, v in out.items()}
 
 
+def _speak(language: str) -> None:
+    """--lang 只有主进程读得到，标记原因却由别的进程写出：把语言带过去。"""
+    lang.LANG = language
+
+
+def _flags_of(tasks: list[str], n: np.ndarray, inf: np.ndarray, dis: np.ndarray | None, boot: int, k: np.ndarray) -> dict:
+    """一遍重抽的标记结果；写成模块一级的函数，才能交给别的进程。"""
+    return flag_arrays(tasks, k, n, inf, dis, boot=boot)["flags"]
+
+
 def redraw(ds: dataset.Dataset, truth: dict, reps: int = 200, seed: int = 18, boot: int = FIT_BOOT) -> dict:
     """按 truth.json 记下的每格真实成功概率重抽成功次数（每格的有效试验数、基础设施
     失败与评分不一致保持不变），每次重抽都跑一遍标记规则，数每个题目被标出的次数，
@@ -532,9 +545,16 @@ def redraw(ds: dataset.Dataset, truth: dict, reps: int = 200, seed: int = 18, bo
     rng = np.random.default_rng(seed)
     hit = {t: 0 for t in tasks}
     rule: dict[str, dict[str, int]] = {t: {} for t in tasks}
-    for _ in range(reps):
-        k = rng.binomial(n.astype(int), P).astype(float)
-        fl = flag_arrays(tasks, k, n, inf, dis, boot=boot)["flags"]
+    # 先按顺序抽好每一遍的成功次数，再分给几个进程去算：结果与逐遍计算相同，只是快些。
+    draws = [rng.binomial(n.astype(int), P).astype(float) for _ in range(reps)]
+    job = functools.partial(_flags_of, tasks, n, inf, dis, boot)
+    workers = min(reps, max(1, (os.cpu_count() or 1) // 2)) if reps * boot >= 20_000 else 1
+    if workers == 1:
+        flagged = [job(k) for k in draws]
+    else:
+        with ProcessPoolExecutor(workers, initializer=_speak, initargs=(lang.LANG,)) as pool:
+            flagged = list(pool.map(job, draws))
+    for fl in flagged:
         for t, why in fl.items():
             hit[t] += 1
             for w in why:
