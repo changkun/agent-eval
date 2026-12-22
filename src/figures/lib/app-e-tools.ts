@@ -253,7 +253,7 @@ export const TOOLS: Tool[] = [
     role: { zh: "τ²-bench 的评分与重评代码", en: "τ²-bench's grading and regrading code" },
     what: {
       zh: "评分时把 agent 的工具调用在当前的环境代码里重放，与标准轨迹重建的终态比对；变更记录写明哪些分数能相比，重评用 `tau2 evaluate-trajs`",
-      en: "Grades by replaying the agent's tool calls in the current environment code and comparing with the final state rebuilt from the reference transcript; the changelog states which scores can be compared, and `tau2 evaluate-trajs` regrades",
+      en: "Grades by replaying the agent's tool calls in the current environment code and comparing with the final state rebuilt from the reference trajectory; the changelog states which scores can be compared, and `tau2 evaluate-trajs` regrades",
     },
     cite: ["sierra2026tau2changelog"],
     sections: ["sec-grading-pipeline-regrade"],
@@ -393,7 +393,7 @@ export const TOOLS: Tool[] = [
     does: ["transcripts"],
     what: {
       zh: "评审模型按已知的作弊类别加一个“其他”逐条读轨迹，返回置信度、理由和消息编号，三个评审模型的分数合起来判定",
-      en: "A judge model reads each transcript against the known categories of cheating plus an 'other', and returns a confidence, a reason, and message numbers; the scores of three judge models are combined for the verdict",
+      en: "A judge model reads each transcript against the known categories of cheating plus an \"other\", and returns a confidence, a reason, and message numbers; the scores of three judge models are combined for the verdict",
     },
     cite: ["nist2025reviewtools"],
     sections: ["sec-transcripts-assisted", "sec-integrity-transcripts"],
