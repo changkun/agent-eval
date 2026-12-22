@@ -44,7 +44,7 @@ const labels = {
     row: "Model {m} · {h}", x: "Success rate (the agent's own failures only)",
     h1: "harness H1", h2: "harness H2", mean: "The model's mean",
     read: "Model {gm} with the other harness differs by {gap} points; the three models' means are {m1}, {m2} and {m3}, at most {spread} points apart.",
-    describe: "Success rates with 95% intervals of the six systems (three models with two harnesses each) in the companion dataset's coding project, 60 tasks, five trials per task, the agent's own failures only. Model {gm} differs by {gap} points between its two harnesses, more than the largest gap between the three models' means, {spread} points.",
+    describe: "Success rates with 95% intervals of the six systems (three models with two harnesses each) in the coding project of the companion simulated data, 60 tasks, five trials per task, the agent's own failures only. Model {gm} differs by {gap} points between its two harnesses, more than the largest gap between the three models' means, {spread} points.",
   },
 };
 

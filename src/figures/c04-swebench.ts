@@ -43,7 +43,7 @@ const labels = {
   },
   en: {
     x: "Date of the entry", y: "Share of the 500 tasks resolved",
-    mini: "mini-SWE-agent with various models", other: "Other entries", best: "Best score up to the date", cap: "{c}: the highest score from tasks with no known flaw",
+    mini: "mini-SWE-agent with various models", other: "Other entries", best: "Best score up to the date", cap: "{c}: the most that tasks with no known defect can give",
     released: "Verified released", stopped: "OpenAI stops reporting",
     read: "{n} entries, {m} of them with mini-SWE-agent. Best {best} ({bestDate}); best with mini-SWE-agent {mini} ({miniDate}).",
     describe: "The {n} entries of the official SWE-bench Verified leaderboard by date. The best score so far rises from 40.6% in August 2024 to 75.2% in June 2025 and reaches 79.2% in December 2025, with no higher entry after it. The {m} entries made with mini-SWE-agent start in July 2025 and reach {mini}.",
