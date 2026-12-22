@@ -37,7 +37,7 @@ EXPECTED = {
     ("memorized", "moved", "nominal"): (0, 100, 0),      # closes the gripper 10 cm beside the object
     ("memorized", "nominal", "slippery"): (80, 100, 80),
     ("gentle", "nominal", "nominal"): (100, 100, 100),
-    ("gentle", "nominal", "slippery"): (20, 100, 20),    # 2 fingers x 0.25 x 4 N hold 2 N; the lightest object weighs 3.9 N
+    ("gentle", "nominal", "slippery"): (20, 100, 20),    # 2 fingers x 0.25 x 5 N hold 2.5 N; the lightest object weighs 3.9 N
 }
 
 

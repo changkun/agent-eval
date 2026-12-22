@@ -144,10 +144,10 @@ def crush(obs, obj, target):
 
 @script
 def gentle(obs, obj, target):
-    """Holds with 4 N per finger: enough at normal friction, too little on slippery objects."""
-    obs = yield from skills.pick(obs, obj, grip=4.0)
-    obs = yield from skills.carry(obs, target, grip=4.0)
-    obs = yield from skills.put_down(obs, obj, target, grip=4.0)
+    """Holds with 5 N per finger: enough at normal friction, too little on slippery objects."""
+    obs = yield from skills.pick(obs, obj, grip=5.0)
+    obs = yield from skills.carry(obs, target, grip=5.0)
+    obs = yield from skills.put_down(obs, obj, target, grip=5.0)
     yield stay(obs, "done")
 
 
