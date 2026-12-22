@@ -54,6 +54,7 @@ sys.path.insert(0, HERE)
 import dataset  # noqa: E402
 from dist import norm_cdf, norm_ppf  # noqa: E402
 from intervals import wilson  # noqa: E402
+from lang import by_lang
 
 Z = norm_ppf(0.975)
 CATEGORIES = ["oneway", "roundtrip", "hotel", "bundle", "refund", "change"]
@@ -224,7 +225,8 @@ def load_online(path: str) -> dict[str, dict[str, np.ndarray]]:
     for name in ("sessions", "screening", "configs"):
         f = os.path.join(path, f"{name}.csv")
         if not os.path.exists(f):
-            dataset.fail(f"找不到 {f}。先运行 node code/generate.ts 生成数据。")
+            dataset.fail(by_lang(f"找不到 {f}。先运行 node code/generate.ts 生成数据。",
+                                 f"{f} not found. Run node code/generate.ts first to generate the data."))
         out[name] = dataset.read_csv(f)
     return out
 
@@ -254,13 +256,17 @@ def cmd_srm(args) -> None:
     users = {g: len(np.unique(user[arm == g])) for g in ("A", "B")}
     sess = {g: int((arm == g).sum()) for g in ("A", "B")}
     chi, p = srm_test([users["A"], users["B"]])
-    print("样本比例检查（模拟数据）：设定 A、B 各 50%，按用户（随机分配的单位）计")
-    dataset.print_table(["", "A", "B", "B 的占比"], [
-        ["用户", users["A"], users["B"], pct(users["B"] / (users["A"] + users["B"]), 2)],
-        ["会话（只作参考）", sess["A"], sess["B"], pct(sess["B"] / (sess["A"] + sess["B"]), 2)],
+    print(by_lang("样本比例检查（模拟数据）：设定 A、B 各 50%，按用户（随机分配的单位）计",
+                  "Sample ratio check (simulated data): A and B are set to 50% each, counted by user (the unit of "
+                  "random assignment)"))
+    dataset.print_table(["", "A", "B", by_lang("B 的占比", "Share of B")], [
+        [by_lang("用户", "Users"), users["A"], users["B"], pct(users["B"] / (users["A"] + users["B"]), 2)],
+        [by_lang("会话（只作参考）", "Sessions (for reference only)"), sess["A"], sess["B"], pct(sess["B"] / (sess["A"] + sess["B"]), 2)],
     ])
-    print(f"  卡方 = {chi:.2f}，自由度 1，p = {p:.2g}")
-    print("  p 很小时先查原因，不要直接比较两组：分配、服务、记录、清洗哪一步丢了单位。")
+    print(by_lang(f"  卡方 = {chi:.2f}，自由度 1，p = {p:.2g}", f"  chi-square = {chi:.2f}, 1 degree of freedom, p = {p:.2g}"))
+    print(by_lang("  p 很小时先查原因，不要直接比较两组：分配、服务、记录、清洗哪一步丢了单位。",
+                  "  When p is very small, find the cause first and do not compare the two groups directly: which step "
+                  "lost units, assignment, serving, logging, or cleaning?"))
     # 逐日新进入的用户
     fd = first_day(S)
     rows = []
@@ -269,63 +275,74 @@ def cmd_srm(args) -> None:
         m &= S["day"] == d
         na = len(np.unique(user[m & (arm == "A")]))
         nb = len(np.unique(user[m & (arm == "B")]))
-        rows.append([f"第 {d} 天", na, nb, pct(nb / (na + nb), 1)])
-    print("\n每天新进入实验的用户：")
-    dataset.print_table(["", "A", "B", "B 的占比"], rows)
+        rows.append([by_lang(f"第 {d} 天", f"Day {d}"), na, nb, pct(nb / (na + nb), 1)])
+    print(by_lang("\n每天新进入实验的用户：", "\nUsers entering the experiment each day:"))
+    dataset.print_table(["", "A", "B", by_lang("B 的占比", "Share of B")], rows)
     if "first_reply_s" in S:
         med = {g: float(np.median(S["first_reply_s"][arm == g])) for g in ("A", "B")}
-        print(f"\n首次回复的中位数：A {med['A']:.1f} 秒，B {med['B']:.1f} 秒")
+        print(by_lang(f"\n首次回复的中位数：A {med['A']:.1f} 秒，B {med['B']:.1f} 秒",
+                      f"\nMedian time to the first reply: A {med['A']:.1f} seconds, B {med['B']:.1f} seconds"))
 
 
 def cmd_compare(args) -> None:
     S = load_online(args.dir)["sessions"]
     m = np.ones(len(S["user"]), dtype=bool)
-    who = "全部用户"
+    who = by_lang("全部用户", "all users")
     if args.new:
         m &= S["returning"] == 0
-        who = "实验前没有用过的用户"
+        who = by_lang("实验前没有用过的用户", "users who had not used it before the experiment")
     if args.returning:
         m &= S["returning"] == 1
-        who = "老用户"
+        who = by_lang("老用户", "returning users")
     y = S[args.metric][m]
     keep = ~np.isnan(y)
     y = y[keep]
     if args.served:
         group = np.where(S["served"][m][keep] == "M2-H1+", "B", "A")
-        how = "按实际服务的版本分组（不是随机分组，只作对照）"
+        how = by_lang("按实际服务的版本分组（不是随机分组，只作对照）",
+                      "grouped by the version actually served (not a random grouping, for contrast only)")
     else:
         group = S["arm"][m][keep]
-        how = "按分配的组（意向治疗）"
+        how = by_lang("按分配的组（意向治疗）", "by assigned group (intention-to-treat)")
     user = S["user"][m][keep]
     r = diff_by_cluster(y, group, user)
-    print(f"{args.metric}：B - A，{how}，{who}（模拟数据）")
+    print(by_lang(f"{args.metric}：B - A，{how}，{who}（模拟数据）", f"{args.metric}: B - A, {how}, {who} (simulated data)"))
     dataset.print_table(["", "A", "B"], [
-        ["用户", r["users"][0], r["users"][1]],
-        ["会话", r["sessions"][0], r["sessions"][1]],
-        ["比例", pct(r["a"]), pct(r["b"])],
+        [by_lang("用户", "Users"), r["users"][0], r["users"][1]],
+        [by_lang("会话", "Sessions"), r["sessions"][0], r["sessions"][1]],
+        [by_lang("比例", "Proportion"), pct(r["a"]), pct(r["b"])],
     ])
-    print(f"  差 {pp(r['diff'])} 个百分点")
-    print(f"  会话当作独立（Newcombe）：95% 区间 {pp(r['naive_lo'])} 到 {pp(r['naive_hi'])}")
-    print(f"  按用户聚类（delta 法）：95% 区间 {pp(r['lo'])} 到 {pp(r['hi'])}")
-    print(f"  方差之比（设计效应的估计）{r['deff']:.2f}；用户内相关的估计 {icc_anova(y, user):.3f}；"
-          f"每个用户平均 {len(y) / sum(r['users']):.2f} 个会话")
+    print(by_lang(f"  差 {pp(r['diff'])} 个百分点", f"  Difference {pp(r['diff'])} percentage points"))
+    print(by_lang(f"  会话当作独立（Newcombe）：95% 区间 {pp(r['naive_lo'])} 到 {pp(r['naive_hi'])}",
+                  f"  Sessions taken as independent (Newcombe): 95% interval {pp(r['naive_lo'])} to {pp(r['naive_hi'])}"))
+    print(by_lang(f"  按用户聚类（delta 法）：95% 区间 {pp(r['lo'])} 到 {pp(r['hi'])}",
+                  f"  Clustered by user (delta method): 95% interval {pp(r['lo'])} to {pp(r['hi'])}"))
+    print(by_lang(f"  方差之比（设计效应的估计）{r['deff']:.2f}；用户内相关的估计 {icc_anova(y, user):.3f}；"
+                  f"每个用户平均 {len(y) / sum(r['users']):.2f} 个会话",
+                  f"  Ratio of variances (estimate of the design effect) {r['deff']:.2f}; estimated correlation within "
+                  f"users {icc_anova(y, user):.3f}; {len(y) / sum(r['users']):.2f} sessions per user on average"))
     if args.metric == "confirmed":
-        print("  注意：confirmed 只在用户回答了弹窗时才有，没回答的会话不计，回答与否又和结果有关。")
+        print(by_lang("  注意：confirmed 只在用户回答了弹窗时才有，没回答的会话不计，回答与否又和结果有关。",
+                      "  Note: confirmed exists only when the user answered the pop-up. Sessions without an answer are "
+                      "not counted, and whether a user answers is related to the outcome."))
 
 
 def cmd_exposure(args) -> None:
     S = load_online(args.dir)["sessions"]
     since = S["day"] - first_day(S)
     bins = [(0, 0), (1, 3), (4, 7), (8, 13)]
-    print("B - A 的成功率之差，按距用户第一次会话的天数分段（模拟数据，按用户聚类的 95% 区间）")
+    print(by_lang("B - A 的成功率之差，按距用户第一次会话的天数分段（模拟数据，按用户聚类的 95% 区间）",
+                  "Difference in success rate, B - A, by days since the user's first session (simulated data, 95% "
+                  "interval clustered by user)"))
     rows = []
-    for ret, label in ((1, "老用户"), (0, "新用户")):
+    for ret, label in ((1, by_lang("老用户", "Returning")), (0, by_lang("新用户", "New"))):
         for lo, hi in bins:
             m = (S["returning"] == ret) & (since >= lo) & (since <= hi)
             r = diff_by_cluster(S["success"][m], S["arm"][m], S["user"][m])
-            span = f"第 {lo} 天" if lo == hi else f"第 {lo}–{hi} 天"
-            rows.append([label, span, sum(r["sessions"]), pp(r["diff"]), f"{pp(r['lo'])} 到 {pp(r['hi'])}"])
-    dataset.print_table(["用户", "距首次会话", "会话", "差", "95% 区间"], rows)
+            span = by_lang(f"第 {lo} 天", f"day {lo}") if lo == hi else by_lang(f"第 {lo}–{hi} 天", f"days {lo}–{hi}")
+            rows.append([label, span, sum(r["sessions"]), pp(r["diff"]), by_lang(f"{pp(r['lo'])} 到 {pp(r['hi'])}",
+                                                                                 f"{pp(r['lo'])} to {pp(r['hi'])}")])
+    dataset.print_table([by_lang("用户", "Users"), by_lang("距首次会话", "Since first session"), by_lang("会话", "Sessions"), by_lang("差", "Difference"), by_lang("95% 区间", "95% interval")], rows)
 
 
 def cmd_daily(args) -> None:
@@ -336,10 +353,13 @@ def cmd_daily(args) -> None:
         r = diff_by_cluster(S["success"][m], S["arm"][m], S["user"][m])
         c = S["day"] <= d
         rc = diff_by_cluster(S["success"][c], S["arm"][c], S["user"][c])
-        rows.append([f"第 {d} 天", sum(r["sessions"]), pp(r["diff"]), f"{pp(r['lo'])} 到 {pp(r['hi'])}",
-                     pp(rc["diff"]), f"{pp(rc['lo'])} 到 {pp(rc['hi'])}"])
-    print("B - A 的成功率之差，逐日与累计（模拟数据，按用户聚类的 95% 区间）")
-    dataset.print_table(["", "会话", "当天", "当天的区间", "累计", "累计的区间"], rows)
+        rows.append([by_lang(f"第 {d} 天", f"Day {d}"), sum(r["sessions"]), pp(r["diff"]), by_lang(f"{pp(r['lo'])} 到 {pp(r['hi'])}",
+                                                                            f"{pp(r['lo'])} to {pp(r['hi'])}"),
+                     pp(rc["diff"]), by_lang(f"{pp(rc['lo'])} 到 {pp(rc['hi'])}", f"{pp(rc['lo'])} to {pp(rc['hi'])}")])
+    print(by_lang("B - A 的成功率之差，逐日与累计（模拟数据，按用户聚类的 95% 区间）",
+                  "Difference in success rate, B - A, by day and cumulative (simulated data, 95% interval clustered by "
+                  "user)"))
+    dataset.print_table(["", by_lang("会话", "Sessions"), by_lang("当天", "Of the day"), by_lang("当天的区间", "Interval of the day"), by_lang("累计", "Cumulative"), by_lang("累计的区间", "Cumulative interval")], rows)
 
 
 def offline_by_config(travel: str, configs: list[str], exclude: tuple[str, ...] = ()) -> dict[str, dict]:
@@ -414,34 +434,51 @@ def cmd_consistency(args) -> None:
         rows.append([c, pct(o["rate"]), f"{pct(o['lo'])}–{pct(o['hi'])}", pct(r["w"]), f"{pct(r['wlo'])}–{pct(r['whi'])}", r["users"],
                      pct(r["booked"]), f"{pct(r['booked_lo'])}–{pct(r['booked_hi'])}", pct(r["success"]), f"{pct(r['success_lo'])}–{pct(r['success_hi'])}"])
     n_tasks = R["rows"][R["configs"][0]]["off"]["tasks"]
-    dropped = f"去掉 {len(exclude)} 个任务：{'、'.join(exclude)}" if exclude else "没有去掉任务"
-    print(f"离线成功率与线上结果（模拟数据；离线 {n_tasks} 个任务，{dropped}，按任务求区间；线上按用户聚类）")
+    dropped = by_lang(f"去掉 {len(exclude)} 个任务：{'、'.join(exclude)}",
+                      f"{len(exclude)} tasks left out: {', '.join(exclude)}") if exclude else by_lang("没有去掉任务", "no task left out")
+    print(by_lang(f"离线成功率与线上结果（模拟数据；离线 {n_tasks} 个任务，{dropped}，按任务求区间；线上按用户聚类）",
+                  f"Offline success rate and results in production (simulated data; offline {n_tasks} tasks, {dropped}, "
+                  "intervals by task; production clustered by user)"))
     if not R["matches_configs_csv"]:
-        print("  注意：这样算出的离线成功次数与 configs.csv 不同。configs.csv 去掉了第 11 章找出的"
-              "三个缺陷任务，加 --exclude T43,T60,T06 得到同样的数。")
-    print("线上的类别构成：" + "，".join(f"{d} {pct(x, 0)}" for d, x in zip(CATEGORIES, R["mix"])))
-    dataset.print_table(["配置", "离线", "离线 95% 区间", "按线上构成加权", "加权的 95% 区间", "线上用户",
-                         "线上订成", "订成 95% 区间", "线上成功", "成功 95% 区间"], rows)
+        print(by_lang("  注意：这样算出的离线成功次数与 configs.csv 不同。configs.csv 去掉了第 11 章找出的"
+                      "三个缺陷任务，加 --exclude T43,T60,T06 得到同样的数。",
+                      "  Note: the offline success counts computed this way differ from configs.csv, which leaves out "
+                      "the three defective tasks found in Chapter 11; add --exclude T43,T60,T06 to get the same "
+                      "numbers."))
+    print(by_lang("线上的类别构成：", "Categories in production: ") + by_lang("，", ", ").join(f"{d} {pct(x, 0)}" for d, x in zip(CATEGORIES, R["mix"])))
+    dataset.print_table([by_lang("配置", "Configuration"), by_lang("离线", "Offline"), by_lang("离线 95% 区间", "Offline 95% interval"), by_lang("按线上构成加权", "Weighted by production mix"), by_lang("加权的 95% 区间", "Weighted 95% interval"), by_lang("线上用户", "Production users"),
+                         by_lang("线上订成", "Production booked"), by_lang("订成 95% 区间", "Booked 95% interval"), by_lang("线上成功", "Production success"), by_lang("成功 95% 区间", "Success 95% interval")], rows)
     n = len(R["configs"])
-    labels = {"raw_success": "离线 与 线上成功", "weighted_success": "加权离线 与 线上成功",
-              "raw_booked": "离线 与 线上订成", "weighted_booked": "加权离线 与 线上订成"}
+    labels = {"raw_success": by_lang("离线 与 线上成功", "offline and production success"), "weighted_success": by_lang("加权离线 与 线上成功",
+                                                                      "weighted offline and production success"),
+              "raw_booked": by_lang("离线 与 线上订成", "offline and production booked"), "weighted_booked": by_lang("加权离线 与 线上订成",
+                                                                    "weighted offline and production booked")}
     for key, label in labels.items():
         r, lo, hi = R["rho"][key]
-        print(f"  秩相关（{label}）：{r:.2f}，近似 95% 区间 {lo:.2f} 到 {hi:.2f}（只有 {n} 个配置）")
-    print("  这份数据的离线与线上关系是生成程序设定的，见 truth.json；它不能说明真实用户会怎样。")
+        print(by_lang(f"  秩相关（{label}）：{r:.2f}，近似 95% 区间 {lo:.2f} 到 {hi:.2f}（只有 {n} 个配置）",
+                      f"  Rank correlation ({label}): {r:.2f}, approximate 95% interval {lo:.2f} to {hi:.2f} (only {n} "
+                      "configurations)"))
+    print(by_lang("  这份数据的离线与线上关系是生成程序设定的，见 truth.json；它不能说明真实用户会怎样。",
+                  "  The relation between offline and production in these data is set by the generating program, see "
+                  "truth.json; it says nothing about how real users would behave."))
 
 
 def cmd_plan(args) -> None:
-    for by_user, label in ((True, "按用户随机分配"), (False, "按会话随机分配")):
+    for by_user, label in ((True, by_lang("按用户随机分配", "Random assignment by user")), (False, by_lang("按会话随机分配", "Random assignment by session"))):
         r = sessions_needed(args.p, args.delta, args.m, args.rho, by_user, mean=args.mean)
         days = 2 * r["per_arm"] / args.per_day
-        print(f"{label}：设计效应 {r['deff']:.2f}，每组 {r['per_arm']:,.0f} 个会话"
-              f"（约 {r['users_per_arm']:,.0f} 个用户），每天 {args.per_day:,} 个会话时约 {days:.1f} 天")
-    print("  至少跑满一周，让每个星期几都出现（Kohavi 等）。按会话分配省流量，但同一用户会在两个版本之间来回。")
+        print(by_lang(f"{label}：设计效应 {r['deff']:.2f}，每组 {r['per_arm']:,.0f} 个会话"
+                      f"（约 {r['users_per_arm']:,.0f} 个用户），每天 {args.per_day:,} 个会话时约 {days:.1f} 天",
+                      f"{label}: design effect {r['deff']:.2f}, {r['per_arm']:,.0f} sessions per group (about "
+                      f"{r['users_per_arm']:,.0f} users), about {days:.1f} days at {args.per_day:,} sessions a day"))
+    print(by_lang("  至少跑满一周，让每个星期几都出现（Kohavi 等）。按会话分配省流量，但同一用户会在两个版本之间来回。",
+                  "  Run for at least a full week, so that every day of the week occurs (Kohavi et al.). Assignment by "
+                  "session saves traffic, but the same user moves back and forth between the two versions."))
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="分析 data/online 的线上实验（模拟数据）")
+    ap = argparse.ArgumentParser(description=by_lang("分析 data/online 的线上实验（模拟数据）",
+                                                     "Analyze the online experiments in data/online (simulated data)"))
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("srm", "compare", "exposure", "daily"):
         p = sub.add_parser(name)
@@ -454,13 +491,17 @@ def main(argv: list[str]) -> None:
     p = sub.add_parser("consistency")
     p.add_argument("dir")
     p.add_argument("travel")
-    p.add_argument("--exclude", default="", help="去掉这些任务再算离线分数，逗号分隔，例如 T43,T60,T06")
+    p.add_argument("--exclude", default="", help=by_lang("去掉这些任务再算离线分数，逗号分隔，例如 T43,T60,T06",
+                                                         "leave these tasks out before computing the offline scores, "
+                                                         "separated by commas, for example T43,T60,T06"))
     p = sub.add_parser("plan")
     p.add_argument("--p", type=float, default=0.5)
     p.add_argument("--delta", type=float, default=0.02)
-    p.add_argument("--m", type=float, default=3.6, help="每个用户的会话数，按会话数加权的平均")
+    p.add_argument("--m", type=float, default=3.6, help=by_lang("每个用户的会话数，按会话数加权的平均",
+                                                                "sessions per user, a mean weighted by the number of sessions"))
     p.add_argument("--rho", type=float, default=0.09)
-    p.add_argument("--mean", type=float, default=1.9, help="每个用户平均的会话数，用来把会话数换算成用户数")
+    p.add_argument("--mean", type=float, default=1.9, help=by_lang("每个用户平均的会话数，用来把会话数换算成用户数",
+                                                                   "mean sessions per user, used to convert sessions to users"))
     p.add_argument("--per-day", type=int, default=2000)
     args = ap.parse_args(argv)
     {"srm": cmd_srm, "compare": cmd_compare, "exposure": cmd_exposure, "daily": cmd_daily,
