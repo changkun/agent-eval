@@ -31,7 +31,7 @@ const labels = {
   en: {
     x: "Success rate", iid: "tasks independent (t, n − 1 df)", cl: "clustered by group (t, G − 1 df)",
     deff: "design effect {d}",
-    read: "{name}: {n} tasks in {G} {unit}. The design effects of the {m} systems run from {lo} to {hi}; {gt} exceed 1. The clustered half-width is {rlo} to {rhi} times the independent one, of which the drop in degrees of freedom from {df1} to {df2} alone accounts for a factor of {tr}. Simulated data.",
+    read: "{name}: {n} tasks in {G} {unit}. The design effects of the {m} systems run from {lo} to {hi}; {gt} exceed 1. The clustered half-width is {rlo} to {rhi} times the independent one, of which the drop in degrees of freedom from {df1} to {df2} alone gives a factor of {tr}. Simulated data.",
     describe: "{name}, {G} {unit}: design effects from {lo} to {hi}; clustered half-width {rlo} to {rhi} times the independent one. Simulated data.",
   },
 };
@@ -117,7 +117,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c15-cluster",
-  title: { en: "Independent and clustered intervals, companion data", zh: "按任务独立与按组聚类的区间（模拟数据）" },
+  title: { en: "Intervals with independent tasks and clustered by group (simulated data)", zh: "按任务独立与按组聚类的区间（模拟数据）" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

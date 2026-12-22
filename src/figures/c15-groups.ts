@@ -33,8 +33,8 @@ const labels = {
   },
   en: {
     x: "Estimated standard error ÷ true standard error", iid: "tasks independent", cl: "clustered by group", truth: "exactly right",
-    read: "{G} groups of {m} tasks: {deffs}The independent standard error is at its median {only}{mi} of the true one, and its 95% interval covers the population's success rate {ci} of the time; the clustered one has a median of {mc} of the truth but falls below {qc} one time in ten, and with t on {df} degrees of freedom covers {cc}. Constructed example, {sims} simulations.",
-    describe: "{G} groups: {deffd}; independent coverage {ci}, clustered coverage {cc}; the clustered standard error falls below {qc} of the truth one time in ten.",
+    read: "{G} groups of {m} tasks: {deffs}The standard error with tasks as independent has a median of {only}{mi} of the true value, and its 95% interval covers the population success rate {ci} of the time; the cluster-robust one has a median of {mc} of the true value but falls below {qc} one time in ten, and with the t distribution on {df} degrees of freedom its coverage is {cc}. Constructed example, {sims} simulations.",
+    describe: "{G} groups: {deffd}; independent coverage {ci}, clustered coverage {cc}; the cluster-robust standard error falls below {qc} of the true value one time in ten.",
   },
 };
 
@@ -152,7 +152,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c15-groups",
-  title: { en: "Cluster standard errors with few groups", zh: "组少时的聚类标准误" },
+  title: { en: "Cluster-robust standard errors with few groups", zh: "组少时的聚类标准误" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

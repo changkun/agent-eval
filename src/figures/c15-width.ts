@@ -40,10 +40,10 @@ const labels = {
   },
   en: {
     y: "Half-width of the 95% interval (points)", x: "Tasks",
-    k: "{k} trial(s) per task", floor: "infinitely many trials (floor)", band: "5 trials, bootstrap 95% range", dots: "resampling the data at hand",
-    half: "half the current half-width", now: "the data at hand", extra: "beyond the tasks at hand: extrapolation", extraShort: "extrapolation",
-    read: "{name}, system {sys}, {n} tasks with {k} trials each: generalising to tasks of the kind, the 95% interval is about plus or minus {a} points; for these {n} tasks only, about plus or minus {f}. Between-task variance {sb} (bootstrap 95% range {sbl} to {sbh}), single-trial variance {sw}, rho = {rho}. However many trials per task, the half-width only falls to {fl}, never to half ({h}); at {k} trials it takes about {n4} tasks to get there. Simulated data.",
-    describe: "{name}, {sys}, {n} tasks by {k}: half-width about {a} points, {f} for these tasks only, floor {fl}, half is {h}, needing about {n4} tasks. Simulated data.",
+    k: "trials per task: {k}", floor: "infinitely many trials (floor)", band: "5 trials, bootstrap 95% range", dots: "resampling the data at hand",
+    half: "half the current half-width", now: "data at hand", extra: "beyond the tasks at hand: extrapolation", extraShort: "extrapolation",
+    read: "{name}, system {sys}, {n} tasks with {k} trials each: extended to tasks of the same kind, the 95% interval is about plus or minus {a} percentage points; for a conclusion about these {n} tasks only, about plus or minus {f}. Between-task variance {sb} (bootstrap 95% range {sbl} to {sbh}), variance of a single trial {sw}, rho = {rho}. However many trials per task, the half-width falls only to {fl} and never reaches half ({h}); staying at {k} trials, it takes about {n4} tasks to reach half. Simulated data.",
+    describe: "{name}, {sys}, {n} tasks by {k}: half-width about {a} percentage points, about {f} for these tasks only, floor {fl}, half is {h}, needing about {n4} tasks. Simulated data.",
   },
 };
 
@@ -195,7 +195,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c15-width",
-  title: { en: "Interval width against tasks and trials, companion data", zh: "区间宽度与任务数、试验次数（模拟数据）" },
+  title: { en: "Interval width against tasks and trials (simulated data)", zh: "区间宽度与任务数、试验次数（模拟数据）" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

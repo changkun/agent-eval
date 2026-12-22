@@ -46,13 +46,13 @@ const labels = {
     same: "仍是 {e2}：试验太少，中途还没有机会说出",
   },
   en: {
-    y: "Probability of claiming the bar is met", y2: "Expected trials used", x: "True success rate",
+    y: "Probability of claiming 'at least the threshold'", y2: "Average trials used", x: "True success rate",
     once: "look once at the end", peek: "look after every trial", looks: "three planned looks, strict early",
-    bar: "bar",
-    read: "Bar {thr}, at most {n} trials. Looking once at the end takes {need}; when the true rate equals the bar, the claim is wrongly made with probability {e1}. Looking after every trial and stopping as soon as it can be made {peeken}. Three planned looks (a third, two thirds, the end), with O'Brien-Fleming-type bounds, much stricter early (normal quantiles 2.961 and 2.094, against 1.645 for one look) and 1.710 at the end, give {e3}.{lookNote} At a true rate of {pa} the three plans make the claim with probability {w1}, {w2} and {w3}; stopping once the chosen plan can no longer succeed uses {en} trials on average, and {e0} when the true rate equals the bar.",
-    describe: "Bar {thr}, at most {n} trials: wrong claim {e1} looking once, {e2} looking every trial, {e3} with three planned looks; at a true rate of {pa} the claim is made with probability {w1}, {w2}, {w3}.",
-    none: "Bar {thr}, at most {n} trials: even with all {n} trials succeeding, the one-sided 95% exact lower bound is only {lo}, short of the bar, so no plan can make the claim and there is no point starting. The claim needs at least {nmin} successes in a row.",
-    noneDescribe: "Bar {thr}, at most {n} trials: all successes give a lower bound of {lo}, short of the bar; at least {nmin} successes in a row are needed.",
+    bar: "threshold",
+    read: "Threshold {thr}, at most {n} trials. Looking once at the end takes {need}; when the true success rate is exactly the threshold, the probability of a wrong claim is {e1}. Looking after every trial and stopping as soon as the claim can be made {peeken}. Three planned looks (a third, two thirds, the end), with O'Brien-Fleming-type boundaries, much stricter in the first two (normal quantiles 2.961 and 2.094, against 1.645 for a single look) and 1.710 at the end, give {e3}.{lookNote} At a true success rate of {pa} the three plans make the claim with probability {w1}, {w2}, and {w3}; stopping once the chosen plan can no longer make it uses {en} trials on average, and {e0} when the true success rate equals the threshold.",
+    describe: "Threshold {thr}, at most {n} trials: wrong claim {e1} looking once, {e2} looking every trial, {e3} with three planned looks; at a true success rate of {pa} the claim is made with probability {w1}, {w2}, {w3}.",
+    none: "Threshold {thr}, at most {n} trials: even with all {n} trials succeeding, the one-sided 95% exact lower bound is only {lo}, short of the threshold, so none of the three plans can make the claim and there is no point starting. The claim needs at least {nmin} successes in a row.",
+    noneDescribe: "Threshold {thr}, at most {n} trials: all successes give a lower bound of {lo}, short of the threshold; at least {nmin} successes in a row are needed.",
     over: "raises that to {e2}, above the nominal one-sided 5%",
     same3: " Here the two early looks are too strict to ever stop the run, so the third plan is the same as looking once.",
     last3: " Here the two early looks are too strict to ever stop the run; only the last look is left, slightly stricter than looking once, at {k} successes.",
@@ -62,8 +62,8 @@ const labels = {
 };
 
 const params = {
-  bar: { kind: "range", label: { en: "Bar", zh: "门槛" }, min: 0.5, max: 0.95, default: 0.8, step: 0.05, percent: true },
-  trials: { kind: "range", label: { en: "Largest number of trials", zh: "最多试验次数" }, min: 10, max: 60, default: 30, step: 5 },
+  bar: { kind: "range", label: { en: "Threshold", zh: "门槛" }, min: 0.5, max: 0.95, default: 0.8, step: 0.05, percent: true },
+  trials: { kind: "range", label: { en: "Limit on trials", zh: "最多试验次数" }, min: 10, max: 60, default: 30, step: 5 },
   plan: {
     kind: "choice", label: { en: "Plan", zh: "做法" }, default: "once", control: "buttons",
     options: [
@@ -208,7 +208,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c15-sequential",
-  title: { en: "One system against a bar: looking along the way", zh: "一个系统对照门槛：中途查看结果" },
+  title: { en: "One system against a threshold: looking along the way", zh: "一个系统对照门槛：中途查看结果" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

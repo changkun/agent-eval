@@ -42,22 +42,22 @@ const labels = {
     x: "Trials per task k", y: "Tasks n", y2: "Half-width within budget (points)",
     iso: "designs of equal half-width (in points)", budget: "designs that spend the budget", best: "narrowest integer design", halfC: "half the half-width",
     trialsOnly: "trials only",
-    readYes: "Budget {B} trial units, one task {c} more: trying every integer k, the narrowest is {k} trials on {n} tasks{cap}, a 95% interval of about plus or minus {h} points (continuous approximation k = {kc}, rho = {rho}). To halve it to plus or minus {h2}: keeping the tasks and adding trials takes {kh} trials per task, a budget of {bkh}, {rk} times the present one; keeping the trials and adding tasks takes {n4} tasks, a budget of {b4}, four times the present one. {note}",
-    readNo: "Budget {B} trial units, one task {c} more: trying every integer k, the narrowest is {k} trials on {n} tasks{cap}, a 95% interval of about plus or minus {h} points (continuous approximation k = {kc}, rho = {rho}). To halve it to plus or minus {h2}: keeping the tasks, no number of trials does it; infinitely many reach only plus or minus {fl}. Keeping the trials and adding tasks takes {n4} tasks, a budget of {b4}, four times the present one. {note}",
-    big: "The continuous k is large because the between-task variance is near zero.",
-    over: "The two variances add up to more than 0.25, which pass/fail outcomes cannot do; read them as the variances of a continuous outcome.",
-    describe: "Between-task variance {sb}, single-trial variance {sw}, one task {c} more, budget {B}: narrowest is {k} trials on {n} tasks, plus or minus {h} points; trials alone {yes} halve it.",
+    readYes: "Budget {B} trials, each task costing {c} extra: trying every integer k, the narrowest is {k} trials on {n} tasks{cap}, a 95% interval of about plus or minus {h} percentage points (continuous approximation k = {kc}, rho = {rho}). To halve it to plus or minus {h2}: keeping the tasks and adding trials takes {kh} trials per task, a budget of {bkh}, {rk} times the present one; keeping the trials and adding tasks takes {n4} tasks, a budget of {b4}, four times the present one. {note}",
+    readNo: "Budget {B} trials, each task costing {c} extra: trying every integer k, the narrowest is {k} trials on {n} tasks{cap}, a 95% interval of about plus or minus {h} percentage points (continuous approximation k = {kc}, rho = {rho}). To halve it to plus or minus {h2}: keeping the tasks, no number of trials does it; infinitely many reach only plus or minus {fl}. Keeping the trials and adding tasks takes {n4} tasks, a budget of {b4}, four times the present one. {note}",
+    big: "The k of the continuous approximation is large because the between-task variance is close to 0.",
+    over: "The two variances add up to more than 0.25, which does not happen with success-or-failure outcomes; they can be read as the variances of a continuous outcome.",
+    describe: "Between-task variance {sb}, variance of a single trial {sw}, each task costing {c} extra, budget {B}: the narrowest is {k} trials on {n} tasks, plus or minus {h} percentage points; adding trials alone {yes} halve it.",
     can: "can", cannot: "cannot",
     cap: " (the search stops at {kmax} trials per task)",
-    empty: "A budget of {B} trial units cannot buy two tasks: one task costs {c} more, so with a single trial it costs {per}, and at least two tasks are needed to see how tasks differ. Raise the budget or lower the cost of a task.",
+    empty: "A budget of {B} trials cannot buy two tasks: each task costs {c} extra, so with a single trial it costs {per}, and at least two tasks are needed to see how tasks differ. Raise the budget or lower the cost of a task.",
   },
 };
 
 const params = {
   s2b: { kind: "range", label: { en: "Between-task variance", zh: "任务间方差" }, min: 0.001, max: 0.2, default: 0.079, step: 0.001 },
-  s2w: { kind: "range", label: { en: "Single-trial variance within a task", zh: "单次试验方差（任务内）" }, min: 0.01, max: 0.25, default: 0.153, step: 0.001 },
-  cost: { kind: "range", label: { en: "One more task costs (trials)", zh: "增加一个任务的成本（以试验计）" }, min: 0, max: 50, default: 10, step: 1 },
-  budget: { kind: "range", label: { en: "Budget (trial units)", zh: "预算（以试验计）" }, min: 100, max: 3000, default: 900, step: 10 },
+  s2w: { kind: "range", label: { en: "Variance of a single trial (within a task)", zh: "单次试验方差（任务内）" }, min: 0.01, max: 0.25, default: 0.153, step: 0.001 },
+  cost: { kind: "range", label: { en: "Cost of one more task (in trials)", zh: "增加一个任务的成本（以试验计）" }, min: 0, max: 50, default: 10, step: 1 },
+  budget: { kind: "range", label: { en: "Budget (in trials)", zh: "预算（以试验计）" }, min: 100, max: 3000, default: 900, step: 10 },
 } as const;
 
 type P = { s2b: number; s2w: number; cost: number; budget: number };
@@ -238,7 +238,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c15-alloc",
-  title: { en: "Splitting a budget between tasks and trials", zh: "固定预算下任务数与试验次数的分配" },
+  title: { en: "Dividing a fixed budget between tasks and trials", zh: "固定预算下任务数与试验次数的分配" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

@@ -34,17 +34,17 @@ const labels = {
     wThese: "只对这批任务", wKind: "同类任务", wClusters: "同类任务，任务成组",
   },
   en: {
-    pop: "Tasks of this kind", popNote: "every task that could be written, in groups by repository, domain or scene",
-    chosen: "The n tasks evaluated", chosenNote: "treating hand-picked tasks as a random sample is an assumption",
+    pop: "Tasks of the same kind", popNote: "every task that could be written, in groups by repository, domain, or scene",
+    chosen: "The n tasks in the evaluation", chosenNote: "treating hand-picked tasks as a random sample is a modeling assumption",
     trials: "k trials of each task", trialsNote: "filled for a success, hollow for a failure",
-    rnd: "random", fix: "fixed, adds no variance", ign: "not modelled: tasks assumed independent", none: "not involved",
-    tG: "the variance gains s2_group / G", tT: "the variance gains s2_task / n", tW: "the variance gains s2_within / (nk)",
+    rnd: "random", fix: "fixed, adds no variance", ign: "not modeled: tasks assumed independent", none: "not involved",
+    tG: "variance: + σ²_group / G", tT: "variance: + σ²_task / n", tW: "variance: + σ²_within / (nk)",
     group: "group",
-    these: "The conclusion holds for these tasks only. The tasks are fixed and the variance is s2_within / (nk) alone. Coding project, M1-H1, 60 tasks with 5 trials each: plus or minus 4.4 points. For another set of tasks this interval promises nothing.",
-    kind: "The conclusion extends to tasks of this kind. The tasks are random too and the variance is s2_task / n + s2_within / (nk): the same data give plus or minus 8.4 points, nearly twice as wide. It assumes these tasks can be treated as a random draw from that kind.",
-    clusters: "When tasks come in repositories, tasks of one group go together and the group is a unit of sampling too, adding s2_group / G. The same data clustered by 12 repositories give M1-H1 a slightly smaller cluster standard error (design effect 0.90), and with t on 11 degrees of freedom plus or minus 9.0 points. With only 12 groups the cluster standard error is itself unstable: for the project's other six systems the design effect runs from 0.91 to 2.06.",
+    these: "The conclusion holds for these tasks only. The tasks are fixed and the variance is σ²_within / (nk) alone. Coding project, M1-H1, 60 tasks with 5 trials each: plus or minus 4.4 percentage points. For another set of tasks this interval promises nothing.",
+    kind: "The conclusion extends to tasks of the same kind. The tasks are random too, and the variance is σ²_task / n + σ²_within / (nk): the same data give plus or minus 8.4 percentage points, nearly twice as wide as for these tasks only. The premise is that these tasks can be treated as a random draw from tasks of the same kind.",
+    clusters: "When tasks are grouped by repository, the results of tasks in one group are correlated and the group is a unit of sampling too, which adds σ²_group / G to the variance. Clustering the same data by 12 repositories gives M1-H1 a cluster-robust standard error that is in fact slightly smaller (design effect 0.90), and with the t distribution on 11 degrees of freedom plus or minus 9.0 percentage points. With only 12 groups the cluster-robust standard error is itself very unstable: for the project's other six systems the design effect runs from 0.91 to 2.06.",
     describe: "Conclusion about: {what}. {text}",
-    wThese: "these tasks only", wKind: "tasks of this kind", wClusters: "tasks of this kind, in groups",
+    wThese: "these tasks only", wKind: "tasks of the same kind", wClusters: "tasks of the same kind, in groups",
   },
 };
 
@@ -53,8 +53,8 @@ const params = {
     kind: "choice", label: { en: "The conclusion is about", zh: "结论的对象" }, default: "kind", control: "buttons",
     options: [
       { value: "these", label: { en: "These tasks only", zh: "只对这批任务" } },
-      { value: "kind", label: { en: "Tasks of this kind", zh: "同类任务" } },
-      { value: "clusters", label: { en: "Tasks of this kind, in groups", zh: "同类任务，任务成组" } },
+      { value: "kind", label: { en: "Tasks of the same kind", zh: "同类任务" } },
+      { value: "clusters", label: { en: "Same kind, tasks in groups", zh: "同类任务，任务成组" } },
     ],
   },
 } as const;
@@ -179,7 +179,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c15-layers",
-  title: { en: "Two layers of sampling and what each conclusion counts", zh: "两层抽样与结论对谁成立" },
+  title: { en: "Two layers of sampling and whom the conclusion holds for", zh: "两层抽样与结论对谁成立" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

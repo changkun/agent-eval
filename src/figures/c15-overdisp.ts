@@ -34,9 +34,9 @@ const labels = {
   },
   en: {
     x: "Successes in 5 trials", y: "Tasks",
-    obs: "observed", bin: "binomial", bb: "beta-binomial", wh: "whiskers: 95% range under the model",
-    read: "{name}, system {sys}, the {n} tasks that ran all five trials: {o5} succeeded five times out of five, where the binomial expects {b5} and the beta-binomial {bb5}; {o0} never succeeded, against {b0} and {bb0}. The beta-binomial puts the correlation of two trials of a task at {rho} (ANOVA: {rhoA}), so success counts vary about {vr} times as much as a binomial's. The share of tasks passing all five (pass^5) is {p5}; the binomial says {pb}, the beta-binomial {pbb}. Simulated data.",
-    describe: "{name}, {sys}: tasks with five successes {o5}, binomial {b5}, beta-binomial {bb5}; correlation {rho}, variance about {vr} times the binomial's. Simulated data.",
+    obs: "observed", bin: "binomial model", bb: "beta-binomial model", wh: "whiskers: 95% range under the model",
+    read: "{name}, system {sys}, the {n} tasks that ran all five trials: {o5} succeeded five times out of five, where the binomial model expects {b5} and the beta-binomial model {bb5}; {o0} never succeeded, where the two models expect {b0} and {bb0}. The beta-binomial model puts the correlation of two trials of a task at {rho} (analysis of variance: {rhoA}), and the variance of the number of successes is about {vr} times that of the binomial distribution. The proportion of tasks that succeed all five times (pass^5) is {p5}; the binomial model says {pb}, the beta-binomial model {pbb}. Simulated data.",
+    describe: "{name}, {sys}: tasks with five successes {o5}, expected {b5} by the binomial model and {bb5} by the beta-binomial model; correlation {rho}, variance about {vr} times that of the binomial distribution. Simulated data.",
   },
 };
 
@@ -145,7 +145,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c15-overdisp",
-  title: { en: "Success counts against binomial and beta-binomial, companion data", zh: "成功次数的分布与二项、Beta-二项模型（模拟数据）" },
+  title: { en: "Success counts against the binomial and beta-binomial models (simulated data)", zh: "成功次数的分布与二项、Beta-二项模型（模拟数据）" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
