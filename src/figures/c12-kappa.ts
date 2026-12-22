@@ -55,7 +55,7 @@ const labels = {
     tableTitle: "Expected verdicts (share of all samples)",
     po: "Percent agreement", pe: "Chance agreement", kappa: "kappa", ppos: "Agreement on 'yes'", pneg: "Agreement on 'no'",
     x: "Base rate: share of samples truly 'yes'", y: "Value",
-    lk: "kappa (from the expected table)", lband: "95% range of kappa from only 30 samples (simulated)", lpo: "Percent agreement", lpe: "Chance agreement",
+    lk: "kappa (from the expected table)", lband: "95% range of kappa, 30 samples (simulated)", lpo: "Percent agreement", lpe: "Chance agreement",
     undef: " (in a further {u} of the simulations both raters put all 30 samples in one class, and kappa is undefined)",
     read: "Base rate {p}, accuracies of A and B {a1} and {a2}: percent agreement is {po}, of which {pe} would come by chance, given how often each rater says 'yes'; kappa is {k}. Agreement on 'yes' is {ppos}, on 'no' {pneg}. With only 30 samples, the 95% range of kappa is about {lo} to {hi}{undef}.",
     describe: "Two raters give the verdict 'yes' or 'no'. {p} of the samples are truly 'yes'; the accuracies of raters A and B are {a1} and {a2}. Percent agreement is {po} and does not change with the base rate; chance agreement is {pe} and kappa {k}. {trend}With only 30 samples, the 95% range of kappa is about {lo} to {hi}.",
