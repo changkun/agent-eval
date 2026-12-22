@@ -145,6 +145,6 @@ html[lang="zh"] .article blockquote { font-style: normal; }
 
 /* A list whose longest entry is wider than a phone (the chapter titles of appendix H in
    English) shrinks with the figure instead of widening the page. */
-.fig-controls { min-width: 0; }
+.fig-controls:has(> .fig-select) { min-width: 0; }
 .fig-select .fig-ctl-name { flex-shrink: 0; }
 .fig-select select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
