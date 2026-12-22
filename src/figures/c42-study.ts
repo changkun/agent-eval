@@ -38,7 +38,7 @@ const labels = {
     ana: "Analysis", anaNote: "rank correlation with its interval; how far the two reliabilities lower it; whether there are enough pairs",
     pred: "Predictor", predNote: "before deployment, a predicted success rate for each deployment task",
     check: "Task-by-task check", checkNote: "bin by prediction and compare predicted with actual; against an error bound declared in advance",
-    score: "offline score", pass: "passed", offHalf: "offline half", depHalf: "deployment half", perTask: "per-task results", predicted: "predictions",
+    score: "offline score", pass: "passed", offHalf: "offline half", depHalf: "deployment half", perTask: "task results", predicted: "rates",
     describe: "A study that collects paired data. Each unit (a system version, or a customer or deployment site) goes two ways: an offline evaluation run gives the offline score with its interval; units that pass the release gate are deployed, and the deployment (staged rollout or controlled field trial) gives the deployment result with its interval, with the task mix and dates recorded on both sides. Each unit is one row of the pair table; the analysis gives the rank correlation with its interval and how far the two sides' reliabilities lower it. Dashed: the other kind of pair, a predictor that gives each deployment task a predicted success rate before deployment, checked task by task afterwards against an error bound declared in advance.",
   },
 };

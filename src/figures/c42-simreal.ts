@@ -96,7 +96,7 @@ const labels = {
     sim: "Simulation score", real: "Real-robot score",
     libero: "LIBERO", simAvg: "mean of four simulation benchmarks",
     franka: "single-arm atomic skills", cobot: "dual-arm atomic skills", psr: "mean process success rate",
-    top: "Scores of the six models (ordered by the chosen simulation score)", x: "Success rate",
+    top: "Scores of the six models (ordered by simulation score)", x: "Success rate",
     ringSim: "simulation: {sim}", dotReal: "real robot: {real}",
     note: "rank {a} → {b}",
     bottom: "Rank correlation over the 720 orderings of six systems", bx: "Rank correlation", by: "Orderings",
