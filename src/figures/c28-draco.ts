@@ -62,23 +62,23 @@ const labels = {
     describeDomains: "DRACO 的数据（2026 年 2 月）：评审模型固定为 Gemini-3-Pro 时，七个系统在 10 个领域各自的平均分。一个系统在各领域之间相差 {spreadLo} 到 {spreadHi} 分；领域只有 6 到 20 个任务，论文没有给各领域的区间。",
   },
   en: {
-    headJudges: "DRACO (February 2026): the same reports scored by three judge models. Each system wrote one report for each of 100 tasks",
-    headDomains: "DRACO (February 2026): judge fixed to Gemini-3-Pro; each dot is one domain's mean score",
-    j0: "Gemini-3-Pro (the paper's main judge)", j1: "GPT-5.2", j2: "Sonnet-4.5",
-    sd: "±1 SD over 5 reruns of Gemini-3-Pro",
-    dom: "one domain; area grows with its tasks (6 to 20)", overall: "all 100 tasks, ±1 SD (5 judge reruns)",
+    headJudges: "DRACO (February 2026): the same reports graded by three judge models. Each system wrote one report for each of 100 tasks",
+    headDomains: "DRACO (February 2026): judge model fixed to Gemini-3-Pro; each dot is one domain's mean score",
+    j0: "Gemini-3-Pro (the paper's main judge model)", j1: "GPT-5.2", j2: "Sonnet-4.5",
+    sd: "±1 standard deviation over 5 regrades by Gemini-3-Pro",
+    dom: "one domain; area grows with its number of tasks (6 to 20)", overall: "all 100 tasks, ±1 standard deviation (5 regrades)",
     axis: "Normalized score",
-    readJudges: "Same reports, only the judge changes: GPT-5.2 gives every system its lowest score; Sonnet-4.5 raises the two Claude Opus systems the most; Gemini-3-Pro and Sonnet-4.5 order o3 and Claude Opus 4.5 oppositely. The whiskers come from reruns of one judge only and leave out task sampling.",
-    readDomains: "With the judge fixed, a system's domain means span {spreadLo} to {spreadHi} points; Law and Academic score high for most systems. In 4 domains Perplexity (Opus 4.5) is ahead of Perplexity (Opus 4.6); each of those has 6 to 10 tasks. The rows differ in model, harness or tools; the paper gives no per-domain intervals.",
-    describeJudges: "DRACO's data (February 2026): the same reports of seven systems scored by three judge models. GPT-5.2 scores lowest, {lo} to {hi} points below Gemini-3-Pro; Sonnet-4.5 scores the two Claude Opus systems 10 to 12 points above Gemini-3-Pro; Gemini-3-Pro and Sonnet-4.5 order o3 and Claude Opus 4.5 oppositely, and GPT-5.2 scores them almost the same.",
-    describeDomains: "DRACO's data (February 2026): with Gemini-3-Pro as judge, the mean score of each of seven systems in each of 10 domains. A system's domain means span {spreadLo} to {spreadHi} points; a domain has 6 to 20 tasks and the paper gives no per-domain intervals.",
+    readJudges: "The reports are the same and only the judge model changes: GPT-5.2 gives every system its lowest score; Sonnet-4.5 scores the two Claude Opus systems higher by the most; Gemini-3-Pro and Sonnet-4.5 put o3 and Claude Opus 4.5 in opposite orders. The error bars come only from regrades by one judge model and do not include the error of task sampling.",
+    readDomains: "With the judge model fixed, the mean scores of one system differ between domains by {spreadLo} to {spreadHi} points; most systems score high in Law and Academic. In 4 domains Perplexity (Opus 4.5) is above Perplexity (Opus 4.6); each of these 4 has only 6 to 10 tasks. The rows differ in model, harness, or tools; the paper gives no intervals for the domains.",
+    describeJudges: "DRACO's data (February 2026): the same reports of seven systems graded by three judge models. GPT-5.2 gives the lowest scores, {lo} to {hi} points below Gemini-3-Pro; Sonnet-4.5 scores the two Claude Opus systems 10 to 12 points above Gemini-3-Pro; Gemini-3-Pro and Sonnet-4.5 put o3 and Claude Opus 4.5 in opposite orders, and GPT-5.2 scores them almost the same.",
+    describeDomains: "DRACO's data (February 2026): with the judge model fixed to Gemini-3-Pro, the mean score of each of seven systems in each of 10 domains. The mean scores of one system differ between domains by {spreadLo} to {spreadHi} points; a domain has only 6 to 20 tasks, and the paper gives no per-domain intervals.",
   },
 };
 
 const params = {
   view: {
     kind: "choice" as const, label: { en: "Show", zh: "看什么" },
-    options: [{ value: "judges", label: { en: "three judges", zh: "换评审模型" } }, { value: "domains", label: { en: "by domain", zh: "按领域" } }],
+    options: [{ value: "judges", label: { en: "three judge models", zh: "换评审模型" } }, { value: "domains", label: { en: "by domain", zh: "按领域" } }],
     default: "judges", control: "buttons" as const,
   },
 };
@@ -177,7 +177,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c28-draco",
-  title: { en: "A deep-research score depends on the judge", zh: "深度研究的得分取决于评审模型" },
+  title: { en: "A deep research score depends on the judge model", zh: "深度研究的得分取决于评审模型" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

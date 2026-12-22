@@ -69,15 +69,15 @@ const labels = {
   },
   en: {
     m_tree: "Accessibility tree", m_shot: "Screenshot", m_both: "Screenshot + tree", m_som: "Set-of-marks",
-    g_osGpt: "OSWorld · GPT-4o", g_osGem: "OSWorld · Gemini-Pro-1.5", g_vwa: "VisualWebArena · GPT-4V (with captions)", g_awGpt: "AndroidWorld · M3A + GPT-4 Turbo", g_awGem: "AndroidWorld · M3A + Gemini 1.5 Pro",
+    g_osGpt: "OSWorld · GPT-4o", g_osGem: "OSWorld · Gemini-Pro-1.5", g_vwa: "VisualWebArena · GPT-4V (with image captions)", g_awGpt: "AndroidWorld · M3A + GPT-4 Turbo", g_awGem: "AndroidWorld · M3A + Gemini 1.5 Pro",
     seeds: "three seeds",
-    titleA: "Success rate: model and harness fixed within a group, only the observation changes; groups are not comparable",
-    xA: "Success rate (95% intervals computed by the book from the reported rate and task count)",
-    titleB: "Steps: Agent S2 on OSWorld, one task per application",
-    xB: "Steps (capped at 50)",
-    cap: "cap",
-    read: "Only one difference holds up: on OSWorld GPT-4o does better with the accessibility tree (11.36%) than with set-of-marks (4.59%), and the intervals do not overlap. The other reversals sit inside the intervals: consistent with \"it depends on the model\", but not shown by these runs. On AndroidWorld the same configuration over three seeds ranges from 26.3% to 33.2%; whether the 5.2-point gap between the two modes holds cannot be judged without per-task results from a paired run. Adding the accessibility tree raises the step count on 5 of the 9 tasks, lowers it on 3, and sends 3 to the 50-step cap; building the tree once takes 3 to 26 seconds. On AndroidWorld M3A takes 2.5 minutes per task on average with the tree alone and 3.9 with screenshots added.",
-    describe: "How the observation mode moves success rate and steps. Upper panel: published results on three benchmarks, each group holding the model and harness fixed and changing only the observation: OSWorld with GPT-4o (accessibility tree 11.36%, screenshot 5.03%, screenshot plus tree 11.21%, set-of-marks 4.59%) and Gemini-Pro-1.5 (4.81%, 5.40%, 5.10%, 7.79%); VisualWebArena with GPT-4V (screenshot plus tree 15.05%, set-of-marks 16.37%); AndroidWorld with M3A on GPT-4 Turbo (tree 30.6%, set-of-marks 25.4%; three seeds 27.6%, 26.3%, 33.2%) and on Gemini 1.5 Pro (19.4%, 22.8%); approximate 95% intervals computed by the book from the reported rates and task counts. Lower panel: steps used by Agent S2 on OSWorld on 9 tasks with a screenshot, a screenshot plus accessibility tree, and set-of-marks added, capped at 50.",
+    titleA: "Success rate: model and harness fixed within a group, only the observation mode changes; groups cannot be compared with one another",
+    xA: "Success rate (95% intervals computed by this book from the reported rate and number of tasks)",
+    titleB: "Number of steps: Agent S2 on OSWorld, one task per application",
+    xB: "Number of steps (limit 50)",
+    cap: "limit",
+    read: "Only one difference holds up: on OSWorld, GPT-4o does better with the accessibility tree (11.36%) than with set-of-marks (4.59%), and the intervals do not overlap. In the other groups the differences are within the intervals: they are consistent with the effect depending on the model, but they do not prove it. On AndroidWorld, the same configuration with three seeds has success rates between 26.3% and 33.2%; the difference of 5.2 percentage points between the two observation modes cannot be judged without paired results task by task. Adding the accessibility tree raises the step count on 5 of the 9 tasks, lowers it on 3, and makes 3 hit the limit of 50 steps; generating the tree once takes 3 to 26 seconds. On AndroidWorld, M3A takes 2.5 minutes per task on average with the tree alone and 3.9 minutes with screenshots added.",
+    describe: "How the observation mode affects the success rate and the number of steps. Upper panel: published results on three benchmarks, each group holding the model and harness fixed and changing only the observation mode: OSWorld with GPT-4o (accessibility tree 11.36%, screenshot 5.03%, screenshot plus tree 11.21%, set-of-marks 4.59%) and Gemini-Pro-1.5 (4.81%, 5.40%, 5.10%, 7.79%); VisualWebArena with GPT-4V (screenshot plus tree 15.05%, set-of-marks 16.37%); AndroidWorld with M3A on GPT-4 Turbo (tree 30.6%, set-of-marks 25.4%; three seeds 27.6%, 26.3%, 33.2%) and on Gemini 1.5 Pro (19.4%, 22.8%); approximate 95% intervals computed by this book from the reported rates and numbers of tasks. Lower panel: steps used by Agent S2 on OSWorld on 9 tasks with a screenshot, a screenshot plus accessibility tree, and set-of-marks added, with a limit of 50 steps.",
   },
 };
 
@@ -133,7 +133,8 @@ function render(st: State<P>, lang: Lang): string {
         marks.push(el("circle", { cx: x(r.est!), cy, r: 4.2, fill: r.color, stroke: C.paper, "stroke-width": 1.4 }));
         const note = r.note!;
         // On a phone the name goes beside the whisker, on whichever side has room.
-        const nl = `${r.label} ${note}`;
+        // The full English name of the tree fits on neither side in every row; the legend has it.
+        const nl = `${lang === "en" && r.label === L.m_tree ? "Tree" : r.label} ${note}`;
         if (narrow) boxes.push(x2 + 8 + measure(nl, TYPE.small) <= W - 4 ? label(x2 + 8, cy + 4, nl, "fig-t-muted") : label(x1 - 8, cy + 4, nl, "fig-t-muted", true));
         else boxes.push(label(x2 + 8, cy + 4, note, "fig-t-num fig-t-muted"));
       }
@@ -148,7 +149,7 @@ function render(st: State<P>, lang: Lang): string {
     if (b.boxes.some(([a, z]) => gx >= a - 4 && gx <= z + 4)) continue;
     out.push(el("line", { x1: gx, x2: gx, y1: b.y0, y2: b.y1, stroke: C.grid, "stroke-width": 1 }));
   }
-  out.push(axis({ scale: x, orient: "bottom", at: y + 2, title: L.xA, ticks, format: (v) => pct(v) }));
+  out.push(axis({ scale: x, orient: "bottom", at: y + 2, title: narrow && lang === "en" ? "Success rate (95% intervals computed by this book)" : L.xA, ticks, format: (v) => pct(v) }));
   out.push(...marks);
   y += 2 + 44;
 
@@ -189,7 +190,7 @@ function describe(_st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c26-observation",
-  title: { en: "Observation mode, success and steps", zh: "观察方式、成功率与步数" },
+  title: { en: "Observation mode, success rate, and number of steps", zh: "观察方式、成功率与步数" },
   labels,
   params: {},
   render: (st, lang) => render(st as State<P>, lang),
