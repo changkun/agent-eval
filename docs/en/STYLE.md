@@ -93,7 +93,8 @@ gives to a paper stays the paper's claim. Do not add a fact, a reason, or an emp
 A figure draws its own English from `src/figures/<name>.ts`, in `labels.en`, `params` and
 `title`. The labels were written before the terms were fixed, so check them:
 
-- `tools/check_en.sh` names the mechanical faults. Read the labels in the brief beside the
+- `tools/check_en.sh` names the mechanical faults, and text that runs past the edge by its
+  estimated width. Read the labels in the brief beside the
   Chinese as well: a lost qualifier, or another word than the chapter's, counts as a fault.
 - Where the page names a button or an option, it uses the figure's exact words.
 - Look at each figure in English at 1280 and 390 px:
