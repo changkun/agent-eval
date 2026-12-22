@@ -3,7 +3,7 @@
 // zh/book.yml; this file holds the rest.
 
 import { defineBook } from "bookkit/config.ts";
-import { footerAuthor, frameInContents, head, lines, stackTables } from "./src/hooks.ts";
+import { films, footerAuthor, frameInContents, head, lines, stackTables } from "./src/hooks.ts";
 
 // Appendices are numbered 附录一 to 附录九, as the chapters are numbered in words of
 // their own (第 3 章); the engine's letters stay in the file's address only.
@@ -62,7 +62,7 @@ export default defineBook({
     org: { name: "Latere AI", url: "https://latere.ai", mark: "src/styles/latere-mark.svg" },
     source: false,
   },
-  hooks: [footerAuthor({ en: "Changkun Ou" }), stackTables(), lines(), frameInContents(), head({
+  hooks: [films(), footerAuthor({ en: "Changkun Ou" }), stackTables(), lines(), frameInContents(), head({
     zh: "把 agent 评估当作测量来设计：一个分数能支持什么结论，任务、环境、评分与统计怎样设计，以及同一套原则在各领域怎样取舍。",
   })],
 });

@@ -2,6 +2,8 @@
 // head tags of pages without a synopsis, the author's name in the English footer, line
 // breaks, and the pages around the parts in the landing page's contents.
 
+import { cpSync, existsSync } from "node:fs";
+import { join } from "node:path";
 import type { EditionRender, Hooks } from "bookkit/config.ts";
 
 // The book's name in full, title and subtitle, as an edition punctuates it.
@@ -183,6 +185,31 @@ export function stackTables(): Hooks {
           return `<tr>${cells.replace(/<\/td>\s+<td/g, "</td><td").replace(/<td\b/g, () => `<td data-label="${heads[i++] ?? ""}"`)}</tr>`;
         }));
       });
+    },
+  };
+}
+
+// The screen videos of the starter projects. In Markdown a video is its poster, linked to
+// the file: `[![what it shows](film.jpg)](film.mp4)`, which works on GitHub too. On the site
+// it becomes a player with the description below it, and it loads nothing but the poster
+// until it is started. The poster and the film have the same name and lie side by side; the
+// engine copies the poster and `write` the film, both to files/ and the path in the
+// repository. All of them are recorded at 1280 by 720.
+export function films(): Hooks {
+  const copies = new Map<string, string>();
+  return {
+    source: (src) => src.replace(/^\[(!\[[^\]]*\]\((\S+)\.jpg\))\]\((\S+)\.mp4\)$/gm, (all, image, poster, film) => poster === film ? image : all),
+    page(r) {
+      r.body = r.body.replace(/<p><img src="(@@ROOT@@([^"]*\/files\/([^"]+\/video\/[^"]+)))\.jpg" alt="([^"]*)"[^>]*><\/p>/g, (_m, at, to, from, text) => {
+        copies.set(`${from}.mp4`, `${to}.mp4`);
+        return `<figure class="film"><video controls playsinline preload="none" width="1280" height="720" poster="${at}.jpg" src="${at}.mp4" aria-label="${text}"></video><figcaption>${text}</figcaption></figure>`;
+      });
+    },
+    write(ctx) {
+      for (const [from, to] of copies) {
+        if (existsSync(from)) cpSync(from, join(ctx.out, to));
+        else throw new Error(`${from}: a page shows this film, and there is no such file`);
+      }
     },
   };
 }

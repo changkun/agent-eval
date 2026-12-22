@@ -130,3 +130,8 @@ html[lang="zh"] .article blockquote { font-style: normal; }
   .stack-wide td + td::before { content: attr(data-label) "：\2060"; color: var(--ink-2); white-space: nowrap; }
   .stack-wide td + td:not(:last-child)::after { content: "；"; }
 }
+
+/* A screen video of a starter project (src/hooks.ts, films). */
+.film { margin: 22px 0; }
+.film video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.film figcaption { font: 400 13.5px/1.45 var(--font-ui); color: var(--ink-2); margin: 7px 0 0; }
