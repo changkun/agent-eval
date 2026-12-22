@@ -66,7 +66,7 @@ const labels = {
     headDomains: "DRACO (February 2026): judge model fixed to Gemini-3-Pro; each dot is one domain's mean score",
     j0: "Gemini-3-Pro (the paper's main judge model)", j1: "GPT-5.2", j2: "Sonnet-4.5",
     sd: "±1 standard deviation over 5 regrades by Gemini-3-Pro",
-    dom: "one domain; area grows with its number of tasks (6 to 20)", overall: "all 100 tasks, ±1 standard deviation (5 regrades)",
+    dom: "one domain; area grows with its tasks (6 to 20)", overall: "all 100 tasks, ±1 standard deviation (5 regrades)",
     axis: "Normalized score",
     readJudges: "The reports are the same and only the judge model changes: GPT-5.2 gives every system its lowest score; Sonnet-4.5 scores the two Claude Opus systems higher by the most; Gemini-3-Pro and Sonnet-4.5 put o3 and Claude Opus 4.5 in opposite orders. The error bars come only from regrades by one judge model and do not include the error of task sampling.",
     readDomains: "With the judge model fixed, the mean scores of one system differ between domains by {spreadLo} to {spreadHi} points; most systems score high in Law and Academic. In 4 domains Perplexity (Opus 4.5) is above Perplexity (Opus 4.6); each of these 4 has only 6 to 10 tasks. The rows differ in model, harness, or tools; the paper gives no intervals for the domains.",
