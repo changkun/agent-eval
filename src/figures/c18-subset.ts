@@ -45,8 +45,8 @@ const labels = {
     describe: "按“{rule}”规则选 {k} 个题目，新系统能力高 {shift}：排名与真实能力的相关平均 {med}，全部题目 {amed}，随机子集 {rmed}。模拟数据。",
   },
   en: {
-    top: "Spearman correlation of the new systems' ranking with their true abilities (200 redraws)",
-    bottom: "Absolute difference in success rate, subset against all items (points)",
+    top: "Rank correlation with true abilities (Spearman, 200 redraws)",
+    bottom: "Success rate: absolute difference from all items (points)",
     all: "All items", chosen: "Chosen subset", random: "Random subset of the same size",
     r_mid: "closest to 50%:", r_random: "random:", r_easy: "easiest:", r_hard: "hardest:",
     read: "Rule: {rule} {k} items (of {tot}). The new systems' mean ability is higher by {shift} (standard deviation of ability 0.55). The chosen items' success rates on the earlier systems run from {lo} to {hi}; on the new systems they average {newRate}. Mean correlation of the ranking with the true abilities: chosen subset {med} (5% to 95%: {q5} to {q95}), all items {amed}, random subsets of the same size {rmed}. Success rate on the subset differs from all items by {mae} points on average. {defSay}",
