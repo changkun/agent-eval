@@ -2,7 +2,7 @@
 // two traces, in the span names of the OpenTelemetry GenAI semantic conventions (read
 // 2026-12-16). The session has no span of its own: it is the set of traces that share
 // gen_ai.conversation.id. Each trace is one turn: an invoke_agent span, and under it the
-// model calls (chat with the model name; model-a is constructed) and tool calls
+// model calls (chat with the model name; model-a is set for illustration) and tool calls
 // (execute_tool) in the order they ran. One trace per turn is this chapter's design, not
 // a rule of the convention. The tool call
 // that changes the booking records a reference to the state it left (the order and its
@@ -12,7 +12,7 @@
 // whole session and the convention has no session span, so hanging its grade on the last
 // turn is the book's choice, as is the grader-version attribute. Message content is
 // not on the spans: it is stored elsewhere and the spans carry a reference. Times,
-// versions and ids are constructed for the illustration.
+// versions and ids are set for illustration.
 //
 // On a wide column the span names sit in a column left of the bars; on a phone each
 // name sits above its bar.
@@ -98,7 +98,7 @@ const T = {
         ],
       },
     ] as Turn[],
-    describe: "One agent session of the travel assistant in production, drawn as the spans of two traces. The session has no span of its own; both turns share one gen_ai.conversation.id. In this chapter's design each turn is one trace: an invoke_agent span with the model calls (chat plus the model name; model-a is constructed) and tool calls (execute_tool) under it in order: turn 1 looks up the order, the flights and the policy; turn 2 calls change_booking, and that span records a reference to the order and its version. The last turn carries two grade events: the code check exists for every session, the judge's grade of the whole session only when the session was sampled; hanging it on the last turn is the book's choice, since the convention has no session span. Message content is not on the spans; it is stored elsewhere and the spans keep a reference. Times, versions and ids are constructed for the illustration.",
+    describe: "One agent session of the travel assistant in production, drawn as the spans of two traces. The session has no span of its own; both turns share one gen_ai.conversation.id. In this chapter's design each turn is one trace: an invoke_agent span with the model calls (chat plus the model name; model-a is set for illustration) and tool calls (execute_tool) under it in order: turn 1 looks up the order, the flights and the policy; turn 2 calls change_booking, and that span records a reference to the order and its version. The last turn carries two grade events: the code check exists for every session, the judge's grade of the whole session only when the session was sampled; hanging it on the last turn is the book's choice, since the convention has no session span. Message content is not on the spans; it is stored elsewhere and the spans keep a reference. Times, versions and ids are set for illustration.",
   },
 };
 

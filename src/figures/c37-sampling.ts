@@ -47,19 +47,19 @@ const labels = {
     describe: "三种每天抽 200 个会话交给评审模型的办法，在 1,000 个模拟日上的结果（模拟数据）。每天 2,000 个会话，真实的问题会话率 {p}。随机抽 200 个，直接算出的率落在 {r0}；只抽风险信号标出的会话，直接算出的率落在 {r1}，它只代表风险层；分层各抽 100 个，不加权落在 {r2}，按抽样概率加权落在 {r3}。每天读到的问题会话：随机平均 {f0} 个，其中风险信号没标出的 {m0} 个；只抽风险层平均 {f1} 个，没标出的 0 个；分层平均 {f2} 个，没标出的 {m2} 个。",
   },
   en: {
-    left: "Problem rate estimated each day", right: "Problem sessions read each day",
-    xLeft: "estimated problem rate", xRight: "sessions",
+    left: "Problem session rate estimated each day", right: "Problem sessions read each day",
+    xLeft: "estimated problem session rate", xRight: "sessions",
     est: [
       "random 200: plain rate",
       "risk stratum only, 200: plain rate",
       "stratified 100 + 100: unweighted",
-      "stratified 100 + 100: weighted by inclusion",
+      "stratified 100 + 100: weighted",
     ],
     found: ["random 200", "risk stratum only, 200", "stratified 100 + 100"],
     range: "{lo} to {hi}",
     mean: "mean {all}, {rest} from the rest",
     truth: "true rate {p}", flagged: "from the risk stratum", rest: "from the rest", spread: "95% of days",
-    describe: "Three ways of sending 200 sessions a day to the judge model, over 1,000 simulated days (simulated data). 2,000 sessions a day, true problem rate {p}. A random 200 gives a plain rate within {r0}; sampling only the sessions the risk signal flags gives a plain rate within {r1}, which describes the risk stratum only; stratified, 100 from each stratum, gives {r2} unweighted and {r3} weighted by inclusion probability. Problem sessions read per day: random, mean {f0}, {m0} of them unflagged; risk stratum only, mean {f1}, none unflagged; stratified, mean {f2}, {m2} unflagged.",
+    describe: "Three ways of sending 200 sessions a day to the judge model, over 1,000 simulated days (simulated data). 2,000 sessions a day, true problem session rate {p}. A random 200 gives a plain rate within {r0}; sampling only the sessions the risk signal flags gives a plain rate within {r1}, which describes the risk stratum only; stratified, 100 from each stratum, gives {r2} unweighted and {r3} weighted by inclusion probability. Problem sessions read per day: random, mean {f0}, {m0} of them unflagged; risk stratum only, mean {f1}, none unflagged; stratified, mean {f2}, {m2} unflagged.",
   },
 };
 

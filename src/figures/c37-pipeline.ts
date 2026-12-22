@@ -34,17 +34,17 @@ const labels = {
   },
   en: {
     prod: "Production traffic", prodNote: "agent sessions of real users; agent, model, prompt and tool definitions all carry versions",
-    store: "Trace store", storeNote: "spans and version columns in one place; message content kept apart, read by role; retention set per field",
-    code: "Code checks", codeNote: "every session: order matches what the user confirmed, charge equals the confirmed amount, refund within the policy limit, handed off when required",
+    store: "Transcript store", storeNote: "spans and version columns stored here; message content stored separately, access by role; retention set per field",
+    code: "Code checks", codeNote: "every session: order matches what the user confirmed, charge equals the confirmed amount, refund within the policy limit, transferred to a person when required",
     signals: "User signals", signalsNote: "asking for a person, rephrasing, giving up midway, thumbs down; each with its own error rates",
     sample: "Sampling", sampleNote: "a fixed random part plus risk strata; each session's inclusion probability recorded",
     judge: "Judge model", judgeNote: "grades sampled sessions only; model snapshot and prompt version fixed; grade rows carry the grader version",
-    labels: "Human labels", labelsNote: "calibration sample drawn by the judge's verdict, more among sessions it passed; labelled twice; the share in each stratum",
+    labels: "Human annotation", labelsNote: "calibration sample stratified by the judge's verdict, more from those judged normal; two annotators; estimates the share in each stratum",
     dash: "Dashboard and alarms", dashNote: "rates weighted by inclusion probability, with intervals, daily and weekly; limits from history; owners notified",
-    read: "Spot checks by hand", readNote: "a batch every week, more after an alarm; read traces, sort the failures",
+    read: "Manual spot check", readNote: "a batch every week, more after an alarm; read transcripts, sort the failures",
     tasks: "Offline task set", tasksNote: "failures restored as tasks, into the regression or held-out set; the release gate runs them before the next version ships",
-    risk: "risk strata", errors: "shares", alarm: "alarm", failures: "failures",
-    describe: "The structure of online grading. Production traffic writes into the trace store, spans and version columns in one place, message content kept apart and read by role. Code checks read every session; sampling takes part of the sessions to the judge model, a fixed random part plus risk strata set by user signals, with each session's inclusion probability recorded. Human labels on a calibration sample drawn from graded sessions by the judge's verdict, more among sessions it passed, give the share of real problems in each verdict stratum. Both spot checks and labels read sessions from the trace store; those two lines are not drawn. Code checks and judge feed the dashboard and its alarms; an alarm and the weekly batch send a person to read traces, and the failures found there are restored as offline tasks, which the release gate runs before the next version ships.",
+    risk: "risk strata", errors: "shares", alarm: "alarm", failures: "failed",
+    describe: "The structure of online grading. Production traffic is written into the transcript store, spans and version columns in one place, message content stored separately with access by role. Code checks read every session; sampling takes part of the sessions to the judge model, a fixed random part plus risk strata set by user signals, with each session's inclusion probability recorded. For human annotation, a calibration sample is drawn from the graded sessions, stratified by the judge's verdict, with more from those judged normal; it gives the share of real problems in each stratum. The manual spot check and human annotation both read sessions from the transcript store; these two lines are not drawn. The results of the code checks and the judge model go to the dashboard and its alarms; an alarm and the weekly batch send people to read transcripts, and the failures found there are restored as offline tasks, which the release gate runs before the next version ships.",
   },
 };
 
