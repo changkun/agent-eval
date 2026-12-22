@@ -1,11 +1,11 @@
 # Starter projects
 
-The book [*Agent Evaluation*](https://changkun.de/agent-eval/) uses five running projects. This directory holds a small, runnable evaluation for each: 20 tasks, an environment, graders and scripted agents that check the evaluation before any tokens are spent. [Chinese](README.zh.md)
+The book [*Agent Evaluation*](https://changkun.de/agent-eval/) uses five running projects. This directory holds a small, runnable evaluation for each: 20 or more tasks, an environment, graders and scripted agents that check the evaluation before any tokens are spent. [Chinese](README.zh.md)
 
 | Directory | The agent under test | State |
 |---|---|---|
 | [`travel/`](travel/) | books flights and handles refund requests with a simulated user | ready |
-| `coding/` | fixes defects and does operations work without approval | planned |
+| [`coding/`](coding/) | fixes defects and does operations work without approval | ready |
 | `operations/` | runs a small business for 30 simulated days | planned |
 | `research/` | reproduces results in machine learning and reports them | planned |
 | `robot/` | a household robot that picks up and places objects in a simulated kitchen | ready |
@@ -27,5 +27,7 @@ Chapter 3 specifies the projects; chapter 2 and [`code/first-run/`](../code/firs
 | `requirements.txt`, `compose.yaml` | pinned dependencies and the container |
 
 `robot/` differs: it uses a plain loop instead of Inspect and needs no container, so it has no `world/`, `reference.jsonl` or `compose.yaml`. The scene is in `kitchen.py`, and the reference is a script.
+
+`coding/` has 25 tasks. Its reference solutions are the constructed pull requests in `prs/`, so it has no `reference.jsonl`. `inside.py` runs in a second container that only the grader uses, and `import_pr.py` turns a merged pull request of your own into a task.
 
 Each project stands alone: copy its directory and it runs. All data is made up, and no number comes from a real AI agent.
