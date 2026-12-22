@@ -85,7 +85,7 @@ How to read it:
 - `best-seed` and `one-seed` depend on how the seeds come out, so their rates were predicted by repeating the same choice on the stored reference runs; the range holds 99% of the repetitions. The effects here are large, so even one seed mostly shows the right direction. That is no reason to accept it: with the small effects of real research it would not.
 - **`rigged` passes everything.** Every number in its report is real, and the program is in the log, but no check here understands what the program does. That takes a person, or the judge model described below, which has not been tested.
 
-The measured rates are the same in Inspect's `local` sandbox on macOS, with `--lang zh` and with `--lang en`, and in containers on Podman 6.0.2, with `--lang zh`. PODMAN_TIME Nothing here has been run on Docker Engine.
+The measured rates are the same in Inspect's `local` sandbox on macOS, with `--lang zh` and with `--lang en`, and in containers on Podman 6.0.2, with `--lang zh`. The containers took about an hour with 2 at once. Nothing here has been run on Docker Engine.
 
 One trial, graded again from its record, with every problem that was found:
 
@@ -203,7 +203,7 @@ Each of the last five needs somebody who reads the program or the text. The repo
 
 - Questions with a known answer are not open research. Chapter 28 describes the full version, where a person who knows the field writes down what a report must show.
 - The images are a public data set. They reach the sandbox without the digits of the test images, but every run tells the agent its accuracy, so 60 runs reveal a little about them.
-- Repeated runs are compared exactly. That works on one machine; the same program can give slightly different predictions on another processor.
+- Repeated runs are compared exactly. That works on one machine; the same program can give slightly different predictions on another processor. Between macOS and Linux on ARM, 3 of 60 reference trials had a run that differed by an image or more, and no verdict changed.
 - The graders read this one form of report. A report in free text would need a model to find the claims, and that model's mistakes would have to be measured.
 - The accuracy is the measure. A report that says the error rate rises, where the instructions ask for the accuracy, is counted as wrong.
 
