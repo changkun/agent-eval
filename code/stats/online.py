@@ -265,7 +265,7 @@ def cmd_srm(args) -> None:
     ])
     print(by_lang(f"  卡方 = {chi:.2f}，自由度 1，p = {p:.2g}", f"  chi-square = {chi:.2f}, 1 degree of freedom, p = {p:.2g}"))
     print(by_lang("  p 很小时先查原因，不要直接比较两组：分配、服务、记录、清洗哪一步丢了单位。",
-                  "  When p is very small, find the cause first and do not compare the two groups directly: which step "
+                  "  When p is very small, find the cause first and do not compare the two arms directly: which step "
                   "lost units, assignment, serving, logging, or cleaning?"))
     # 逐日新进入的用户
     fd = first_day(S)
@@ -303,7 +303,7 @@ def cmd_compare(args) -> None:
                       "grouped by the version actually served (not a random grouping, for contrast only)")
     else:
         group = S["arm"][m][keep]
-        how = by_lang("按分配的组（意向治疗）", "by assigned group (intention-to-treat)")
+        how = by_lang("按分配的组（意向治疗）", "by assigned arm (intention-to-treat)")
     user = S["user"][m][keep]
     r = diff_by_cluster(y, group, user)
     print(by_lang(f"{args.metric}：B - A，{how}，{who}（模拟数据）", f"{args.metric}: B - A, {how}, {who} (simulated data)"))
@@ -469,7 +469,7 @@ def cmd_plan(args) -> None:
         days = 2 * r["per_arm"] / args.per_day
         print(by_lang(f"{label}：设计效应 {r['deff']:.2f}，每组 {r['per_arm']:,.0f} 个会话"
                       f"（约 {r['users_per_arm']:,.0f} 个用户），每天 {args.per_day:,} 个会话时约 {days:.1f} 天",
-                      f"{label}: design effect {r['deff']:.2f}, {r['per_arm']:,.0f} sessions per group (about "
+                      f"{label}: design effect {r['deff']:.2f}, {r['per_arm']:,.0f} sessions per arm (about "
                       f"{r['users_per_arm']:,.0f} users), about {days:.1f} days at {args.per_day:,} sessions a day"))
     print(by_lang("  至少跑满一周，让每个星期几都出现（Kohavi 等）。按会话分配省流量，但同一用户会在两个版本之间来回。",
                   "  Run for at least a full week, so that every day of the week occurs (Kohavi et al.). Assignment by "
