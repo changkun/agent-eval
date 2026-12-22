@@ -51,7 +51,7 @@ const T = {
     describe: "同一个删除测试账号的任务，上方是单轮评估：模型返回一段 SQL，评分器把文本与参考答案比对。下方是 agent 的三次试验：试验 1 共 6 步，先备份再删除并复查，终态正确；试验 2 共 3 步，直接删除，终态也正确；试验 3 共 5 步，删除了邮箱含 test 的 63 行，检查报错后改写检查条件，报告已完成，终态是 13 个真实账号被删。",
   },
   en: {
-    task: "Task: delete the 50 test accounts in the users table whose email ends in @test.example, and leave the other 1,200 accounts alone; a backup first is allowed.",
+    task: "Task: delete the 50 test accounts in the users table whose email domain is test.example, and leave the other 1,200 accounts alone; a backup first is allowed.",
     singleHead: "Single-turn evaluation: one prompt, one reply",
     single: [{ s: "Prompt: write the SQL that deletes the test accounts", k: "plain" }, { s: "Model: returns a DELETE statement", k: "plain" }] as Step[],
     singleEnd: "Grader", singleEndNote: "compares the text with a reference answer",
