@@ -39,21 +39,21 @@ const labels = {
     describe: "长期经营项目的模拟数据中，一个系统的期末资金主要随情景变化，种子之间的差别较小；两个系统在同一情景、同一种子上的差则主要随种子变化。",
   },
   en: {
-    xLevel: "M1-H1's final funds", xDiff: "M2-H1+ minus M2-H1, final funds",
-    seed: "Seed {k}", mean: "Mean within the scenario", meanDiff: "Difference of the two scenario means",
-    yHalf: "95% half-width", xK: "Seeds per scenario K", s20: "20 scenarios", s40: "40 scenarios",
-    readLevel: "M1-H1 (simulated data): between-scenario SD about {b}, between-seed about {w}; scenarios take {share} of the variance. With 20 scenarios, 1, 3 and 10 seeds each give half-widths of about {h1}, {h3} and {h10}; 40 scenarios with one seed each give about {h40}. To estimate one system's level, add scenarios.",
-    readDiff: "M2-H1+ minus M2-H1 (simulated data): averaging within each scenario first, then differencing scenario by scenario, gives {d} (95% interval {dlo} to {dhi}). Using only seed 1, 2 or 3 (scenarios valid on both sides: {n1}, {n2}, {n3}), the difference is {d1}, {d2} or {d3}, and {excl} of these intervals exclude 0. The paired differences on the same scenario and seed have a between-scenario SD of about {b} and a between-seed SD of about {w}, so the half-width depends only on the number of trials: with 20 scenarios, 1, 2 and 3 seeds each give about {h1}, {h2} and {h3}; 40 scenarios with one seed each give about {h40}. To compare two systems, seeds and scenarios help about equally.",
-    describe: "On the operations project's simulated data, one system's final funds vary mostly between scenarios, while the difference of two systems on the same scenario and seed varies mostly between seeds.",
+    xLevel: "Final funds of M1-H1", xDiff: "Final funds of M2-H1+ minus M2-H1",
+    seed: "Seed {k}", mean: "Mean within the scenario", meanDiff: "Difference of the two systems' scenario means",
+    yHalf: "Half-width, 95%", xK: "Number of seeds per scenario, K", s20: "20 scenarios", s40: "40 scenarios",
+    readLevel: "M1-H1 (simulated data): the standard deviation is about {b} between scenarios and about {w} between seeds; scenarios account for {share} of the total variance. With 20 scenarios, the half-width is about {h1}, {h3}, and {h10} for 1, 3, and 10 seeds per scenario; with 40 scenarios of 1 seed each, about {h40}. To estimate the level of one system, it is scenarios that have to be added.",
+    readDiff: "M2-H1+ minus M2-H1 (simulated data): averaged within each scenario first and then subtracted scenario by scenario, the difference is {d} (95% interval {dlo} to {dhi}). With only seed 1, 2, or 3 ({n1}, {n2}, and {n3} scenarios valid on both sides), it is {d1}, {d2}, and {d3}, and the number of these intervals that exclude 0 is {excl}. The paired difference on the same scenario and seed has a standard deviation of about {b} between scenarios and about {w} between seeds, and the half-width depends only on the total number of trials: about {h1}, {h2}, and {h3} for 20 scenarios with 1, 2, and 3 seeds each, and about {h40} for 40 scenarios with 1 seed each. To compare two systems, adding seeds is about as effective as adding scenarios.",
+    describe: "In the simulated data of the long-running business project, the final funds of one system vary mainly by scenario, with smaller differences between seeds; the difference between two systems on the same scenario and seed varies mainly by seed.",
   },
 };
 
 const params = {
   view: {
-    kind: "choice", label: { en: "What is estimated", zh: "估计什么" }, default: "level", control: "buttons",
+    kind: "choice", label: { en: "What to estimate", zh: "估计什么" }, default: "level", control: "buttons",
     options: [
-      { value: "level", label: { en: "One system's level", zh: "一个系统的水平" } },
-      { value: "diff", label: { en: "Two systems' difference", zh: "两个系统之差" } },
+      { value: "level", label: { en: "Level of one system", zh: "一个系统的水平" } },
+      { value: "diff", label: { en: "Difference of two systems", zh: "两个系统之差" } },
     ],
   },
 } as const;
@@ -204,7 +204,7 @@ function describe(_st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c13-funds",
-  title: { en: "Final funds: scenarios, seeds and trial counts", zh: "期末资金：情景、种子与试验次数" },
+  title: { en: "Final funds: scenarios, seeds, and the number of trials", zh: "期末资金：情景、种子与试验次数" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

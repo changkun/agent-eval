@@ -40,14 +40,14 @@ const labels = {
   },
   en: {
     y: "Success rate", x_seconds: "Time per trial (seconds)", x_tokens: "Tokens per trial (thousands)",
-    front: "Frontier from point estimates", on: "On the frontier", off: "Not on it", range: "95% range (task bootstrap)",
+    front: "Frontier from point estimates", on: "On the frontier", off: "Not on the frontier", range: "95% range (task bootstrap)",
     bars: "Share of 1,000 resamples in which the system is on the frontier",
-    read: "{name} (simulated data, {n} tasks): by {cost}, the frontier drawn from point estimates holds {front}. Resampling the tasks 1,000 times, {freq}. {note}",
-    freqItem: "{s} is on it in {f} of resamples",
-    noteTokens: "Tokens of different models are not the same unit; this view is for contrast only.", noteSeconds: "",
+    read: "{name} (simulated data, {n} tasks): by {cost}, the frontier drawn from point estimates has {front} on it. With the tasks resampled 1,000 times, {freq}. {note}",
+    freqItem: "{s} is on the frontier in {f} of the resamples",
+    noteTokens: "Tokens of different models are not the same unit, so this way of counting is only for contrast.", noteSeconds: "",
     cost_seconds: "time", cost_tokens: "tokens",
-    describe: "On the {name}'s simulated data, by {cost}, the Pareto frontier from point estimates holds {front}; under task resampling, {freq}.",
-    name_coding: "coding project", name_travel: "travel booking project", sep: ", ", and: "; ",
+    describe: "In the simulated data of the {name}, by {cost}, the Pareto frontier drawn from point estimates has {front} on it; when the tasks are resampled, {freq}.",
+    name_coding: "Coding and operations project", name_travel: "Travel booking and customer service project", sep: ", ", and: "; ",
   },
 };
 
@@ -55,8 +55,8 @@ const params = {
   project: {
     kind: "choice", label: { en: "Project", zh: "项目" }, default: "travel", control: "buttons",
     options: [
-      { value: "coding", label: { en: "Coding", zh: "编码与运维" } },
-      { value: "travel", label: { en: "Travel booking", zh: "旅行预订与客服" } },
+      { value: "coding", label: { en: "Coding and operations", zh: "编码与运维" } },
+      { value: "travel", label: { en: "Travel booking and customer service", zh: "旅行预订与客服" } },
     ],
   },
   cost: {
@@ -141,12 +141,15 @@ function compute(project: Proj, cost: Cost): Result {
   return out;
 }
 
-const scaleCost = (cost: Cost) => (v: number) => (cost === "tokens" ? v / 1e4 : v);
+// Tokens are counted in units of ten thousand in Chinese and in thousands in English,
+// as the axis title of each edition says.
+const scaleCost = (cost: Cost, lang: Lang) => (v: number) => (cost === "tokens" ? v / (lang === "zh" ? 1e4 : 1e3) : v);
 
 function vars(p: P, lang: Lang) {
   const L = labels[lang], r = compute(p.project, p.cost);
   const order = r.systems.map((_, i) => i).sort((a, b) => r.Cs[a] - r.Cs[b]);
-  const front = order.filter((i) => r.on[i]).map((i) => r.systems[i]).join(lang === "zh" ? "、" : ", ");
+  const onFront = order.filter((i) => r.on[i]).map((i) => r.systems[i]);
+  const front = lang === "zh" ? onFront.join("、") : new Intl.ListFormat("en").format(onFront);
   // Every system that is on the frontier in at least 5% of resamples, most often first.
   const listed = r.systems.map((_, i) => i).filter((i) => r.freq[i] >= 0.05).sort((a, b) => r.freq[b] - r.freq[a]);
   const freq = listed.map((i) => tpl(L.freqItem, { s: r.systems[i], f: pct(r.freq[i]) })).join(L.sep);
@@ -158,7 +161,7 @@ function vars(p: P, lang: Lang) {
 
 function render(st: State<P>, lang: Lang): string {
   const L = labels[lang], p = st.p, W = st.w, narrow = W < 480;
-  const r = compute(p.project, p.cost), sc = scaleCost(p.cost);
+  const r = compute(p.project, p.cost), sc = scaleCost(p.cost, lang);
   const lg = legend(10, 14, W - 20, [
     { kind: "line", color: R.sut, label: L.front, width: 2 },
     { kind: "dot", color: R.sut, label: L.on },
@@ -178,7 +181,7 @@ function render(st: State<P>, lang: Lang): string {
   // points without touching the y-axis line (the right has the margin beyond the plot).
   const span = Math.max(...xs) - Math.min(...xs);
   const x = linear([Math.min(...xs) - span * 0.1, Math.max(...xs) + span * 0.04], [left, right]);
-  const xFmt = (v: number) => (p.cost === "tokens" ? String(Math.round(v)) : String(Math.round(v)));
+  const xFmt = (v: number) => (lang === "zh" ? String(Math.round(v)) : Math.round(v).toLocaleString("en-US"));
   // The axes go in once the labels have their places (below), so the gridlines stop short
   // of them.
   const axesAt = out.length;
@@ -327,7 +330,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c13-pareto",
-  title: { en: "The success-cost frontier and its uncertainty", zh: "成功率与花费的前沿及其不确定性" },
+  title: { en: "The frontier of success rate and cost, and its uncertainty", zh: "成功率与花费的前沿及其不确定性" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

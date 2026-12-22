@@ -35,20 +35,20 @@ const labels = {
     describe: "单次成功率为 {p}、同一任务两次试验结果的相关为 {rho} 时，k = {k} 次全部成功的概率为 {hat}，pᵏ 为 {nhat}；至少成功一次为 {at}，1 − (1 − p)ᵏ 为 {nat}。",
   },
   en: {
-    x: "Trials k", y: "Probability",
+    x: "Number of trials k", y: "Probability",
     hat: "pass^k: all k succeed", at: "pass@k: at least one succeeds",
     naiveHat: "pᵏ", naiveAt: "1 − (1 − p)ᵏ",
-    strip: "Each of 40 tasks at its own success rate", stripAxis: "Task success rate",
-    same: "Per-trial success {p}, k = {k}: every task has success rate {p}; all k succeed with {hat} and at least one with {at}, equal to pᵏ and 1 − (1 − p)ᵏ.",
-    one: "Per-trial success {p}, k = 1: with a single trial both aggregates equal the per-trial rate, whatever the spread across tasks; raise k to see them part.",
-    mixed: "Per-trial success {p}, k = {k}: task success rates spread from {q10} to {q90} (middle 80%); all k succeed with {hat}, {dh} points above pᵏ's {nhat}; at least one with {at}, {da} points below 1 − (1 − p)ᵏ's {nat}.",
-    describe: "With per-trial success {p} and correlation {rho} between two trials of a task, all k = {k} trials succeed with {hat} (pᵏ is {nhat}) and at least one with {at} (1 − (1 − p)ᵏ is {nat}).",
+    strip: "The success rate of each of 40 tasks", stripAxis: "Success rate of the task",
+    same: "Per-trial success rate {p}, k = {k}: every task has the success rate {p}, and the two aggregates equal exactly pᵏ and 1 − (1 − p)ᵏ. The probability that all k succeed is {hat}, and that at least one succeeds {at}.",
+    one: "Per-trial success rate {p}, k = 1: with a single trial, both aggregates equal the per-trial success rate, however much the tasks differ. They separate only when k is raised.",
+    mixed: "Per-trial success rate {p}, k = {k}: the success rates of the tasks spread from {q10} to {q90} (middle 80%). All k succeed: {hat}, which is {dh} points above the {nhat} of pᵏ. At least one succeeds: {at}, which is {da} points below the {nat} of 1 − (1 − p)ᵏ.",
+    describe: "With a per-trial success rate of {p} and a correlation of {rho} between two trials of a task, the probability that all k = {k} trials succeed is {hat}, where pᵏ is {nhat}; that at least one succeeds is {at}, where 1 − (1 − p)ᵏ is {nat}.",
   },
 };
 
 const params = {
-  p: { kind: "range", label: { en: "Per-trial success p", zh: "单次成功率 p" }, min: 0.05, max: 0.95, default: 0.75, step: 0.01, percent: true },
-  k: { kind: "range", label: { en: "Trials k", zh: "试验次数 k" }, min: 1, max: KMAX, default: 3, step: 1 },
+  p: { kind: "range", label: { en: "Per-trial success rate p", zh: "单次成功率 p" }, min: 0.05, max: 0.95, default: 0.75, step: 0.01, percent: true },
+  k: { kind: "range", label: { en: "Number of trials k", zh: "试验次数 k" }, min: 1, max: KMAX, default: 3, step: 1 },
   rho: {
     kind: "choice", label: { en: "Correlation of two trials of a task", zh: "同一任务两次试验结果的相关" }, default: "0.5", control: "buttons",
     options: [

@@ -35,11 +35,11 @@ const labels = {
     name_coding: "编码与运维项目", name_travel: "旅行预订与客服项目", name_robot: "机器人项目",
   },
   en: {
-    x: "Trials k", y: "Probability",
+    x: "Number of trials k", y: "Probability",
     hat: "pass^k with 95% interval", at: "pass@k with 95% interval", nhat: "pᵏ", nat: "1 − (1 − p)ᵏ",
-    read: "{name}, {sys} (simulated data, {n} tasks with five valid trials each): per-trial success {p}. At k = 5, pass^5 estimated per task is {h} (95% interval {hl} to {hh}), against {nh} from p⁵; pass@5 is {a} ({al} to {ah}), against {na}.",
-    describe: "On the {name}'s simulated data, {sys} succeeds per trial with {p}; pass^5 estimated per task is {h}, while p⁵ is only {nh}; pass@5 is {a}, while 1 − (1 − p)⁵ is {na}.",
-    name_coding: "coding project", name_travel: "travel booking project", name_robot: "robot project",
+    read: "{name}, {sys} (simulated data, {n} tasks with 5 valid trials each): the per-trial success rate is {p}. At k = 5, pass^5 estimated per task is {h} (95% interval {hl} to {hh}), and p⁵ would give {nh}; pass@5 is {a} ({al} to {ah}), and 1 − (1 − p)⁵ would give {na}.",
+    describe: "In the simulated data of the {name}, the per-trial success rate of {sys} is {p}; pass^5 estimated per task is {h}, while p⁵ is only {nh}; pass@5 is {a}, while 1 − (1 − p)⁵ is {na}.",
+    name_coding: "Coding and operations project", name_travel: "Travel booking and customer service project", name_robot: "Robot project",
   },
 };
 
@@ -47,8 +47,8 @@ const params = {
   project: {
     kind: "choice", label: { en: "Project", zh: "项目" }, default: "coding", control: "buttons",
     options: [
-      { value: "coding", label: { en: "Coding", zh: "编码与运维" } },
-      { value: "travel", label: { en: "Travel booking", zh: "旅行预订与客服" } },
+      { value: "coding", label: { en: "Coding and operations", zh: "编码与运维" } },
+      { value: "travel", label: { en: "Travel booking and customer service", zh: "旅行预订与客服" } },
       { value: "robot", label: { en: "Robot", zh: "机器人" } },
     ],
   },
@@ -146,7 +146,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c13-passk",
-  title: { en: "pass^k and pass@k on the companion data", zh: "随书模拟数据中的 pass^k 与 pass@k" },
+  title: { en: "pass^k and pass@k in the companion simulated data", zh: "随书模拟数据中的 pass^k 与 pass@k" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

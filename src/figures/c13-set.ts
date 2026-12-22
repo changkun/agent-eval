@@ -27,16 +27,16 @@ const labels = {
     describe: "一组指标的结构：评分器给出主指标（一次对话解决问题的比例，每位顾客只有一次机会），环境日志给出退款与扣款出错率，harness 计数器和人工复核给出每个任务的总花费，这三项进入上线决策；人工复核还给出失败类型、转人工的原因等诊断指标，它们不进入决策规则。",
   },
   en: {
-    grader: "Grader", graderNote: "code checks the final state; a judge model applies the rubric",
-    env: "Environment logs", envNote: "changes to orders, payments and refunds",
-    harness: "Harness counters", harnessNote: "tokens, time, steps, retries",
-    human: "Human review", humanNote: "minutes of human intervention; spot checks, failure types",
-    main: "Share of conversations resolved correctly", mainNote: "main metric: one try per customer, averaged over tasks",
-    refund: "Refund and charge error rate", refundNote: "constraint: one-sided 95% upper bound at most 1%",
-    cost: "Total cost per task", costNote: "constraint: with human time, at most $0.50",
-    diag: "Failure types, handoff reasons", diagNote: "diagnostic: explains results only",
-    rule: "Release decision", ruleNote: "main metric non-inferior and every constraint met",
-    describe: "A set of metrics: the grader gives the main metric (share of conversations resolved correctly, one try per customer), the environment logs give the refund and charge error rate, the harness counters and human review give the total cost per task; these three gate the release decision. Human review also gives diagnostic metrics such as failure types and handoff reasons, which do not enter the rule.",
+    grader: "Grader", graderNote: "code checks the final state; a judge model judges the reply by the rubric",
+    env: "Environment logs", envNote: "changes to orders, payments, and refunds",
+    harness: "Harness counters", harnessNote: "tokens, time, steps, and retries",
+    human: "Human review", humanNote: "time spent on intervention; spot checks and failure types",
+    main: "Share of conversations that resolve the issue", mainNote: "primary metric: one chance per customer, averaged by task",
+    refund: "Error rate of refunds and charges", refundNote: "constraint: one-sided 95% upper bound no more than 1%",
+    cost: "Total cost per task", costNote: "constraint: with human time, no more than 0.5 dollars",
+    diag: "Failure types, reasons for transfers", diagNote: "diagnostic: only explains the results",
+    rule: "Release decision", ruleNote: "primary metric non-inferior, and every constraint met",
+    describe: "A set of metrics: the grader gives the primary metric (share of conversations that resolve the issue, with one chance per customer), the environment logs give the error rate of refunds and charges, and the harness counters and human review give the total cost per task; these three enter the release decision. Human review also gives diagnostic metrics such as failure types and the reasons for transfers to a person, which do not enter the decision rule.",
   },
 };
 
@@ -96,7 +96,7 @@ function describe(_st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c13-set",
-  title: { en: "One main metric, constraints and diagnostics", zh: "一个主指标、约束指标与诊断指标" },
+  title: { en: "One primary metric, constraint metrics, and diagnostic metrics", zh: "一个主指标、约束指标与诊断指标" },
   labels,
   params: {},
   render: (st, lang) => diagram(st as State<P>, spec(lang), describe(st as State<P>, lang)),

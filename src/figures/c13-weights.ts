@@ -35,19 +35,19 @@ const labels = {
     describe: "三个构造的系统按合成分数排名。权重为 {w}、评分最高一档记为 {top} 时，名次是 {rank}；名次在权重 {list}处改变。",
   },
   en: {
-    x: "Weight on success w", y: "Composite score",
-    sys: "{id}: success {s}, mean grade {m}",
-    read: "Weight {w}, top grade written as {top}: the ranking is {rank}. {cross}",
+    x: "Weight of the success rate, w", y: "Composite score",
+    sys: "{id}: success rate {s}, mean grade {m}",
+    read: "Weight {w}, top grade recorded as {top}: the ranking is {rank}. {cross}",
     crosses: "The ranking changes at weights {list}.", none: "Between 0 and 1 the ranking does not change.",
     pair: "{w} ({a} and {b})",
-    describe: "Three constructed systems ranked by a composite score. With weight {w} and the top grade written as {top}, the ranking is {rank}; it changes at weights {list}.",
+    describe: "Three constructed systems ranked by a composite score. With weight {w} and the top grade recorded as {top}, the ranking is {rank}; it changes at weights {list}.",
   },
 };
 
 const params = {
-  w: { kind: "range", label: { en: "Weight on success w", zh: "成功率的权重 w" }, min: 0, max: 1, default: 0.5, step: 0.01 },
+  w: { kind: "range", label: { en: "Weight of the success rate, w", zh: "成功率的权重 w" }, min: 0, max: 1, default: 0.5, step: 0.01 },
   top: {
-    kind: "choice", label: { en: "Top grade written as", zh: "评分最高一档记为" }, default: "5", control: "buttons",
+    kind: "choice", label: { en: "Top grade recorded as", zh: "评分最高一档记为" }, default: "5", control: "buttons",
     options: [
       { value: "5", label: { en: "5", zh: "5" } },
       { value: "8", label: { en: "8 (order unchanged)", zh: "8（先后不变）" } },
@@ -155,7 +155,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c13-weights",
-  title: { en: "A composite index under different weights and labels", zh: "合成指数的排名随权重与标定变化" },
+  title: { en: "The ranking by a composite index changes with weights and labels", zh: "合成指数的排名随权重与标定变化" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
