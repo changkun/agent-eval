@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [travel, coding, operations, robot]
+        project: [travel, coding, operations, research, robot]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

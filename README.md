@@ -86,4 +86,4 @@ Reports of errors, in the text, the exercises or the code, are welcome as
 ## License
 
 The text (`zh/`) is under CC BY-NC-SA 4.0 (`LICENSE-TEXT`); the code and data are under the
-MIT License (`LICENSE`).
+MIT License (`LICENSE`), except the digit images in `projects/research/`, which are under CC BY 4.0.

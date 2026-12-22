@@ -7,7 +7,7 @@ The book [*Agent Evaluation*](https://changkun.de/agent-eval/) uses five running
 | [`travel/`](travel/) | books flights and handles refund requests with a simulated user | ready |
 | [`coding/`](coding/) | fixes defects and does operations work without approval | ready |
 | [`operations/`](operations/) | runs a small business for 30 simulated days | ready |
-| `research/` | reproduces results in machine learning and reports them | planned |
+| [`research/`](research/) | answers a question about machine learning by experiment and writes a report | ready |
 | [`robot/`](robot/) | a household robot that picks up and places objects in a simulated kitchen | ready |
 
 Chapter 3 specifies the projects; chapter 2 and [`code/first-run/`](../code/first-run/) explain the parts of an evaluation on a smaller example.
@@ -32,4 +32,6 @@ Chapter 3 specifies the projects; chapter 2 and [`code/first-run/`](../code/firs
 
 `operations/` uses Inspect but needs no container: the agent has no shell, and the simulator in `shop.py` runs beside the evaluation. It has no `world/`, `reference.jsonl` or `compose.yaml`; the reference is a script.
 
-Each project stands alone: copy its directory and it runs. All data is made up, and no number comes from a real AI agent.
+`research/` keeps its reference programs in `reference/`, one per question, and the known answers in `known.json`. `recorder.py` is the shell that writes the execution log.
+
+Each project stands alone: copy its directory and it runs. All data is made up, except the public handwritten digits in `research/`, and no number comes from a real AI agent.

@@ -6,7 +6,13 @@ This repository holds two kinds of material under two licenses:
 - The text of the book (zh/): Creative Commons Attribution-NonCommercial-ShareAlike 4.0
   International (CC BY-NC-SA 4.0). See LICENSE-TEXT.
 - Everything else, including the build pipeline, the figure
-  modules, the companion code and data (code/, data/), the tools, and the tests: the MIT License, below.
+  modules, the companion code and data (code/, data/), the starter projects (projects/), the tools, and the tests:
+  the MIT License, below.
+
+One file set comes from others: the images of handwritten digits in projects/research/
+(world/digits.npz and labels.json) are by E. Alpaydin and C. Kaynak, UCI Machine Learning
+Repository, doi:10.24432/C50P49, under CC BY 4.0; projects/research/README.md says what was
+rearranged.
 
 MIT License
 
