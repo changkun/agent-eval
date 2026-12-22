@@ -33,11 +33,11 @@ const labels = {
     spec: "Specification", specNote: "instruction, initial state, success conditions, prohibitions, reference solution",
     review: "Review", reviewNote: "two people judge success independently; graders score the reference solution and a no-op",
     pilot: "Pilot", pilotNote: "a strong and a weak system, a few trials per task",
-    decide: "Decision", decideNote: "read the failed and the all-success transcripts",
-    set: "Task set", setNote: "versioned: public set and private held-out set",
+    decide: "Decision", decideNote: "read the transcripts of failures and of tasks that always succeed",
+    set: "Task set", setNote: "versioned: public set, private held-out set",
     drop: "Drop", dropNote: "record why",
     keep: "keep", fix: "fix, then review again", rotate: "retire, rotate, add new tasks",
-    describe: "The life of a task: drawn from a source, written as a specification, reviewed by people, piloted, then kept, fixed or dropped; a fixed task goes back to review, a kept task joins a versioned task set, and tasks in the set retire and are replaced from the sources.",
+    describe: "The life of a task: drawn from a source, written as a specification, reviewed by people, piloted, then kept, fixed, or dropped; a fixed task goes back to the specification and is reviewed again, a kept task joins a versioned task set, and tasks in the set are regularly retired and replaced from the sources.",
   },
 };
 

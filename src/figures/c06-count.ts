@@ -48,9 +48,9 @@ const labels = {
     yTop: "Estimated success rate", yBot: "Chance of r or more", yBotShort: "Chance",
     titleTop: "Width of the interval", titleBot: "Whether a rare kind is drawn at all",
     target: "target ±{h}", p95: "95%", sim: "dots: simulated task sets",
-    read: "With an expected success rate of {p} and {kt} per task, narrowing the 95% interval to ±{h} {n1}; 30 tasks give ±{h30}. Drawing tasks at random in proportion, a kind with share {q} appears {r} or more times with 95% chance {n2}; in 30 tasks the chance of {r} or more is {p30}.",
+    read: "With an expected success rate of {p} and {kt} per task, narrowing the 95% interval to ±{h} {n1}; 30 tasks reach only ±{h30}. When tasks are drawn from a source at random and in proportion, drawing at least {r} of the kind with share {q} with 95% confidence {n2}; in 30 tasks the chance of {r} or more is {p30}.",
     need: "takes about {n} tasks", over: "takes more than 2,000 tasks",
-    describe: "With an expected success rate of {p} and {kt} per task, a ±{h} 95% interval {n1}; a kind with share {q} appears {r} or more times with 95% chance {n2}.",
+    describe: "With an expected success rate of {p} and {kt} per task, a ±{h} 95% interval {n1}; drawing at least {r} of a kind with share {q} with 95% confidence {n2}.",
   },
 };
 
