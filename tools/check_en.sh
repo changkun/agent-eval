@@ -17,7 +17,7 @@ for page in "$@"; do
   step "parity" python3 tools/parity.py "$page"
   figs=$(sed -n 's,^//| figure: *,,p' "zh/$page")
   [ -z "$figs" ] || step "figure labels" node tools/figure-text.ts --check $figs
-  scripts=$(grep -o 'code/stats/[a-z_]*\.py' "zh/$page" | sort -u)
+  scripts=$(grep -oE 'code/[a-z/-]+/[a-z_]+\.py' "zh/$page" | sort -u)
   [ -z "$scripts" ] || step "program output" python3 tools/program_output.py --quiet $scripts
 done
 step "headings" python3 tools/headings.py

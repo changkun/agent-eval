@@ -255,7 +255,8 @@ def compare(name, quiet):
     en_src = open(os.path.join(ROOT, 'en', name), encoding='utf8').read()
     for i, line in enumerate(en_src.split('\n'), 1):
         for what, re_ in [('Chinese characters or punctuation', HAN), ('em dash', re.compile('\u2014')), ('curly quotation marks', re.compile('[\u2018\u2019\u201c\u201d]')), ('British spelling', BRITISH)]:
-            m = re_.search(line)
+            # a figure's name, a key, a link, a path or a quotation keeps its own spelling
+            m = re_.search(re.sub(r'^//\| (?:figure|label):.*|<!--.*?-->|"[^"]*"|`[^`]*`|@[\w:.+-]+|\]\([^)]*\)|\{#[^}]*\}', lambda k: ' ' * len(k[0]), line) if what == 'British spelling' else line)
             if m:
                 p.error(i, f'{what}: …{line[max(0, m.start() - 25):m.end() + 25]}…')
     titles = {(pg, hid or zh): en for pg, _, hid, zh, en in table() if pg == name}

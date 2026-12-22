@@ -4,7 +4,8 @@
 //   node tools/figure-text.ts --check [name …]          English labels with something to fix, by kind:
 //                                                       Chinese, curly quotes, dashes, British spelling,
 //                                                       day before month, words outside docs/en/TERMS.en.tsv,
-//                                                       text that leaves the drawing at the width of a phone (330) or the page (660)
+//                                                       Chinese put into the drawing by code, and (as
+//                                                       a note, not a fault) text that may leave the drawing at the width of a phone (330) or the page (660)
 //
 // Without names, --check goes through every module of src/figures/.
 
@@ -31,13 +32,15 @@ const walk = (fig: string, key: string, v: any, depth = 0): void => {
 };
 // Text drawn past an edge, by estimated width (measure() runs some 8% wide for English), in the first state and the snapshots. A text inside a
 // moved group is not judged, so a figure that passes still has to be looked at.
-const past: Row[] = [];
+const past: Row[] = [], drawn: Row[] = [];
 const edges = (fig: string, m: any): void => {
   if (!m.render) return;
   const first = Object.fromEntries(Object.entries(m.params ?? {}).map(([k, v]: any) => [k, v.default]));
   const seen = new Set<string>();
   for (const p of [first, ...Object.values(m.snapshots ?? {}).map((s: any) => s(first))]) for (const w of [330, 660]) {
     const svg = String(m.render({ p, w, t: 0, uid: "x", lang: "en" }, "en")).replace(/<g [^>]*transform[\s\S]*?<\/g>/g, "");
+    for (const [, words] of svg.matchAll(/<(?:text|tspan)[^>]*>([^<]*)</g))
+      if (/[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/.test(words) && !seen.has(words)) { seen.add(words); drawn.push([fig, "drawn", "", words]); }
     for (const [, attrs, words] of svg.matchAll(/<text ([^>]*)>([^<]*)<\/text>/g)) {
       const at = (k: string) => new RegExp(`(?:^| )${k}="([^"]*)"`).exec(attrs)?.[1];
       if (at("transform") || seen.has(words)) continue;
@@ -72,8 +75,10 @@ else {
     if (hit.length) console.log(`${kind}: ${hit.length} labels in ${new Set(hit.map((r) => r[0])).size} figures`);
     for (const [f, k, , en] of hit) console.log(`  ${f} ${k}: …${en.slice(Math.max(0, en.search(re) - 30), en.search(re) + 50)}…`);
   }
-  n += past.length;
-  if (past.length) console.log(`text past the edge: ${past.length} in ${new Set(past.map((r) => r[0])).size} figures`);
+  n += drawn.length;
+  if (drawn.length) console.log(`Chinese characters or punctuation in the drawing: ${drawn.length} in ${new Set(drawn.map((r) => r[0])).size} figures`);
+  for (const [f, k, , en] of drawn) console.log(`  ${f} ${k}: ${en}`);
+  if (past.length) console.log(`may run past the edge, look at a screenshot: ${past.length} in ${new Set(past.map((r) => r[0])).size} figures`);
   for (const [f, k, , en] of past) console.log(`  ${f} ${k}: ${en}`);
   console.log(`${rows.length} labels, ${n} to look at`);
   process.exit(n && named.length ? 1 : 0);
