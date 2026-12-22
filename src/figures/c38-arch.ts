@@ -34,11 +34,11 @@ const labels = {
     a: "A: current version", aNote: "also answers when B times out",
     b: "B: new version", bNote: "answers only users assigned to B",
     shadow: "Shadow: candidate", shadowNote: "gets a copy of each request; replies not shown, writes turned into dry runs",
-    trace: "Tracing", traceNote: "every session's trace, with the assigned arm and the version that answered",
+    trace: "Tracing", traceNote: "every session's transcript, with the assigned arm and the version that answered",
     srm: "Sample ratio check", srmNote: "count users per arm, chi-square test against the set split; on a mismatch, stop and find the cause",
-    cmp: "Compare as assigned", cmpNote: "one primary metric, a few guardrails; intervals clustered by user; new and returning users, by time",
+    cmp: "Compare as assigned", cmpNote: "one primary metric, a few constraint metrics; intervals clustered by user; new and returning users, by time",
     armA: "arm A", armB: "arm B", record: "assignment record", copy: "copied requests", only: "recorded only", ok: "ratio as set",
-    describe: "The parts of an online controlled experiment. Real users reach the assignment service, which fixes each user to A or B by user id and writes the assignment record at that moment. A is the current version, B the new one; when B times out, A answers. Tracing records every session's trace with the assigned arm and the version that answered. The analysis first checks the sample ratio, the users per arm against the set split, and only then compares the arms as assigned on one primary metric and a few guardrails, with intervals clustered by user. Dashed: shadow traffic, a copy of each request sent to a candidate version whose replies and writes are only recorded, never returned to the user.",
+    describe: "The parts of an online controlled experiment. Real users reach the assignment service, which fixes each user to A or B by user id and writes the assignment record at that moment. A is the current version, B the new one; when B times out, A answers. Tracing records every session's transcript with the assigned arm and the version that answered. The analysis first checks the sample ratio, the users per arm against the set split, and only then compares the arms as assigned on one primary metric and a few constraint metrics, with intervals clustered by user. Dashed: shadow traffic, a copy of each request sent to a candidate version whose replies and writes are only recorded, never returned to the user.",
   },
 };
 

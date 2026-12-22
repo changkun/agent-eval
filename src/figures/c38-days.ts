@@ -41,7 +41,7 @@ const labels = {
     read: "To detect {d} points: {n} sessions per arm. By session, {t1}; by user the design effect is 1 + ({m} − 1) × {rho} = {de}, {t2}. {same}{floor}",
     floorNote: "Fewer than 7 days count as 7.", noFloor: "",
     sameNote: "The design effect is 1, so the two curves coincide (dashed: by session). ", notSame: "",
-    describe: "How many days of traffic it takes to detect a difference (constructed for the illustration: success rate near 50%, {perDay} sessions a day split evenly, two-sided 5%, 80% power). To detect {d} points takes {n} sessions per arm; by session {t1}, by user, with design effect {de}, {t2}. Halving the difference quadruples the days; under 7 days still means 7.",
+    describe: "How many days of traffic it takes to detect a difference (set for illustration: success rate near 50%, {perDay} sessions a day split evenly, two-sided 5%, 80% power). To detect {d} points takes {n} sessions per arm; by session {t1}, by user, with design effect {de}, {t2}. The days grow with the inverse square of the difference; under 7 days still means 7.",
   },
 };
 

@@ -42,9 +42,9 @@ const labels = {
     returning: "returning users", fresh: "new users", truth: "true difference (all assigned users)",
     daily: "that day's difference", cumulative: "cumulative difference",
     y: "B − A success rate (points)", xExp: "days since the user's first session", xCal: "day of the experiment",
-    readExp: "On the day of their first session, returning users do {r0} points better with B ({r0lo} to {r0hi}); in days 8–13, {r3} ({r3lo} to {r3hi}). Every new-user interval contains the true {tn}, and all are wide. The book's simulated data; the novelty effect is set by the generator.",
-    readCal: "Day 1's difference is {d1} ({d1lo} to {d1hi}), day 14's {d14} ({d14lo} to {d14hi}). The cumulative difference falls almost every day, from {c1} to {c14}: the novelty effect the generator gives returning users wearing off. Each day's interval spans about ±5 points, so the first days' points alone cannot be extrapolated. The book's simulated data.",
-    describe: "The difference B − A in success rate in the book's simulated data, split by {view}. {read}",
+    readExp: "On the day of their first session, returning users do {r0} points better with B ({r0lo} to {r0hi}); in days 8–13, {r3} ({r3lo} to {r3hi}). Every new-user interval contains the true {tn}, and all are wide. Companion simulated data; the novelty effect is set by the generator.",
+    readCal: "Day 1's difference is {d1} ({d1lo} to {d1hi}), day 14's {d14} ({d14lo} to {d14hi}). The cumulative difference falls almost every day, from {c1} to {c14}: the novelty effect the generator gives returning users wearing off. Each day's interval spans about ±5 points, so the first days' points alone cannot be extrapolated. Companion simulated data.",
+    describe: "The difference B − A in success rate in the companion simulated data, split by {view}. {read}",
   },
 };
 

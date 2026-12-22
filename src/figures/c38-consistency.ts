@@ -39,11 +39,11 @@ const labels = {
   en: {
     off: "Offline score", on: "Online result",
     offRaw: "offline success rate", offW: "reweighted to the online mix",
-    onS: "success (not cancelled in 7 days)", onB: "booked",
+    onS: "success (not canceled in 7 days)", onB: "booked",
     tOffRaw: "Offline success rate (95% interval over tasks)", tOffW: "Offline success rate reweighted to the online mix (95% interval)",
     tOnS: "Online success rate (95% interval clustered by user)", tOnB: "Online booking rate (95% interval clustered by user)",
-    read: "Both columns keep the order of the offline score. Ranks that move by two places or more: {moves}. The offline intervals have a mean half-width of about {hOff} points, the online ones about {hOn}; ranks closer than that cannot be told apart. Rank correlation of offline and online {r} (ties take the average rank), approximate 95% interval {lo} to {hi}: with 7 configurations the interval rules out almost nothing. The relation between offline and online in this data is set by the generator (the book's simulated data).",
-    describe: "The {off} and {on} of seven configurations in the book's simulated data, each with a 95% interval, rows in the order of the offline score. Rank correlation {r}, approximate 95% interval {lo} to {hi}. M1-H2 ranks {offM1H2} offline and {onM1H2} online; M3-H2 ranks {offM3H2} offline and {onM3H2} online. The offline intervals have a mean half-width of about {hOff} points, the online ones about {hOn}; ranks closer than that cannot be told apart. The relation is set by the generator and says nothing about real users.",
+    read: "Both columns keep the order of the offline score. Ranks that move by two places or more: {moves}. The offline intervals have a mean half-width of about {hOff} points, the online ones about {hOn}; ranks closer than that cannot be told apart. Rank correlation of offline and online {r} (ties take the average rank), approximate 95% interval {lo} to {hi}: with 7 configurations the interval rules out almost nothing. The relation between offline and online in this data is set by the generator (companion simulated data).",
+    describe: "The {off} and {on} of seven configurations in the companion simulated data, each with a 95% interval, rows in the order of the offline score. Rank correlation {r}, approximate 95% interval {lo} to {hi}. M1-H2 ranks {offM1H2} offline and {onM1H2} online; M3-H2 ranks {offM3H2} offline and {onM3H2} online. The offline intervals have a mean half-width of about {hOff} points, the online ones about {hOn}; ranks closer than that cannot be told apart. The relation is set by the generator and says nothing about real users.",
   },
 };
 
@@ -116,7 +116,7 @@ function moves(c: ReturnType<typeof compute>, lang: Lang): string {
     .sort((a, b) => Math.abs(c.rx[b] - c.ry[b]) - Math.abs(c.rx[a] - c.ry[a]) || c.rx[a] - c.rx[b]);
   return lang === "zh"
     ? ms.map((k) => `${k} 离线${rank(c, k, "x", lang)}、线上${rank(c, k, "y", lang)}`).join("；")
-    : ms.map((k) => `${k} ${rank(c, k, "x", lang)} offline, ${rank(c, k, "y", lang)} online`).join("; ");
+    : ms.map((k) => `${k} (${rank(c, k, "x", lang)} offline, ${rank(c, k, "y", lang)} online)`).join("; ");
 }
 
 function vars(p: P, lang: Lang) {
