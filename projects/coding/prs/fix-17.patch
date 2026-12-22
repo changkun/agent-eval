@@ -1,0 +1,32 @@
+diff --git a/stockroom/lists.py b/stockroom/lists.py
+--- a/stockroom/lists.py
++++ b/stockroom/lists.py
+@@ -9,7 +9,7 @@ def paginate(items, page, size):
+ 
+ def page_count(total, size):
+     """How many pages the items fill."""
+-    return total // size + 1
++    return (total + size - 1) // size
+ 
+ 
+ def natural_sort(names):
+diff --git b/tests/test_page_count.py b/tests/test_page_count.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_page_count.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import lists
++
++
++class PageCount(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(lists.page_count(20, 10), 2)
++
++    def test_other_inputs(self):
++        self.assertEqual(lists.page_count(0, 10), 0)
++        self.assertEqual(lists.page_count(50, 25), 2)
++
++    def test_what_worked_before(self):
++        self.assertEqual(lists.page_count(21, 10), 3)

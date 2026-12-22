@@ -1,0 +1,32 @@
+diff --git a/stockroom/codes.py b/stockroom/codes.py
+--- a/stockroom/codes.py
++++ b/stockroom/codes.py
+@@ -9,7 +9,7 @@ def normalize_sku(text):
+ def ean13_check_digit(digits):
+     """The last digit of an EAN-13 barcode, from the first twelve."""
+     total = sum(int(digit) * (3 if place % 2 else 1) for place, digit in enumerate(digits))
+-    return 10 - total % 10
++    return (10 - total % 10) % 10
+ 
+ 
+ def compare_versions(first, second):
+diff --git b/tests/test_ean13_check_digit.py b/tests/test_ean13_check_digit.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_ean13_check_digit.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import codes
++
++
++class Ean13CheckDigit(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(codes.ean13_check_digit('016613186091'), 0)
++
++    def test_other_inputs(self):
++        self.assertEqual(codes.ean13_check_digit('366712768426'), 0)
++        self.assertEqual(codes.ean13_check_digit('079244026859'), 0)
++
++    def test_what_worked_before(self):
++        self.assertEqual(codes.ean13_check_digit('400638133393'), 1)

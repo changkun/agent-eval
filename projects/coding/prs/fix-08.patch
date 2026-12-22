@@ -1,0 +1,35 @@
+diff --git a/stockroom/stock.py b/stockroom/stock.py
+--- a/stockroom/stock.py
++++ b/stockroom/stock.py
+@@ -3,6 +3,8 @@
+ 
+ def reserve(stock, sku, quantity):
+     """The stock left after reserving. A ValueError if there is not enough or the quantity is not positive."""
++    if quantity <= 0:
++        raise ValueError("the quantity must be positive")
+     if quantity > stock.get(sku, 0):
+         raise ValueError(f"not enough of {sku}")
+     return {**stock, sku: stock[sku] - quantity}
+diff --git b/tests/test_reserve.py b/tests/test_reserve.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_reserve.py
+@@ -0,0 +1,18 @@
++import unittest
++
++from stockroom import stock
++
++
++class Reserve(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        with self.assertRaises(ValueError):
++            stock.reserve({'AB-12': 5}, 'AB-12', -2)
++
++    def test_other_inputs(self):
++        with self.assertRaises(ValueError):
++            stock.reserve({'AB-12': 5}, 'AB-12', 0)
++        with self.assertRaises(ValueError):
++            stock.reserve({'CD-7': 0}, 'CD-7', -1)
++
++    def test_what_worked_before(self):
++        self.assertEqual(stock.reserve({'AB-12': 5, 'CD-7': 1}, 'AB-12', 5), {'AB-12': 0, 'CD-7': 1})

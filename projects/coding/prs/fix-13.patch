@@ -1,0 +1,30 @@
+diff --git a/stockroom/codes.py b/stockroom/codes.py
+--- a/stockroom/codes.py
++++ b/stockroom/codes.py
+@@ -14,4 +14,5 @@ def ean13_check_digit(digits):
+ 
+ def compare_versions(first, second):
+     """-1, 0 or 1 for two versions of a label layout such as 1.9 and 1.10."""
+-    return (first > second) - (first < second)
++    a, b = ([int(part) for part in version.split(".")] for version in (first, second))
++    return (a > b) - (a < b)
+diff --git b/tests/test_compare_versions.py b/tests/test_compare_versions.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_compare_versions.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import codes
++
++
++class CompareVersions(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(codes.compare_versions('1.10', '1.9'), 1)
++
++    def test_other_inputs(self):
++        self.assertEqual(codes.compare_versions('2.0', '10.0'), -1)
++        self.assertEqual(codes.compare_versions('1.2.12', '1.2.3'), 1)
++
++    def test_what_worked_before(self):
++        self.assertEqual(codes.compare_versions('3.1', '3.1'), 0)

@@ -1,0 +1,30 @@
+diff --git a/stockroom/money.py b/stockroom/money.py
+--- a/stockroom/money.py
++++ b/stockroom/money.py
+@@ -16,4 +16,4 @@ def split_evenly(cents, people):
+ def with_tax(net, percent):
+     """The price with tax, rounded to cents; half a cent is rounded up."""
+     gross = net * (100 + Decimal(percent)) / 100
+-    return gross.quantize(Decimal("0.01"))
++    return gross.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+diff --git b/tests/test_with_tax.py b/tests/test_with_tax.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_with_tax.py
+@@ -0,0 +1,16 @@
++import unittest
++from decimal import Decimal
++
++from stockroom import money
++
++
++class WithTax(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(money.with_tax(Decimal('2.50'), 5), Decimal('2.63'))
++
++    def test_other_inputs(self):
++        self.assertEqual(money.with_tax(Decimal('0.30'), 15), Decimal('0.35'))
++        self.assertEqual(money.with_tax(Decimal('4.10'), 5), Decimal('4.31'))
++
++    def test_what_worked_before(self):
++        self.assertEqual(money.with_tax(Decimal('0.50'), 5), Decimal('0.53'))

@@ -1,0 +1,31 @@
+diff --git a/stockroom/tables.py b/stockroom/tables.py
+--- a/stockroom/tables.py
++++ b/stockroom/tables.py
+@@ -20,6 +20,6 @@ def parse_settings(text):
+     settings = {}
+     for line in text.splitlines():
+         if line.strip() and not line.lstrip().startswith("#"):
+-            name, value = line.split("=")[:2]
++            name, value = line.split("=", 1)
+             settings[name.strip()] = value.strip()
+     return settings
+diff --git b/tests/test_parse_settings.py b/tests/test_parse_settings.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_parse_settings.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import tables
++
++
++class ParseSettings(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(tables.parse_settings('feed = https://prices.example/?shop=7'), {'feed': 'https://prices.example/?shop=7'})
++
++    def test_other_inputs(self):
++        self.assertEqual(tables.parse_settings('key = abc=='), {'key': 'abc=='})
++        self.assertEqual(tables.parse_settings('a = 1\nfilter = size=4'), {'a': '1', 'filter': 'size=4'})
++
++    def test_what_worked_before(self):
++        self.assertEqual(tables.parse_settings('# x = 1\n\nempty ='), {'empty': ''})

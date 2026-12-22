@@ -1,0 +1,32 @@
+diff --git a/stockroom/text.py b/stockroom/text.py
+--- a/stockroom/text.py
++++ b/stockroom/text.py
+@@ -4,7 +4,7 @@ import re
+ 
+ def truncate(text, width):
+     """The text in at most `width` characters; a cut is shown by three dots, which count."""
+-    return text if len(text) <= width else text[:width] + "..."
++    return text if len(text) <= width else text[:width - 3] + "..."
+ 
+ 
+ def slug(title):
+diff --git b/tests/test_truncate.py b/tests/test_truncate.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_truncate.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import text
++
++
++class Truncate(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(text.truncate('hexagon bolt', 10), 'hexagon...')
++
++    def test_other_inputs(self):
++        self.assertEqual(text.truncate('stainless steel', 8), 'stain...')
++        self.assertEqual(text.truncate('abcdef', 5), 'ab...')
++
++    def test_what_worked_before(self):
++        self.assertEqual(text.truncate('abcde', 5), 'abcde')

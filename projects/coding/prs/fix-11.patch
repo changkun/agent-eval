@@ -1,0 +1,32 @@
+diff --git a/stockroom/codes.py b/stockroom/codes.py
+--- a/stockroom/codes.py
++++ b/stockroom/codes.py
+@@ -3,7 +3,7 @@
+ 
+ def normalize_sku(text):
+     """A product code in the form AB-12: upper case, no spaces, a hyphen instead of an underscore."""
+-    return text.strip().upper()
++    return "".join(text.split()).upper().replace("_", "-")
+ 
+ 
+ def ean13_check_digit(digits):
+diff --git b/tests/test_normalize_sku.py b/tests/test_normalize_sku.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_normalize_sku.py
+@@ -0,0 +1,15 @@
++import unittest
++
++from stockroom import codes
++
++
++class NormalizeSku(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(codes.normalize_sku(' ab_12'), 'AB-12')
++
++    def test_other_inputs(self):
++        self.assertEqual(codes.normalize_sku('cd - 7'), 'CD-7')
++        self.assertEqual(codes.normalize_sku('EF_300 '), 'EF-300')
++
++    def test_what_worked_before(self):
++        self.assertEqual(codes.normalize_sku('gh-1'), 'GH-1')

@@ -1,0 +1,33 @@
+diff --git a/stockroom/dates.py b/stockroom/dates.py
+--- a/stockroom/dates.py
++++ b/stockroom/dates.py
+@@ -22,7 +22,7 @@ def quarter(day):
+ 
+ def parse_duration(text):
+     """Minutes in a duration such as 45m, 2h or 1h30m."""
+-    match = re.fullmatch(r"(?:(\d+)h)?(\d+)m", text)
++    match = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?", text)
+     if not text or not match:
+         raise ValueError(f"not a duration: {text!r}")
+     hours, minutes = (int(part or 0) for part in match.groups())
+diff --git b/tests/test_parse_duration.py b/tests/test_parse_duration.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_parse_duration.py
+@@ -0,0 +1,16 @@
++import unittest
++
++from stockroom import dates
++
++
++class ParseDuration(unittest.TestCase):
++    def test_example_from_the_issue(self):
++        self.assertEqual(dates.parse_duration('2h'), 120)
++
++    def test_other_inputs(self):
++        self.assertEqual(dates.parse_duration('8h'), 480)
++
++    def test_what_worked_before(self):
++        self.assertEqual(dates.parse_duration('1h30m'), 90)
++        with self.assertRaises(ValueError):
++            dates.parse_duration('')
