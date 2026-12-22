@@ -38,7 +38,7 @@ const labels = {
     x: "Number of trials k", y: "Probability",
     hat: "pass^k with 95% interval", at: "pass@k with 95% interval", nhat: "pᵏ", nat: "1 − (1 − p)ᵏ",
     read: "{name}, {sys} (simulated data, {n} tasks with 5 valid trials each): the per-trial success rate is {p}. At k = 5, pass^5 estimated per task is {h} (95% interval {hl} to {hh}), and p⁵ would give {nh}; pass@5 is {a} ({al} to {ah}), and 1 − (1 − p)⁵ would give {na}.",
-    describe: "In the simulated data of the {name}, the per-trial success rate of {sys} is {p}; pass^5 estimated per task is {h}, while p⁵ is only {nh}; pass@5 is {a}, while 1 − (1 − p)⁵ is {na}.",
+    describe: "{name} (simulated data): the per-trial success rate of {sys} is {p}; pass^5 estimated per task is {h}, while p⁵ is only {nh}; pass@5 is {a}, while 1 − (1 − p)⁵ is {na}.",
     name_coding: "Coding and operations project", name_travel: "Travel booking and customer service project", name_robot: "Robot project",
   },
 };

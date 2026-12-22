@@ -42,11 +42,11 @@ const labels = {
     y: "Success rate", x_seconds: "Time per trial (seconds)", x_tokens: "Tokens per trial (thousands)",
     front: "Frontier from point estimates", on: "On the frontier", off: "Not on the frontier", range: "95% range (task bootstrap)",
     bars: "Share of 1,000 resamples in which the system is on the frontier",
-    read: "{name} (simulated data, {n} tasks): by {cost}, the frontier drawn from point estimates has {front} on it. With the tasks resampled 1,000 times, {freq}. {note}",
-    freqItem: "{s} is on the frontier in {f} of the resamples",
+    read: "{name} (simulated data, {n} tasks): by {cost}, the frontier drawn from point estimates has {front} on it. With the tasks resampled 1,000 times, the share of resamples in which each system is on the frontier is {freq}. {note}",
+    freqItem: "{f} for {s}",
     noteTokens: "Tokens of different models are not the same unit, so this way of counting is only for contrast.", noteSeconds: "",
     cost_seconds: "time", cost_tokens: "tokens",
-    describe: "In the simulated data of the {name}, by {cost}, the Pareto frontier drawn from point estimates has {front} on it; when the tasks are resampled, {freq}.",
+    describe: "{name} (simulated data): by {cost}, the Pareto frontier drawn from point estimates has {front} on it; when the tasks are resampled, the share of resamples in which each system is on the frontier is {freq}.",
     name_coding: "Coding and operations project", name_travel: "Travel booking and customer service project", sep: ", ", and: "; ",
   },
 };
@@ -152,7 +152,8 @@ function vars(p: P, lang: Lang) {
   const front = lang === "zh" ? onFront.join("、") : new Intl.ListFormat("en").format(onFront);
   // Every system that is on the frontier in at least 5% of resamples, most often first.
   const listed = r.systems.map((_, i) => i).filter((i) => r.freq[i] >= 0.05).sort((a, b) => r.freq[b] - r.freq[a]);
-  const freq = listed.map((i) => tpl(L.freqItem, { s: r.systems[i], f: pct(r.freq[i]) })).join(L.sep);
+  const items = listed.map((i) => tpl(L.freqItem, { s: r.systems[i], f: pct(r.freq[i]) }));
+  const freq = lang === "zh" ? items.join(L.sep) : new Intl.ListFormat("en").format(items);
   return {
     name: L[`name_${p.project}`], n: r.n, cost: L[`cost_${p.cost}`], front, freq,
     note: p.cost === "tokens" ? L.noteTokens : L.noteSeconds,
