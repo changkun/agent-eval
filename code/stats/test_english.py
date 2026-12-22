@@ -27,7 +27,7 @@ INSPECT = importlib.util.find_spec("inspect_ai") is not None
 
 # 每个脚本至少一条命令，都选跑得快的。第一项是运行的目录（相对仓库根目录）。
 COMMANDS = [
-    (".", "code/stats/agreement.py data/research --boot 50"),
+    (".", "code/stats/agreement.py data/research --reps 50"),
     (".", "code/stats/allocation.py data/robot --boot 50"),
     (".", "code/stats/budget.py data/robot --unit steps --systems P1,P2 --boot 20"),
     (".", "code/stats/compare.py data/robot --a P1 --b P3"),
@@ -36,9 +36,9 @@ COMMANDS = [
     (".", "code/stats/dist.py"),
     (".", "code/stats/intervals.py data/robot"),
     (".", "code/stats/items.py --simulate 20,6,2"),
-    (".", "code/stats/items.py data/robot --boot 5"),
-    (".", "code/stats/judges.py data/travel --calibration 50 --boot 20"),
-    (".", "code/stats/judges.py data/research --cut 3 --boot 20"),
+    (".", "code/stats/items.py data/robot"),
+    (".", "code/stats/judges.py data/travel --calibration 50"),
+    (".", "code/stats/judges.py data/research --cut 3"),
     (".", "code/stats/judges.py data/coding"),
     (".", "code/stats/metrics.py data/robot partial --a P1 --b P3 --boot 20"),
     (".", "code/stats/metrics.py data/operations cumulative"),
@@ -111,6 +111,8 @@ class English(unittest.TestCase):
             with self.subTest(command=command):
                 self.assertTrue(out.strip(), command)
                 self.assertNotIn("Traceback", out)
+                if "--help" not in command:  # 选项写错时 argparse 只印用法，什么也没检验到
+                    self.assertNotIn("usage:", out)
                 han = [line for line in out.splitlines() if HAN.search(line)]
                 self.assertEqual(han, [], command)
         return [out for _, out in results]
