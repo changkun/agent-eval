@@ -39,8 +39,8 @@ const labels = {
   },
   en: {
     lvTop: "Summary", lvPerson: "People", lvTask: "Tasks", lvTrial: "Trials",
-    topTasks: "Success rate = mean of the task rates", topTasks2: "Interval over tasks; the sample size is the number of tasks",
-    topPeople: "Success rate = mean of the people's rates", topPeople2: "Interval over people; the sample size is the number of people",
+    topTasks: "Success rate = mean of the task rates", topTasks2: "Interval over tasks; sample size = number of tasks",
+    topPeople: "Success rate = mean of the people's rates", topPeople2: "Interval over people; sample size = number of people",
     task: "Task {i}", person: "Person {i}",
     resampleTask: "The bootstrap resamples here: tasks drawn with replacement, each with all its trials",
     trialNote: "Trials of one task are correlated; they only make up that task's rate",
