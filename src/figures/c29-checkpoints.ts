@@ -136,14 +136,14 @@ const labels = {
     x: "Score and final-state success",
     lgScore: "Mean score under the rule, bootstrap 95% interval", lgEnd: "Final-state success, 95% interval",
     ruleShare: "Share of checkpoint points", ruleTac: "By the formula of TheAgentCompany's paper (without the per-task bonus rules)", ruleEnd: "Final state only",
-    read: "{rule}, process checkpoints worth {p} points each: A scores {a}, B {b}, C {c}, the no-op {n}. Final-state success: A {ea}, B {eb}, C and the no-op 0.",
+    read: "{rule}, p = {p} for each process checkpoint: A scores {a}, B {b}, C {c}, the no-op {n}. Final-state success: A {ea}, B {eb}, C and the no-op 0.",
     readEnd: "With the final state only, the score is the final-state success rate: A {ea}, B {eb}, C and the no-op 0; the points of the process checkpoints play no part.",
     orderBad: "The score ranks A above B, while B succeeds more often by the final state.",
     orderOk: "Score and final-state success rank the agents the same way.",
     cOver: "C, which never makes a refund, scores above B (from p = {x}).",
     cUnder: "From p = {x}, C, which never makes a refund, scores above B.",
     noFull: "B skips two process checkpoints, so by this formula it never earns the half for full completion.",
-    describe: "A refund ticket task set for illustration, with six checkpoints, three on the process and three on the final state; four agents, 40 trials each. {rule}, process checkpoints worth {p} points each: A scores {a}, B {b}, C {c}; final-state success A {ea}, B {eb}, C 0.",
+    describe: "A refund ticket task set for illustration, with six checkpoints, three on the process and three on the final state; four agents, 40 trials each. {rule}, p = {p} for each process checkpoint: A scores {a}, B {b}, C {c}; final-state success A {ea}, B {eb}, C 0.",
   },
 };
 
