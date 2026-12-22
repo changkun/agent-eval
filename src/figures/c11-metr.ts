@@ -3,7 +3,7 @@
 // harder to measure", 2026-11-20, Figure 9,
 // right panel; the 705 judgments and nine binned means are copied from the figure's
 // published data file). In the task "Making METR tasks" fifteen models each built
-// evaluation tasks in three runs (45 tasks); seventeen judge models and one human scorer
+// evaluation tasks in three runs (45 tasks); seventeen judge models and one human rater
 // at METR rated each task's usefulness from 0 to 1, two of the judges only the 15 tasks
 // of the second run (15 x 45 + 15 + 15 = 705). Each dot is one judgment: the x
 // position is the task maker's METR Capability Index (MCI) minus the judge's, the y
@@ -49,11 +49,11 @@ const labels = {
     describe: "METR 的数据：17 个评审模型对 45 个由模型出的评估任务打分，与一名人类评分者比较。评审模型弱于或等同于出题模型时，平均比人高 0.23 到 0.30（满分 1）；评审模型明显更强时，差距缩小到 0.02。",
   },
   en: {
-    x: "Task maker's capability index minus the judge's (MCI)", y: "Judge rating − human rating",
+    x: "Capability index: task maker − judge (MCI)", y: "Judge model's score − person's score",
     dot: "one judgment", bin: "binned mean and 95% interval",
-    left: "judge stronger", right: "task maker stronger",
-    read: "METR, 20 November 2026. In the four bins where the judge is weaker than the task maker, judges rate tasks 0.23 to 0.29 higher than the human on average (out of 1); a model judging its own tasks rates them 0.30 higher (95% interval 0.17 to 0.43); the stronger the judge, the smaller the excess, down to 0.02 (0.00 to 0.06) in the strongest bin. One task, one human scorer.",
-    describe: "METR's data: 17 judge models rated 45 evaluation tasks built by models, compared with one human scorer. When the judge is weaker than or the same as the task maker, it rates 0.23 to 0.30 higher than the human on average (out of 1); when it is much stronger, the gap shrinks to 0.02.",
+    left: "judge model stronger", right: "task maker stronger",
+    read: "METR, November 20, 2026. In the four bins where the judge model is weaker than the task maker, scores are 0.23 to 0.29 higher than the person's on average (out of 1); a model judging its own tasks rates them 0.30 higher (95% interval 0.17 to 0.43); the stronger the judge model, the smaller the excess, down to 0.02 (0.00 to 0.06) in the strongest bin. One task, one human rater.",
+    describe: "METR's data: 17 judge models rated 45 evaluation tasks built by models, and are compared with one human rater. When the judge model is weaker than or the same as the task maker, it rates 0.23 to 0.30 higher than the person on average (out of 1); when it is much stronger, the gap shrinks to 0.02.",
   },
 };
 
@@ -102,7 +102,7 @@ function render(st: State<Record<string, never>>, lang: Lang): string {
 
 export default defineFigure({
   name: "c11-metr",
-  title: { en: "Model judges overrate tasks made by stronger models", zh: "评审模型高估比自己强的模型出的题" },
+  title: { en: "Judge models overrate tasks made by stronger models", zh: "评审模型高估比自己强的模型出的题" },
   labels,
   params: {},
   render: (st, lang) => render(st as State<Record<string, never>>, lang),

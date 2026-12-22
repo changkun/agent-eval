@@ -5,7 +5,7 @@
 // programmatic verdict standing in for a person's label. The companion judge has the same
 // error rates for every system. The favour is constructed: on A's truly failed trials the
 // judge's fail verdict is turned into a pass with probability 0.18 (one fixed uniform
-// draw per trial), as a judge swayed by A's style would, raising A's false-positive rate
+// draw per trial), as a judge swayed by A's style would, raising A's false positive rate
 // from 5.8% to 26.5% on these trials; B's verdicts are untouched.
 //
 // Each row is the difference B - A in success rate with a 95% interval, computed per task
@@ -127,18 +127,18 @@ const labels = {
   },
   en: {
     ref: "programmatic verdict (reference)", plainRaw: "judge, raw", plainCor: "judge, shared calibration",
-    favRaw: "judge favouring A, raw", favCor: "favouring A, shared calibration", favPer: "favouring A, calibration per system",
-    x: "Difference B − A in success rate (points; line: 95% interval)",
-    sysNote: "same error rates for both", favNote: "A's false-positive rate raised",
-    yes: "the interval excludes 0: B is better", no: "the interval contains 0: B is not shown better", worse: "the interval excludes 0 and puts A ahead",
-    read: "Simulated companion data, {T} tasks. By the programmatic verdict B leads A by {d0} points ({l0} to {h0}). With a judge that treats both alike, the raw difference is {d1}, and {d2} ({l2} to {h2}) after correcting with one shared calibration sample of {k} trials. With the judge favouring A (false-positive rate {fA} on A, {fB} on B): raw {d3} ({l3} to {h3}), {v3}; corrected with a shared calibration sample {d4} ({l4} to {h4}), {v4}; labelling {kh} trials of each system and correcting each with its own rates {d5} ({l5} to {h5}), {v5}.",
-    describe: "A favour constructed on simulated companion data: the judge is lenient on system A's failures. By the programmatic verdict B leads A by {d0} points; the favouring judge gives {d3}, still {d4} after a correction with one shared calibration sample; with a calibration sample and a correction per system it gives {d5} (95% interval {l5} to {h5}).",
+    favRaw: "favoring A, raw", favCor: "favoring A, shared calibration", favPer: "favoring A, separate calibration",
+    x: "B − A in success rate (points, 95% interval)",
+    sysNote: "same error rates for both", favNote: "A's false positive rate raised",
+    yes: "the interval excludes 0: B is judged better", no: "the interval contains 0: B cannot be judged better", worse: "the interval excludes 0, and A is judged better",
+    read: "Simulated companion data, {T} tasks. By the programmatic verdict B leads A by {d0} points ({l0} to {h0}). With a judge model that treats both alike, the raw difference is {d1}, and {d2} ({l2} to {h2}) after correcting with one shared calibration sample of {k} trials. With the judge model favoring A (false positive rate {fA} on A, {fB} on B): raw {d3} ({l3} to {h3}), {v3}; corrected with a shared calibration sample {d4} ({l4} to {h4}), {v4}; with {kh} trials of each system annotated and each corrected with its own rates {d5} ({l5} to {h5}), {v5}.",
+    describe: "A favor constructed on simulated companion data: the judge model is more lenient on system A's failures. By the programmatic verdict B leads A by {d0} points; the favoring judge model gives {d3}, still {d4} after a correction with one shared calibration sample; with a calibration sample and a correction per system it gives {d5} (95% interval {l5} to {h5}).",
   },
 };
 
 const params = {
   k: {
-    kind: "choice", label: { en: "Trials labelled by hand in total", zh: "人工标注的试验总数" },
+    kind: "choice", label: { en: "Trials annotated by hand, total", zh: "人工标注的试验总数" },
     options: [100, 200, 400, 800].map((v) => ({ value: v, label: { en: String(v), zh: String(v) } })), default: 200, control: "buttons",
   },
 } as const;
@@ -205,7 +205,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c11-favour",
-  title: { en: "A judge that favours one system", zh: "偏向一个系统的评审模型" },
+  title: { en: "A judge model that favors one system", zh: "偏向一个系统的评审模型" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

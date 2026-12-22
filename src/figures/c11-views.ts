@@ -21,13 +21,13 @@ const labels = {
   },
   en: {
     group: "What a trial leaves behind",
-    output: "Final output", outputNote: "the reply, report or commit message",
-    transcript: "Transcript", transcriptNote: "each step's reasoning, tool calls and results",
+    output: "Final output", outputNote: "the reply, report, or commit message",
+    transcript: "Transcript", transcriptNote: "each step's reasoning, tool calls, and results",
     state: "Final state", stateNote: "databases, files, order records",
-    j1: "Reads the output only", j1Note: "Can judge whether the reply is on point and its format and tone fit; cannot tell whether what it says was done was done. One call.",
+    j1: "Reads the output only", j1Note: "Can judge whether the reply is on point and its format and tone fit; cannot tell whether the agent really did what it says it did. One call.",
     j2: "Reads the full transcript", j2Note: "Can also judge whether the process followed the rules and whether words match actions; misses side effects the transcript does not record. One call, input as long as the transcript.",
     j3: "Enters the environment as an agent", j3Note: "Can also check the final state and side effects; needs tools and permissions, takes many calls, and adds a place where injected instructions can reach it.",
-    describe: "A trial leaves a final output, a transcript and the environment's final state. A judge model can read the output only, read the full transcript, or enter the environment as an agent with tools to check the final state; the more it sees, the more it can judge, and the more it costs and the more it exposes to attack.",
+    describe: "A trial leaves a final output, a transcript, and the environment's final state. A judge model can read the output only, read the full transcript, or enter the environment as an agent with tools to check the final state; the more it sees, the more it can judge, and the more it costs and the more it exposes to attack.",
   },
 };
 

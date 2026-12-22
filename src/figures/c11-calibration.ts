@@ -9,8 +9,8 @@
 //
 // For each calibration size k, 400 calibration samples are drawn at random from all
 // systems' trials (one fixed seed per judge setting). Each gives estimates of the judge's
-// false-positive and false-negative rates, a corrected rate (m - FPR) / (1 - FPR - FNR),
-// and a delta-method 95% interval whose variance adds the test part (the variance of the
+// false positive and false negative rates, a corrected rate (m - FPR) / (1 - FPR - FNR),
+// and a delta method 95% interval whose variance adds the test part (the variance of the
 // task means over the number of tasks) and the calibration part, with one added correct
 // and one added wrong verdict in each calibration group as Lee et al. do. Sixty of the
 // 400 corrected rates are drawn as dots (clipped to 0 and 1); the bracket beside them is
@@ -70,7 +70,7 @@ function load(): Base {
 const verdicts = (b: Base, f: number) => Int8Array.from(b.judge, (j, i) => (b.u[i] < f ? (b.coin[i] < 0.5 ? 1 : 0) : j));
 const mean = (xs: number[]) => xs.reduce((a, v) => a + v, 0) / xs.length;
 
-// The corrected rate and its delta-method half-width (null when FPR + FNR >= 1).
+// The corrected rate and its delta method half-width (null when FPR + FNR >= 1).
 export function corrected(m: number, varM: number, fp: number, n0: number, fn: number, n1: number): { est: number; half: number } | null {
   if (n0 === 0 || n1 === 0) return null;
   const fpr = fp / n0, fnr = fn / n1;
@@ -143,20 +143,20 @@ const labels = {
     describe: "随书模拟数据，旅行项目的系统 M3-H1：按程序判定成功 {ref}，评审模型（{noise}）给出 {m}；评审模型的假阳性率与假阴性率之和为 {sum}。校准样本从 25 次增加到 800 次，校正结果的分散程度与区间的半宽随之缩小：标注 50 次时半宽中位数 {h50}，200 次时 {h200}，错误率已知时 {hk}。",
   },
   en: {
-    y: "M3-H1, corrected success rate", x: "Size of the calibration sample, k (trials labelled by hand)",
-    known: "rates known", ref: "success rate by the programmatic verdict", judge: "success rate by the judge",
-    dots: "corrected rate from one random calibration sample", bracket: "delta-method interval (median)",
-    noise0: "as it is", noise: "{f} replaced by a coin",
-    read: "The judge ({noise}) has a false-positive rate of {fpr} and a false-negative rate of {fnr} over {n} trials, {sum} together. M3-H1 succeeds in {ref} by the programmatic verdict; the judge gives {m}. With 50 labelled trials: the middle 95% of 400 random draws of the corrected rate falls between {lo50} and {hi50}, and the median half-width of the delta-method interval is {h50}{u50}; with 200: {lo200} to {hi200}, half-width {h200}{u200}. With the error rates known the half-width is {hk}: that part comes from sampling tasks, and no amount of review removes it.",
+    y: "M3-H1, corrected success rate", x: "Calibration sample size k (annotated trials)",
+    known: "rates known", ref: "success rate by the programmatic verdict", judge: "success rate by the judge model",
+    dots: "corrected rate from one random calibration sample", bracket: "delta method interval (median)",
+    noise0: "as it is", noise: "{f} replaced by coin flips",
+    read: "The judge model ({noise}) has a false positive rate of {fpr} and a false negative rate of {fnr} over {n} trials, {sum} together. M3-H1 succeeds in {ref} by the programmatic verdict; the judge model gives {m}. With 50 annotated trials: the middle 95% of 400 random draws of the corrected rate falls between {lo50} and {hi50}, and the median half-width of the delta method interval is {h50}{u50}; with 200: {lo200} to {hi200}, half-width {h200}{u200}. With the error rates known the half-width is {hk}: that part comes from sampling tasks and stays, however many trials are annotated.",
     pp: "{v} points",
-    undef: "; in {u} more draws the two estimated error rates sum to 1 or more and no correction exists",
-    describe: "Simulated companion data, travel project, system M3-H1: {ref} succeed by the programmatic verdict and the judge ({noise}) gives {m}; the judge's false-positive and false-negative rates sum to {sum}. As the calibration sample grows from 25 to 800 trials, the corrected rates spread less and the intervals narrow: a median half-width of {h50} at 50 trials, {h200} at 200, and {hk} with the error rates known.",
+    undef: "; in {u} more draws the two estimated error rates sum to 100% or more and no correction exists",
+    describe: "Simulated companion data, travel project, system M3-H1: {ref} succeed by the programmatic verdict and the judge model ({noise}) gives {m}; the judge model's false positive and false negative rates sum to {sum}. As the calibration sample grows from 25 to 800 trials, the corrected rates spread less and the intervals narrow: a median half-width of {h50} at 50 trials, {h200} at 200, and {hk} with the error rates known.",
   },
 };
 
 const params = {
   f: {
-    kind: "choice", label: { en: "Judge's verdicts replaced by a coin", zh: "评审模型的评分换成掷硬币的比例" },
+    kind: "choice", label: { en: "Share of verdicts replaced by coin flips", zh: "评审模型的评分换成掷硬币的比例" },
     options: NOISE.map((v) => ({ value: v, label: { en: v ? pct(v) : "none", zh: v ? pct(v) : "无" } })), default: 0, control: "buttons",
   },
 } as const;
@@ -232,7 +232,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c11-calibration",
-  title: { en: "Correcting a judge's rate as the calibration sample grows", zh: "校准样本增大时校正后的成功率" },
+  title: { en: "The corrected success rate as the calibration sample grows", zh: "校准样本增大时校正后的成功率" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

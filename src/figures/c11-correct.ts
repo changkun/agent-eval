@@ -71,30 +71,30 @@ const labels = {
     descUndef: "两个错误率之和不小于 100%，校正没有定义。",
   },
   en: {
-    truth: "true success rate", judge: "success rate by the judge", known: "corrected, error rates known", cal: "corrected, rates from k labels",
+    truth: "true success rate", judge: "success rate by the judge model", known: "corrected, error rates known", cal: "corrected, rates from k trials",
     nTest: "n = 300", nCal: "k = {k}",
     x: "Success rate (dot: expected value; line: 95% interval)",
     undefined: "undefined: FPR + FNR ≥ 100%",
     sum: "FPR + FNR (their ratio held fixed)", half: "Interval half-width",
-    lineKnown: "error rates known", lineCal: "k trials labelled",
-    read: "True success rate {p}; with a false-positive rate of {fpr} and a false-negative rate of {fnr} the judge reports {m}, off by {bias} points, and disagrees with a person on {dis} of trials. Its 95% interval over 300 trials runs from {mlo} to {mhi} and {covers}.",
+    lineKnown: "error rates known", lineCal: "k trials annotated",
+    read: "True success rate {p}; with a false positive rate of {fpr} and a false negative rate of {fnr} the judge model gives {m}, off by {bias} points, and disagrees with a person on {dis} of trials. Its 95% interval over 300 trials runs from {mlo} to {mhi} and {covers}.",
     covers: "contains the true value", misses: "misses the true value",
-    readOk: "Corrected: the half-width is {h0} points with the error rates known, and {hk} points after labelling {k} trials by hand (about {k0} failures and {k1} successes).",
-    readSmall: "One group has fewer than 10 trials, so that error rate can hardly be estimated and the approximation fails; draw the calibration sample stratified by the judge's verdict instead.",
-    readUndef: "The two error rates sum to 100% or more: the judge's pass rate no longer rises with the true rate, and no correction exists.",
+    readOk: " Corrected: the half-width is {h0} points with the error rates known, and {hk} points with {k} trials annotated by hand (about {k0} judged failed and {k1} successful by the person).",
+    readSmall: " One group has fewer than 10 trials, so that error rate can hardly be estimated and the approximation fails; draw the calibration sample stratified by the judge model's verdict instead.",
+    readUndef: " The two error rates sum to 100% or more: the proportion the judge model passes no longer rises with the true rate, and no correction exists.",
     over: "over 50",
-    readWide: "The interval then covers all of 0 to 100%, and the corrected rate carries no information.",
-    describe: "A constructed model: with a true success rate of {p}, a false-positive rate of {fpr} and a false-negative rate of {fnr}, the judge reports {m}. {rest}",
-    descOk: "Corrected for the two error rates, the 95% interval has a half-width of {h0} points with the rates known and {hk} points with the rates estimated from {k} trials labelled by hand; the closer their sum comes to 100%, the wider the interval.",
+    readWide: " The interval then covers all of 0 to 100%, and the corrected rate carries no information.",
+    describe: "A constructed model: with a true success rate of {p}, a false positive rate of {fpr} and a false negative rate of {fnr}, the judge model gives {m}. {rest}",
+    descOk: "Corrected for the two error rates, the 95% interval has a half-width of {h0} points with the rates known and {hk} points with the rates estimated from {k} trials annotated by hand; the closer their sum comes to 100%, the wider the interval.",
     descUndef: "The two error rates sum to 100% or more and no correction exists.",
   },
 };
 
 const params = {
   p: { kind: "range", label: { en: "True success rate", zh: "真实成功率" }, min: 0.02, max: 0.98, default: 0.45, step: 0.01, percent: true },
-  fpr: { kind: "range", label: { en: "Judge's false-positive rate", zh: "评审模型的假阳性率" }, min: 0, max: 0.6, default: 0.1, step: 0.01, percent: true },
-  fnr: { kind: "range", label: { en: "Judge's false-negative rate", zh: "评审模型的假阴性率" }, min: 0, max: 0.6, default: 0.07, step: 0.01, percent: true },
-  k: { kind: "range", label: { en: "Trials labelled by hand k", zh: "人工标注的试验数 k" }, min: 20, max: 1000, default: 50, step: 10 },
+  fpr: { kind: "range", label: { en: "Judge model's false positive rate", zh: "评审模型的假阳性率" }, min: 0, max: 0.6, default: 0.1, step: 0.01, percent: true },
+  fnr: { kind: "range", label: { en: "Judge model's false negative rate", zh: "评审模型的假阴性率" }, min: 0, max: 0.6, default: 0.07, step: 0.01, percent: true },
+  k: { kind: "range", label: { en: "Trials annotated by hand, k", zh: "人工标注的试验数 k" }, min: 20, max: 1000, default: 50, step: 10 },
 } as const;
 
 // Half-widths past 50 points are printed as such: the interval then covers all of 0 to 100%.
@@ -191,7 +191,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c11-correct",
-  title: { en: "Correcting a judge's success rate for its error rates", zh: "按评审模型的两个错误率校正成功率" },
+  title: { en: "Correcting a success rate for the judge model's error rates", zh: "按评审模型的两个错误率校正成功率" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
