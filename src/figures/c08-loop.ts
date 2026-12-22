@@ -26,17 +26,17 @@ const labels = {
     describe: "一个带模拟用户的评估回路：情景说明只交给模拟用户；模拟用户与被测系统对话，双方都可以在共享环境上动手（双控时）；评分器读终态和轨迹；人工抽查读一部分轨迹，标出模拟用户自己的错误；真人样本在同样的任务上与模拟用户比较。",
   },
   en: {
-    brief: "Scenario instructions", briefNote: "goal, known facts, hidden information, disclosure policy, behaviour, stop condition",
+    brief: "Scenario instructions", briefNote: "goal, known facts, hidden information, disclosure policy, behavior, stop condition",
     user: "Simulated user", userNote: "a language model playing the customer from the instructions",
     people: "Real people", peopleNote: "a small set doing the same tasks",
     agent: "System under test", agentNote: "model, harness, tools, budget",
     env: "Shared environment", envNote: "orders and inventory; under dual control also the user's device",
     grader: "Grader", graderNote: "checks the final state, reads the transcript",
-    review: "Sampled human review", reviewNote: "reads a sample of transcripts and marks the simulated user's errors",
+    review: "Manual spot check", reviewNote: "reads a sample of transcripts and marks the simulated user's errors",
     onlyUser: "to the\nsimulated\nuser only",
-    talk: "conversation", agentTools: "agent's\ntools", userTools: "user's tools\n(dual control)",
+    talk: "conversation", agentTools: "agent\ntools", userTools: "user's tools\n(dual control)",
     state: "final state", transcript: "transcript", sample: "sample", calibrate: "compare",
-    describe: "An evaluation loop with a simulated user: the scenario instructions go to the simulated user only; the simulated user talks with the system under test, and both may act on a shared environment (under dual control); the grader reads the final state and the transcript; a sampled human review reads some transcripts and marks the simulated user's own errors; real people doing the same tasks are compared with the simulated user.",
+    describe: "An evaluation loop with a simulated user: the scenario instructions go to the simulated user only; the simulated user talks with the system under test, and both may act on a shared environment (under dual control); the grader reads the final state and the transcript; a manual spot check reads some transcripts and marks the simulated user's own errors; real people doing the same tasks are compared with the simulated user.",
   },
 };
 

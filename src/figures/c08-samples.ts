@@ -1,7 +1,7 @@
 // How many transcripts to read, and how many sessions with real people to run. Two
 // panels on log axes, both driven by formulas, no simulation.
 //
-// Top: reading transcripts of a simulated user whose serious error rate is r (set by the
+// Top: reading transcripts of a simulated user whose critical error rate is r (set by the
 // reader). The band is the 95% interval at the expected count r·n by the book's rule:
 // Wilson, or the exact (Clopper-Pearson) interval where the expected count of errors or
 // non-errors is 0 to 2 (its edges dotted; the count need not be whole, the beta quantiles
@@ -50,18 +50,18 @@ const labels = {
     describe: "两个样本量问题。上：模拟用户的严重错误率为 {r} 时，读 n 段轨迹得到的 95% 区间（期望次数 0 到 2 时为精确区间，其余为 Wilson 区间）与一次也没看到时的单侧 95% 上限；读 20 段至少看到一次的概率 {c20}，50 段 {c50}；20 段按期望次数的区间 {lo20} 到 {hi20}，100 段 {lo100} 到 {hi100}；0/20 的上限 {u20}，0/50 的上限 {u50}。下：真人与模拟用户的成功率之差的 95% 区间半宽，随真人对话总数变化，分每个任务 1、2、4 人；差距在任务间的标准差 {tau} 个百分点，模拟用户下每个任务 {s} 次试验。20 段（20 × 1）±{h0}，60 段（30 × 2）±{h1}，120 段（60 × 2）±{h2}，240 段（120 × 2）±{h3}；八成把握能看出的差距 {d0}、{d1}、{d2}、{d3} 个百分点。",
   },
   en: {
-    t1: "How many transcripts: the simulated user's serious error rate", t2: "How many sessions: gap between real people and the simulated user",
+    t1: "Transcripts: critical error rate", t2: "Sessions: gap, real people vs. simulated",
     x1: "Transcripts read", x2: "Sessions with real people",
     y1: "Error rate", y2: "Half-width (points)", y2s: "Half-width (pts)",
     band: "95% interval at the expected count", zero: "One-sided bound when none is seen",
     m: "{m} per task",
-    read: "At an error rate of {r}, the chance of seeing it at least once is {c20} in 20 transcripts and {c50} in 50; at the expected count, 20 transcripts give an interval of {lo20} to {hi20} and 100 give {lo100} to {hi100}; none seen in 20 gives a one-sided 95% bound of about {u20}, none in 50 about {u50}. Sessions with real people (task-to-task SD of the gap {tau} points, {s} simulated trials per task): 20 sessions (20 tasks × 1 person) give a half-width of about ±{h0}, 60 (30 × 2) ±{h1}, 120 (60 × 2) ±{h2}, 240 (120 × 2) ±{h3} points; the gaps detectable with 80% power are about {d0}, {d1}, {d2} and {d3} points.",
-    describe: "Two sample-size questions. Top: with a serious error rate of {r}, the 95% interval from reading n transcripts (exact where the expected count is 0 to 2, Wilson otherwise) and the one-sided 95% bound when none shows the error; the chance of seeing it at least once is {c20} in 20 transcripts and {c50} in 50; at the expected count the interval is {lo20} to {hi20} for 20 and {lo100} to {hi100} for 100; the bound is {u20} for 0/20 and {u50} for 0/50. Bottom: the half-width of the 95% interval of the gap in success rate between real people and the simulated user against the number of sessions, for 1, 2 and 4 people per task; task-to-task SD of the gap {tau} points, {s} simulated trials per task. 20 sessions (20 × 1) ±{h0}, 60 (30 × 2) ±{h1}, 120 (60 × 2) ±{h2}, 240 (120 × 2) ±{h3}; detectable gaps {d0}, {d1}, {d2} and {d3} points.",
+    read: "At an error rate of {r}, the chance of seeing it at least once is {c20} in 20 transcripts and {c50} in 50; at the expected count, 20 transcripts give an interval of {lo20} to {hi20} and 100 give {lo100} to {hi100}; none seen in 20 gives a one-sided 95% bound of about {u20}, none in 50 about {u50}. Sessions with real people (task-to-task SD of the gap {tau} points, {s} simulated trials per task): 20 sessions (20 tasks × 1 person) give a half-width of about ±{h0}, 60 (30 × 2) ±{h1}, 120 (60 × 2) ±{h2}, 240 (120 × 2) ±{h3} points; the gaps detectable with 80% power are about {d0}, {d1}, {d2}, and {d3} points.",
+    describe: "Two sample-size questions. Top: with a critical error rate of {r}, the 95% interval from reading n transcripts (exact where the expected count is 0 to 2, Wilson otherwise) and the one-sided 95% bound when none shows the error; the chance of seeing it at least once is {c20} in 20 transcripts and {c50} in 50; at the expected count the interval is {lo20} to {hi20} for 20 and {lo100} to {hi100} for 100; the bound is {u20} for 0/20 and {u50} for 0/50. Bottom: the half-width of the 95% interval of the gap in success rate between real people and the simulated user against the number of sessions, for 1, 2, and 4 people per task; task-to-task SD of the gap {tau} points, {s} simulated trials per task. 20 sessions (20 × 1) ±{h0}, 60 (30 × 2) ±{h1}, 120 (60 × 2) ±{h2}, 240 (120 × 2) ±{h3}; detectable gaps {d0}, {d1}, {d2}, and {d3} points.",
   },
 };
 
 const params = {
-  r: { kind: "range", label: { en: "Serious error rate", zh: "严重错误率" }, min: 0.01, max: 0.3, default: 0.05, step: 0.01, percent: true },
+  r: { kind: "range", label: { en: "Critical error rate", zh: "严重错误率" }, min: 0.01, max: 0.3, default: 0.05, step: 0.01, percent: true },
   tau: { kind: "range", label: { en: "Task-to-task SD of the gap", zh: "差距在任务间的标准差" }, min: 0, max: 0.2, default: 0.1, step: 0.01, percent: true },
   s: {
     kind: "choice", label: { en: "Simulated trials per task", zh: "模拟用户下每个任务的试验次数" }, default: 5, control: "buttons",
