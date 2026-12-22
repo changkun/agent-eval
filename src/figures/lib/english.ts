@@ -21,15 +21,21 @@ const EXTRA: Record<string, number> = { zeros: 0, first: 1, second: 2, third: 3,
 const HAN = "零一二三四五六七八九十";
 const value = (s: string) => Number(s.replaceAll(",", ""));
 const DIGITS = /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g;
+/** A product without the last binary digits: 8.2 × 1e9 is 8200000000. */
+const exact = (n: number) => Number(n.toPrecision(12));
+/** Round quantities in characters, which English writes in digits: 八成 is 80%, 一百万 is 1 million. */
+const zhQuantities = (s: string) =>
+  [...s.matchAll(/([一二两三四五六七八九十])(成|十万|百万|千万|万|亿)/g)].map((m) =>
+    (m[1] === "两" ? 2 : HAN.indexOf(m[1])) * { 成: 10, 万: 1e4, 十万: 1e5, 百万: 1e6, 千万: 1e7, 亿: 1e8 }[m[2]]!);
 const zhNumbers = (s: string) =>
-  [...s.matchAll(new RegExp(`(${DIGITS.source})\\s*(?:多\\s*)?([万亿]?)`, "g"))].map((m) => Math.round(value(m[1]) * ({ 万: 1e4, 亿: 1e8 }[m[2]] ?? 1) * 1e6) / 1e6);
+  [...s.matchAll(new RegExp(`(${DIGITS.source})\\s*(?:多\\s*)?([万亿]?)`, "g"))].map((m) => exact(value(m[1]) * ({ 万: 1e4, 亿: 1e8 }[m[2]] ?? 1)));
 // 上册 and 下册 are Volume 1 and Volume 2 in English.
 const enNumbers = (text: string) => {
   const s = text.replace(/\bVolume [12]\b/g, "");
   const months = [...s.matchAll(new RegExp(`\\b(${MONTHS.join("|")})\\b`, "g"))].map((m) => MONTHS.indexOf(m[1]) + 1);
   const scale: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9 };
   const digits = [...s.matchAll(new RegExp(`(${DIGITS.source})(?: (thousand|million|billion))?`, "g"))]
-    .map((m) => Math.round(value(m[1]) * (scale[m[2]] ?? 1) * 1e6) / 1e6);
+    .map((m) => exact(value(m[1]) * (scale[m[2]] ?? 1)));
   return { months, digits };
 };
 
@@ -49,7 +55,7 @@ export function faults(zh: string, en: string | undefined): string[] {
     else if (!words.includes(n)) out.push(`the English lacks ${n}: ${zh} | ${en}`);
   }
   // A number only the English has must stand in the Chinese in characters, or be repeated.
-  const said = new Set([...zhNumbers(zh), ...[...zh].map((c) => HAN.indexOf(c)).filter((n) => n >= 0)]);
+  const said = new Set([...zhNumbers(zh), ...zhQuantities(zh), ...[...zh].map((c) => HAN.indexOf(c)).filter((n) => n >= 0)]);
   for (const n of left) if (!said.has(n) && !(months.includes(n) && new RegExp(`-0?${n}-`).test(zh)))
     out.push(`the English has ${n}, which the Chinese does not: ${zh} | ${en}`);
   return out;
