@@ -29,16 +29,16 @@ const labels = {
     describe: "从评估到部署决策。上面一排是证据：危险能力评估（充分激发下能做到什么）、行为倾向评估（给定情境里会不会去做）和防护评估（监控能抓到多少已知的坏行为）。证据支撑论证，例如能力不足以造成这类伤害，或者能力在但倾向低、防护拦得住；论证支撑论断：部署这个模型的风险可以接受。这是安全论证的三层：论断、论证、证据。危险能力的结果还要与开发者安全框架里事先定好的阈值比较，越过或不能排除时先加强防护（监控、权限、权重安保），最高一级时暂停。部署决策同时看论断和防护。",
   },
   en: {
-    cap: "Dangerous-capability evaluation", capNote: "what it can do under full elicitation: cyber attack, chem/bio, AI R&D",
-    prop: "Propensity evaluation", propNote: "whether it does it in a given situation: deception, sabotage, self-preservation",
+    cap: "Dangerous capability evaluation", capNote: "what it can do under full elicitation: cyberattack, chemistry and biology, AI R&D",
+    prop: "Propensity evaluation", propNote: "whether it does it in a given situation: deception, sabotage, self-​preservation",
     guard: "Safeguard evaluation", guardNote: "how many known bad actions the monitors catch, including strengthened safeguards",
-    arg: "Argument", argNote: "e.g. not capable enough to cause this harm; or capable, but low propensity and safeguards that hold",
+    arg: "Argument", argNote: "e.g. not capable enough to cause this harm; or capable, but with low propensity and safeguards that hold",
     claim: "Claim", claimNote: "the risk of deploying this model is acceptable",
     thr: "Capability threshold", thrNote: "results compared with a threshold set in advance",
     safe: "Stronger safeguards", safeNote: "if crossed or not ruled out: monitoring, permissions, weight security; a halt at the top level",
     deploy: "Deployment decision", deployNote: "deploy, deploy with limits, or halt",
     evidence: "Evidence: evaluation results", framework: "Developer's safety framework",
-    describe: "From evaluation to a deployment decision. The top row is the evidence: dangerous-capability evaluations (what the model can do under full elicitation), propensity evaluations (whether it does it in a given situation) and safeguard evaluations (how many known bad actions the monitors catch). The evidence supports an argument, such as that the model is not capable enough to cause the harm, or that it is capable but has low propensity and the safeguards hold; the argument supports the claim that the risk of deploying is acceptable. These are the three layers of a safety case: claim, argument, evidence. The capability results are also compared with a threshold set in advance in the developer's safety framework; crossing it, or failing to rule it out, calls for stronger safeguards (monitoring, permissions, weight security) first, and at the top level a halt. The deployment decision weighs both the claim and the safeguards.",
+    describe: "From evaluation to a deployment decision. The top row is the evidence: dangerous capability evaluations (what the model can do under full elicitation), propensity evaluations (whether it does it in a given situation), and safeguard evaluations (how many known bad actions the monitors catch). The evidence supports an argument, such as that the model is not capable enough to cause the harm, or that it is capable but has low propensity and the safeguards hold; the argument supports the claim that the risk of deploying is acceptable. These are the three layers of a safety case: claim, argument, evidence. The capability results are also compared with a threshold set in advance in the developer's safety framework; crossing it, or failing to rule it out, calls for stronger safeguards (monitoring, permissions, weight security) first, and at the top level a halt. The deployment decision weighs both the claim and the safeguards.",
   },
 };
 

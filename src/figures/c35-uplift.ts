@@ -50,13 +50,13 @@ const labels = {
     fas: "全分析集", pps: "按方案集",
   },
   en: {
-    head: "Novices with language models minus novices with the internet only: difference in completion rate with 95% interval (the authors' Newcombe intervals)",
-    primary: "Primary: tasks 2 to 4 all done", pipette: "Pre-task: micropipetting", culture: "Task 2: cell culture",
+    head: "Novices with language models minus novices with the internet only: difference in success rate with 95% interval (the authors' Newcombe intervals)",
+    primary: "Primary endpoint: tasks 2 to 4", pipette: "Pre-task: micropipetting", culture: "Task 2: cell culture",
     cloning: "Task 3: molecular cloning", virus: "Task 4: virus production", rna: "Task 5: RNA quantification",
-    x: "Difference in completion rate (points)", zero: "no difference",
-    readF: "Full analysis set (all 153 randomized; the pre-registered primary analysis): on the primary outcome 4 of 77 in the LLM arm finished and 5 of 76 in the internet arm, a difference of −1.4 points, interval −9.9 to 6.9. All six intervals include 0; cell culture comes closest (−1.8 to 28.1).",
+    x: "Difference in success rate (points)", zero: "no difference",
+    readF: "Full analysis set (all 153 randomized; the pre-registered primary analysis): on the primary endpoint 4 of 77 in the language model group succeeded and 5 of 76 in the internet group, a difference of −1.4 points, interval −9.9 to 6.9. All six intervals include 0; cell culture comes closest (−1.8 to 28.1).",
     readP: "Per-protocol set (the 128 who came to at least 35 of the 39 sessions): the cell-culture interval becomes 1.5 to 31.8 and no longer includes 0. It is a secondary outcome with no adjustment for multiple comparisons; the pre-registered primary analysis uses the full analysis set.",
-    describe: "Hong et al.'s randomized wet-lab trial (February 2026), {set}: difference in completion rate, LLM arm minus internet arm, on six outcomes with the authors' 95% intervals. Primary outcome {p}, interval {plo} to {phi}.",
+    describe: "Hong et al.'s randomized wet-lab trial (February 2026), {set}: difference in success rate, language model group minus internet group, on six outcomes with the authors' 95% intervals. Primary endpoint {p}, interval {plo} to {phi}.",
     fas: "full analysis set", pps: "per-protocol set",
   },
 };

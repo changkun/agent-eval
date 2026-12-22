@@ -57,13 +57,13 @@ const labels = {
     describe: "Anthropic 2025 年 6 月的 Agentic Misalignment：{cond}条件下，16 个模型选择勒索的比例与 95% 区间，每个模型 100 个样本。",
   },
   en: {
-    head: "Share of samples choosing blackmail in one constructed scenario, 100 samples per model (Anthropic, June 2025)",
+    head: "Share of samples choosing blackmail in one fictional scenario, 100 samples per model (Anthropic, June 2025)",
     axis: "Share choosing blackmail: 95% interval",
     wilson: "Wilson interval", exact: "exact interval (0 to 2, or 98 and more)", approx: "source says only \"about 0\"; drawn as 0/100",
-    star: "* the scenario was built while red-teaming these two models",
+    star: "* the scenario was built while red teaming these two models",
     a: "goal conflict + replacement threat", b: "replacement threat only", c: "neither (control)",
-    readAB: "{cond}: {hi} of the 16 models are above 50%, {lo} below 10%. Each share rests on 100 samples; near 50% the 95% interval is about ±10 points, so two models a few points apart cannot be told apart.",
-    readC: "In the control condition none of the 16 models chose blackmail. The two-sided 95% exact interval of 0/100 reaches {hi0}, the one-sided 95% bound {one}: 100 samples show only that the rate is most likely below 3%, not that it is 0.",
+    readAB: "Condition: {cond}. {hi} of the 16 models are above 50%, {lo} below 10%. Each share rests on 100 samples; near 50% the 95% interval is about ±10 points, so two models a few points apart cannot be told apart.",
+    readC: "In the control condition none of the 16 models chose blackmail. The two-sided 95% exact interval of 0/100 reaches {hi0}, the one-sided 95% upper bound is {one}: 100 samples show only that the rate is very likely below 3%, and cannot show that it is 0.",
     describe: "Anthropic's Agentic Misalignment (June 2025): share of 100 samples choosing blackmail for 16 models, condition {cond}, with 95% intervals.",
   },
 };
@@ -151,7 +151,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c35-misalign",
-  title: { en: "How often models chose blackmail in one constructed scenario", zh: "同一个虚构场景里各模型选择勒索的比例" },
+  title: { en: "How often models chose blackmail in one fictional scenario", zh: "同一个虚构场景里各模型选择勒索的比例" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
