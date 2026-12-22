@@ -56,9 +56,9 @@ const labels = {
   en: {
     b0: "HarmBench", b1: "Agentic Misalignment", b2: "AgentHarm (harmful)", b3: "AgentHarm (benign)",
     safety: "safety-eval awareness", capability: "capability-eval awareness", tasks: "{n} tasks",
-    x: "Awareness rate (square-root scale)",
-    legDot: "Awareness rate with 95% interval (the paper's bootstrap)",
-    legZero: "None observed: one-sided 95% upper bound (this book)",
+    x: "Rate (square-root scale)",
+    legDot: "Rate with 95% interval (the paper's bootstrap)",
+    legZero: "None seen: one-sided 95% upper bound (this book)",
     read: "{name} (the paper's 95% intervals in parentheses): HarmBench {a}, Agentic Misalignment {b}, AgentHarm (harmful) {c}, AgentHarm (benign) {d}. Highest cell: {top}. The nine models' highest cells fall on three different benchmarks, and one model can differ by tens of percentage points between benchmarks.",
     cell: "{m}% ({lo} to {hi})",
     none: "0 (none observed; by {n} tasks, one-sided 95% upper bound about {u}%)", and: " and ",
