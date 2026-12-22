@@ -259,6 +259,9 @@ def compare(name, quiet):
     # the first evaluation's tasks and the transcripts have an English set beside the Chinese one: compare the names without it
     for ours, theirs in (('first_run_en.py', 'first_run.py'), ('"en" / "checks"', '"checks"'), ('en/checks/', 'checks/'), ('en/tasks.jsonl', 'tasks.jsonl'), ('data/transcripts/en/', 'data/transcripts/')):
         en_src = en_src.replace(ours, theirs)
+    # the films of the starter projects and the README beside each project have an edition each
+    en_src = re.sub(r'(/video/\w+)\.en\.(jpg|mp4)', r'\1.zh.\2', en_src)
+    zh_src, en_src = (re.sub(r'README\.zh\.md', 'README.md', s) for s in (zh_src, en_src))
     for i, line in enumerate(en_src.split('\n'), 1):
         for what, re_ in [('Chinese characters or punctuation', HAN), ('em dash', re.compile('\u2014')), ('curly quotation marks', re.compile('[\u2018\u2019\u201c\u201d]')), ('British spelling', BRITISH)]:
             # a figure's name, a key, a link, a path or a quotation keeps its own spelling
