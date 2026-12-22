@@ -27,12 +27,13 @@ NUM = re.compile(r'\d+(?:[.,]\d+)*')
 MONTHS = {m: i for i, m in enumerate(('January February March April May June July August September '
                                       'October November December').split(), 1)}
 
+UNITS = {'万': 10**4, '亿': 10**8, 'k': 10**3, 'M': 10**6}
+
 
 def numbers(line):
     """The written numbers of a line, in order of size. A month's name counts as its number
     (11 月 13 日, November 13), and 64.3 万 and 643k as the number they stand for."""
-    line = re.sub(r'(\d+(?:\.\d+)?) 万', lambda m: f'{round(float(m[1]) * 10000)}', line)
-    line = re.sub(r'\b(\d+(?:\.\d+)?)k\b', lambda m: f'{round(float(m[1]) * 1000)}', line)
+    line = re.sub(r'(\d+(?:\.\d+)?)(?: (万|亿)|([kM])\b)', lambda m: str(round(float(m[1]) * UNITS[m[2] or m[3]])), line)
     line = re.sub(r'\b(' + '|'.join(MONTHS) + r')(?= \d)', lambda m: str(MONTHS[m[1]]), line)
     return sorted(NUM.findall(line))
 
