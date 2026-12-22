@@ -38,7 +38,7 @@ const labels = {
     judge: "Judge model", judgeNote: "reads transcript, final state and rubric, twice, and the two calls must be able to differ (temperature above 0 or two prompts); model snapshot and prompt version fixed",
     queue: "Human review queue", queueNote: "split votes, cannot-tell verdicts, grading failures, and code checks and judge at odds; task, transcript, final state and rubric on one screen; verdict, reason and rubric version recorded; not part of the calibration sample",
     rows: "Grade rows", rowsNote: "key: trial, grader, grader version; rows are added, never changed; a report names the version it uses",
-    monitor: "Agreement monitor", monitorNote: "each period: a few dozen random trials not routed to human review, annotated twice, compared with the judge: agreement and its interval; past a line set in advance, recalibrate",
+    monitor: "Agreement monitor", monitorNote: "each period: a small random sample, for example 20, of the trials not routed to human review, annotated twice, compared with the judge: agreement and its interval; past a line set in advance, recalibrate",
     cal: "Calibration sample", calNote: "once per grader version: drawn at random from trials not routed to human review, per system where needed; annotated twice with adjudication, rubric version recorded; regrouped by the new judge's routing when the judge changes",
     regrade: "Regrade", regradeNote: "once per grader version: the new version reads the stored snapshots, no new trials, and writes its own rows; old rows kept; per-task changes printed",
     perTrial: "Every trial",
