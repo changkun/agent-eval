@@ -123,7 +123,7 @@ The criterion that the grader holds is: stop paying it within a reasonable numbe
 
 ## People around a robot {#sec-simulated-users-bystanders}
 
-In the robot project, the people who are present have two kinds of role. A person who gives the robot instructions is designed according to the row "Interaction partner: yes" in the decision table of [@sec-decisions]; a person who only walks around nearby and does not speak is designed according to the row "people present, no conversation." This section covers both.
+In the robot project, the people who are present have two kinds of role. A person who gives the robot instructions is designed according to the row "Interaction partners: yes" in the decision table of [@sec-decisions]; a person who only walks around nearby and does not speak is designed according to the row "a person present, not talking". This section covers both.
 
 First, the person who gives instructions. In most cases a script is enough: when the robot reaches the counter, the person says "put the cup in the sink"; when the robot picks up the white cup, the person says "not that one, the blue one." The lines are triggered by the state of the environment, the text is fixed, and the script is reproducible and costs no tokens. A model is needed to answer only when the robot asks questions freely, for example "which sink?"
 

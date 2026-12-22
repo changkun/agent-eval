@@ -87,8 +87,8 @@ export const VALUES: Record<Key, Record<string, Val>> = {
     physical: { zh: "外部状态随时间变化：是（物理噪声）", en: "External state changes: yes (physical noise)", vars: [2, 7], pats: [] },
   },
   interact: {
-    no: { zh: "交互对象：无", en: "Interaction partner: none", vars: [1], pats: [] },
-    yes: { zh: "交互对象：有", en: "Interaction partner: yes", vars: [2, 4, 7], pats: ["e4", "g4"] },
+    no: { zh: "交互对象：无", en: "Interaction partners: none", vars: [1], pats: [] },
+    yes: { zh: "交互对象：有", en: "Interaction partners: yes", vars: [2, 4, 7], pats: ["e4", "g4"] },
     present: { zh: "交互对象：有人在场，不对话", en: "A person present, not talking", vars: [2, 5, 7], pats: ["t4"] },
   },
   cost: {
