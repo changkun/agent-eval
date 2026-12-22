@@ -230,7 +230,7 @@ python3 code/stats/judges.py data/travel --regrade-fix T60
 python3 code/stats/judges.py data/research --route
 ```
 
-（脚本需要 numpy，安装方法见 `code/README.md`。）
+（脚本需要 numpy，安装方法见 `code/README.zh.md`。）
 
 1. 比较 50 次和 200 次标注时，不交人工复核与交人工复核两列的估计、区间，以及区间超出“只有任务抽样时的半宽”的部分。
 2. 换几个种子（`--seed`），看 50 次标注时交人工复核后的估计离参考有多远，与 @fig-c23-routing 下图的中间 95% 对照。

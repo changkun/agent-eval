@@ -504,7 +504,7 @@ $$
 :::
 
 ::: {.exercise #exr-c12-2 title="在随书模拟数据上看一致性与排名的不确定性"}
-运行（需要 numpy，见 `code/README.md`）：
+运行（需要 numpy，见 `code/README.zh.md`）：
 
 ```
 python3 code/stats/agreement.py data/research

@@ -109,7 +109,7 @@ export const ROWS: Exercise[] = [
       }],
       research: [{
         mode: "data",
-        how: "改用 `data/research` 的 `M1-H1`，20 个课题 × 3 次，结果是两名专家评分的均值，第一种做法用课题平均的 t 区间，第二种对课题自助。再按 `data/README.md` 的定义，两名专家的均分不低于 3 记为成功，自己整理出成败一列，算成功率的两种区间；20 个课题时一个课题就是 5 个百分点",
+        how: "改用 `data/research` 的 `M1-H1`，20 个课题 × 3 次，结果是两名专家评分的均值，第一种做法用课题平均的 t 区间，第二种对课题自助。再按 `data/README.zh.md` 的定义，两名专家的均分不低于 3 记为成功，自己整理出成败一列，算成功率的两种区间；20 个课题时一个课题就是 5 个百分点",
         person: [1, 1],
         refs: [
           { cmd: "python3 code/stats/intervals.py data/research --system M1-H1", expect: ["两名专家评分的均值 2.779", "按任务：t 区间（任务间标准差）  2.440  3.118", "按任务：自助法（对任务重抽）    2.471  3.079"], says: "专家均分 2.779，t 区间 2.440 到 3.118，自助法 2.471 到 3.079" },
@@ -673,7 +673,7 @@ export const ROWS: Exercise[] = [
       }],
       travel: [{
         mode: "data",
-        how: "`--dif` 的条件是模拟用户 U1 与 U2；比较 `truth.json` 里 `p` 在两种条件下的真实概率，找出变化最大的几个题目。U2 对所有题目的共同影响（`truth.json` 的 `user.shift`，对数几率 −0.3）不算功能差异；各题目在此之外的差异标准差只有 0.35（`user.sd_task`），比编码项目吃内存的题目所受的 1.6（`data/README.md`）小得多，更难检出（模拟数据）",
+        how: "`--dif` 的条件是模拟用户 U1 与 U2；比较 `truth.json` 里 `p` 在两种条件下的真实概率，找出变化最大的几个题目。U2 对所有题目的共同影响（`truth.json` 的 `user.shift`，对数几率 −0.3）不算功能差异；各题目在此之外的差异标准差只有 0.35（`user.sd_task`），比编码项目吃内存的题目所受的 1.6（`data/README.zh.md`）小得多，更难检出（模拟数据）",
         person: [2, 2],
         refs: [
           { cmd: "python3 code/stats/items.py data/travel --band 0.3,0.7", expect: ["25 个题目（全部 60 个的 42%）", "其中被标记的题目：T06、T60", "Spearman 相关为 0.93；成功率与全部题目上的差，绝对值平均 8.0 个百分点，最大 14.3"], says: "25 个中间题目，含 T06、T60；秩相关 0.93，成功率的差平均 8.0、最大 14.3 个百分点" },

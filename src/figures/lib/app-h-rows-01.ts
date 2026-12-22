@@ -271,7 +271,7 @@ export const ROWS: Exercise[] = [
         },
         {
           mode: "run",
-          how: "在自己的项目上做同样的事：3 个被测系统在同一组 30 个任务上各做 3 次，把结果按 `data/README.md` 的列整理成 `trials.csv`、`tasks.csv`、`systems.csv`，交给同一个脚本",
+          how: "在自己的项目上做同样的事：3 个被测系统在同一组 30 个任务上各做 3 次，把结果按 `data/README.zh.md` 的列整理成 `trials.csv`、`tasks.csv`、`systems.csv`，交给同一个脚本",
           scale: "3 个系统 × 30 × 3",
           runs: [{ n: 270 }],
           person: [3, 6],
@@ -321,7 +321,7 @@ export const ROWS: Exercise[] = [
         },
         {
           mode: "run",
-          how: "在仿真器里做：3 个策略在同一组 30 个任务上各做 3 次，按 `data/README.md` 整理后交给同一个脚本",
+          how: "在仿真器里做：3 个策略在同一组 30 个任务上各做 3 次，按 `data/README.zh.md` 整理后交给同一个脚本",
           scale: "3 个策略 × 30 × 3",
           runs: [{ n: 270 }],
           person: [3, 6],

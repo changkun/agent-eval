@@ -467,7 +467,7 @@ python3 code/stats/judges.py data/travel --calibration 200 --exclude T43,T60,T06
 python3 code/stats/judges.py data/travel --calibration 50 --by-system --exclude T43,T60,T06
 ```
 
-（脚本需要 numpy，安装方法见 `code/README.md`。）
+（脚本需要 numpy，安装方法见 `code/README.zh.md`。）
 
 1. 第一条命令列出评审模型与程序判定最不一致的五个任务。不看第二条命令的结果，说明你会怎样判断这些任务里错的是评审模型、参考答案，还是任务的指令；再说明为什么后三条命令把其中三个任务排除在外。
 2. 比较 50 次与 200 次标注时两个错误率的区间（Wilson 区间，误判 0 到 2 次时用精确区间），以及各系统校正后区间的宽度。按进阶小节的式子，估计要多少次标注才能让校准样本的不确定不超过任务抽样的不确定。

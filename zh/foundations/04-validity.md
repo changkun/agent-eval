@@ -477,7 +477,7 @@ agent 评估中的每一步都可以写成同样的形状。以概化为例，�
 python3 code/stats/variance.py data/coding
 ```
 
-（脚本需要 numpy，安装方法见 `code/README.md`；装有 uv 时也可以运行 `uv run --with numpy python code/stats/variance.py data/coding`。其他项目把 `data/coding` 换成自己的目录。设计 model 只在编码与旅行项目的数据里有，长期经营与开放式研究的 `truth.json` 没有方差分量，缺哪一项就略去相应的一问。）脚本把信度系数称为概化系数（generalizability coefficient，记作 Eρ²），把按不同任务数与试验次数预测信度的表称为决策研究（decision study）。表中每格是“Eρ²/Φ”：Φ 是依存性指数（index of dependability），它把任务难易也算作误差，对应进阶小节的绝对误差；本练习只读斜线前的数。从输出中读出两个数：设计 system 中只看 agent 自身失败的那一组的概化系数（没有这一组的项目读唯一的一组），以及设计 model（对模型排名、把 harness 当作会变的条件）中只看 agent 的那一组的概化系数。然后：
+（脚本需要 numpy，安装方法见 `code/README.zh.md`；装有 uv 时也可以运行 `uv run --with numpy python code/stats/variance.py data/coding`。其他项目把 `data/coding` 换成自己的目录。设计 model 只在编码与旅行项目的数据里有，长期经营与开放式研究的 `truth.json` 没有方差分量，缺哪一项就略去相应的一问。）脚本把信度系数称为概化系数（generalizability coefficient，记作 Eρ²），把按不同任务数与试验次数预测信度的表称为决策研究（decision study）。表中每格是“Eρ²/Φ”：Φ 是依存性指数（index of dependability），它把任务难易也算作误差，对应进阶小节的绝对误差；本练习只读斜线前的数。从输出中读出两个数：设计 system 中只看 agent 自身失败的那一组的概化系数（没有这一组的项目读唯一的一组），以及设计 model（对模型排名、把 harness 当作会变的条件）中只看 agent 的那一组的概化系数。然后：
 
 1. 估计对固定系统排名、每个任务试验 1 次时，要多少个任务才能让信度系数达到 0.9。起点是设计 system 的决策研究表中、与数据相同的任务数（编码项目是 60 个）、1 次试验那一格，不是上面读出的多次试验的值。信度系数从 $\rho$ 提高到 $\rho^*$ 所需的任务倍数为 $\rho^*(1-\rho)/[\rho(1-\rho^*)]$，由 @eq-c04-sb 反解得到。把结果与表中任务更多的那几行对照。
 2. 在决策研究表中找出：对模型排名时，任务数从 30 增加到 240，信度系数提高了多少；harness 从 2 个增加到 8 个，又提高了多少。用一两句话解释差别。

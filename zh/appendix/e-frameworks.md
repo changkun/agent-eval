@@ -222,7 +222,7 @@ synopsis: "本书提到的评估框架与工具：评估框架与追踪平台、
 
 ## 随书代码 {#sec-app-frameworks-companion}
 
-随书代码在本书仓库的 `code/` 下，每个脚本的选项见 `code/README.md`。统计脚本读的是随书模拟数据，也可以读读者按同样的列整理的数据。
+随书代码在本书仓库的 `code/` 下，每个脚本的选项见 `code/README.zh.md`。统计脚本读的是随书模拟数据，也可以读读者按同样的列整理的数据。
 
 ::: {.table #tbl-app-e-companion title="随书代码"}
 | 代码 | 做什么 | 章节 |
