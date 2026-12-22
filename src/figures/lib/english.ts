@@ -17,13 +17,15 @@ export const andList = (xs: string[]) =>
   xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")}, and ${xs[xs.length - 1]}`;
 
 const WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split(" ");
-const EXTRA: Record<string, number> = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, both: 2, once: 1, twice: 2, half: 0.5, single: 1 };
+const EXTRA: Record<string, number> = { zeros: 0, first: 1, second: 2, third: 3, fourth: 4, fifth: 5, both: 2, once: 1, twice: 2, half: 0.5, single: 1 };
 const HAN = "零一二三四五六七八九十";
 const value = (s: string) => Number(s.replaceAll(",", ""));
 const DIGITS = /\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g;
 const zhNumbers = (s: string) =>
   [...s.matchAll(new RegExp(`(${DIGITS.source})\\s*([万亿]?)`, "g"))].map((m) => Math.round(value(m[1]) * ({ 万: 1e4, 亿: 1e8 }[m[2]] ?? 1) * 1e6) / 1e6);
-const enNumbers = (s: string) => {
+// 上册 and 下册 are Volume 1 and Volume 2 in English.
+const enNumbers = (text: string) => {
+  const s = text.replace(/\bVolume [12]\b/g, "");
   const months = [...s.matchAll(new RegExp(`\\b(${MONTHS.join("|")})\\b`, "g"))].map((m) => MONTHS.indexOf(m[1]) + 1);
   const scale: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9 };
   const digits = [...s.matchAll(new RegExp(`(${DIGITS.source})(?: (thousand|million|billion))?`, "g"))]

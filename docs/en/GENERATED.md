@@ -21,20 +21,12 @@ The rows in `src/figures/lib/app-i-rules.ts` carry `zh` and `en` side by side, b
 needs both. The four tables are complete. **Left:** the prose and the hand-written tables of
 `en/appendix/i-regulation.md`. Add the four openers with English titles and run `node tools/app-i.ts`.
 
-## G, `tools/app-g.ts`: the glossary
+## G, `tools/app-g.ts`: the glossary: done
 
-1. Write `tools/app-g-terms.en.ts`:
-   `export const EN: Record<string, { en: string; meaning: string }>`, keyed by the entry's `zh`.
-   Take `en` from `docs/en/TERMS.en.tsv`, the row with the same Chinese; translate `meaning`.
-   Add `GROUPS_EN` with the group headings of `docs/en/HEADINGS.en.tsv`.
-2. In the generator, give the row and the table a language. The English table has the columns
-   Term, Meaning, See. There is no column for the Chinese. An `aka` is printed only if its
-   English differs from the term's. Sort by the English term, ignoring case; `SORT_AS` and
-   `READING` are for pinyin only.
-3. `ref`, the wording of a pointer (的进阶小节), becomes "the advanced section of [@sec-…]".
-4. The checks that a section writes the term read the Chinese chapters; leave them as they are.
-
-`tools/parity.py` skips the row-by-row comparison of these tables, because the order differs.
+The terms and meanings are in `tools/app-g-terms.en.ts`, keyed by the entry's `zh`. The English
+table has the columns Term, Meaning, See and is sorted by the English term. A second form
+(`aka`) gets a row only where it is another word than the term in English, so an English table
+can have fewer rows; `tools/parity.py` does not compare the rows of these tables.
 
 ## E, `tools/app-e.ts`: done
 

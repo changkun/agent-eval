@@ -1,20 +1,24 @@
-// Writes the tables of appendix G (zh/appendix/g-glossary.md) from the entries in
-// tools/app-g-terms.ts. Each table in the appendix is a block
+// Writes the tables of appendix G (zh/appendix/g-glossary.md, and en/ once that page
+// exists) from the entries in tools/app-g-terms.ts and their English in
+// app-g-terms.en.ts. Each table in the appendix is a block
 // `::: {.table #tbl-app-g-<name> ...}`; everything between that line and the closing
 // `:::` is replaced. The prose around the tables is not touched.
 //
 //   node tools/app-g.ts           rewrite the tables in place
-//   node tools/app-g.ts --check   regenerate in memory and compare with the file; exit 1 if they differ
+//   node tools/app-g.ts --check   regenerate in memory and compare with the files; exit 1 if they differ
 //
 // Both stop when an entry points to a section that does not exist or does not write the
 // term, when it points to a section that writes the term only inside its closed 进阶 box
-// while a subsection of that box with an id writes it, when two entries share a form, or
-// when a group's heading is missing.
+// while a subsection of that box with an id writes it, when two entries share a form,
+// when a group's heading is missing, or when the English of an entry is missing, holds
+// Chinese, or states other numbers. The English tables are in the order of the English
+// terms, with the sections in a column of their own.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { GROUPS, TERMS, type Group, type Term } from "./app-g-terms.ts";
+import { EN, GROUPS_EN } from "./app-g-terms.en.ts";
+import { NOT_ENGLISH, andList, faults } from "../src/figures/lib/english.ts";
 
-const file = new URL("../zh/appendix/g-glossary.md", import.meta.url);
 const check = process.argv.includes("--check");
 const keys = Object.keys(GROUPS) as Group[];
 
@@ -105,7 +109,7 @@ const writes = (lines: Section["lines"], t: Term) =>
 // heading's title, so it is named with its ## section; one inside a 进阶 box is named as
 // that box's subsection, and the link opens the box. A section that writes the term only
 // inside its box, where no subsection with an id does, is marked as its box.
-const ref = new Map<string, string>();
+const ref = new Map<string, { zh: string; en: string }>();
 const owner = new Map<string, string>();
 for (const g of keys) {
   for (const t of TERMS[g]) {
@@ -121,12 +125,15 @@ for (const g of keys) {
       const hits = writes(sec.lines, t);
       if (!hits.length) { problems.push(`${t.zh}: ${s} does not write ${names(t).join(" or ")}`); continue; }
       if (sec.level === 4 && sec.parent)
-        ref.set(key, `[@${sec.parent}] 的${sec.boxed ? "进阶小节" : ""}“[@${s}]”`);
+        ref.set(key, {
+          zh: `[@${sec.parent}] 的${sec.boxed ? "进阶小节" : ""}“[@${s}]”`,
+          en: `${sec.boxed ? "the advanced section " : ""}"[@${s}]" of [@${sec.parent}]`,
+        });
       else if (sec.level <= 2 && hits.every((l) => l.boxed)) {
         const sub = [...all].find(([, o]) =>
           o.page === sec.page && o.boxed && o.level > 2 && (sec.level === 1 || o.parent === s) && writes(o.lines, t).length);
         if (sub) problems.push(`${t.zh}: ${s} writes it only in its 进阶 box; point to ${sub[0]}`);
-        else ref.set(key, `[@${s}] 的进阶小节`);
+        else ref.set(key, { zh: `[@${s}] 的进阶小节`, en: `the advanced section of [@${s}]` });
       }
     }
     // Each term of a pair must be written somewhere. A single term may be a form the
@@ -139,7 +146,27 @@ for (const g of keys) {
     if (/。$/.test(t.meaning)) problems.push(`${t.zh}: the meaning ends with 。`);
   }
 }
-const pointer = (t: Term, s: string) => ref.get(`${t.zh}\u0000${s}`) ?? `[@${s}]`;
+const pointer = (t: Term, s: string, lang: "zh" | "en") => ref.get(`${t.zh}\u0000${s}`)?.[lang] ?? `[@${s}]`;
+
+// Every entry has its English, and no English is left over.
+const entries = keys.flatMap((g) => TERMS[g]);
+for (const t of entries) {
+  const e = EN[t.zh];
+  if (!e) { problems.push(`${t.zh}: no entry in app-g-terms.en.ts`); continue; }
+  problems.push(...faults(t.meaning, e.meaning).map((f) => `${t.zh}: ${f}`));
+  for (const x of [e.en, ...(e.aka ?? [])]) if (!x || NOT_ENGLISH.test(x)) problems.push(`${t.zh}: not an English term: ${x}`);
+  if ((t.aka?.length ?? 0) !== (e.aka?.length ?? 0)) problems.push(`${t.zh}: the English has other forms than the Chinese`);
+  if (/\.$/.test(e.meaning)) problems.push(`${t.zh}: the English meaning ends with a period`);
+}
+for (const zh of Object.keys(EN)) if (!entries.some((t) => t.zh === zh)) problems.push(`app-g-terms.en.ts: ${zh} is not an entry`);
+for (const g of keys) {
+  const seen = new Set<string>();
+  for (const t of TERMS[g]) {
+    const en = EN[t.zh]?.en.toLowerCase();
+    if (en && seen.has(en)) problems.push(`${g}: two entries are called ${en} in English`);
+    seen.add(en);
+  }
+}
 
 const cell = (s: string) => s.replaceAll("|", "\\|");
 const row = (cells: string[]) => `| ${cells.map(cell).join(" | ")} |`;
@@ -153,7 +180,7 @@ const rows = (g: Group) =>
       key: t.zh,
       cells: [
         `**${t.code ? `\`${t.zh}\`` : t.zh}**${t.en && !sameName(t.en, t.zh) ? `<br>${t.en}` : ""}`,
-        `${t.meaning}。见 ${t.sec.map((s) => pointer(t, s)).join("、")}`,
+        `${t.meaning}。见 ${t.sec.map((s) => pointer(t, s, "zh")).join("、")}`,
       ],
     })),
     ...TERMS[g].flatMap((t) => (t.aka ?? []).map((a) => ({ key: a, cells: [`**${a}**`, `同“${t.zh}”`] }))),
@@ -161,55 +188,80 @@ const rows = (g: Group) =>
     .sort((a, b) => collator.compare(sortKey(a.key), sortKey(b.key)))
     .map((r) => r.cells);
 
-const TABLES: Record<string, () => string> = {
-  "tbl-app-g-groups": () =>
-    table(
-      ["类别", "条目"],
-      [
-        ...keys.map((g) => [`[${GROUPS[g]}](#sec-app-glossary-${g})`, String(TERMS[g].length)]),
-        ["全部", String(keys.reduce((n, g) => n + TERMS[g].length, 0))],
-      ],
-    ),
-  ...Object.fromEntries(keys.map((g) => [`tbl-app-g-${g}`, () => table(["术语", "含义"], rows(g))])),
+// The same in English: the term, its meaning, and where it is explained. Another form that is
+// the same word in English gets no row.
+const alphabet = new Intl.Collator("en", { sensitivity: "base", ignorePunctuation: true });
+const see = (t: Term) => {
+  const to = t.sec.map((s) => pointer(t, s, "en"));
+  return to.some((s) => s.includes(" of ")) ? to.join("; ") : andList(to);
+};
+const rowsEn = (g: Group) =>
+  TERMS[g].flatMap((t) => {
+    const e = EN[t.zh];
+    const bold = (s: string) => `**${t.code ? `\`${s}\`` : s}**`;
+    return [
+      { key: e.en, cells: [bold(e.en), `${e.meaning}.`, see(t)] },
+      ...[...new Set(e.aka)].filter((a) => a.toLowerCase() !== e.en.toLowerCase())
+        .map((a) => ({ key: a, cells: [bold(a), `Same as "${e.en}".`, see(t)] })),
+    ];
+  })
+    .sort((a, b) => alphabet.compare(a.key, b.key))
+    .map((r) => r.cells);
+
+const total = String(entries.length);
+const TABLES: Record<string, Record<"zh" | "en", () => string>> = {
+  "tbl-app-g-groups": {
+    zh: () => table(["类别", "条目"], [...keys.map((g) => [`[${GROUPS[g]}](#sec-app-glossary-${g})`, String(TERMS[g].length)]), ["全部", total]]),
+    en: () => table(["Group", "Entries"], [...keys.map((g) => [`[${GROUPS_EN[g]}](#sec-app-glossary-${g})`, String(TERMS[g].length)]), ["All", total]]),
+  },
+  ...Object.fromEntries(keys.map((g) => [`tbl-app-g-${g}`, {
+    zh: () => table(["术语", "含义"], rows(g)),
+    en: () => table(["Term", "Meaning", "See"], rowsEn(g)),
+  }])),
 };
 
-const src = readFileSync(file, "utf8");
-for (const g of keys)
-  if (!src.includes(`\n## ${GROUPS[g]} {#sec-app-glossary-${g}}\n`))
-    problems.push(`no heading "## ${GROUPS[g]} {#sec-app-glossary-${g}}"`);
+const PAGE = "appendix/g-glossary.md";
+let stale = 0;
+for (const lang of ["zh", "en"] as const) {
+  const file = new URL(`../${lang}/${PAGE}`, import.meta.url);
+  if (lang === "en" && !existsSync(file)) { console.log(`en/${PAGE} is not written yet`); continue; }
+  const src = readFileSync(file, "utf8");
+  const heading = lang === "zh" ? GROUPS : GROUPS_EN;
+  for (const g of keys)
+    if (!src.includes(`\n## ${heading[g]} {#sec-app-glossary-${g}}\n`))
+      problems.push(`${lang}/${PAGE}: no heading "## ${heading[g]} {#sec-app-glossary-${g}}"`);
 
-const lines = src.split("\n");
-const out: string[] = [];
-const seen = new Set<string>();
-for (let i = 0; i < lines.length; i++) {
-  const line = lines[i];
-  out.push(line);
-  const m = /^::: \{\.table #(tbl-app-g-[\w-]+)/.exec(line);
-  if (!m) continue;
-  const gen = TABLES[m[1]];
-  if (!gen) throw new Error(`no generator for ${m[1]}`);
-  seen.add(m[1]);
-  let j = i + 1;
-  while (j < lines.length && lines[j] !== ":::") j++;
-  if (j === lines.length) throw new Error(`${m[1]} has no closing :::`);
-  out.push(gen(), ":::");
-  i = j;
-}
-const missing = Object.keys(TABLES).filter((k) => !seen.has(k));
-if (missing.length) problems.push(`tables not in the appendix: ${missing.join(", ")}`);
+  const lines = src.split("\n");
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    out.push(line);
+    const m = /^::: \{\.table #(tbl-app-g-[\w-]+)/.exec(line);
+    if (!m) continue;
+    const gen = TABLES[m[1]];
+    if (!gen) throw new Error(`no generator for ${m[1]}`);
+    seen.add(m[1]);
+    let j = i + 1;
+    while (j < lines.length && lines[j] !== ":::") j++;
+    if (j === lines.length) throw new Error(`${m[1]} has no closing :::`);
+    out.push(problems.length ? "" : gen[lang](), ":::");
+    i = j;
+  }
+  const missing = Object.keys(TABLES).filter((k) => !seen.has(k));
+  if (missing.length) problems.push(`tables not in ${lang}/${PAGE}: ${missing.join(", ")}`);
 
-if (problems.length) {
-  console.error(problems.join("\n"));
-  process.exit(1);
-}
-const next = out.join("\n");
-if (check) {
-  if (next !== src) {
-    console.error("zh/appendix/g-glossary.md differs from tools/app-g-terms.ts; run node tools/app-g.ts");
+  if (problems.length) {
+    console.error(problems.join("\n"));
     process.exit(1);
   }
-  console.log(`appendix G: ${keys.reduce((n, g) => n + TERMS[g].length, 0)} entries, tables up to date`);
-} else {
-  writeFileSync(file, next);
-  console.log("wrote zh/appendix/g-glossary.md");
+  const next = out.join("\n");
+  if (!check) {
+    writeFileSync(file, next);
+    console.log(`wrote ${lang}/${PAGE}`);
+  } else if (next !== src) {
+    console.error(`${lang}/${PAGE} differs from tools/app-g-terms.ts and its English; run node tools/app-g.ts`);
+    stale++;
+  } else console.log(`${lang}/${PAGE}: ${total} entries, tables up to date`);
 }
+if (stale) process.exit(1);

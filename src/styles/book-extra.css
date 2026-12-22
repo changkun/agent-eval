@@ -130,3 +130,15 @@ html[lang="zh"] .article blockquote { font-style: normal; }
   .stack-wide td + td::before { content: attr(data-label) "：\2060"; color: var(--ink-2); white-space: nowrap; }
   .stack-wide td + td:not(:last-child)::after { content: "；"; }
 }
+
+/* The English glossary has a third column, See. On a phone it goes under the meaning, which
+   then has room for its sentence. */
+@media (max-width: 600px) {
+  html[lang="en"] [id^="tbl-app-g-"]:not(#tbl-app-g-groups) tr {
+    display: grid; grid-template-columns: 34% 1fr; border-bottom: 1px solid var(--rule);
+  }
+  html[lang="en"] [id^="tbl-app-g-"]:not(#tbl-app-g-groups) :is(td, th) { border-bottom: 0; }
+  html[lang="en"] [id^="tbl-app-g-"]:not(#tbl-app-g-groups) td:nth-child(3) { grid-column: 2; padding-top: 0; }
+  html[lang="en"] [id^="tbl-app-g-"]:not(#tbl-app-g-groups) td:nth-child(3)::before { content: "See "; }
+  html[lang="en"] [id^="tbl-app-g-"]:not(#tbl-app-g-groups) th:nth-child(3) { display: none; }
+}

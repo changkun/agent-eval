@@ -319,10 +319,10 @@ def compare(name, quiet):
         elif kind == 'table':
             split = lambda s: [[c.strip() for c in re.split(r'(?<!\\)\|', l.strip().strip('|'))] for l in s.split('\n')]
             ta, tb = split(z), split(e)
+            if A[max(0, A.index((kind, _, z)) - 1)][2].find('#tbl-app-g-') >= 0:
+                continue  # the glossary: its generator orders each edition by its own alphabet
             if len(ta) != len(tb):
                 p.error(at, f'table: {len(tb)} lines where the Chinese has {len(ta)}')
-            elif A[max(0, A.index((kind, _, z)) - 1)][2].find('#tbl-app-g-') >= 0:
-                continue  # the glossary: its generator orders each edition by its own alphabet
             for i, (x, y) in enumerate(zip(ta, tb)):
                 if len(x) != len(y):
                     p.error(at + i, f'table: {len(y)} columns where the Chinese has {len(x)}')
