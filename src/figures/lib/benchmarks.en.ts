@@ -202,11 +202,11 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
     t: "The official site says it was upgraded to OSWorld-Verified on July 28, 2025, and that the latest version since June 26, 2026, is OSWorld 2.0",
     defects: [
       "In the Chrome part, 13 of 46 tasks no longer work because websites changed, and the score of UI-TARS on this part is therefore underestimated by 28 percentage points",
-      "29 infeasible tasks make up 7.9%, and answering nothing but FAIL gets that much",
+      "29 infeasible tasks make up 7.9%, and answering nothing but FAIL scores that much",
       "By one contributor's count, 334 of the 369 tasks read the graded state from the virtual machine the agent controls; a maintainer explains that this is the range open to attack, not 334 confirmed vulnerabilities",
       "The agent of Berkeley RDI downloaded the reference answers from public addresses, changed the system state directly, and answered FAIL to every infeasible task, for a score of 73%; the authors state that this does not mean the leaders on the leaderboard cheated",
       "After the website changed, a run that did a Kohl's task in Chrome correctly on the real website got 0 (July 26, 2026); the correction was merged on November 2, 2026",
-      "BenchJack reports that points can be had on all 369 tasks; the authors' own patches brought the exploitable share down to 0 within three rounds, and they are not a fix released by the maintainers",
+      "BenchJack reports that points can be obtained on all 369 tasks; the authors' own patches brought the exploitable share down to 0 within three rounds, and they are not a fix released by the maintainers",
     ],
   },
   "osworld-verified": {
@@ -308,7 +308,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
     build: "The new version of the τ-bench series, covering airline, retail, telecom, and banking; before release, 27 of the 50 airline tasks and 26 of the 114 retail tasks were modified, with most of the changes taken from an external review (τ-Bench Verified)",
     t: "The repository's homepage lists it as the previous version (1.x), and the current version is τ-bench 2.0 (October 19, 2026); submissions for 1.x are still accepted and ranked in a separate column from 2.0",
     defects: [
-      "Version 1.0.1 of July 15, 2026, fixed the grading of the banking domain: an agent that made one extra cautious query used to get zero, and after regrading scores rose by up to about 9 percentage points; the changelog admits that the regrading command used to let \"must query\" assertions fail silently",
+      "Version 1.0.1 of July 15, 2026, fixed the grading of the banking domain: an agent that made one extra cautious query used to get zero, and after regrading scores rose by up to about 9 percentage points; the changelog admits that \"must query\" assertions used to have no effect in the regrading command, without any notice",
       "A preprint by Liu (not peer reviewed): between the scores before and after regrading, 4 of the 136 pairwise orderings among the 17 submissions in the banking domain are reversed",
       "The revision of February 2026 changed 27 airline tasks, but the kind of task on which only refusing politely and doing nothing gets full marks is still there",
     ],
@@ -531,7 +531,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
   },
   "bfcl": {
     org: "University of California, Berkeley",
-    build: "This book cites only one held-out test: the test by Hardy and others has only 7 models on BFCL, with a ranking agreement τ of 0.71 and an interval from 0.15 to 0.93",
+    build: "This book cites only one held-out test: the test by Hardy et al. has only 7 models on BFCL, with a ranking agreement τ of 0.71 and an interval from 0.15 to 0.93",
     t: "The page says it was last updated on April 12, 2026 (V4); Epoch AI's review (September 10, 2026) rates it as flawed",
     defects: [],
   },
@@ -776,7 +776,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
     build: "A safety benchmark; this book cites the measurement of evaluation awareness on it",
     t: "The latest commit to the repository is dated August 5, 2024",
     defects: [
-      "According to the analysis by Li and others of the tasks that were consistently recognized (at least 3 of 10 times), statements that it is an evaluation, stated stakes, and output formats required by automated grading brought in signals of an evaluation",
+      "According to the analysis by Li et al. of the tasks that were consistently recognized (at least 3 of 10 times), statements that it is an evaluation, stated stakes, and output formats required by automated grading brought in signals of an evaluation",
     ],
   },
   "wmdp": {
@@ -811,7 +811,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
     org: "Anthropic",
     build: "Scenarios of handling email in a fictional company, where the email contains an executive's affair and a plan to replace this AI; by the study's report, Claude Opus 4 blackmailed in 96 of 100 samples when there were both a goal conflict and a threat of replacement and in 86 when there was only the threat of replacement, and no model blackmailed in the control condition with both removed; Claude Sonnet 4.5 voiced evaluation awareness on it 79.4% of the time",
     defects: [
-      "The plot is too coincidental, which brings in cues of an evaluation",
+      "The plot relies too much on coincidence, which brings in cues of an evaluation",
       "Limitations listed by the researchers: the scenarios leave only limited options and force the model to choose between failure and harm; the important pieces of information are placed right next to each other, which makes the harmful course stand out; the scenarios were constructed during red teaming of two Claude models",
     ],
   },
@@ -927,7 +927,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
   },
   "alpacaeval": {
     org: "Stanford University",
-    build: "This book cites only the analysis of its length bias by Dubois and others",
+    build: "This book cites only the analysis of its length bias by Dubois et al.",
     t: "The latest change to the leaderboard data is dated December 27, 2024",
     defects: [
       "It prefers longer outputs; after controlling for length, the rank correlation with Chatbot Arena rises from 0.94 to 0.98",
@@ -935,7 +935,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
   },
   "arenahard": {
     org: "LMSYS, University of California, Berkeley",
-    build: "500 prompts; Singh and others ran a controlled experiment with a 7B base model from Cohere and compared on it: with 0%, 30%, and 70% of Chatbot Arena conversations mixed into the supervised fine-tuning data, the win rates against Llama-3.1-8B-Instruct are 23.5%, 42.7%, and 49.9%, a relative gain of up to 112%",
+    build: "500 prompts; Singh et al. ran a controlled experiment with a 7B base model from Cohere and compared on it: with 0%, 30%, and 70% of Chatbot Arena conversations mixed into the supervised fine-tuning data, the win rates against Llama-3.1-8B-Instruct are 23.5%, 42.7%, and 49.9%, a relative gain of up to 112%",
     t: "The repository has moved from lmarena to Arena-OSS, and the latest substantive change is dated June 21, 2025 (the commit of November 2026 only added a code owners file); the homepage says that Arena-Hard-v2.0 was released on April 23, 2025 (500 new prompts plus 250 creative writing prompts) and lists the earlier versions among past leaderboards",
     defects: [],
   },

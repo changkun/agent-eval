@@ -82,8 +82,12 @@ function cardLines(b: Bench, inner: number, p: P, lang: Lang): CardLine[] {
   const out: CardLine[] = [];
   const dom = DOMAINS.find((d) => d.id === b.domain)!;
   const tag = p.domain === "all" ? (zh ? dom.zh : dom.en) : undefined;
-  const nameLines = wrap(nameOf(b, lang), tag ? inner - measure(tag, SIZE.meta) - 12 : inner, SIZE.name, true);
-  nameLines.forEach((s, i) => out.push({ kind: "name", runs: [{ s }], tag: i === 0 ? tag : undefined }));
+  // On a narrow card a long English tag leaves the name too little room: it gets its own line.
+  const room = tag ? inner - measure(tag, SIZE.meta) - 12 : inner;
+  const below = !zh && tag && room < 170;
+  const nameLines = wrap(nameOf(b, lang), below ? inner : room, SIZE.name, true);
+  nameLines.forEach((s, i) => out.push({ kind: "name", runs: [{ s }], tag: i === 0 && !below ? tag : undefined }));
+  if (below) out.push({ kind: "meta", runs: [{ s: tag }] });
   const region = REGIONS.find((r) => r.id === b.region)!;
   const when = b.date ? month(b.date, lang) : T.undated;
   const st = STATUS.find((s) => s.id === b.status.w)!;

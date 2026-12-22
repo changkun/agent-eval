@@ -75,8 +75,12 @@ function cardLines(t: Tool, inner: number, p: P, lang: Lang): CardLine[] {
   const out: CardLine[] = [];
   const tag = p.group === "all" ? (zh ? GROUPS[t.groups[0]].zh : GROUPS[t.groups[0]].en) : undefined;
   const name = zh ? t.name : nameEn(t);
-  const nameLines = wrap(name, tag ? inner - measure(tag, SIZE.meta) - 12 : inner, SIZE.name, true);
-  nameLines.forEach((s, i) => out.push({ kind: "name", runs: [{ s }], tag: i === 0 ? tag : undefined }));
+  // On a narrow card a long English tag leaves the name too little room: it gets its own line.
+  const room = tag ? inner - measure(tag, SIZE.meta) - 12 : inner;
+  const below = !zh && tag && room < 170;
+  const nameLines = wrap(name, below ? inner : room, SIZE.name, true);
+  nameLines.forEach((s, i) => out.push({ kind: "name", runs: [{ s }], tag: i === 0 && !below ? tag : undefined }));
+  if (below) out.push({ kind: "meta", runs: [{ s: tag }] });
   for (const s of wrap(zh ? t.role.zh : t.role.en, inner, SIZE.role)) out.push({ kind: "role", runs: [{ s }] });
   const book = t.region === "本书";
   const meta = book
