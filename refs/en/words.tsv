@@ -1,0 +1,296 @@
+author	英国 AI 安全研究所	UK AI Security Institute
+author	欧盟委员会 AI Act Service Desk	European Commission AI Act Service Desk
+author	美国国家标准与技术研究院（NIST）AI 标准与创新中心（CAISI）	Center for AI Standards and Innovation (CAISI), National Institute of Standards and Technology (NIST)
+author	欧洲议会与欧盟理事会	European Parliament and Council of the European Union
+author	国际电信联盟电信标准化部门（ITU-T）	ITU Telecommunication Standardization Sector (ITU-T)
+author	欧盟委员会	European Commission
+author	OSWorld 维护者与贡献者	OSWorld maintainers and contributors
+author	国家互联网信息办公室	Cyberspace Administration of China
+author	工业和信息化部	Ministry of Industry and Information Technology of China
+author	纽约市消费者与劳工保护局	New York City Department of Consumer and Worker Protection
+author	新华网	Xinhuanet
+author	中国信通院云大所	Cloud Computing and Big Data Research Institute, China Academy of Information and Communications Technology (CAICT)
+author	欧洲议会	European Parliament
+author	加利福尼亚州议会	California State Legislature
+author	加利福尼亚州	State of California
+author	美国司法部	U.S. Department of Justice
+author	中国网信网	Office of the Central Cyberspace Affairs Commission of China
+author	国家市场监督管理总局与国家标准化管理委员会	State Administration for Market Regulation and Standardization Administration of China
+author	AERA、APA 与 NCME	AERA, APA, and NCME
+author	月之暗面	Moonshot AI
+author	通义千问团队	Qwen Team
+author	深度求索	DeepSeek
+author	国际人工智能安全研究机构网络	International Network of AI Safety Institutes
+author	美国食品药品监督管理局	U.S. Food and Drug Administration
+author	上海人工智能实验室	Shanghai AI Laboratory
+author	斯坦福大学视觉与学习实验室	Stanford Vision and Learning Lab
+author	WebArena 维护者	WebArena maintainers
+author	美国加利福尼亚北区联邦地区法院	U.S. District Court for the Northern District of California
+author	美国联邦第九巡回上诉法院	U.S. Court of Appeals for the Ninth Circuit
+author	加利福尼亚州州长办公室	Office of the Governor of California
+author	全国人民代表大会常务委员会	Standing Committee of the National People's Congress of China
+author	加利福尼亚州总检察长办公室	Office of the Attorney General of California
+author	美国司法部国家安全司	National Security Division, U.S. Department of Justice
+author	美国保护生物医学与行为研究受试者国家委员会	National Commission for the Protection of Human Subjects of Biomedical and Behavioral Research
+author	科学技术部等	Ministry of Science and Technology of China and others
+author	国家发展和改革委员会	National Development and Reform Commission of China
+author	加利福尼亚州州长应急服务办公室	California Governor's Office of Emergency Services
+author	加利福尼亚州参议员 Scott Wiener 办公室	Office of California State Senator Scott Wiener
+author	美国联邦法规汇编	U.S. Code of Federal Regulations
+author	美国 AI 安全研究所	U.S. AI Safety Institute
+author	环球网	Huanqiu.com
+author	北京智源人工智能研究院	Beijing Academy of Artificial Intelligence (BAAI)
+author	国家互联网信息办公室等七部门	Cyberspace Administration of China and six other departments
+author	法国国家计量与测试实验室（LNE）	Laboratoire national de métrologie et d'essais (LNE), France
+author	腾讯新闻	Tencent News
+title	zhu2025abcrepo	{agentic-benchmarks} code repository
+title	cac2018assessment	{Provisions on the Security Assessment of Internet Information Services with Public Opinion Attributes or Social Mobilization Capacity (in Chinese)}
+title	samr2025gbt45654	{GB/T 45654-2025 Cybersecurity Technology: Basic Security Requirements for Generative Artificial Intelligence Service (in Chinese)}
+title	register2025replitresponse	{Report on Replit's response to the deletion of a production database}
+title	sierra2026taubenchrepo	{Code repository of τ-bench}
+title	princeton2026halharness	{HAL: The Holistic Agent Leaderboard}, code repository of the evaluation harness
+title	agentcompass2026repo	{AgentCompass} code repository
+title	harbor2026docs	{Harbor} documentation
+title	langchain2026langsmith	{LangSmith} documentation: evaluation, cost tracking, annotation queues, and sandboxes
+title	langfuse2026docs	{Langfuse} documentation and code repository
+title	transluce2026docent	{Docent} documentation
+title	aisi2026k8ssandbox	{Inspect K8s Sandbox} documentation
+title	harbor2026errors	{Harbor} documentation: Error classification
+title	harbor2026configs	{Harbor} documentation: Configs
+title	harbor2026resources	{Harbor} documentation: Resources
+title	stanford2026omnigibson	{BEHAVIOR} documentation: Installation
+title	litellm2026exceptions	{LiteLLM} documentation: Exception Mapping
+title	androidworld2026repo	{android\_world} code repository
+title	androidworld2026leaderboard	{AndroidWorld} leaderboard
+title	osworld2026leaderboard	{OSWorld-Verified} leaderboard
+title	osworld2026evalfix	Issues 567 and 638 and pull requests 637 and 648 in the {OSWorld} code repository
+title	osworld2026kohls	Pull request 669 in the {OSWorld} code repository
+title	webarena2026repo	{WebArena} code repository
+title	sierra2026taubenchvoice	{Per-task results of the τ-bench leaderboard (text and τ³-Voice English)}
+title	sierra2026tau2evaluation	{τ²-bench: docs/evaluation.md and data/tau2/results/final}
+title	theagentcompany2026repo	{Code repository of TheAgentCompany}
+title	metr2026th11results	{Time Horizon 1.1}, per-task results file task\_results\_1\_1.yaml
+title	metr2026evalanalysis	{eval-analysis-public} code repository
+title	meridian2026petri	{inspect\_petri} code repository
+title	safetyresearch2025bloom	{bloom} code repository
+title	gdpr2016	{General Data Protection Regulation (Regulation (EU) 2016/679), Articles 5, 17, and 44}
+title	pipl2021	{Personal Information Protection Law of the People's Republic of China (in Chinese)}
+title	cac2024crossborder	{Provisions on Promoting and Regulating Cross-Border Data Flows (in Chinese)}
+title	most2023ethics	{Measures for Science and Technology Ethics Review (Trial) (in Chinese)}
+title	cac2026agents	{Implementation Opinions on the Standardized Application and Innovative Development of Intelligent Agents (in Chinese)}
+title	miit2026ydt6770	{YD/T 6770-2026 Artificial Intelligence, Key Foundational Technologies: Benchmark Test Methods for Embodied Intelligence (in Chinese)}
+title	primeintellect2026verifiers	{verifiers} code repository
+title	register2025replit	{Report on Replit deleting a user's production database}
+title	xinhua2026ydt6770	{Report carried by Xinhuanet (in Chinese)}
+title	huanqiu2026ydt6770	{First Industry Standard in the Field of Embodied Intelligence Officially Released (in Chinese)}
+title	baai2026flagevalrobo	{FlagEval-Robo Officially Released: "Simulation Plus Real Robot" Dual-Track Evaluation Sets a True Yardstick of Ability for Embodied Intelligence (in Chinese)}
+title	otel2026genai	{semantic-conventions-genai}: code repository of the generative AI semantic conventions
+title	cac2023	{Interim Measures for the Management of Generative AI Services (in Chinese)}
+title	aiact2025gpaicode	{Overview of the chapters and measures of the General-Purpose AI Code of Practice}
+title	complai2024repo	{compl-ai}: code repository of COMPL-AI
+title	c1142026aishperf	{Driven by Nearly Ten Billion Records of Real Operations Data, CAICT Builds the Industry's First Benchmark for Agents in Intelligent Computing Operations (in Chinese)}
+title	thepaper2026trustedcloud	{CAICT Announces Results of the AI Cloud MSP Evaluation Series for the First Half of 2026; Evaluation for the Second Half of 2026 Officially Starts (in Chinese)}
+title	donews2026superclue	{SuperCLUE Publishes End-to-End Practical Test of Office Agents: Doubao Work Ranks First (in Chinese)}
+title	xinhua2026agents	{Xinhuanet report on the Implementation Opinions on the Standardized Application and Innovative Development of Intelligent Agents (in Chinese)}
+title	whitecase2026omnibus	{White \& Case on the entry into force of the amendments to the EU AI Act}
+title	thepaper2026observability	{Second Half of 2026: CAICT Officially Starts Evaluation Under Its Standards for Observability of Intelligent Systems (in Chinese)}
+title	tencent2026itu	{Report on the plenary meeting of ITU-T Study Group 21, carried by Tencent News (in Chinese)}
+clause	文档	documentation
+clause	AI Act Service Desk 网站	AI Act Service Desk website
+clause	欧盟《人工智能法》	EU AI Act
+clause	文档与开源代码	documentation and open-source code
+clause	网页	web page
+clause	METR 博客	METR blog
+clause	新闻稿	press release
+clause	GitHub 公开仓库	public GitHub repository
+clause	SWE-bench 网站	SWE-bench website
+clause	公司博客	company blog
+clause	工作计划页面	work program page
+clause	Epoch AI 网页	Epoch AI web page
+clause	价格页	pricing page
+clause	数据集 <D>上传到 Hugging Face	data set uploaded to Hugging Face on <D>
+clause	博客	blog
+clause	AISI 博客	AISI blog
+clause	Google DeepMind 博客	Google DeepMind blog
+clause	MIT 许可	MIT license
+clause	第 21 研究组	Study Group 21
+clause	未标日期	undated
+clause	NIST 新闻	NIST news
+clause	Epoch AI 基准评审	Epoch AI benchmark review
+clause	澎湃号·政务	The Paper, government accounts
+clause	清单文件 ABC.md 最后改动于提交 0cf7bbb	checklist file ABC.md last changed in commit 0cf7bbb
+clause	仓库最新提交 ae11247	latest commit in the repository ae11247
+clause	Gorilla 博客	Gorilla blog
+clause	博文 <D>发布	post published <D>
+clause	《欧盟官方公报》L 辑 2024/1689	Official Journal of the European Union, L series, 2024/1689
+clause	原始文本	original text
+clause	由欧盟出版局的公报数据接口取得	obtained from the Publications Office of the European Union through its journal data interface
+clause	《欧盟官方公报》L 辑 <D>	Official Journal of the European Union, L series, <D>
+clause	刊登后第三天生效	in force on the third day after publication
+clause	《欧盟官方公报》L 119	Official Journal of the European Union, L 119
+clause	立法进度页面	legislative progress page
+clause	信息更新于 <D>	information updated <D>
+clause	<D>法规汇编第 138 章	Statutes of <D>, Chapter 138
+clause	<D>州长签署	signed by the governor <D>
+clause	《商业与职业法典》第 22757.10 至 22757.16 条	Business and Professions Code §§ 22757.10 to 22757.16
+clause	签署文本与法典条文取自加州立法顾问办公室公开下载的 2025 至 <D>会期立法数据	chaptered text and code sections taken from the 2025 to <D> session legislative data that the California Office of Legislative Counsel offers for public download
+clause	《民法典》第 1798.100 条起的法典条文	Civil Code § 1798.100 and following
+clause	取自加州立法顾问办公室公开下载的立法数据	taken from the legislative data that the California Office of Legislative Counsel offers for public download
+clause	所引各条的记录更新于 <D>	records of the cited sections updated <D>
+clause	<D>版联邦法规汇编第 28 编第 2 卷	Code of Federal Regulations, <D> edition, Title 28, Volume 2
+clause	截至 <D>的修订	as amended through <D>
+clause	<D>发布全文	full text released <D>
+clause	推荐性国家标准	recommended national standard
+clause	状态为现行	status: in force
+clause	国家标准全文公开系统的标准记录	record of the standard in the national standards full-text disclosure system
+clause	裁决	decision
+clause	审裁庭网站的全文	full text on the tribunal's website
+clause	排行榜网页	leaderboard web page
+clause	最后一个条目的日期为 <D>	last entry dated <D>
+clause	美国教育研究协会、美国心理学会、全美教育测量学会联合发布	published jointly by the American Educational Research Association, the American Psychological Association, and the National Council on Measurement in Education
+clause	开放获取	open access
+clause	gVisor 文档	gVisor documentation
+clause	gVisor 文档与测量数据 startup.csv、density.csv	gVisor documentation and measurement data startup.csv, density.csv
+clause	9 月 11 日修复	fixed September 11
+clause	Andon Labs 网页	Andon Labs web page
+clause	<D>与 15 日访问	accessed <D> and on the 15th
+clause	评审日期 <D>	reviewed <D>
+clause	GitHub 仓库的说明文件	readme of the GitHub repository
+clause	结果表的测试日期为 <D>	test date of the results table <D>
+clause	API 文档	API documentation
+clause	最终版	final version
+clause	欧盟委员会发布的 PDF	PDF published by the European Commission
+clause	Claude API 文档	Claude API documentation
+clause	DeepSeek API 文档	DeepSeek API documentation
+clause	评估报告	evaluation report
+clause	长文	long paper
+clause	宾夕法尼亚大学安嫩伯格传播学院	Annenberg School for Communication, University of Pennsylvania
+clause	文献 <D>更新	literature updated <D>
+clause	普林斯顿大学 Holistic Agent Leaderboard 的可靠性看板	reliability dashboard of the Holistic Agent Leaderboard, Princeton University
+clause	Claude Platform 文档	Claude Platform documentation
+clause	CDER 与 CBER 发布的行业指南	guidance for industry issued by CDER and CBER
+clause	τ-bench 博客	τ-bench blog
+clause	Epoch AI 基准评审的说明页	explanatory pages of Epoch AI's benchmark reviews
+clause	概览、方法、已评审的基准、常见问题、外部评审	overview, method, reviewed benchmarks, questions and answers, external reviews
+clause	GitHub 公开仓库 SWE-bench/experiments 的说明与提交清单	readme and submission list of the public GitHub repository SWE-bench/experiments
+clause	最后修改于 <D>	last modified <D>
+clause	<D>起存档为只读	archived as read-only since <D>
+clause	GitHub 与 PyPI	GitHub and PyPI
+clause	首个正式版 1.0.0 于 <D>发布	first stable release 1.0.0 on <D>
+clause	截至访问时最新为 <D>的 1.1.3	latest at the time of access: 1.1.3 of <D>
+clause	PyPI 最新版本 0.28.0	latest version on PyPI 0.28.0
+clause	OpenAI API 文档	OpenAI API documentation
+clause	GitHub 仓库 aisi-sandboxing 中的 PDF	PDF in the GitHub repository aisi-sandboxing
+clause	与 2.0.0	and 2.0.0
+clause	的条目	entries
+clause	单人署名	single author
+clause	未经同行评审	not peer reviewed
+clause	同名论文发表于 NeurIPS 2015	paper of the same title published at NeurIPS 2015
+clause	<D>首发	first published <D>
+clause	作者 Kabir Khandpur 等	by Kabir Khandpur and others
+clause	公开表格	public spreadsheet
+clause	网页与所附表格	web page and attached tables
+clause	<D>至 10 月	<D> to October
+clause	<D>合并	merged <D>
+clause	默认分支最后一次提交为 <D>	last commit on the default branch <D>
+clause	NeurIPS 2026 WiML 海报	NeurIPS 2026 WiML poster
+clause	只公开了摘要	only the abstract is public
+clause	案号 3:25-cv-09514-MMC	case no. 3:25-cv-09514-MMC
+clause	第 81 号文件	document 81
+clause	CourtListener 存档	archived at CourtListener
+clause	案号 26-1444	case no. 26-1444
+clause	taubench.com 与它的公开存储桶	taubench.com and its public storage bucket
+clause	main 分支	main branch
+clause	最后一次提交 <D>	last commit <D>
+clause	评分规则在 workspaces/base_image/scoring.py	grading rules in workspaces/base_image/scoring.py
+clause	各任务的评分程序在 workspaces/tasks/*/evaluator.py	grading program of each task in workspaces/tasks/*/evaluator.py
+clause	METR 时间跨度页面所附数据文件	data file attached to METR's time horizons page
+clause	CC BY 4.0 许可	CC BY 4.0 license
+clause	署名 METR	credit: METR
+clause	本书第 30 章的图去掉任务名、给任务族重新编号、用时取四位有效数字后使用	used in the figure of Chapter 30 of this book with task names removed, task families renumbered, and times rounded to four significant digits
+clause	Embrace The Red 博客	Embrace The Red blog
+clause	GitHub issue \#14	GitHub issue \#14
+clause	中的说明	explanation
+clause	Anthropic 文档	Anthropic documentation
+clause	<D>的存档	archived copy of <D>
+clause	Petri 原仓库 safety-research/petri 已转到此处	the original Petri repository safety-research/petri now redirects here
+clause	experiments 分支提交 599d852	commit 599d852 on the experiments branch
+clause	公司研究博客	company research blog
+clause	Aengus Lynch、Benjamin Wright、Caleb Larson 等撰文	by Aengus Lynch, Benjamin Wright, Caleb Larson, and others
+clause	政策页面截至 <D>查阅时的最近更新为 <D>	policy page, last updated <D2> when accessed on <D1>
+clause	白皮书	white paper
+clause	标题页注明 <D>	title page dated <D>
+clause	<D>提交	submitted <D>
+clause	AP2 规范 v0.2.0	AP2 specification v0.2.0
+clause	据代码仓库的 CHANGELOG	according to the CHANGELOG of the code repository
+clause	LangSmith 文档	LangSmith documentation
+clause	Langfuse 文档	Langfuse documentation
+clause	官方文本见 EUR-Lex	official text at EUR-Lex
+clause	条文据第三方转载网站 gdpr-info.eu 核对	articles checked against the third-party copy at gdpr-info.eu
+clause	中央网信办网站转载	reposted on the website of the Office of the Central Cyberspace Affairs Commission
+clause	国家互联网信息办公室令第 16 号	Order No. 16 of the Cyberspace Administration of China
+clause	<D>公布并施行	promulgated and in effect <D>
+clause	网页更新于 <D>	web page updated <D>
+clause	数据安全计划	Data Security Program
+clause	Federal Register 44 卷 76 期	Federal Register vol. 44, no. 76
+clause	第 23192 页起	from p. 23192
+clause	国科发监〔2023〕167 号	document Guo Ke Fa Jian [2023] No. 167
+clause	<D>印发	issued <D>
+clause	12 月 1 日起施行	in effect from December 1
+clause	中国网信网全文	full text at cac.gov.cn
+clause	通信行业标准	communications industry standard
+clause	工业和信息化部公告 <D>第 3 号批准	approved by Ministry of Industry and Information Technology Announcement No. 3 of <D>
+clause	全国标准信息公共服务平台的标准记录	record of the standard on the national public service platform for standards information
+clause	<D>同意	consented <D>
+clause	第 21 研究组工作项目	Study Group 21 work item
+clause	<D>立项	work started <D>
+clause	状态为研究中	status: under study
+clause	目标 <D>	target <D>
+clause	含《数字综合法案》的修订	including the amendments of the Digital Omnibus
+clause	报告入口页面	entry page of the report
+clause	纽约市规则第 6 编第 5 章 T 分章	Rules of the City of New York, Title 6, Chapter 5, Subchapter T
+clause	第 5-300 至 5-304 条	§§ 5-300 to 5-304
+clause	的采纳文本	adopted text
+clause	《雇员甄选程序统一指南》	Uniform Guidelines on Employee Selection Procedures
+clause	第 4 节	section 4
+clause	<D>版联邦法规汇编第 29 编第 4 卷	Code of Federal Regulations, <D> edition, Title 29, Volume 4
+clause	审计完成于 <D>	audit completed <D>
+clause	附联合测试报告	with the joint testing report
+clause	附报告 Evaluation of DeepSeek AI Models	with the report Evaluation of DeepSeek AI Models
+clause	Epoch AI 基准数据	Epoch AI benchmarking data
+clause	<D>改用贝叶斯模型	switched to a Bayesian model <D>
+clause	表格注明 <D>更新	table marked as updated <D>
+clause	式 (5) 在第 418 页	Equation (5) on p. 418
+clause	Trenton Bricken、Rowan Wang、Sam Bowman 等撰文	by Trenton Bricken, Rowan Wang, Sam Bowman, and others
+clause	Prime Intellect 博客	Prime Intellect blog
+clause	main 分支提交 7cee68d	commit 7cee68d on the main branch
+clause	在线书籍	online book
+clause	论文集中的标题为 Establishing Best Practices in Building Rigorous Agentic Benchmarks	titled Establishing Best Practices in Building Rigorous Agentic Benchmarks in the proceedings
+clause	ICML 2025 立场论文	ICML 2025 position paper
+clause	ICSE 2027 录用	accepted at ICSE 2027
+clause	METR 研究笔记	METR research note
+clause	UC Berkeley RDI 博客	UC Berkeley RDI blog
+clause	<D>起不再更新	no longer updated since <D>
+clause	Epoch AI 基准页面	Epoch AI benchmark page
+clause	ICML 2026 研讨会论文	ICML 2026 workshop paper
+clause	清华大学等	Tsinghua University and others
+clause	美团 LongCat 团队	Meituan LongCat Team
+clause	字节跳动	ByteDance
+clause	挑战赛页面与评估规则	challenge page and evaluation rules
+clause	《YD/T 6770-2026 人工智能 关键基础技术 具身智能基准测试方法》	YD/T 6770-2026 Artificial Intelligence, Key Foundational Technologies: Benchmark Test Methods for Embodied Intelligence
+clause	转载央视新闻客户端的报道	reposting a report of the CCTV News app
+clause	智源社区	BAAI community site
+clause	Isha Gupta 等撰文	by Isha Gupta and others
+clause	NIST 研究博客	NIST research blog
+clause	建立于 <D>	created <D>
+clause	首个独立版本 v0.1.0 发布于 <D>	first separate release v0.1.0 on <D>
+clause	政策页面	policy page
+clause	main 分支最新提交 <D>	latest commit on the main branch <D>
+clause	C114 通信网	C114
+clause	厂商供稿	contributed by a vendor
+clause	转载稿	reposted article
+clause	<D>启动	launched <D>
+clause	页面现题为 SI Agent Standards Initiative	the page is now titled SI Agent Standards Initiative
+howpublished	nist2026practices	initial public draft, prepared by the Center for AI Standards and Innovation (CAISI), released January 30, 2026, comments until March 31, 2026; as of December 16, 2026, NIST's guidelines page (https://www.nist.gov/caisi/guidelines, updated September 30, 2026) lists only this draft
+howpublished	cset2025gbt45654	English translation of GB/T 45654-2025, Cybersecurity Technology: Basic Security Requirements for Generative Artificial Intelligence Service (recommended national standard, issued April 25, 2025, in effect November 1, 2025), translated May 28, 2026, accessed December 16, 2026
+clause	Maia Hamin、Benjamin Edelman	Maia Hamin and Benjamin Edelman
