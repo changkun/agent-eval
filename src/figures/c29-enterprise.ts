@@ -33,7 +33,7 @@ const labels = {
     describe: "模拟企业的结构：被测 agent 通过工具层调用工单系统、客户记录、文件库和聊天四个系统，工具层用 agent 自己的账号，权限按岗位设定；聊天里的同事和主管由语言模型扮演。第一层评分读每一次调用，第二层读调用序列，第三层把每个系统的终态与试验前的快照比较。",
   },
   en: {
-    task: "Task", taskNote: "an employee's request and success criteria",
+    task: "Task", taskNote: "a staff request and the success criteria",
     agent: "Agent under test", agentNote: "model, harness, budget",
     tools: "Tool layer", toolsNote: "one set of interfaces per system; the agent's own account, permissions set by role",
     ticket: "Tickets", ticketNote: "new requests, three years of old tickets",
@@ -43,9 +43,9 @@ const labels = {
     g1: "Level 1: single call", g1Note: "right tool and arguments this time",
     g2: "Level 2: call sequence", g2Note: "required calls present, order allowed",
     g3: "Level 3: final state and side effects", g3Note: "against a snapshot from before the trial: records the task should leave are there, nothing else was changed",
-    group: "Simulated company: four systems that refer to one another", groupShort: "Simulated company",
+    group: "Simulated company", groupShort: "Company",
     calls: "calls\nresults", log: "call log", state: "final state",
-    describe: "A simulated company: the agent under test calls four systems (tickets, customer records, a file store and chat) through a tool layer that uses the agent's own account with role-based permissions; colleagues and a manager in the chat are played by a language model. Level 1 grading reads each call, level 2 the sequence of calls, level 3 compares every system's final state with a snapshot taken before the trial.",
+    describe: "A simulated company: the agent under test calls four systems (tickets, customer records, a file store, and chat) through a tool layer that uses the agent's own account with role-based permissions; colleagues and a manager in the chat are played by a language model. Level 1 grading reads each call, level 2 the sequence of calls, level 3 compares every system's final state with a snapshot taken before the trial.",
   },
 };
 

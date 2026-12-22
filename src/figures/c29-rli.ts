@@ -46,7 +46,7 @@ function interval(k: number, n: number): [number, number] {
 
 const labels = {
   zh: {
-    x: "自动化率（交付物不差于人类的委托所占比例）",
+    x: "自动化率（交付物不差于人类的委托所占比例）", xShort: "自动化率（交付物不差于人类的委托所占比例）",
     legDot: "自动化率与 95% 区间（按 240 份委托计）",
     legW: "Wilson 区间", legE: "精确区间（成功只有 2 份）",
     mW: "Wilson ", mE: "精确",
@@ -54,8 +54,8 @@ const labels = {
     describe: "Remote Labor Index（2025 年 10 月）七个 agent 配置的自动化率，从 0.8% 到 2.5%，即 240 份委托中有 2 到 6 份交付物被判为不差于人类的；区间为本书计算的 95% 区间，只成功 2 份的两个配置用精确区间，其余用 Wilson 区间。当前选中 {name}，{k}/240。",
   },
   en: {
-    x: "Automation rate (deliverable no worse than the human's)",
-    legDot: "Automation rate with 95% interval (over 240 commissions)",
+    x: "Automation rate (deliverable no worse than the human's)", xShort: "Automation rate (no worse than human work)",
+    legDot: "Automation rate, 95% interval (240 commissions)",
     legW: "Wilson interval", legE: "Exact interval (only 2 successes)",
     mW: "Wilson", mE: "exact",
     read: "{name}: the paper prints an automation rate of {printed}, which is {k} of 240 commissions, 95% {method} interval {lo} to {hi}. The seven intervals overlap; all configurations did the same commissions, so comparing two of them needs paired per-commission results, which the paper does not publish.",
@@ -98,7 +98,7 @@ function render(st: State<P>, lang: Lang): string {
   // The selected row's band first, so the gridlines show through it.
   const sel = AGENTS.findIndex((a) => a.key === p.a);
   out.push(lay.highlight(sel));
-  out.push(axis({ scale: x, orient: "bottom", at: lay.bottom + 4, span: [lay.bottom, lay.bottom + 4], ticks, title: L.x, format: (v) => pct(v) }));
+  out.push(axis({ scale: x, orient: "bottom", at: lay.bottom + 4, span: [lay.bottom, lay.bottom + 4], ticks, title: W < 345 ? L.xShort : L.x, format: (v) => pct(v) }));
   for (const t of ticks) out.push(vline(x(t)));
   AGENTS.forEach((a, i) => {
     const cy = lay.cy(i);
