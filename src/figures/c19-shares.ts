@@ -71,7 +71,7 @@ const ATTRIBUTION_NAMES = { zh: ATTRIBUTION_ZH, en: ATTRIBUTION_EN };
 const codeName = (c: Code | "", lang: Lang): string => CODE_NAMES[lang][c] ?? c;
 
 // Exact (Clopper-Pearson) interval from the beta quantiles when the cases with or without
-// the category number 0 to 2 (chapter 15's rule); Wilson otherwise.
+// the category number 0 to 2 (chapter 14's rule); Wilson otherwise.
 function exact(k: number, n: number): [number, number] {
   return [k === 0 ? 0 : betaQuantile(0.025, k, n - k + 1), k === n ? 1 : betaQuantile(0.975, k + 1, n - k)];
 }
