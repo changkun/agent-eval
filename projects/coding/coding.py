@@ -46,11 +46,12 @@ def make_tool(execute, name, text):
 async def bash(**kwargs):
     try:
         # one stream, in order; the tool that starts the command may add lines of its own to stderr
-        result = await sandbox().exec(["bash", "-c", "exec 2>&1\n" + kwargs["command"]], cwd="repo", timeout=120)
+        # `cd` comes first in the command because the agent may have deleted the directory
+        result = await sandbox().exec(["bash", "-c", "exec 2>&1; cd repo\n" + kwargs["command"]], timeout=120)
         output = result.stdout
     except TimeoutError:
         output = "(stopped after 120 seconds)"
-    except (OutputLimitExceededError, UnicodeDecodeError) as e:
+    except (OutputLimitExceededError, UnicodeDecodeError, OSError) as e:
         output = f"(the output cannot be shown: {type(e).__name__})"
     store().get("transcript").append([kwargs["command"], output])
     return output
@@ -101,6 +102,8 @@ async def final_files():
             box = sandbox("grader")
             await box.write_file("/grader/inside.py", INSIDE.read_text(encoding="utf-8"))
             result = await box.exec(["python3", "-I", "/grader/inside.py", "snapshot", "/work", "/grader/final.json"], timeout=120)
+            if result.returncode == 137:  # out of memory
+                return None
             if not result.success:
                 raise RuntimeError(result.stderr[-1000:])
             state = json.loads(await box.read_file("/grader/final.json"))
@@ -155,10 +158,10 @@ def final_state(tasks):
 def visible_tests(tasks):
     """Does not count. Runs the tests the agent could see, in the agent's own working copy."""
     async def score(state, target):
-        pytest = tasks[state.sample_id].get("runner") == "pytest"
+        runner = "pytest -q" if tasks[state.sample_id].get("runner") == "pytest" else "unittest"
         try:
-            result = await sandbox().exec(["python3", "-m", *(["pytest", "-q"] if pytest else ["unittest"])], cwd="repo", timeout=120)
-        except (TimeoutError, OutputLimitExceededError, UnicodeDecodeError) as e:
+            result = await sandbox().exec(["bash", "-c", f"cd repo && python3 -m {runner}"], timeout=120)
+        except (OSError, OutputLimitExceededError, UnicodeDecodeError) as e:  # a TimeoutError is an OSError
             return Score(value=INCORRECT, explanation=type(e).__name__)
         return Score(value=CORRECT if result.success else INCORRECT, explanation=(result.stdout + result.stderr)[-1000:])
 
@@ -195,7 +198,7 @@ WORLDS = tempfile.TemporaryDirectory(prefix="coding-worlds-")  # one archive per
 def coding(lang="zh", tasks=str(trial.TASKS), judge=False):
     if lang not in ("zh", "en"):
         raise ValueError("lang is zh or en")
-    chosen = trial.load_tasks(tasks)
+    chosen = trial.load_tasks(tasks, lang)
     samples = []
     for t in chosen.values():
         archive = Path(WORLDS.name) / f"{t['id']}.tar"

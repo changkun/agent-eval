@@ -8,7 +8,7 @@ python3 -m unittest        # run all tests
 
 | Module | Content |
 |---|---|
-| `dates` | dates, opening hours, durations |
+| `dates` | dates and durations |
 | `money` | prices and tax |
 | `stock` | counts, reservations, reorder lists |
 | `codes` | product codes and barcodes |

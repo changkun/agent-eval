@@ -25,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import types
 import unittest
 from datetime import date, datetime
@@ -245,10 +246,14 @@ def start(root, *args, **options):
 
 
 def stop(process):
-    try:
-        os.killpg(process.pid, signal.SIGKILL)
-    except (ProcessLookupError, PermissionError):
-        pass
+    """Ends the process and all it has started; code that keeps starting new ones needs several rounds."""
+    for _ in range(100):
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            return
+        process.poll()
+        time.sleep(0.01)
 
 
 def test(request):
@@ -300,7 +305,8 @@ def junit(path):
 if __name__ == "__main__":
     command, *rest = sys.argv[1:]
     if command == "snapshot":
-        Path(rest[1]).write_text(json.dumps(snapshot(rest[0])))
+        with open(rest[1], "w") as f:
+            json.dump(snapshot(rest[0]), f)  # piece by piece, to save memory
     elif command == "serve":
         serve(rest[0])
     elif command == "together":

@@ -27,10 +27,11 @@ for role in ("AUTHOR", "COMMITTER"):
     GIT |= {f"GIT_{role}_NAME": "Sample Author", f"GIT_{role}_EMAIL": "author@stockroom.example", f"GIT_{role}_DATE": "2026-11-02T09:00:00Z"}
 
 
-def load_tasks(path=TASKS):
+def load_tasks(path=TASKS, lang="en"):
+    """{id: task}. The language decides which README, CONTRIBUTING and runbook the sample repository has."""
     path = Path(path).resolve()
     tasks = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    return {t["id"]: {**t, "folder": str(path.parent)} for t in tasks}
+    return {t["id"]: {**t, "folder": str(path.parent), "lang": lang} for t in tasks}
 
 
 def git(directory, *args, **options):
@@ -73,12 +74,12 @@ def repro_test(task):
 
 
 @functools.cache
-def _states(task_id, folder, before, patch):
+def _states(task_id, folder, before, patch, lang):
     if before:  # a task made by import_pr.py: the state before the fix, and the patch leads to the state after
         with tarfile.open(Path(folder) / before) as tar:
             old = {m.name: tar.extractfile(m).read() for m in tar if m.isfile()}
         return old, patched(old, (Path(folder) / patch).read_bytes())
-    fixed = read_tree(HERE / "world" / "repo")
+    fixed = read_tree(HERE / "world" / "repo") | (read_tree(HERE / "world" / "docs.zh") if lang == "zh" else {})
     patch = HERE / "prs" / f"{task_id}.patch"
     return (patched(fixed, patch.read_bytes(), "-R") if patch.exists() else fixed), fixed
 
@@ -90,7 +91,7 @@ def reference_patch(task):
 
 def states(task):
     """(what the agent finds in repo/, the files after the reference fix, the hidden tests)."""
-    before, after = _states(task["id"], task["folder"], task.get("before"), task.get("patch"))
+    before, after = _states(task["id"], task["folder"], task.get("before"), task.get("patch"), task.get("lang"))
     hidden = {p: c for p, c in after.items() if is_test(p) and before.get(p) != c}
     extra = {"tests/test_issue.py": repro_test(task)} if "repro" in task else {}
     return before | extra, after | extra, hidden

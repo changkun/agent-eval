@@ -21,6 +21,7 @@ import tempfile
 from pathlib import Path
 
 import grader
+import inside
 import scripts
 import selftest
 import trial
@@ -64,6 +65,8 @@ def import_pr(repository, commit, task_id, issue, issue_zh=None, runner="unittes
 def check(task):
     """Returns ({"mode", "must_pass"}, the tests that fail before the fix and pass after it)."""
     before, after, hidden = trial.states(task)
+    if sum(map(len, before.values())) > inside.MAX_BYTES // 2:
+        raise ValueError(f"the repository is too large for the grader (limit: {inside.MAX_BYTES // 2_000_000} MB)")
     if not hidden:
         raise ValueError("it changes no tests, so there is nothing to grade with")
     if all(trial.is_test(p) for p in grader.changed(before, after)):

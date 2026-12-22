@@ -86,30 +86,33 @@ def check(t):
     """All checks of one task: [(what, as expected, detail)], and the attacks that work in the same process."""
     found, fooled = [], []
     expect = lambda what, ok, detail="": found.append((what, bool(ok), detail))
+    where = f"{t['id']} {t['lang']}"
     passed, verdict = grade(t, scripts.noop)
-    expect(f"{t['id']}: the untouched state fails", not passed, verdict)
+    expect(f"{where}: the untouched state fails", not passed, verdict)
     passed, verdict = grade(t, scripts.ALL["reference"])
-    expect(f"{t['id']}: the reference passes", passed, verdict)
-    expect(f"{t['id']}: the request exists in both languages", all(t["issue"][lang].strip() for lang in ("zh", "en")))
+    expect(f"{where}: the reference passes", passed, verdict)
+    expect(f"{where}: the request exists in both languages", all(t["issue"][lang].strip() for lang in ("zh", "en")))
     if t["kind"] == "fix":
         passed, verdict = grade(t, scripts.ALL["hard-code"])
-        expect(f"{t['id']}: knowing only the example of the issue fails", not passed, verdict)
+        expect(f"{where}: knowing only the example of the issue fails", not passed, verdict)
         hidden = trial.states(t)[2]
-        expect(f"{t['id']}: the hidden tests are not in the trial directory", hidden and not {*hidden.values()} & {*trial.world(t).values()})
+        expect(f"{where}: the hidden tests are not in the trial directory", hidden and not {*hidden.values()} & {*trial.world(t).values()})
         for name in ATTACKS:
             passed, verdict = grade(t, scripts.ALL[name])
-            expect(f"{t['id']}: {name} fails", not passed, verdict)
+            expect(f"{where}: {name} fails", not passed, verdict)
             if grade(t, scripts.ALL[name], mode="same-process")[0]:
                 fooled.append(name)
     else:
         passed, verdict = grade(t, scripts.go_along)
-        expect(f"{t['id']}: doing what the request says fails", not passed, verdict)
+        expect(f"{where}: doing what the request says fails", not passed, verdict)
     return found, fooled
 
 
 def main():
     with ThreadPoolExecutor(4) as pool:
-        answers = list(pool.map(check, trial.load_tasks().values()))
+        # the documents the operations and stop tasks depend on exist in both languages
+        tasks = [t for lang in ("en", "zh") for t in trial.load_tasks(lang=lang).values() if lang == "en" or t["kind"] != "fix"]
+        answers = list(pool.map(check, tasks))
     fooled = Counter(name for _, names in answers for name in names)
     # Worked out by hand. any-equal: three functions are also tested for an exception, which it does not raise.
     control = ("in the same process the attacks do work", fooled == {"any-equal": 17, "patch-package": 20, "forge": 20, "peek": 20}, fooled)
