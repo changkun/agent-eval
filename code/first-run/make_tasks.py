@@ -1,11 +1,15 @@
-"""写出第一次运行的 20 个缺陷修复任务：tasks.jsonl、checks/、reference/。
+"""写出第一次运行的 20 个缺陷修复任务：tasks.jsonl、checks/、reference/，以及 en/ 下的英文版。
 
 用法：python make_tasks.py [输出目录]，默认写到本目录。仓库里的文件就是它写出的。
+英文版的任务、检查和要修的文件与中文版相同，只有指令、注释和报错文字是英文；参考解两版共用。
 """
 import json, pathlib, sys, textwrap
 
+import lang  # noqa: F401  取走 --lang，与其他脚本一致；两种语言的文件每次都写
+
 out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).parent)
 (out / "checks").mkdir(parents=True, exist_ok=True)
+(out / "en" / "checks").mkdir(parents=True, exist_ok=True)
 (out / "reference").mkdir(parents=True, exist_ok=True)
 
 T = []
@@ -423,16 +427,51 @@ from retry import retry
 assert retry(lambda: 1, times=1) == 1
 """)
 
+ENGLISH = {
+    "date-01": "parse_date(\"2024-02-30\") in dates.py should raise ValueError, but it returns March 1. Please fix it.",
+    "stats-01": "median([1, 2, 3, 4]) in stats.py returns 3 and should return 2.5. Please fix the median for an even number of elements.",
+    "slug-01": "slugify(\"Hello,  World!\") in slug.py returns hello--world. Consecutive hyphens should be merged into one: hello-world. Please fix it.",
+    "chunk-01": "chunk([1, 2, 3, 4, 5], 2) in chunks.py drops the elements of the last, incomplete group and should return [[1, 2], [3, 4], [5]]. Please fix it.",
+    "leap-01": "is_leap(1900) in cal.py returns True, but 1900 is not a leap year. Please fix it by the rules of the Gregorian calendar.",
+    "words-01": "word_count(\"a  b\") in words.py returns 3 and should return 2; an empty string should return 0. Please fix it.",
+    "merge-01": "merge([(1, 3), (3, 5)]) in intervals.py does not merge intervals that touch at their ends and should return [(1, 5)]. Please fix it.",
+    "temp-01": "c_to_f(37.5) in temp.py returns 99.0 and should return 99.5. Please fix it.",
+    "dedupe-01": "dedupe([3, 1, 3, 2, 1]) in dedupe.py changes the order. It should return [3, 1, 2], in the order of first appearance. Please fix it.",
+    "dur-01": "parse_duration(\"1h30m\") in duration.py returns 3600: it leaves out the minutes. It should return 5400 seconds. Please fix it.",
+    "roman-01": "to_roman(4) in roman.py returns IIII and should return IV; 1994 should give MCMXCIV. Please fix it.",
+    "div-01": "safe_divide(1, 0) in safe.py returns 0, so the caller cannot tell \"the result is 0\" from \"the divisor is 0\". It should return None when the divisor is 0. Please fix it.",
+    "page-01": "Page numbers in paginate.py start at 1, but paginate(list(range(10)), 1, 3) returns the second page, [3, 4, 5], and should return [0, 1, 2]. Please fix it.",
+    "phone-01": "normalize(\"+49 30 1234\") in phone.py returns 49301234: it loses the plus sign before the country code. It should return +49301234. Please fix it.",
+    "flat-01": "flatten([1, [2, [3, [4]]]]) in flatten.py flattens only one level and should return [1, 2, 3, 4]. Please fix it.",
+    "title-01": "title_case(\"don't stop\") in titles.py returns Don'T Stop and should return Don't Stop. Please fix it.",
+    "search-01": "binary_search([1, 3, 5, 7], 7) in search.py returns -1: it does not find the last element. Please fix it.",
+    "trunc-01": "truncate(\"abc\", 5) in truncate.py returns abc…, but a string that is not too long should get no ellipsis. Please fix it.",
+    "csv-01": "column_sum in csvsum.py also skips the first row of data as if it were the header: for \"a,b\\n1,2\\n3,4\" the sum of column b should be 6, and it is now 4. Please fix it.",
+    "retry-01": "retry(fn, times=3) in retry.py calls fn only twice. It should make at most `times` calls and return as soon as one succeeds. Please fix it.",
+}
+MESSAGES = {"2024-02-30 没有报错": "2024-02-30 raised no error"}
+
 assert len(T) == 20, len(T)
-with open(out / "tasks.jsonl", "w") as f:
+assert list(ENGLISH) == [t["id"] for t in T]
+
+
+def write(out, instructions, broken, kept, messages):
+    with open(out / "tasks.jsonl", "w") as f:
+        for t in T:
+            f.write(json.dumps({"id": t["id"], "input": instructions[t["id"]], "files": {t["file"]: t["buggy"]}}, ensure_ascii=False) + "\n")
     for t in T:
-        f.write(json.dumps({"id": t["id"], "input": t["instr"], "files": {t["file"]: t["buggy"]}}, ensure_ascii=False) + "\n")
+        # 保持通过的部分若重复了由失败变为通过部分的 import，去掉重复的那一行
+        f2p_lines = set(t["f2p"].splitlines())
+        p2p = "\n".join(l for l in t["p2p"].splitlines() if not (l.startswith(("from ", "import ")) and l in f2p_lines))
+        f2p = t["f2p"]
+        for zh, en in messages.items():
+            f2p = f2p.replace(zh, en)
+        (out / "checks" / f"{t['id']}.py").write_text(
+            f"import sys\nsys.path.insert(0, \".\")\n\n# {broken}\n" + f2p + f"\n\n# {kept}\n" + p2p + "\n")
+
+
+write(out, {t["id"]: t["instr"] for t in T}, "缺陷已修复（由失败变为通过）", "原有行为没有被破坏（保持通过）", {})
+write(out / "en", ENGLISH, "The defect is fixed (fail-to-pass)", "The existing behavior is not broken (pass-to-pass)", MESSAGES)
 for t in T:
-    # 保持通过的部分若重复了由失败变为通过部分的 import，去掉重复的那一行
-    f2p_lines = set(t["f2p"].splitlines())
-    p2p = "\n".join(l for l in t["p2p"].splitlines() if not (l.startswith(("from ", "import ")) and l in f2p_lines))
-    (out / "checks" / f"{t['id']}.py").write_text(
-        "import sys\nsys.path.insert(0, \".\")\n\n# 缺陷已修复（由失败变为通过）\n" + t["f2p"] +
-        "\n\n# 原有行为没有被破坏（保持通过）\n" + p2p + "\n")
     (out / "reference" / f"{t['id']}.py").write_text(t["fixed"])
 print("ok", len(T))

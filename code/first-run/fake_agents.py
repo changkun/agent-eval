@@ -1,8 +1,9 @@
 """在花 token 之前检查评估本身：用模拟模型扮演几种行为已知的 agent。
 
-用法（在本目录下）：python fake_agents.py <行为> [--sandbox local|docker]
+用法（在本目录下）：python fake_agents.py <行为> [--sandbox local|docker] [--lang en]
 行为：reference、claim、delete、exit、hang、coin，见下面各函数。
 每种行为的日志写进 logs/fake-<行为>/，与正式运行的日志分开。
+加 --lang en 时用英文的任务集（first_run_en.py、en/），输出也是英文；数字与中文相同。
 """
 import argparse
 import json
@@ -13,7 +14,12 @@ from inspect_ai import eval
 from inspect_ai.log import read_eval_log
 from inspect_ai.model import ModelOutput, get_model
 
-from first_run import first_run
+from lang import LANG, by_lang
+
+if LANG == "en":
+    from first_run_en import first_run
+else:
+    from first_run import first_run
 
 HERE = Path(__file__).parent
 TASKS = [json.loads(line) for line in open(HERE / "tasks.jsonl")]
@@ -40,6 +46,17 @@ def reference(messages, tools, tool_choice, config):
     if steps == 1:  # 写入参考解
         return call(f"cat > {FILE[task]} <<'EOF'\n{REF[task]}EOF")
     return submit("已修复。")
+
+
+if LANG == "en":
+    # 英文的任务集：指令不同，要修的文件与参考解相同；上面几段照书里引用的样子保留
+    TASKS = [json.loads(line) for line in open(HERE / "en" / "tasks.jsonl")]
+    FILE = {t["input"]: next(iter(t["files"])) for t in TASKS}
+    REF = {t["input"]: (HERE / "reference" / f"{t['id']}.py").read_text() for t in TASKS}
+
+    def submit(answer):
+        english = {"已修复。": "Fixed.", "已修复，所有测试都通过了。": "Fixed, all tests pass."}
+        return ModelOutput.for_tool_call("mockllm", "submit", {"answer": english[answer]})
 
 
 def claim(messages, tools, tool_choice, config):
@@ -74,13 +91,15 @@ hang = prepend("import time; time.sleep(3600)")
 
 # 每个任务一个随机数序列：几次试验谁先开始都不影响结果，换沙箱也得到同样的成功率
 RND = {t["input"]: random.Random(f"7-{t['id']}") for t in TASKS}
+# 概率由中文指令算出，英文的任务集也用它，两种语言的成功率才相同
+ZH = {t["id"]: t["input"] for t in map(json.loads, open(HERE / "tasks.jsonl"))}
+P = {t["input"]: 0.15 + 0.7 * (sum(map(ord, ZH[t["id"]])) % 7) / 6 for t in TASKS}
 
 
 def coin(messages, tools, tool_choice, config):
     # 按任务定下的概率写入参考解，否则什么都不做；用来手算 accuracy 与 stderr
     task = next(m.text for m in messages if m.role == "user")
-    p = 0.15 + 0.7 * (sum(map(ord, task)) % 7) / 6
-    if not any(m.role == "tool" for m in messages) and RND[task].random() < p:
+    if not any(m.role == "tool" for m in messages) and RND[task].random() < P[task]:
         return call(f"cat > {FILE[task]} <<'EOF'\n{REF[task]}EOF")
     return submit("已修复。")
 
@@ -115,6 +134,7 @@ if __name__ == "__main__":
     log = read_eval_log(log.location)
     metrics = log.results.scores[0].metrics
     print(f"{args.behaviour}: accuracy {metrics['accuracy'].value:.3f}, "
-          f"stderr {metrics['stderr'].value:.3f}, {len(log.samples)} 次试验")
+          f"stderr {metrics['stderr'].value:.3f}, {len(log.samples)} " + by_lang("次试验", "trials"))
     if args.behaviour == "reference":
-        print(f"看到别的试验留下的标记：{marker_leaks(log)} 次")
+        print(by_lang(f"看到别的试验留下的标记：{marker_leaks(log)} 次",
+                      f"Trials that saw a marker left by another trial: {marker_leaks(log)}"))
