@@ -45,12 +45,12 @@ const labels = {
     describe: "随书模拟数据中旅行项目的 {sys}：单次成功率 {p1}，pass^5 为 {pk5}；{mixs} 的任务 5 次试验有成有败。",
   },
   en: {
-    oneway: "One-way", roundtrip: "Round trip", hotel: "Hotel", bundle: "Bundle", refund: "Refund", change: "Change",
+    oneway: "One-way", roundtrip: "Round trip", hotel: "Hotel", bundle: "Bundle", refund: "Ticket refund", change: "Rebooking",
     ok: "a successful trial", fail: "a failed trial", none: "task with no feasible plan",
     pk: "pass^k and 95% interval", p1: "pass^1",
     x: "pass^k and pass^1",
-    read: "{sys}, simulated companion data (U1 simulated user, {n} tasks with five valid trials each): per-trial success {p1}; at k = {k}, pass^k is {pk}. {mixed} tasks ({mixs}) both succeed and fail across their five trials: the same request is served for one customer and not for the next; {all} always succeed and {zero} always fail, which is consistent too and earns nothing in pass^k. pass^{k} is {after} for the two after-sales domains and {book} for the four booking domains.",
-    describe: "Travel project, {sys}, simulated companion data: per-trial success {p1}, pass^5 {pk5}; {mixs} of tasks both succeed and fail across five trials.",
+    read: "{sys}, companion simulated data (U1 simulated user, {n} tasks with five valid trials each): per-trial success rate {p1}; at k = {k}, pass^k is {pk}. {mixed} tasks ({mixs}) have mixed results in their five trials: the same request is settled for some users and not for others; {all} always succeed and {zero} always fail, which is \"consistent\" too but earns nothing in pass^k. pass^{k} is {after} for the two kinds of after-sales tasks and {book} for the four kinds of booking tasks.",
+    describe: "Travel project, {sys}, companion simulated data: per-trial success rate {p1}, pass^5 {pk5}; {mixs} of the tasks have mixed results in their five trials.",
   },
 };
 

@@ -59,10 +59,10 @@ const labels = {
     filled: "text reasoning model / clean audio", hollow: "text non-reasoning model / realistic audio",
     x: "Success rate (pass@1)", ref: "text GPT-5",
     dom_all: "Mean of three domains", dom_retail: "Retail (114 tasks)", dom_airline: "Airline (50 tasks)", dom_telecom: "Telecom (114 tasks)",
-    read: "{dom}: text GPT-5 at {t} (95% interval {tl} to {th}); the three voice agents at {cmin} to {cmax} with clean audio and {rmin} to {rmax} with noise, accents and interruptions. The best voice agent with clean audio, {best}, reaches {bv}; text GPT-4.1 reaches {g41}. Values from the paper's Table 6 (March 2026, rounded percentages, one run per condition); intervals are the book's Wilson intervals on the task count, {how}",
+    read: "{dom}: text GPT-5 at {t} (95% interval {tl} to {th}); the three voice agents at {cmin} to {cmax} with clean audio and {rmin} to {rmax} with noise, accents, and interruptions. The best voice agent with clean audio, {best}, reaches {bv}; text GPT-4.1 reaches {g41}. Values from the paper's Table 6 (March 2026, rounded percentages, one evaluation run per condition); intervals are this book's Wilson intervals on the task count, {how}",
     how_all: "combined from the three domains for the mean.",
     how_one: "one per domain.",
-    describe: "τ-Voice, Table 6: on 278 tasks text GPT-5 succeeds 85% of the time, the three voice agents 31% to 51% with clean audio and 26% to 38% with realistic audio; text GPT-4.1 reaches 54%, the best clean voice agent (xAI) 51%. Intervals computed by the book on the task counts.",
+    describe: "τ-Voice, Table 6: on 278 tasks text GPT-5 succeeds 85% of the time, the three voice agents 31% to 51% with clean audio and 26% to 38% with realistic audio; text GPT-4.1 reaches 54%, the best clean voice agent (xAI) 51%. Intervals computed by this book on the task counts.",
   },
 };
 

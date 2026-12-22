@@ -66,13 +66,13 @@ const labels = {
   en: {
     x: "z (positive: harder in voice than the common drop predicts)",
     airline: "Airline", retail: "Retail", telecom: "Telecom",
-    ring: "Retail tasks the paper analysed as harder in voice", dot: "one task",
-    sim: "the six significantly easier among 278 tasks: not a voice effect",
+    ring: "retail tasks the paper analyzed as harder in voice", dot: "one task",
+    sim: "6 significantly easier (278 tasks), not due to voice",
     harder: "harder in voice", easier: "easier in voice",
-    read_A: "278 tasks, {nt} text columns (GPT-5.2 as simulated user, four trials) against {nv} voice columns (GPT-4.1, one trial). Bonferroni threshold |z| > {cut}: no task is significantly harder in voice, {easy} are significantly easier. Read one by one, none is a voice effect: retail 38 and 66 leave the cancellation reason open, retail 64 has two cameras that both fit, retail 5's script branches on how often the agent confirms, and in retail 5 and 38 the simulated user often ends the call as it agrees, so these four turn on how the simulated user fills the gap and on its own errors; airline 6 and 31 expect the initial state, so an agent that changes nothing passes.",
-    read_Ap: "Only the {nv} voice submissions at 60% or more, closer in ability to the text ones. Bonferroni threshold |z| > {cut}: none is significant; the median standard error rises from 0.79 to {se}, so 80% power after correction needs a true shift of about {need} logits. Furthest right are still retail 20, 59, 54 and 106; 59 and 106 also appear in the paper's manual analysis.",
-    read_B: "Telecom, 114 tasks, GPT-4.1 as simulated user on both sides: {nt} text systems from 2025 (four trials each) against {nv} voice submissions. Bonferroni threshold |z| > {cut}: none is significant, no |z| reaches 3. Median standard error {se}; 80% power after correction needs a true shift of about {need} logits: the public data rule out only very large per-task differences.",
-    describe: "Item-level differential functioning on τ-bench's public per-task results: of 278 tasks none is significantly harder in voice, and the {easyA} significantly easier ones come from the task text, the simulated user and the scoring; on 114 telecom tasks with the same simulator on both sides, none is significant.",
+    read_A: "278 tasks, {nt} text columns (GPT-5.2 as simulated user, 4 trials per task) against {nv} voice columns (GPT-4.1 as simulated user, 1 trial per task). Bonferroni threshold |z| > {cut}: no task is significantly harder in voice, {easy} are significantly easier. Read one by one, none has its cause in voice: retail 38 and 66 leave the cancellation reason open, retail 64 has two cameras that both fit, the instructions of retail 5 branch on how often the agent confirms, and in retail 5 and 38 the simulated user often ends the conversation as it agrees, so the results of these four depend on how the simulated user fills in what the task leaves open and on its own errors; the reference final state of airline 6 and 31 is the initial state, so an agent that changes nothing passes.",
+    read_Ap: "Only the {nv} voice submissions with a success rate of at least 60%, close in ability to the text ones. Bonferroni threshold |z| > {cut}: none is significant; the median standard error rises from 0.79 to {se}, so 80% power after correction needs a true shift of about {need} logits. Furthest right are still retail 20, 59, 54, and 106; 59 and 106 also appear in the paper's manual analysis.",
+    read_B: "Telecom, 114 tasks, GPT-4.1 as simulated user on both sides: {nt} text systems from 2025 (4 trials per task) against {nv} voice submissions. Bonferroni threshold |z| > {cut}: none is significant, no |z| reaches 3. Median standard error {se}; 80% power after correction needs a true shift of about {need} logits: the public data rule out only very large per-task differences.",
+    describe: "Differential item functioning on τ-bench's public per-task results: of 278 tasks none is significantly harder in voice, and the {easyA} significantly easier ones come from how the tasks are written, the simulated user, and the way of scoring; on 114 telecom tasks with the same simulated user on both sides, none is significant.",
   },
 };
 
@@ -82,7 +82,7 @@ const params = {
     options: [
       { value: "A", label: { en: "278 tasks", zh: "278 个任务" } },
       { value: "Ap", label: { en: "Similar ability", zh: "能力相近" } },
-      { value: "B", label: { en: "Telecom, same simulator", zh: "电信，同一模拟用户" } },
+      { value: "B", label: { en: "Telecom, same simulated user", zh: "电信，同一模拟用户" } },
     ],
   },
 } as const;
