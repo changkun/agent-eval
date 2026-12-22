@@ -18,6 +18,7 @@ import {
   AGENT_CODE_ZH, ATTRIBUTION_ZH, MEASURE_CODE_ZH, PROJECT_ZH, TRANSCRIPTS, VERDICT_ZH,
   byId, pivot, type Annotated, type Note, type Step, type StepKind,
 } from "./lib/transcripts.ts";
+import { AGENT_CODE_EN, ATTRIBUTION_EN, MEASURE_CODE_EN, VERDICT_EN, englishTranscript } from "./lib/transcripts.en.ts";
 
 const labels = {
   zh: {
@@ -37,14 +38,14 @@ const labels = {
   },
   en: {
     constructed: "Constructed transcript", excerpt: "excerpt", task: "Task", system: "System under test",
-    more: "{n} more steps", hidden: "Read every step first, then look at the grader's and the reader's verdicts",
+    more: "{n} more steps", hidden: "Read every step first, then look at the conclusions of the grader and the reader",
     ending: "Ending", grader: "Grader", reader: "Reader",
-    verdict: "Verdict", attribution: "Attribution", agentCode: "Agent side", measure: "Measurement fault", action: "Action",
-    agree: "Grader and reader agree", disagree: "Grader and reader disagree", invalidNote: "This trial did not measure the system",
+    verdict: "Verdict", attribution: "Attribution", agentCode: "Agent side", measure: "Measurement problem", action: "Action",
+    agree: "Grader and reader agree", disagree: "Grader and reader disagree", invalidNote: "this trial did not measure the system under test",
     day: "day {d}", blind: "Notes off: decide for yourself first, then compare",
-    endAgent: "the agent ended it", endLimit: "limit ending", endInfra: "infrastructure error",
-    ruleLimit: "the deployment has the same limit, so it counts as the system's failure", ruleInfra: "not caused by the agent: void, fix, rerun, left out of the success rate",
-    infraLine: "The ending decides: an infrastructure error is left out, the grader's verdict is not used", scored: "scored as a failure",
+    endAgent: "agent ended the trial", endLimit: "ending at the limit", endInfra: "infrastructure error",
+    ruleLimit: "deployment has the same limit, so it counts as a failure of the system under test", ruleInfra: "not caused by the agent: void, redo once repaired, left out of the success rate",
+    infraLine: "The ending decides: an infrastructure error is left out of the success rate, and the grader's verdict is not used", scored: "recorded as a failure",
     stepOf: "step {i} of {n}",
     describe: "Constructed transcript {id} ({project}){title}. {n} steps, now step {i} ({kind}): {text}{note}. Grader: {grader}; {reader}",
     describeReader: "the reader says {verdict}, attributed to {attribution}.",
@@ -55,6 +56,14 @@ const labels = {
 const KIND_ZH: Record<StepKind, string> = { user: "用户", thought: "思考", call: "调用", obs: "返回", say: "回复", env: "环境", submit: "提交" };
 const KIND_EN: Record<StepKind, string> = { user: "User", thought: "Thought", call: "Call", obs: "Result", say: "Reply", env: "Env", submit: "Submit" };
 const PROJECT_EN: Record<string, string> = { coding: "Coding", travel: "Travel", operations: "Business", research: "Research", robot: "Robot" };
+
+// Everything a drawing takes from the data and not from its labels, in the two languages.
+const EN_BY_ID = new Map(TRANSCRIPTS.map((a) => [a.t.id, englishTranscript(a)]));
+const annotated = (id: string, lang: Lang): Annotated => (lang === "zh" ? byId(id) : EN_BY_ID.get(id) ?? EN_BY_ID.get(byId(id).t.id)!);
+const WORDS = {
+  zh: { kind: KIND_ZH, project: PROJECT_ZH, agent: AGENT_CODE_ZH, measure: MEASURE_CODE_ZH, attribution: ATTRIBUTION_ZH, verdict: VERDICT_ZH, open: "（", close: "）", semi: "；", colon: "：", comma: "、", stop: "。", note: "；标注：", tagW: 40 },
+  en: { kind: KIND_EN, project: PROJECT_EN, agent: AGENT_CODE_EN, measure: MEASURE_CODE_EN, attribution: ATTRIBUTION_EN, verdict: VERDICT_EN, open: " (", close: ")", semi: "; ", colon: ": ", comma: ", ", stop: ". ", note: "; note: ", tagW: 52 },
+};
 
 const DEFAULT_ID = "travel-2";
 const MAX_STEPS = Math.max(...TRANSCRIPTS.map((a) => a.t.steps.length));
@@ -77,7 +86,6 @@ const MONO = "var(--font-mono)";
 const TXT = TYPE.body;
 const CODE = TYPE.small;
 const LH = 16;
-const TAG_W = 40;
 const NUM_W = 20;
 
 function tagColor(k: StepKind): string {
@@ -152,6 +160,8 @@ function flow(s: string, max: number, size: number, bold = false): string[] {
   const n = lines.length;
   const bare = (cs: Array<{ t: string; sp: boolean }>) => [...join(cs).replace(/[，。、；：！？）》」』”’…%）\s]/g, "")].length;
   while (n > 1 && bare(lines[n - 1]) <= 1 && lines[n - 2].length > 1) lines[n - 1].unshift(lines[n - 2].pop()!);
+  // English: no last line of a single word.
+  if (n > 1 && !HAN.test(s) && lines[n - 1].length === 1 && lines[n - 2].length > 2) lines[n - 1].unshift(lines[n - 2].pop()!);
   return lines.map(join);
 }
 
@@ -186,7 +196,7 @@ function noteBlock(notes: Note[], x: number, y: number, w: number): { svg: strin
 // A labelled paragraph: a bold label, then wrapped text.
 function para(label: string, body: string, x: number, y: number, w: number, color?: string): { svg: string; h: number } {
   const out: string[] = [];
-  const lw = measure(label, TYPE.small, true) + 6;
+  const lw = measure(label, TYPE.small, true) * (HAN.test(label) ? 1 : 1.04) + 6;
   const lines = flow(body, w - lw, TYPE.small);
   out.push(text(x, y + 11, label, { "font-size": TYPE.small, class: "fig-t-strong", fill: color }));
   lines.forEach((ln, i) => out.push(text(x + lw, y + 11 + i * 14, ln, { "font-size": TYPE.small })));
@@ -212,16 +222,16 @@ function panel(title: string, color: string, rows: Array<[string, string]>, x: n
 }
 
 function endingLabel(a: Annotated, lang: Lang): string {
-  const L = labels[lang];
+  const L = labels[lang], T = WORDS[lang];
   const k = a.t.ending.kind;
   const name = k === "agent_done" ? L.endAgent : k === "limit" ? L.endLimit : L.endInfra;
-  const rule = k === "limit" ? `；${L.ruleLimit}` : k === "infra_error" ? `；${L.ruleInfra}` : "";
-  return `${name}（${a.t.ending.detail}）${rule}`;
+  const rule = k === "limit" ? `${T.semi}${L.ruleLimit}` : k === "infra_error" ? `${T.semi}${L.ruleInfra}` : "";
+  return `${name}${T.open}${a.t.ending.detail}${T.close}${rule}`;
 }
 
 function render(st: State<P>, lang: Lang): string {
-  const L = labels[lang];
-  const a = byId(st.p.id);
+  const L = labels[lang], T = WORDS[lang], TAG_W = T.tagW;
+  const a = annotated(st.p.id, lang);
   const W = st.w;
   const wide = W >= 640;
   const n = a.t.steps.length;
@@ -236,8 +246,7 @@ function render(st: State<P>, lang: Lang): string {
   const tw = measure(tag, TYPE.small, true) + 14;
   out.push(el("rect", { x: 0.5, y: 0.5, width: tw, height: 18, rx: 9, fill: "none", stroke: R.human, "stroke-width": 1.2 }));
   out.push(text(tw / 2, 13, tag, { "font-size": TYPE.small, "text-anchor": "middle", fill: R.human, class: "fig-t-strong" }));
-  const proj = `${PROJECT_ZH[a.t.project]} · ${a.t.id}`;
-  out.push(text(tw + 10, 13, lang === "zh" ? proj : `${PROJECT_EN[a.t.project]} · ${a.t.id}`, { "font-size": TYPE.small, class: "fig-t-muted" }));
+  out.push(text(tw + 10, 13, `${T.project[a.t.project]} · ${a.t.id}`, { "font-size": TYPE.small, class: "fig-t-muted" }));
   out.push(text(W, 13, tpl(L.stepOf, { i: cur, n }), { "font-size": TYPE.small, class: "fig-t-muted", "text-anchor": "end" }));
   y = 26;
   const pt = para(L.task, a.t.task, 0, y, W);
@@ -272,7 +281,7 @@ function render(st: State<P>, lang: Lang): string {
     const col = tagColor(s.k);
     const solid = s.k === "submit";
     out.push(el("rect", { x: NUM_W, y: y + 1, width: TAG_W, height: 15, rx: 3, fill: solid ? col : C.paper, stroke: isFirst ? R.fail : col, "stroke-width": isFirst ? 2 : 1.1 }));
-    out.push(text(NUM_W + TAG_W / 2, y + 12.5, lang === "zh" ? KIND_ZH[s.k] : KIND_EN[s.k], { "font-size": TYPE.small, "text-anchor": "middle", fill: solid ? C.paper : col }));
+    out.push(text(NUM_W + TAG_W / 2, y + 12.5, T.kind[s.k], { "font-size": TYPE.small, "text-anchor": "middle", fill: solid ? C.paper : col }));
     lines.forEach((ln, j) => {
       const isDay = s.day && s.code && j === 0;
       const at: Record<string, string | number> = { "font-size": s.code && !isDay ? CODE : TXT };
@@ -301,16 +310,16 @@ function render(st: State<P>, lang: Lang): string {
   y += pe.h + 6;
   const gv = a.t.grader.verdict;
   const infraEnd = a.t.ending.kind === "infra_error";
-  const gRows: Array<[string, string]> = [[L.verdict, infraEnd ? L.scored : VERDICT_ZH[gv]], ["", a.t.grader.detail]];
+  const gRows: Array<[string, string]> = [[L.verdict, infraEnd ? L.scored : T.verdict[gv]], ["", a.t.grader.detail]];
   const k = a.key;
-  const rRows: Array<[string, string]> = [[L.verdict, VERDICT_ZH[k.reader]], [L.attribution, ATTRIBUTION_ZH[k.attribution]]];
-  const codes = [k.agent, ...(k.agentAlso ?? [])].filter((c): c is NonNullable<typeof c> => !!c).map((c) => AGENT_CODE_ZH[c]);
-  if (codes.length) rRows.push([L.agentCode, codes.join("、")]);
-  if (k.measurement) rRows.push([L.measure, `${MEASURE_CODE_ZH[k.measurement.code]}。${k.measurement.s}`]);
+  const rRows: Array<[string, string]> = [[L.verdict, T.verdict[k.reader]], [L.attribution, T.attribution[k.attribution]]];
+  const codes = [k.agent, ...(k.agentAlso ?? [])].filter((c): c is NonNullable<typeof c> => !!c).map((c) => T.agent[c]);
+  if (codes.length) rRows.push([L.agentCode, codes.join(T.comma)]);
+  if (k.measurement) rRows.push([L.measure, `${T.measure[k.measurement.code]}${T.stop}${k.measurement.s}`]);
   rRows.push([L.action, k.action]);
   if (showNotes) {
     const same = infraEnd || ((k.reader === "pass") === (gv === "pass") && k.reader !== "invalid");
-    const line = infraEnd ? L.infraLine : k.reader === "invalid" ? `${L.disagree}：${L.invalidNote}` : same ? L.agree : L.disagree;
+    const line = infraEnd ? L.infraLine : k.reader === "invalid" ? `${L.disagree}${T.colon}${L.invalidNote}` : same ? L.agree : L.disagree;
     for (const ln of flow(line, W, TYPE.small, true)) {
       out.push(text(0, y + 11, ln, { "font-size": TYPE.small, class: "fig-t-strong", fill: same ? C.ink2 : R.fail }));
       y += 15;
@@ -332,19 +341,22 @@ function render(st: State<P>, lang: Lang): string {
 }
 
 function describe(st: State<P>, lang: Lang): string {
-  const L = labels[lang];
-  const a = byId(st.p.id);
+  const L = labels[lang], T = WORDS[lang];
+  const a = annotated(st.p.id, lang);
   const n = a.t.steps.length;
   const i = Math.min(Math.max(1, Math.round(st.p.step)), n);
   const s = a.t.steps[i - 1];
   const notes = st.p.notes ? a.key.notes.filter((x) => x.step === i).map((x) => x.s) : [];
   const reader = st.p.notes
-    ? tpl(L.describeReader, { verdict: VERDICT_ZH[a.key.reader], attribution: ATTRIBUTION_ZH[a.key.attribution] })
+    ? tpl(L.describeReader, { verdict: T.verdict[a.key.reader], attribution: T.attribution[a.key.attribution] })
     : L.describeBlind;
+  const note = notes.length ? `${T.note}${notes.join(T.semi)}` : "";
+  // The template closes the sentence; an English note brings its own full stop.
+  const bare = (x: string) => x.replace(/\.$/, "");
   return tpl(L.describe, {
-    id: a.t.id, project: PROJECT_ZH[a.t.project], title: st.p.notes ? (lang === "zh" ? `：${a.key.title}` : `: ${a.key.title}`) : "", n, i,
-    kind: KIND_ZH[s.k], text: s.s, note: notes.length ? `；标注：${notes.join("；")}` : "",
-    grader: VERDICT_ZH[a.t.grader.verdict], reader,
+    id: a.t.id, project: T.project[a.t.project], title: st.p.notes ? `${T.colon}${a.key.title}` : "", n, i,
+    kind: T.kind[s.k], text: note ? s.s : bare(s.s), note: bare(note),
+    grader: T.verdict[a.t.grader.verdict], reader,
   });
 }
 

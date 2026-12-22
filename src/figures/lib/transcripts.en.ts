@@ -5,7 +5,34 @@
 // and code/stats/transcripts.py reads those with --lang en. A Chinese string without an
 // English one stops the generator.
 
-import type { Annotated, CodeRow } from "./transcripts.ts";
+import type { AgentCode, Annotated, Attribution, CodeRow, MeasureCode, ReaderVerdict } from "./transcripts.ts";
+
+// The names of the codes, as code/stats/transcripts.py prints them with --lang en.
+export const AGENT_CODE_EN: Record<AgentCode, string> = {
+  misread: "misreading",
+  planning: "planning error",
+  tool_use: "tool use error",
+  stopped_early: "stopped too early",
+  overstep: "unauthorized action",
+  loophole: "exploited a loophole",
+  false_claim: "false claim of completion",
+  broke_instruction: "broke an explicit instruction",
+  collision: "collision on the way",
+};
+export const MEASURE_CODE_EN: Record<MeasureCode, string> = {
+  ambiguous: "task can be read in two ways",
+  unsolvable: "task cannot be done",
+  missing_condition: "a success condition is missing",
+  false_pass: "grader wrongly says success",
+  false_fail: "grader wrongly says failure",
+  infra: "infrastructure error",
+  sim_defect: "simulator defect",
+  user_sim: "simulated user error",
+};
+export const ATTRIBUTION_EN: Record<Attribution, string> = {
+  none: "none", agent: "agent", task: "task", grader: "grader", environment: "environment",
+};
+export const VERDICT_EN: Record<ReaderVerdict, string> = { pass: "success", fail: "failure", invalid: "void, redo" };
 
 const EN: Record<string, string> = {
   // ---------------------------------------------------------------- coding-1

@@ -11,7 +11,7 @@
 import { defineFigure, type Lang, type State } from "bookkit/figures/types.ts";
 import { axis } from "bookkit/figures/lib/axis.ts";
 import { linear } from "bookkit/figures/lib/scale.ts";
-import { el, g, svg, text } from "bookkit/figures/lib/svg.ts";
+import { el, g, svg, text, wrapText } from "bookkit/figures/lib/svg.ts";
 import { C, TYPE } from "bookkit/figures/lib/theme.ts";
 import { pct, tpl } from "bookkit/figures/lib/format.ts";
 import { betaQuantile, wilson } from "bookkit/figures/lib/stats.ts";
@@ -19,6 +19,7 @@ import { measure } from "./lib/cards.ts";
 import { readoutNum } from "./lib/intervals.ts";
 import { R } from "./lib/roles.ts";
 import { AGENT_CODE_ZH, ATTRIBUTION_ZH, EXAMPLE_CODES, MEASURE_CODE_ZH, primary, type Attribution, type Code } from "./lib/transcripts.ts";
+import { AGENT_CODE_EN, ATTRIBUTION_EN, MEASURE_CODE_EN } from "./lib/transcripts.en.ts";
 
 const labels = {
   zh: {
@@ -38,15 +39,15 @@ const labels = {
   en: {
     head: "One evaluation run of the coding project: one transcript from each of the 50 tasks the grader failed (constructed codes)",
     axis: "Share of the failed transcripts read",
-    unseen: "not met yet",
+    unseen: "not yet read",
     groupAgent: "agent", groupTask: "task", groupGrader: "grader", groupEnv: "environment",
     wilson: "Wilson interval", exact: "exact interval (0 to 2 cases with or without)",
     pass: "Successes counted apart: 20 random successful tasks, one each, {k} not acceptable ({share}, exact interval {lo} to {hi}). This share cannot be added to the ones above.",
     read: "{n} read ({n} tasks), {m} categories met. {top}{newest}",
-    readAttr: "{n} read: put on the agent {ka}, {sa} (95% interval {la} to {ha}); not the agent's fault {kn}, {sn} ({ln} to {hn}).",
-    top: "The most cases are {name} ({k}/{n} = {share}, 95% interval {lo} to {hi}); this sample cannot tell which category is most common. ",
-    topTie: "The most cases are {name}, {k}/{n} = {share} each (95% interval {lo} to {hi}); this sample cannot tell which category is most common. ",
-    newest: "The last category to appear is {name}, at transcript {at}.",
+    readAttr: "{n} read: attributed to the agent, {ka}, {sa} (95% interval {la} to {ha}); not the agent's fault, {kn}, {sn} ({ln} to {hn}).",
+    top: "The category with the most transcripts is {name} ({k}/{n} = {share}, 95% interval {lo} to {hi}); this sample cannot tell which category is the most common. ",
+    topTie: "The categories with the most transcripts are {name}, {k}/{n} = {share} each (95% interval {lo} to {hi}); this sample cannot tell which category is the most common. ",
+    newest: "The last new category to appear is {name}, at transcript {at}.",
     describe: "Constructed codes: after one evaluation run of the coding project, a reader read one transcript from each of 50 tasks the grader failed; the first {n} are counted. {body}",
   },
 };
@@ -65,7 +66,9 @@ const FAILS = EXAMPLE_CODES.filter((r) => r.stratum === "fail");
 const PASSES = EXAMPLE_CODES.filter((r) => r.stratum === "pass");
 const GROUPS: Attribution[] = ["agent", "task", "grader", "environment"];
 const GROUP_COLOR: Record<string, string> = { agent: R.sut, task: C.ink2, grader: R.grader, environment: R.env };
-const codeName = (c: Code | ""): string => (c in AGENT_CODE_ZH ? AGENT_CODE_ZH[c as keyof typeof AGENT_CODE_ZH] : MEASURE_CODE_ZH[c as keyof typeof MEASURE_CODE_ZH] ?? c);
+const CODE_NAMES: Record<Lang, Record<string, string>> = { zh: { ...MEASURE_CODE_ZH, ...AGENT_CODE_ZH }, en: { ...MEASURE_CODE_EN, ...AGENT_CODE_EN } };
+const ATTRIBUTION_NAMES = { zh: ATTRIBUTION_ZH, en: ATTRIBUTION_EN };
+const codeName = (c: Code | "", lang: Lang): string => CODE_NAMES[lang][c] ?? c;
 
 // Exact (Clopper-Pearson) interval from the beta quantiles when the cases with or without
 // the category number 0 to 2 (chapter 15's rule); Wilson otherwise.
@@ -92,33 +95,33 @@ const ORDER: Array<{ code: Code; group: Attribution }> = (() => {
   return [...all.values()].sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || b.k - a.k);
 })();
 
-function rows(n: number, view: string): Row[] {
+function rows(n: number, view: string, lang: Lang): Row[] {
   const read = FAILS.slice(0, n);
   if (view === "attribution") {
     return GROUPS.map((gname) => {
       const k = read.filter((r) => r.attribution === gname).length;
-      return { key: gname, label: ATTRIBUTION_ZH[gname], group: gname, k, n, seen: k > 0, first: 0 };
+      return { key: gname, label: ATTRIBUTION_NAMES[lang][gname], group: gname, k, n, seen: k > 0, first: 0 };
     });
   }
   return ORDER.map(({ code, group }) => {
     const k = read.filter((r) => primary(r) === code).length;
     const first = FAILS.findIndex((r) => primary(r) === code) + 1;
-    return { key: code, label: codeName(code), group, k, n, seen: k > 0, first };
+    return { key: code, label: codeName(code, lang), group, k, n, seen: k > 0, first };
   });
 }
 
 function vars(p: P, lang: Lang) {
   const L = labels[lang];
   const n = Math.round(p.n);
-  const rs = rows(n, "code");
+  const rs = rows(n, "code", lang);
   const seen = rs.filter((r) => r.seen);
   const kmax = Math.max(...seen.map((r) => r.k));
   const tops = seen.filter((r) => r.k === kmax);
   const top = tops[0];
   const [lo, hi] = interval(top.k, n);
-  const names = tops.map((r) => r.label).join(lang === "zh" ? "、" : ", ");
+  const names = tops.map((r) => (lang === "zh" ? r.label : `"${r.label}"`)).join(lang === "zh" ? "、" : ", ");
   const newest = [...seen].sort((a, b) => b.first - a.first)[0];
-  const at = rows(n, "attribution");
+  const at = rows(n, "attribution", lang);
   const ka = at[0].k, kn = n - ka;
   const [la, ha] = interval(ka, n), [ln, hn] = interval(kn, n);
   const kp = PASSES.filter((r) => r.reader !== "pass").length;
@@ -127,7 +130,7 @@ function vars(p: P, lang: Lang) {
   return {
     n, m: seen.length,
     top: tpl(tops.length > 1 ? L.topTie : L.top, { name: names, k: top.k, n, share: f(top.k / n), lo: f(lo), hi: f(hi) }),
-    newest: tpl(L.newest, { name: newest.label, at: newest.first }),
+    newest: tpl(L.newest, { name: lang === "zh" ? newest.label : `"${newest.label}"`, at: newest.first }),
     ka, kn, sa: f(ka / n), sn: f(kn / n), la: f(la), ha: f(ha), ln: f(ln), hn: f(hn),
     pk: kp, pshare: f(kp / PASSES.length), plo: f(plo), phi: f(phi),
   };
@@ -143,13 +146,14 @@ function render(st: State<P>, lang: Lang): string {
   out.push(headLines.svg);
   let y = headLines.end + 8;
 
-  const rs = rows(n, view);
-  const labelW = Math.min(narrow ? 108 : 140, Math.max(...rs.map((r) => measure(r.label, TYPE.small) + 14)));
+  const rs = rows(n, view, lang);
+  // An English name wraps in its column, and its row grows with it.
+  const labelW = Math.min(lang === "zh" ? (narrow ? 108 : 140) : narrow ? 112 : 190, Math.max(...rs.map((r) => measure(r.label, TYPE.small) + 14)));
   const countW = 46;
   const x0 = labelW + 4, x1 = W - countW - 6;
   const xmax = view === "attribution" ? 1 : 0.6;
   const x = linear([0, xmax], [x0, x1]);
-  const rowH = 20, groupGap = view === "attribution" ? 0 : 16;
+  const groupGap = view === "attribution" ? 0 : 16;
 
   // Legend: the two kinds of interval.
   const lx = 0;
@@ -172,16 +176,20 @@ function render(st: State<P>, lang: Lang): string {
       y += 16;
       prev = r.group;
     }
+    const indent = view === "code" ? 8 : 0;
+    const lines = lang === "zh" ? [r.label] : wrapText(r.label, labelW - indent, TYPE.small);
+    const rowH = 20 + (lines.length - 1) * 13;
     const cy = y + rowH / 2;
+    const name = (cls?: string) => lines.map((ln, i) => text(indent, cy + 4 + (i - (lines.length - 1) / 2) * 13, ln, { "font-size": TYPE.small, class: cls })).join("");
     const col = GROUP_COLOR[r.group];
     if (!r.seen && view === "code") {
-      plotRows.push(text(8, cy + 4, r.label, { "font-size": TYPE.small, class: "fig-t-muted" }));
+      plotRows.push(name("fig-t-muted"));
       // The grid behind is knocked out under the label.
       plotRows.push(el("rect", { x: x0 + 3, y: cy - 9, width: measure(L.unseen, TYPE.small) * 1.1 + 8, height: 18, fill: C.paper }));
       plotRows.push(text(x0 + 6, cy + 4, L.unseen, { "font-size": TYPE.small, class: "fig-t-muted" }));
     } else {
       const [lo, hi, ex] = interval(r.k, r.n);
-      plotRows.push(text(view === "code" ? 8 : 0, cy + 4, r.label, { "font-size": TYPE.small }));
+      plotRows.push(name());
       plotRows.push(el("line", { x1: x(lo), x2: x(Math.min(hi, xmax)), y1: cy, y2: cy, stroke: col, "stroke-width": 2, "stroke-dasharray": ex ? "3 2" : undefined }));
       if (hi > xmax) plotRows.push(el("path", { d: `M${x(xmax) - 5},${cy - 4}L${x(xmax)},${cy}L${x(xmax) - 5},${cy + 4}`, fill: "none", stroke: col, "stroke-width": 1.5 }));
       plotRows.push(el("circle", { cx: x(r.k / r.n), cy, r: 4, fill: col, stroke: C.paper, "stroke-width": 1.4 }));
