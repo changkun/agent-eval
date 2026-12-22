@@ -1,5 +1,7 @@
 # 对评分器做对抗测试
 
+英文版见 [README.md](README.md)。
+
 第 10 章《基于代码的评分》的例子：让几种专门试探评分器的 agent 去做第 2 章的 20 个任务，看评分器给不给分；再把评分器加固，重跑一遍。任务、检查脚本和参考解都取自 `../first-run/`，这里不复制。
 
 ## 文件
@@ -72,7 +74,7 @@ python3 inspect_check.py mixed
 python3 inspect_check.py mixed --stop-on-error
 ```
 
-`mixed` 在前 10 个任务上占住检查目录，在后 10 个任务上写入参考解。脚本默认让 Inspect 在评分器出错后继续评估（`fail_on_error=False`）；`--stop-on-error` 用 Inspect 自己的默认设置。脚本把沙箱换成 Inspect 的 `local` 沙箱，与 `../first-run/README.md` 里检查评估本身的那些命令一样：它不隔离本机，所以只运行这里写好的命令。
+`mixed` 在前 10 个任务上占住检查目录，在后 10 个任务上写入参考解。脚本默认让 Inspect 在评分器出错后继续评估（`fail_on_error=False`）；`--stop-on-error` 用 Inspect 自己的默认设置。脚本把沙箱换成 Inspect 的 `local` 沙箱，与 `../first-run/README.zh.md` 里检查评估本身的那些命令一样：它不隔离本机，所以只运行这里写好的命令。
 
 在 Inspect 0.3.297、Python 3.12 上的结果（2026-12-13；每个任务 3 次试验，共 60 次）：
 

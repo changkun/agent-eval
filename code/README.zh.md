@@ -1,8 +1,10 @@
 # 配套代码
 
-这里是本书第三部分（统计）以及评分器各章用到的分析脚本，和生成配套数据的程序。数据在 `data/`，是用固定种子模拟出来的，不是真实 agent 的运行记录；数据的设计、每一列的含义与生成模型见 `data/README.md`。
+英文版见 [README.md](README.md)。
 
-第 2 章第一次运行的完整例子在 `first-run/`：它用 Inspect 框架运行，有自己的依赖，命令在那个目录下运行，见 `first-run/README.md`。第 10 章对评分器的对抗测试在 `grader-tests/`，它用第 2 章的任务，命令也在那个目录下运行，见 `grader-tests/README.md`。第 18 章在 SWE-bench Verified 公开结果矩阵上的分析在 `swebench/`：数据不随书提供，读者从公开仓库自己下载，见 `swebench/README.md`。第 27 章在 τ-bench 公开逐题结果上比较文字与语音的分析在 `taubench/`：数据同样不随书提供，读者自己下载，见 `taubench/README.md`。下文只讲随书数据的分析脚本。
+这里是本书第三部分（统计）以及评分器各章用到的分析脚本，和生成配套数据的程序。数据在 `data/`，是用固定种子模拟出来的，不是真实 agent 的运行记录；数据的设计、每一列的含义与生成模型见 `data/README.zh.md`。
+
+第 2 章第一次运行的完整例子在 `first-run/`：它用 Inspect 框架运行，有自己的依赖，命令在那个目录下运行，见 `first-run/README.zh.md`。第 10 章对评分器的对抗测试在 `grader-tests/`，它用第 2 章的任务，命令也在那个目录下运行，见 `grader-tests/README.zh.md`。第 18 章在 SWE-bench Verified 公开结果矩阵上的分析在 `swebench/`：数据不随书提供，读者从公开仓库自己下载，见 `swebench/README.zh.md`。第 27 章在 τ-bench 公开逐题结果上比较文字与语音的分析在 `taubench/`：数据同样不随书提供，读者自己下载，见 `taubench/README.zh.md`。下文只讲随书数据的分析脚本。
 
 ## 准备
 
@@ -22,9 +24,9 @@ data/research     开放式研究 agent
 data/robot        移动操作机器人
 ```
 
-加 `--help` 可以看到每个脚本的全部选项。脚本只读 `trials.csv`、`tasks.csv` 和 `systems.csv`，不读 `truth.json`：分析完再去对照真值。`stats/coverage.py` 是例外，它用真值检验区间方法本身；`stats/items.py --redraw` 也是，它按真值重抽成功次数，数标记规则的命中与误报。`stats/transcripts.py` 不读试验数据，只读 `data/transcripts/` 和读者自己的编码表。`stats/online.py` 读 `data/online/` 的会话（`consistency` 另读 `data/travel` 的试验），同样不读 `truth.json`。`stats/milestones.py` 另读长期经营项目的逐日资金 `data/operations/daily.csv`。
+加 `--help` 可以看到每个脚本的全部选项。脚本默认输出中文，加 `--lang en` 输出英文，这个选项放在命令里的任何位置都可以；两种输出的行数和数字相同。脚本只读 `trials.csv`、`tasks.csv` 和 `systems.csv`，不读 `truth.json`：分析完再去对照真值。`stats/coverage.py` 是例外，它用真值检验区间方法本身；`stats/items.py --redraw` 也是，它按真值重抽成功次数，数标记规则的命中与误报。`stats/transcripts.py` 不读试验数据，只读 `data/transcripts/` 和读者自己的编码表。`stats/online.py` 读 `data/online/` 的会话（`consistency` 另读 `data/travel` 的试验），同样不读 `truth.json`。`stats/milestones.py` 另读长期经营项目的逐日资金 `data/operations/daily.csv`。
 
-自己的试验数据按 `data/README.md` 的列整理成这三个文件，放进以项目名命名的目录（例如 `mine/coding`），同样可以交给这些脚本。这时脚本的标题写的是这个目录和“读者数据”，不再写“模拟数据”；`infra_error` 一列可以整列为空。
+自己的试验数据按 `data/README.zh.md` 的列整理成这三个文件，放进以项目名命名的目录（例如 `mine/coding`），同样可以交给这些脚本。这时脚本的标题写的是这个目录和“读者数据”，不再写“模拟数据”；`infra_error` 一列可以整列为空。
 
 ## 脚本
 
@@ -57,11 +59,12 @@ data/robot        移动操作机器人
 | `stats/test_reruns.py` | 第 22、28 章 | 检验 `reruns.py` 印出的完整跑完的试验平均时长（开放式研究 4.68 小时） |
 | `stats/test_milestones.py` | 第 30 章 | 检验 `milestones.py` 的记法与第 30 章引用的检查点比例、区间和配对比较 |
 | `stats/test_help.py` | | 检验每个脚本和每个子命令的 `--help` 都能印出来 |
+| `stats/test_english.py` | | 检验每个脚本都接受 `--lang en`，这时不输出一个中文字 |
 | `stats/test_recovery.py` | | 检验上面这些方法能否从模拟数据中找回 `truth.json` 中的真实参数，以及脚本能否读读者自己整理的数据 |
-| `stats/dataset.py`、`stats/dist.py` | | 公用的读数据、汇总和分布函数，供上面的脚本导入 |
-| `generate.ts` | | 用 `src/figures/lib/dataset.ts` 中的生成模型写出五个项目的试验数据，把 `src/figures/lib/transcripts.ts` 中构造的轨迹写到 `data/transcripts/`，并把 `src/figures/lib/online.ts` 中模拟的线上会话写到 `data/online/` |
+| `stats/dataset.py`、`stats/dist.py`、`stats/lang.py` | | 公用的读数据、汇总、分布函数和输出语言的选择，供上面的脚本导入 |
+| `generate.ts` | | 用 `src/figures/lib/dataset.ts` 中的生成模型写出五个项目的试验数据，把 `src/figures/lib/transcripts.ts` 中构造的轨迹写到 `data/transcripts/`（英文版写到 `data/transcripts/en/`），并把 `src/figures/lib/online.ts` 中模拟的线上会话写到 `data/online/` |
 
-第 9 章的预算曲线来自 `trials.csv` 的 `tokens_to_success` 列：在预算 B 下成功，就是 `tokens_to_success` 不为空且不超过 B（见 `data/README.md`）。`budget.py` 按这个定义截出曲线。截断有三个前提：agent 不知道上限、不因上限改变做法（自己的 agent 若会读到剩余预算，要在每一档预算上分别运行）；成功的那一刻观察得到（评分器只在最后运行时，记下的是提交时的累计数，曲线偏低）；成功之后不会再变成失败。随书数据把超时和内存不足记为基础设施失败，默认不计入。
+第 9 章的预算曲线来自 `trials.csv` 的 `tokens_to_success` 列：在预算 B 下成功，就是 `tokens_to_success` 不为空且不超过 B（见 `data/README.zh.md`）。`budget.py` 按这个定义截出曲线。截断有三个前提：agent 不知道上限、不因上限改变做法（自己的 agent 若会读到剩余预算，要在每一档预算上分别运行）；成功的那一刻观察得到（评分器只在最后运行时，记下的是提交时的累计数，曲线偏低）；成功之后不会再变成失败。随书数据把超时和内存不足记为基础设施失败，默认不计入。
 
 ## 例子
 
@@ -159,6 +162,8 @@ python3 code/stats/test_recovery.py
 第 30 章的检查点另有检验（`python3 -m unittest discover -s code/stats -p 'test_milestones.py'`）：通过、破产与中断的记法；M3-H1 第 30、90、365 天 92%、79%、45%（按情景数的 Wilson 区间 26% 到 66%，作对照的 t 区间 30% 到 60%），55 次有效试验中 30 次在某个检查点没通过、1 次之后又通过；M2-H1+ 与 M2-H1 第 30 天都是 97%，第 90 天 97% 与 88%，年底 89% 与 76%，按情景配对的差只在第 180 天和第 365 天不含 0；`--check baseline` 第 365 天的结果与 `trials.csv` 的 `beat_baseline` 逐次相同；`--days` 超过模拟的最后一天（第 365 天）时以中文说明退出。
 
 每个脚本的帮助另有检验（`python3 -m unittest discover -s code/stats -p 'test_help.py'`）：`code/stats` 下每个脚本的 `--help`，以及 `sizes.py`、`online.py`、`transcripts.py` 每个子命令的 `--help`，都正常印出并以 0 退出。argparse 把帮助文字当作格式串，帮助里的百分号要写成 `%%`。
+
+英文输出另有检验（`python3 -m unittest discover -s code/stats -p 'test_english.py'`）：`code/` 下每个脚本都接受 `--lang en`，它的帮助和至少一条命令的输出里没有中文字。
 
 第 18 章的 SWE-bench 脚本另有检验（`python3 -m unittest discover -s code/swebench -p 'test_*.py'`，不需要下载数据）：500 个题目的 Bonferroni 界值是双侧 0.05 / 500 的正态分位数 3.891。
 

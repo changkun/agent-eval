@@ -1,5 +1,7 @@
 # 第一次运行
 
+英文版见 [README.md](README.md)。
+
 第 2 章《评估的组成部分与第一次运行》的完整例子：20 个小型缺陷修复任务，一个检查终态的评分器，每个任务 3 次试验，外加六种用模拟模型扮演、行为已知的假 agent，用来在花 token 之前检查评估本身。
 
 代码按开源评估框架 Inspect 0.3.297 写成。下面“先检查评估本身”一节的每条命令都用模拟模型在 0.3.297 上运行过两遍：一遍用 Inspect 的 `local` 沙箱，一遍用容器沙箱（`first_run.py` 里的 `sandbox="docker"` 和 `compose.yaml`），两遍的成功率相同，列在表里。容器那一遍用的是 Podman 6.0.2，做法见“用 Podman 代替 Docker”；在 Docker Engine 上没有运行过，第一次用时先把这些检查再做一遍（加 `--sandbox docker`）。
@@ -16,7 +18,9 @@
 | `podman/docker` | 让 Inspect 的 Docker 沙箱在 Podman 上运行的包装脚本 |
 | `fake_agents.py` | 用模拟模型扮演的六种 agent |
 | `selftest.py` | 不经过 Inspect，直接核对每个原始文件都过不了检查、每个参考解都能通过 |
-| `make_tasks.py` | 写出 `tasks.jsonl`、`checks/` 和 `reference/` 的程序；这三样就是它写出的 |
+| `make_tasks.py` | 写出 `tasks.jsonl`、`checks/`、`reference/` 和 `en/` 的程序；它们就是它写出的 |
+| `en/`、`first_run_en.py` | 英文的任务集（指令与检查脚本）和用它的评估定义；要修的文件、断言和参考解与中文版相同，`selftest.py` 与 `fake_agents.py` 加 `--lang en` 时用它 |
+| `lang.py` | 上面两个脚本的 `--lang` 选项 |
 | `requirements.txt` | Inspect 与读日志用的 pandas、pyarrow，版本都已固定 |
 
 ## 准备

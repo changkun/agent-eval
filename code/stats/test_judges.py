@@ -1,6 +1,6 @@
 """检验 judges.py 对选项与项目的处理：每种用法只用自己的选项，用不上的选项不默默忽略。
 
-书里印出的 judges.py 命令（从正文、图的源文件与 code/README.md 里读出）都照常运行。research 给
+书里印出的 judges.py 命令（从正文、图的源文件与 code/README.zh.md 里读出）都照常运行。research 给
 --calibration、--by-system，travel 给 --cut
 这样用不上的选项时，脚本以中文说明退出（退出码 2），说出这些选项用在哪里；coding、operations、
 robot 没有评分列，同样以中文说明退出，不打印回溯；读者数据缺少评分列时说出缺哪几列。
@@ -28,14 +28,14 @@ import judges  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
-# 正文（zh/）、图与附录八的源文件（src/figures/）和 code/README.md 印出的 judges.py 命令，从文件里读出，
+# 正文（zh/）、图与附录八的源文件（src/figures/）和 code/README.zh.md 印出的 judges.py 命令，从文件里读出，
 # 书里改了命令，这里跟着变。
 COMMAND = re.compile(r"judges\.py (data/[a-z]+[^`\"'）#\n]*)")
 
 
 def book_commands() -> list[str]:
     found = set()
-    for top in ("zh", "src/figures", "code/README.md"):
+    for top in ("zh", "src/figures", "code/README.zh.md"):
         path = os.path.join(ROOT, top)
         files = [path] if os.path.isfile(path) else [
             os.path.join(d, f) for d, _, fs in os.walk(path) for f in fs if f.endswith((".md", ".ts"))]

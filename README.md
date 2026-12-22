@@ -41,7 +41,7 @@ be checked against the truth. It says nothing about any real model.
 
 ```bash
 python3 -m pip install -r code/requirements.txt
-python3 code/stats/intervals.py data/coding
+python3 code/stats/intervals.py data/coding --lang en
 ```
 
 | Path | What it does |
@@ -53,7 +53,8 @@ python3 code/stats/intervals.py data/coding
 | `code/generate.ts` | The program that writes `data/` |
 | `data/` | Simulated trials for the five projects, and constructed transcripts for chapter 19 |
 
-Each directory has its own README (in Chinese, as the book).
+Each directory has its own README, and a Chinese one, `README.zh.md`. The scripts print Chinese by
+default and English with `--lang en`.
 
 ## Build the book
 

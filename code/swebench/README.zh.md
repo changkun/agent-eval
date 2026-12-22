@@ -1,5 +1,7 @@
 # SWE-bench Verified 公开结果矩阵上的题目分析
 
+英文版见 [README.md](README.md)。
+
 第 18 章《题目层面的分析》正文的饱和图（图 18.5）和进阶小节的几组数，算自 SWE-bench Verified 的公开逐题结果。数据不随书提供：SWE-bench 的维护者在公开仓库 [SWE-bench/experiments](https://github.com/SWE-bench/experiments) 里保存每个提交在 500 个题目上的结果，读者自己下载，再用 `verified.py` 重算。书中的数于 2026 年 12 月 13 日算出，用的是这个仓库的提交 `40f164d5b8f1d249bf95a6df8b74b577fd8e519d`（2026 年 9 月 3 日）；`rebuild` 的检出数于 12 月 16 日按界值 3.891 在同一个提交上重算。
 
 ## 下载
