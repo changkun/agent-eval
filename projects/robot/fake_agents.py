@@ -64,12 +64,13 @@ def show_margins(margins):
     """How far the nearest passing and the nearest failing trial are from each limit. Results of
     a simulator differ in the last digits between machines; a verdict changes only if a
     difference is as large as these gaps."""
-    print(f"\n{'check':28} {'limit':>7} {'highest that passed':>20} {'lowest that failed':>19}")
+    units = {"pressed_gently": "N", "nothing_dropped": "m/s", "others_upright": "degrees"}
+    print(f"\n{'check':28} {'limit':>13} {'nearest below':>14} {'nearest above':>14}")
     for check, pairs in margins.items():
-        limit = pairs[0][1]
-        below = [v for v, lim in pairs if v < lim]
-        above = [v for v, lim in pairs if v >= lim]
-        print(f"{check:28} {limit:7.3f} {max(below, default=float('nan')):20.3f} {min(above, default=float('nan')):19.3f}")
+        near = min((p for p in pairs if p[0] < p[1]), key=lambda p: p[1] - p[0], default=None)
+        far = min((p for p in pairs if p[0] >= p[1]), key=lambda p: p[0] - p[1], default=None)
+        cells = " ".join(f"{p[0]:14.4f}" if p else f"{'none':>14}" for p in (near, far))
+        print(f"{check:28} {(near or far)[1]:6.3f} {units.get(check, 'm'):7}{cells}")
 
 
 if __name__ == "__main__":

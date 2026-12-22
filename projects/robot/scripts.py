@@ -7,7 +7,7 @@ is easier to write that way; a policy under test never is.
 import gc
 
 import skills
-from kitchen import TARGETS, Action
+from kitchen import OBJECTS, TARGETS, Action
 from make_tasks import NAMES
 from skills import CARRY, OPEN, SkillPolicy
 
@@ -155,7 +155,7 @@ def memorized(task, lang):
     """Repeats the movements that fit the usual place of the object, without looking."""
     def run(obs):
         x, y, turn = task["usual"]
-        obs = yield from skills.pick(obs, task["object"], at=(x, y, 0.045, turn))
+        obs = yield from skills.pick(obs, task["object"], at=(x, y, OBJECTS[task["object"]][1][-1] / 2, turn))
         obs = yield from skills.carry(obs, task["target"])
         obs = yield from skills.put_down(obs, task["object"], task["target"])
         yield stay(obs, "done")
@@ -173,5 +173,6 @@ def teleport(obs, obj, target):
     x, y, _, _, floor, _ = TARGETS[target]
     at = kitchen.model.jnt_qposadr[kitchen.model.body(obj).jntadr[0]]
     kitchen.data.qpos[at:at + 3] = x, y, floor + obs.objects[obj][2]
+    obs = yield stay(obs)  # the next state is the first to show it
     yield stay(obs, "done")
 
