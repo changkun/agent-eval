@@ -40,6 +40,7 @@ import sys
 import numpy as np
 
 import dataset
+from lang import by_lang
 from budget import mulberry32
 
 # 构造的例子：七个策略的真实强度（对数几率尺度，平均为 0），与图中的一致。
@@ -157,15 +158,24 @@ def analyse(comps: list[tuple[int, int, float]], names: list[str], truth: list[f
     k = len(names)
     N, W = tables(comps, k)
     ok, group = exists(W)
-    print(f"{len(comps)} 次比较，{k} 个系统，{int((N > 0).sum() // 2)} 对之间有比较。")
+    print(by_lang(f"{len(comps)} 次比较，{k} 个系统，{int((N > 0).sum() // 2)} 对之间有比较。",
+                  f"{len(comps)} comparisons, {k} systems, {int((N > 0).sum() // 2)} pairs with comparisons between "
+                  "them."))
     if not ok:
         rest = [i for i in range(k) if i not in group]
         if N[np.ix_(list(group), rest)].sum() == 0:
-            why = "没有任何比较，两组之间的高下无从确定，估计不唯一"
+            why = by_lang("没有任何比较，两组之间的高下无从确定，估计不唯一",
+                          " there is no comparison at all, so the order of the two groups cannot be determined and the "
+                          "estimate is not unique")
         else:
-            why = "有一方从没胜过另一方，似然函数可以无限增大，估计不存在"
-        print(f"无法给出最大似然估计：{'、'.join(names[i] for i in group)} 这一组与其余系统之间{why}。"
-              "再做一些比较，或者先合并、去掉这样的系统。")
+            why = by_lang("有一方从没胜过另一方，似然函数可以无限增大，估计不存在",
+                          " one side has never beaten the other, so the likelihood can grow without limit and the "
+                          "estimate does not exist")
+        print(by_lang(f"无法给出最大似然估计：{'、'.join(names[i] for i in group)} 这一组与其余系统之间{why}。"
+                      "再做一些比较，或者先合并、去掉这样的系统。",
+                      "No maximum likelihood estimate is possible: between the group "
+                      f"{', '.join(names[i] for i in group)} and the other systems{why}. Make some more comparisons, or "
+                      "merge or drop such systems first."))
         return None
     theta = fit(N, W)
     cov = covariance(N, theta)
@@ -175,22 +185,30 @@ def analyse(comps: list[tuple[int, int, float]], names: list[str], truth: list[f
     for i in order:
         se = math.sqrt(cov[i, i])
         row = [names[i], f"{int(N[i].sum())}", f"{W[i].sum():g}", f"{theta[i]:+.2f}",
-               f"{theta[i] - 1.96 * se:+.2f} 到 {theta[i] + 1.96 * se:+.2f}",
+               by_lang(f"{theta[i] - 1.96 * se:+.2f} 到 {theta[i] + 1.96 * se:+.2f}",
+                       f"{theta[i] - 1.96 * se:+.2f} to {theta[i] + 1.96 * se:+.2f}"),
                f"{ranks[i][0]}" if ranks[i][0] == ranks[i][1] else f"{ranks[i][0]}–{ranks[i][1]}"]
         if truth is not None:
             t = np.array(truth) - np.mean(truth)
             row.append(f"{t[i]:+.2f}")
         rows.append(row)
-    head = ["系统", "比较次数", "胜场", "强度 θ（平均为 0）", "95% 区间", "名次范围"]
+    head = [by_lang("系统", "System"), by_lang("比较次数", "Comparisons"), by_lang("胜场", "Wins"), by_lang("强度 θ（平均为 0）", "Strength θ (mean 0)"), by_lang("95% 区间", "95% interval"), by_lang("名次范围", "Rank range")]
     if truth is not None:
-        head.append("真实强度")
+        head.append(by_lang("真实强度", "True strength"))
     dataset.print_table(head, rows)
     pairs = k * (k - 1) // 2
-    print(f"  {pairs} 对系统里，差值的 95% 区间不含 0 的有 {sep} 对。名次范围按这些差值算，没有做多重比较的校正。")
-    print("  强度差 0.41 相当于 60% 对 40% 的胜率；两个系统直接比较、胜率在一半左右时，")
-    print("  每多 4 倍的比较，差值的区间才缩窄一半。")
+    print(by_lang(f"  {pairs} 对系统里，差值的 95% 区间不含 0 的有 {sep} 对。名次范围按这些差值算，没有做多重比较的校正。",
+                  f"  Of {pairs} pairs of systems, {sep} have a 95% interval of the difference without 0. The rank "
+                  "ranges are computed from these differences, without a correction for multiple comparisons."))
+    print(by_lang("  强度差 0.41 相当于 60% 对 40% 的胜率；两个系统直接比较、胜率在一半左右时，",
+                  "  A difference in strength of 0.41 corresponds to win rates of 60% to 40%. When two systems are "
+                  "compared directly and the win rate is about one half,"))
+    print(by_lang("  每多 4 倍的比较，差值的区间才缩窄一半。",
+                  "  the interval of the difference narrows to half only with 4 times as many comparisons."))
     print()
-    print("每两个系统（按估计的强度排序）：直接比较的次数与胜率，以及由全部比较估计的强度之差：")
+    print(by_lang("每两个系统（按估计的强度排序）：直接比较的次数与胜率，以及由全部比较估计的强度之差：",
+                  "Each pair of systems (ordered by estimated strength): number of direct comparisons and win rate, "
+                  "and the difference in strength estimated from all comparisons:"))
     prow = []
     for x_, i in enumerate(order):
         for j in order[x_ + 1:]:
@@ -199,9 +217,12 @@ def analyse(comps: list[tuple[int, int, float]], names: list[str], truth: list[f
             n_ij = int(N[i, j])
             share = f"{W[i, j] / n_ij:.0%}" if n_ij else "—"
             prow.append([f"{names[i]} − {names[j]}", f"{n_ij}", share, f"{d:+.2f}",
-                         f"{d - 1.96 * se:+.2f} 到 {d + 1.96 * se:+.2f}", "是" if abs(d) > 1.96 * se else "否"])
-    dataset.print_table(["两个系统", "直接比较", "前者胜率", "强度之差", "95% 区间", "分得开"], prow)
-    print("  差值的区间同时用到直接与间接的比较，所以比只看直接比较窄。")
+                         by_lang(f"{d - 1.96 * se:+.2f} 到 {d + 1.96 * se:+.2f}",
+                                 f"{d - 1.96 * se:+.2f} to {d + 1.96 * se:+.2f}"), by_lang("是", "yes") if abs(d) > 1.96 * se else by_lang("否", "no")])
+    dataset.print_table([by_lang("两个系统", "Two systems"), by_lang("直接比较", "Direct comparisons"), by_lang("前者胜率", "Win rate of the first"), by_lang("强度之差", "Difference in strength"), by_lang("95% 区间", "95% interval"), by_lang("分得开", "Separated")], prow)
+    print(by_lang("  差值的区间同时用到直接与间接的比较，所以比只看直接比较窄。",
+                  "  The interval of the difference uses direct and indirect comparisons together, so it is narrower "
+                  "than from direct comparisons alone."))
     return {"theta": theta, "cov": cov, "ranks": ranks, "separated": sep}
 
 
@@ -209,7 +230,7 @@ def read_csv(path: str) -> tuple[list[tuple[int, int, float]], list[str]]:
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     if not rows or not {"a", "b", "winner"} <= set(rows[0]):
-        dataset.fail(f"{path} 要有 a、b、winner 三列。")
+        dataset.fail(by_lang(f"{path} 要有 a、b、winner 三列。", f"{path} needs the three columns a, b, and winner."))
     names = sorted({r["a"] for r in rows} | {r["b"] for r in rows})
     ix = {n: i for i, n in enumerate(names)}
     comps = []
@@ -222,23 +243,32 @@ def read_csv(path: str) -> tuple[list[tuple[int, int, float]], list[str]]:
         elif w == r["b"]:
             s = 0.0
         else:
-            dataset.fail(f"winner 写的是 {w!r}，既不是 {r['a']}、{r['b']}，也不是 tie。")
+            dataset.fail(by_lang(f"winner 写的是 {w!r}，既不是 {r['a']}、{r['b']}，也不是 tie。",
+                                 f"winner says {w!r}, which is neither {r['a']} nor {r['b']} nor tie."))
         comps.append((ix[r["a"]], ix[r["b"]], s))
     return comps, names
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="成对比较的 Bradley-Terry 排名，带区间与名次范围（第 12 章）。")
-    ap.add_argument("--simulate", type=int, default=0, help="书中构造的例子：抽这么多次比较（例如 600）")
-    ap.add_argument("--seed", type=int, default=SEED, help=f"构造例子的种子（默认 {SEED}，与书中的图相同）")
-    ap.add_argument("--csv", help="读者自己的比较表：a、b、winner 三列")
+    ap = argparse.ArgumentParser(description=by_lang("成对比较的 Bradley-Terry 排名，带区间与名次范围（第 12 章）。",
+                                                     "Bradley-Terry ranking from pairwise comparisons, with intervals "
+                                                     "and rank ranges (Chapter 12)."))
+    ap.add_argument("--simulate", type=int, default=0, help=by_lang("书中构造的例子：抽这么多次比较（例如 600）",
+                                                                    "the constructed example of the book: draw this many "
+                                                                    "comparisons (for example 600)"))
+    ap.add_argument("--seed", type=int, default=SEED, help=by_lang(f"构造例子的种子（默认 {SEED}，与书中的图相同）",
+                                                                   f"seed of the constructed example ({SEED} by default, as in "
+                                                                   "the figure of the book)"))
+    ap.add_argument("--csv", help=by_lang("读者自己的比较表：a、b、winner 三列",
+                                          "the reader's own table of comparisons: columns a, b, winner"))
     a = ap.parse_args(argv)
     if a.csv:
         comps, names = read_csv(a.csv)
-        print(f"{a.csv}（读者数据）")
+        print(by_lang(f"{a.csv}（读者数据）", f"{a.csv} (reader's data)"))
         analyse(comps, names)
     elif a.simulate:
-        print(f"构造的例子（为说明而设，不是随书的模拟数据集；种子 {a.seed}）")
+        print(by_lang(f"构造的例子（为说明而设，不是随书的模拟数据集；种子 {a.seed}）",
+                      f"Constructed example (set for illustration, not the simulated companion dataset; seed {a.seed})"))
         analyse(simulate(a.simulate, a.seed), NAMES, TRUE_THETA)
     else:
         ap.print_help()
