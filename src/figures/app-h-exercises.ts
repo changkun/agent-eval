@@ -10,7 +10,9 @@
 // sequential machine hours, person hours (costLine, the same words the text prints);
 // with all projects, each line leads with its project. The head sums the first way shown
 // for each project on each card, the cost of doing those exercises the main way.
-// Commands and reference values are in the text only.
+// Commands and reference values are in the text only. In English the titles, scales and
+// token notes come from src/figures/lib/app-h-index.ts, which tools/app-h.ts writes from the
+// English rows, so the drawing does not have to load those.
 //
 // The cards are SVG text, the titles links; the root is a group, not an image, so a
 // screen reader reaches the links.
@@ -23,10 +25,10 @@ import {
   EXERCISES, MODES, PROJECTS, PROJECT_KEYS, cost, costLine, formatHours, formatTokens, plainRefs,
   type Exercise, type Mode, type Project, type Way,
 } from "./lib/app-h-exercises.ts";
-import { CHAPTER_INDEX } from "./lib/app-h-index.ts";
+import { CHAPTER_INDEX, EXERCISE_EN } from "./lib/app-h-index.ts";
 
 const MODE_KEYS = Object.keys(MODES) as Mode[];
-const PAGE = "zh/appendix/h-exercises.html";
+const pageOf = (lang: Lang) => `${lang}/appendix/h-exercises.html`;
 const chapterOf = (e: Exercise) => Number(e.id.slice(5, 7));
 const numberOf = (e: Exercise) => `${chapterOf(e)}.${e.id.slice(8)}`;
 const CHAPTERS = Object.keys(CHAPTER_INDEX).map(Number).sort((a, b) => a - b);
@@ -35,13 +37,13 @@ const L = {
   en: {
     head: "{project}: {n} exercises",
     headAll: "{project}: all {n} exercises",
-    total: "The first way shown, summed: {tokens}; {machine}; people {person}.",
-    totalEach: "The first way shown for each project, summed:",
-    totalOne: "{project}: {tokens}; {machine}; people {person}.",
+    total: "The first way shown on each card, summed: {tokens}; {machine}; {person} of human work.",
+    totalEach: "The first way shown on each card, summed for each project:",
+    totalOne: "{project}: {tokens}; {machine}; {person} of human work.",
     allProjects: "All projects",
     ex: "Exercise {num}",
     empty: "No exercise meets all of these conditions.",
-    emptyHint: "“Clear filters” above shows all {all} again.",
+    emptyHint: "Press 'Clear filters' above to show all {all} exercises again.",
     desc: "{head}: {list}.",
     descEmpty: "No exercise meets these conditions.",
   },
@@ -88,7 +90,7 @@ const LH = { name: 18, meta: 16 } as const;
 
 // The robot's two schemes, named on a card when a way is for one of them only.
 const SCHEME = {
-  lm: { zh: "语言模型加技能库", en: "language model with skills" },
+  lm: { zh: "语言模型加技能库", en: "language model with a skill library" },
   learned: { zh: "学习得到的策略", en: "learned policy" },
 } as const;
 
@@ -100,7 +102,9 @@ interface Line { kind: "name" | "meta"; s: string; href?: string; tag?: string; 
 // A count stays with its measure word ("30 次", "8 小时") and a range with both its ends
 // ("3 到 30"); a zero-width space after the measure word lets the Chinese that follows
 // still break there.
-const keep = (s: string) => s.replace(/(\d) (?=[万亿]|token)/g, "$1\u00a0").replace(/ × /g, "\u00a0×\u00a0").replace(/(\d) 到 (?=\d)/g, "$1\u00a0到\u00a0")
+const keepEn = (s: string) => s.replace(/ × /g, "\u00a0×\u00a0").replace(/(\d) (?=(?:million|billion|tokens?|trials?|hours?|minutes?|tasks|scenarios|topics)\b)/g, "$1\u00a0")
+  .replace(/(million|billion) (?=tokens)/g, "$1\u00a0").replace(/(\d) to (?=\d)/g, "$1\u00a0to\u00a0");
+const keep = (s: string, lang: Lang) => lang === "en" ? keepEn(s) : s.replace(/(\d) (?=[万亿]|token)/g, "$1\u00a0").replace(/ × /g, "\u00a0×\u00a0").replace(/(\d) 到 (?=\d)/g, "$1\u00a0到\u00a0")
   .replace(/(\d) (小时|分钟|[次个份段条种类档家台天])(?=[\u4e00-\u9fff（])/g, "$1\u00a0$2\u200b")
   .replace(/(\d) (小时|分钟|[次个份段条种类档家台天])/g, "$1\u00a0$2");
 
@@ -120,13 +124,14 @@ function cardLines(hit: Hit, all: boolean, inner: number, lang: Lang): Line[] {
   const T = L[lang];
   const out: Line[] = [];
   const { e } = hit;
-  const name = `${fill(T.ex, { num: numberOf(e) })} ${e.title}`;
-  const href = `${PAGE}#sec-app-exercises-${e.id.slice(4)}`;
+  const name = `${fill(T.ex, { num: numberOf(e) })}${lang === "zh" ? ` ${e.title}` : `: ${EXERCISE_EN[e.id].title}`}`;
+  const href = `${pageOf(lang)}#sec-app-exercises-${e.id.slice(4)}`;
   wrap(name, inner, SIZE.name, true).forEach((s) => out.push({ kind: "name", s, href }));
   for (const { proj, ways } of hit.rows) for (const w of ways) {
     // The lead is set apart from the words that follow.
     const lead = leadOf(proj, w, all, lang);
-    const lines = wrap(lead + keep(plainRefs(costLine(proj, w))) + (lang === "zh" ? "。" : "."), inner, SIZE.meta);
+    const words = lang === "zh" ? undefined : EXERCISE_EN[e.id].words?.[proj]?.[e.entries[proj].indexOf(w)];
+    const lines = wrap(lead + keep(plainRefs(costLine(proj, w, lang, words), lang), lang) + (lang === "zh" ? "。" : "."), inner, SIZE.meta);
     lines.forEach((s, i) => out.push(i === 0 ? { kind: "meta", s: s.slice(lead.length), mode: lead } : { kind: "meta", s }));
   }
   return out;
@@ -167,11 +172,11 @@ function totalsOf(hits: Hit[], proj: Project, lang: Lang) {
     trials += c.trials; tLo += c.tokens[0]; tHi += c.tokens[1]; hLo += c.hours[0]; hHi += c.hours[1];
     pLo += r.ways[0].person[0]; pHi += r.ways[0].person[1];
   }
-  const hours = formatHours([hLo, hHi]);
+  const hours = formatHours([hLo, hHi], lang);
   const machine = lang === "zh"
     ? (hHi === 0 ? "不运行试验" : trials ? `顺序执行${hours}` : `计算${hours}`)
-    : (hHi === 0 ? "nothing runs" : `${trials ? "machine time" : "computing"} ${hours}`);
-  return { tokens: formatTokens([tLo, tHi]), machine, person: formatHours([pLo, pHi]) };
+    : (hHi === 0 ? "no trials are run" : `${hours} ${trials ? "in sequence" : "of computing"}`);
+  return { tokens: formatTokens([tLo, tHi], lang), machine, person: formatHours([pLo, pHi], lang) };
 }
 
 function headLines(p: P, hits: Hit[], w: number, lang: Lang): string[] {
@@ -180,10 +185,10 @@ function headLines(p: P, hits: Hit[], w: number, lang: Lang): string[] {
   const pname = p.project === "all" ? T.allProjects : nameOf(p.project as Project, lang);
   const head = hits.length === all ? fill(T.headAll, { project: pname, n: all }) : fill(T.head, { project: pname, n: hits.length });
   if (!hits.length) return [head];
-  if (p.project !== "all") return [head, ...wrap(keep(fill(T.total, totalsOf(hits, p.project as Project, lang))), w, TYPE.small)];
+  if (p.project !== "all") return [head, ...wrap(keep(fill(T.total, totalsOf(hits, p.project as Project, lang)), lang), w, TYPE.small)];
   const shown = PROJECT_KEYS.filter((proj) => hits.some((h) => h.rows.some((r) => r.proj === proj)));
   return [head, ...wrap(T.totalEach, w, TYPE.small),
-    ...shown.flatMap((proj) => wrap(keep(fill(T.totalOne, { project: nameOf(proj, lang), ...totalsOf(hits, proj, lang) })), w, TYPE.small))];
+    ...shown.flatMap((proj) => wrap(keep(fill(T.totalOne, { project: nameOf(proj, lang), ...totalsOf(hits, proj, lang) }), lang), w, TYPE.small))];
 }
 
 function render(st: State<P>, lang: Lang): string {
@@ -239,15 +244,15 @@ export default defineFigure({
       kind: "choice", label: { en: "Volume", zh: "册" }, default: "all", control: "select",
       options: [
         { value: "all", label: { en: "Both volumes", zh: "上下册" } },
-        { value: "vol1", label: { en: "Volume 1 (chapters 1 to 24)", zh: "上册（第 1 到 24 章）" } },
-        { value: "vol2", label: { en: "Volume 2 (chapters 25 to 43)", zh: "下册（第 25 到 43 章）" } },
+        { value: "vol1", label: { en: "Volume 1 (Chapters 1 to 24)", zh: "上册（第 1 到 24 章）" } },
+        { value: "vol2", label: { en: "Volume 2 (Chapters 25 to 43)", zh: "下册（第 25 到 43 章）" } },
       ],
     },
     chapter: {
       kind: "choice", label: { en: "Chapter", zh: "章" }, default: "all", control: "select",
       options: [
         { value: "all", label: { en: "All chapters", zh: "全部章" } },
-        ...CHAPTERS.map((n) => ({ value: String(n), label: { en: `Chapter ${n}`, zh: `第 ${n} 章 ${CHAPTER_INDEX[n].title}` } })),
+        ...CHAPTERS.map((n) => ({ value: String(n), label: { en: `Chapter ${n}: ${CHAPTER_INDEX[n].titleEn}`, zh: `第 ${n} 章 ${CHAPTER_INDEX[n].title}` } })),
       ],
     },
     mode: {
@@ -264,7 +269,7 @@ export default defineFigure({
     enabled: (p) => p.volume !== "all" || p.chapter !== "all" || p.mode !== "all",
   }],
   hint: {
-    en: "A card meets every condition chosen. The estimates follow one rule (see the table above); they are orders of magnitude, not measurements.",
+    en: "A card meets every condition chosen. The estimates follow one rule (see the table above); they are estimates of the order of magnitude, not measurements.",
     zh: "卡片同时符合所选的全部条件。估计按同一条规则算出（见上表），是数量级的估计，不是测量值。",
   },
 });

@@ -8,6 +8,9 @@
   python3 tools/program_output.py --quiet …               only the commands that differ
   python3 tools/program_output.py --run "python3 code/stats/intervals.py data/coding"
                                                           one command, both outputs, no check
+  python3 tools/program_output.py --outputs < commands    the outputs of the commands read from
+                                                          stdin, one a line, as one JSON object
+                                                          (tools/app-h.ts --refs reads them so)
 
 The commands are the ones the Chinese pages and appendix H quote. For each, the English must have
 as many lines as the Chinese, the same numbers on each line, and no Chinese. A script has an
@@ -15,7 +18,7 @@ English mode when its source imports by_lang (code/stats/lang.py) or it imports 
 own that does and no text of its own is Chinese outside by_lang; the scripts still without one
 are listed. APP_H_PYTHON sets the interpreter, as in tools/app-h.ts.
 """
-import ast, functools, glob, hashlib, os, re, shlex, subprocess, sys, tempfile
+import ast, functools, glob, hashlib, json, os, re, shlex, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -129,6 +132,12 @@ def main():
     if '--run' in args:
         cmd = re.sub(r'^python3? ', '', args[args.index('--run') + 1])
         print(run(cmd) + '\n' + run(cmd + ' --lang en'))
+        return 0
+    if '--outputs' in args:
+        cmds = [c for c in sys.stdin.read().splitlines() if c]
+        inputs(ROOT)
+        with ThreadPoolExecutor(3) as pool:
+            print(json.dumps(dict(zip(cmds, pool.map(lambda c: run(re.sub(r'^python3 ', '', c)), cmds)))))
         return 0
     base = args[args.index('--base') + 1] if '--base' in args else None
     named = [a for a in args if a.endswith('.py')]

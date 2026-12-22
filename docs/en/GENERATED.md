@@ -47,15 +47,33 @@ over, or states other numbers than the Chinese. `--volume 1` prints the Chinese 
 
 ## H, `tools/app-h.ts`: every exercise on every project
 
-The largest by far, as large as five chapters. Do it after the chapters: a row repeats what its
-exercise says.
+The generator, the figure, and the prose are done; the English of the rows is written file by file.
+The page's prose waits in `docs/en/h-exercises.md`. While an exercise has no English, every run lists
+it and writes nothing to `en/`. The first run with all of them moves the prose to
+`en/appendix/h-exercises.md` and fills it; from then on the prose is edited there.
 
-1. For each `app-h-rows-NN.ts` write `app-h-rows-NN.en.ts`, keyed by the exercise's `id`: `title`
-   (from `docs/en/HEADINGS.en.tsv`), `general`, and per project the list of ways, each with `how`,
-   `scale`, `tokens.why`, and for each of `refs` `says` and `expect`. `expect` holds strings of the
-   **English** output, so the scripts' English comes first.
-2. In the generator: `costLine` and the number formats (万, 亿, 小时) take a language; headings
-   become "Chapter 7: …"; the intro sentences and the basis table get English.
-3. `--refs --lang en` runs each command with `--lang en` and looks for the English `expect`.
-4. `src/figures/app-h-exercises.ts` has the page's address in `PAGE`; make it depend on the
-   language. The titles in `src/figures/lib/app-h-index.ts` need English beside them.
+To write the English of `src/figures/lib/app-h-rows-NN.ts`, fill `app-h-rows-NN.en.ts`:
+
+1. An entry is keyed by the exercise's `id` and holds `general` and, per project, the ways in the
+   order of the Chinese: `how`, `scale`, `why` (the Chinese `tokens.why`), and `refs` with `says` and
+   `expect`, each exactly where the Chinese has it. `app-h-rows-01.en.ts` is a finished example. Not
+   repeated: the title (from `docs/en/HEADINGS.en.tsv`), modes, trials, hours, and commands; the
+   generator adds `--lang en` to a command.
+2. `how` and `general` are sentences and start with a capital letter; `scale`, `why`, and `says` stand
+   inside a line and start in lower case. The generator sets the final stop of each.
+3. A row repeats what its exercise says: use the words of the English chapter. "Same as the coding
+   project" is 做法同编码项目; "In the companion data …" names the system first, as the Chinese does.
+4. `expect` holds strings copied from the output with `--lang en`, column spacing included. Leave it
+   out where the Chinese strings hold no Chinese and the English output has the same ones. See the
+   outputs with `python3 tools/program_output.py --run "python3 code/…"`, or all of them in
+   `.cache/app-h-refs/all.en.txt` after a run of step 6.
+5. `node tools/app-h.ts` checks the shape, the numbers, the cross-references, and the inline code of
+   every string against the Chinese, and updates the figure's index. `--print --lang en exr-c09-1`
+   prints an exercise as the page will have it.
+6. `node tools/app-h.ts --refs --lang en [exr-…]` runs the commands and looks for every `expect`. The
+   outputs are kept between runs, so a second run takes seconds. Set `APP_H_PYTHON` to a Python with numpy.
+7. When every row has English: `node tools/app-h.ts`, then `tools/check_en.sh appendix/h-exercises.md`,
+   and a look at the figure in English.
+
+The ways are called Run, Data, Substitute, and Paper; the English table `tbl-c03-exercises` of chapter 3
+has to use the same words.
