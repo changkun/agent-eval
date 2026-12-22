@@ -142,3 +142,5 @@ Appendices D, E, G, H and I are partly written by a generator. What to do for ea
   Statistical method; Audience of the report.
 - Dollar amounts are "N dollars": two `$` signs on a line would be read as a formula.
 - A quotation whose original wording you do not have is reported speech without quotation marks.
+- 业务场景的属性 is "scenario properties" (chapter 32, appendix A). 组 as a subscript is `\text{group}`,
+  and the design effect's correlation is `\rho_{\text{group}}`.

@@ -45,7 +45,7 @@ Owner:  Decision maker:  Reviewer:
 | Cost of one trial | | |
 
 - Conversion of values:
-- Scenario attributes (if applicable):
+- Scenario properties (if applicable):
 
 ## 3. The nine design variables
 | Variable | Value | Basis | Cost |
@@ -140,7 +140,7 @@ Write a value and a one-sentence note for each of the seven properties. You can 
 
   Travel project example: no conversion needed.
 
-- **Scenario attributes (if applicable)**: go through the fourteen rows of @tbl-c32-attributes and state which rows are "yes" and why; for each row that is "yes", every design choice it determines goes into section 3 and its counterexample into section 5. See [@sec-patterns-attributes].
+- **Scenario properties (if applicable)**: go through the fourteen rows of @tbl-c32-attributes and state which rows are "yes" and why; for each row that is "yes", every design choice it determines goes into section 3 and its counterexample into section 5. See [@sec-patterns-attributes].
 
   Travel project example: this replacement decision has no row with "yes". Of "spends money for the user, and the counterparty optimizes against the agent" only the first half holds: the agent pays for the customer, but the simulated suppliers do not optimize against the agent. If after release it is measured by business metrics of real customers instead, the row "the result has to be measured by business metrics of real users" becomes "yes", and that belongs to online experiments ([@sec-online]).
 
