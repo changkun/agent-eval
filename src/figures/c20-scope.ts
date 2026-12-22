@@ -89,7 +89,7 @@ const labels = {
   },
   en: {
     x: "Share of after-sales requests in deployment", y: "M2-H1+ minus M2-H1 (points)",
-    est: "Difference weighted by share", band: "95% interval (Welch–Satterthwaite df)", margin: "Margin −3",
+    est: "Difference weighted by share", band: "95% interval (Welch–Satterthwaite degrees of freedom)", margin: "Margin −3",
     own: "Share in the evaluation", cross: "Lower end below −3",
     read: "(Simulated data) At an after-sales share of {w}, the weighted difference is {est} points, 95% interval {lo} to {hi}; the lower end is {verdict} the −3 margin. The difference is {da} on the 20 after-sales tasks and {db} on the 40 booking tasks; checking every share from 0 to 100% in steps of 0.1 point, the lower end falls below −3 once after-sales reaches {cross}, and these 60 tasks no longer support \"not worse than the old version\".",
     above: "above", below: "below",
@@ -202,7 +202,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c20-scope",
-  title: { en: "Whom the conclusion holds for", zh: "结论对哪种请求组合成立" },
+  title: { en: "Which mix of requests the conclusion holds for", zh: "结论对哪种请求组合成立" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

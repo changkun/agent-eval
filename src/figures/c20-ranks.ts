@@ -132,8 +132,8 @@ const labels = {
     fixedSome: "Systems whose rank is settled: {fixed}. ", fixedNone: "No system's rank is settled. ",
     coverAll: "All 7 true ranks lie inside their ranges.",
     coverSome: "The true rank of {miss} lies outside its range.",
-    describe: "Success rates and rank ranges ({method}) of the 7 systems in the {name}'s simulated data. {fixedS}",
-    name_coding: "coding project", name_travel: "travel booking project",
+    describe: "Success rates and rank ranges ({method}) of the 7 systems under test, simulated data. {name}. {fixedS}",
+    name_coding: "Coding and operations project", name_travel: "Travel booking and customer service project",
   },
 };
 

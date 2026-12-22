@@ -43,7 +43,7 @@ const labels = {
     regradeN: "no new trials; a judge model used for grading must still be callable",
     recomputeN: "only the trial records and scripts; the cheapest, any reader can do it",
     run: "run", grade: "grade", analyze: "analyze",
-    describe: "The chain from an evaluation run to a report: the system configuration and the versions of tasks and environment are run to give transcripts and final states, graders turn them into one record per trial, and analysis scripts turn the records into the report. A third party needs the configuration, the versions and a model that can still be called to rerun; the transcripts, final states and graders to regrade; only the trial records and scripts to recompute.",
+    describe: "The chain from an evaluation run to a report: the system configuration and the versions of tasks and environment are run to give transcripts and final states, graders turn them into one record per trial, and analysis scripts turn the records into the report. A third party needs the configuration, the versions, and a model that can still be called to rerun; the transcripts, final states, and graders to regrade; only the trial records and scripts to recompute.",
   },
 };
 
