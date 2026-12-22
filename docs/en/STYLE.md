@@ -130,6 +130,13 @@ hand back. If it was given to you:
 4. `python3 tools/program_output.py --base <checkout of main> <script>` must report no
    difference: the Chinese output is then byte for byte what it was.
 
+All scripts have an English mode, and `code/stats/test_english.py` keeps it so. Two cases differ:
+
+- `inspect eval` has no `--lang`: the English pages run `first_run_en.py` where the Chinese run
+  `first_run.py`, and quote its code. The English tasks and checks are in `code/first-run/en/`.
+- A README has a page in each language: `README.zh.md` on a Chinese page is `README.md` on the
+  English one.
+
 ## Pages with generated tables
 
 Appendices D, E, G, H and I are partly written by a generator. What to do for each is in
