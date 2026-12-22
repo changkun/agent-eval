@@ -44,7 +44,7 @@ const labels = {
   },
   en: {
     yTitle: "Probability of reporting a difference (power)",
-    x: "Tasks per group (this many old and this many new)",
+    x: "Tasks per group (old and new each)",
     ctrl: "Context-removed control test", date: "Full evaluation compared by date", eighty: "80%",
     note: "set for illustration",
     read: "{q} of the old tasks are memorized, so the full evaluation's success rate rises from {p0} to {pOld}, {infl} points too high. The context-removed control test is expected to hit {cOld} on old tasks and {f} on new ones, {dC} points apart; with {n} tasks per group the Newcombe interval's lower end is above zero with probability {powC}. Comparing the full evaluation on old and new tasks, {infl} points apart, gives {powD} at the same size. For 80% power the control test needs {nC}, the comparison by date {nD}.",
