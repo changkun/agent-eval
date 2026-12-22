@@ -103,6 +103,8 @@ function checkCommand(where: string, cmd: string) {
   const src = readFileSync(new URL(script, root), "utf8");
   for (const w of words.slice(2)) {
     if (/^data\//.test(w) && !existsSync(new URL(w, root))) problems.push(`${where}: no ${w}`);
+    // --lang is read by code/stats/lang.py for every script that prints through it.
+    if (w === "--lang" && /\bby_lang\b/.test(src)) continue;
     if (/^--[a-z]/.test(w) && !src.includes(`"${w.split("=")[0]}"`)) problems.push(`${where}: ${script} has no flag ${w}`);
   }
 }

@@ -45,6 +45,7 @@ import numpy as np
 
 import dataset
 from dist import norm_ppf, t_ppf
+from lang import by_lang
 
 
 # 相对容差：任务间均方与组内均方之差小于它时，任务间方差记为 0
@@ -150,7 +151,8 @@ def best_allocation(s2_task: float, s2_trial: float, task_cost: float, budget: f
         rows.append((k, n, width(n, k, s2_task, s2_trial, level)))
         k += 1
     if not rows:
-        dataset.fail(f"预算 {budget:g} 连 2 个任务也买不起（每个任务至少 {task_cost + 1:g} 个单位）。")
+        dataset.fail(by_lang(f"预算 {budget:g} 连 2 个任务也买不起（每个任务至少 {task_cost + 1:g} 个单位）。",
+                             f"a budget of {budget:g} does not pay for even 2 tasks (each takes at least {task_cost + 1:g} units)."))
     k, n, w = min(rows, key=lambda r: (r[2], r[0]))
     return {"k": k, "n": n, "width": w, "rows": rows}
 
@@ -256,7 +258,8 @@ def plot(path: str, c: dict, level: float, title: str) -> None:
     try:
         import matplotlib
     except ImportError:
-        dataset.fail("--plot 需要 matplotlib（pip install matplotlib）；不画图时去掉 --plot。")
+        dataset.fail(by_lang("--plot 需要 matplotlib（pip install matplotlib）；不画图时去掉 --plot。",
+                             "--plot needs matplotlib (pip install matplotlib); leave out --plot to skip the chart."))
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     plt.rcParams["font.sans-serif"] = ["Hiragino Sans GB", "Heiti SC", "Arial Unicode MS", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "SimHei", "DejaVu Sans"]
@@ -267,20 +270,20 @@ def plot(path: str, c: dict, level: float, title: str) -> None:
     fig, ax = plt.subplots(figsize=(7, 4.2), dpi=150)
     for k in [1, 3, 5, 10, math.inf]:
         ax.plot(ns, [width(n, k, c["s2_task"], c["s2_trial"], level) for n in ns],
-                label="试验次数无穷多（下限）" if math.isinf(k) else f"每个任务 {k} 次试验",
+                label=by_lang("试验次数无穷多（下限）", "infinitely many trials (floor)") if math.isinf(k) else by_lang(f"每个任务 {k} 次试验", f"{k} trials per task"),
                 linestyle="--" if math.isinf(k) else "-", color="black" if math.isinf(k) else None)
     ax.axhline(cur / 2, color="grey", linewidth=0.8, linestyle=":")
-    ax.annotate(f"现在宽度的一半：{cur / 2:.3g}", (ns[0], cur / 2), xytext=(2, -4), textcoords="offset points",
+    ax.annotate(by_lang(f"现在宽度的一半：{cur / 2:.3g}", f"half the current width: {cur / 2:.3g}"), (ns[0], cur / 2), xytext=(2, -4), textcoords="offset points",
                 ha="left", va="top", fontsize=8, color="dimgrey")
-    ax.scatter([n0], [cur], color="black", zorder=3, label=f"手头的数据：{n0} 个任务 × {k0} 次")
-    ax.set_xlabel("任务数")
-    ax.set_ylabel(f"{level:.0%} 区间的宽度")
+    ax.scatter([n0], [cur], color="black", zorder=3, label=by_lang(f"手头的数据：{n0} 个任务 × {k0} 次", f"data at hand: {n0} tasks × {k0} trials"))
+    ax.set_xlabel(by_lang("任务数", "Number of tasks"))
+    ax.set_ylabel(by_lang(f"{level:.0%} 区间的宽度", f"Width of the {level:.0%} interval"))
     ax.set_title(title, fontsize=10)
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(path)
-    print(f"图已写入 {path}")
+    print(by_lang(f"图已写入 {path}", f"chart written to {path}"))
 
 
 def fmt(v: float) -> str:
@@ -288,28 +291,30 @@ def fmt(v: float) -> str:
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="任务数与试验数的取舍（第 15 章）。")
-    ap.add_argument("project", help="项目目录，例如 data/coding")
-    ap.add_argument("--system", help="详细分析的被测系统，默认第一个")
+    ap = argparse.ArgumentParser(description=by_lang("任务数与试验数的取舍（第 15 章）。", "The trade-off between the number of tasks and the number of trials (Chapter 15)."))
+    ap.add_argument("project", help=by_lang("项目目录，例如 data/coding", "project directory, for example data/coding"))
+    ap.add_argument("--system", help=by_lang("详细分析的被测系统，默认第一个", "the system under test to analyze in detail, the first by default"))
     ap.add_argument("--level", type=float, default=0.95)
-    ap.add_argument("--task-cost", type=float, default=10.0, help="增加一个任务的成本，以一次试验的成本为单位（默认 10）")
-    ap.add_argument("--budget", type=float, help="总预算，以一次试验的成本为单位（默认是手头这批数据的成本）")
-    ap.add_argument("--tasks", type=int, help="只用随机抽出的这么多个任务（例如 30）")
-    ap.add_argument("--trials", type=int, help="每个任务只用前这么多次试验（例如 5）")
-    ap.add_argument("--seed", type=int, default=0, help="抽任务的随机种子")
-    ap.add_argument("--boot", type=int, default=1000, help="对任务自助法的重抽次数（默认 1000）")
-    ap.add_argument("--plot", help="把区间宽度图写入这个文件（png 或 pdf）")
+    ap.add_argument("--task-cost", type=float, default=10.0, help=by_lang("增加一个任务的成本，以一次试验的成本为单位（默认 10）", "cost of adding a task, in units of the cost of one trial (10 by default)"))
+    ap.add_argument("--budget", type=float, help=by_lang("总预算，以一次试验的成本为单位（默认是手头这批数据的成本）", "total budget, in units of the cost of one trial (by default the cost of the data at hand)"))
+    ap.add_argument("--tasks", type=int, help=by_lang("只用随机抽出的这么多个任务（例如 30）", "use only this many randomly drawn tasks (for example 30)"))
+    ap.add_argument("--trials", type=int, help=by_lang("每个任务只用前这么多次试验（例如 5）", "use only this many first trials of each task (for example 5)"))
+    ap.add_argument("--seed", type=int, default=0, help=by_lang("抽任务的随机种子", "random seed for drawing the tasks"))
+    ap.add_argument("--boot", type=int, default=1000, help=by_lang("对任务自助法的重抽次数（默认 1000）", "number of resamples of the bootstrap over tasks (1000 by default)"))
+    ap.add_argument("--plot", help=by_lang("把区间宽度图写入这个文件（png 或 pdf）", "write the interval-width chart to this file (png or pdf)"))
     a = ap.parse_args(argv)
 
     ds = dataset.load(a.project)
     y = dataset.outcome(ds).astype(float)
     mask = subsample(ds, dataset.main_block(ds) & ~dataset.infra(ds), a.tasks, a.trials, a.seed)
     binary = ds.info.get("kind") == "binary"
-    note = f"{ds.data_label}；主设计，不计基础设施失败"
+    note = by_lang(f"{ds.data_label}；主设计，不计基础设施失败", f"{ds.data_label}; main design, infrastructure failures left out")
     if a.tasks or a.trials:
-        note += f"；抽样：{a.tasks or '全部'} 个任务，每个前 {a.trials or '全部'} 次试验，种子 {a.seed}"
-    print(f"{ds.name}：任务间与试验间的方差（{note}）")
-    print("标准误来自对任务的自助法（有放回地抽任务，一个任务的几次试验整组带走）。")
+        note += by_lang(f"；抽样：{a.tasks or '全部'} 个任务，每个前 {a.trials or '全部'} 次试验，种子 {a.seed}",
+                        f"; subsample: {a.tasks or 'all'} tasks, the first {a.trials or 'all'} trials of each, seed {a.seed}")
+    print(by_lang(f"{ds.name}：任务间与试验间的方差（{note}）", f"{ds.name}: variance between tasks and between trials ({note})"))
+    print(by_lang("标准误来自对任务的自助法（有放回地抽任务，一个任务的几次试验整组带走）。",
+                  "Standard errors come from a bootstrap over tasks (tasks drawn with replacement, each with all its trials)."))
     print()
     tasks_of = dataset.task_names(ds)
     rows, comps, boots, groups_of = [], {}, {}, {}
@@ -323,89 +328,117 @@ def main(argv: list[str]) -> None:
         rows.append([s, f"{c['mean']:.3f}" if c["mean"] < 10 else f"{c['mean']:.0f}",
                      f"{fmt(c['s2_task'])} ± {b['se_s2_task']:.2g}", f"{fmt(c['s2_trial'])} ± {b['se_s2_trial']:.2g}",
                      f"{c['rho']:.2f} ± {b['se_rho']:.2f}", f"{1 + (round(c['trials']) - 1) * c['rho']:.2f}"])
-    dataset.print_table(["被测系统", "均值", "任务间方差 ± 标准误", "单次试验方差 ± 标准误", "组内相关 rho ± 标准误", "试验内的方差膨胀"], rows)
+    dataset.print_table(by_lang(
+        ["被测系统", "均值", "任务间方差 ± 标准误", "单次试验方差 ± 标准误", "组内相关 rho ± 标准误", "试验内的方差膨胀"],
+        ["System", "Mean", "Variance between tasks ± SE", "Variance of one trial ± SE", "Within-task correlation rho ± SE", "Variance inflation within trials"]), rows)
 
     s = a.system or next(iter(comps))
     if s not in comps:
-        dataset.fail(f"没有被测系统 {s}。")
+        dataset.fail(by_lang(f"没有被测系统 {s}。", f"no system {s}."))
     c, b = comps[s], boots[s]
     n, k = c["tasks"], round(c["trials"])
     s2t, s2w = c["s2_task"], c["s2_trial"]
-    print(f"  {s} 的自助法 95% 范围：任务间方差 {fmt(b['lo_s2_task'])} 到 {fmt(b['hi_s2_task'])}，"
-          f"单次试验方差 {fmt(b['lo_s2_trial'])} 到 {fmt(b['hi_s2_trial'])}，rho {b['lo_rho']:.2f} 到 {b['hi_rho']:.2f}")
+    print(by_lang(f"  {s} 的自助法 95% 范围：任务间方差 {fmt(b['lo_s2_task'])} 到 {fmt(b['hi_s2_task'])}，"
+                  f"单次试验方差 {fmt(b['lo_s2_trial'])} 到 {fmt(b['hi_s2_trial'])}，rho {b['lo_rho']:.2f} 到 {b['hi_rho']:.2f}",
+                  f"  Bootstrap 95% ranges for {s}: variance between tasks {fmt(b['lo_s2_task'])} to {fmt(b['hi_s2_task'])}, "
+                  f"variance of one trial {fmt(b['lo_s2_trial'])} to {fmt(b['hi_s2_trial'])}, rho {b['lo_rho']:.2f} to {b['hi_rho']:.2f}"))
     if s2t <= 0:
         plan = float(np.quantile(b["draws"]["s2_task"], 0.9))
         print()
         if plan > 0:
-            print(f"注意：{s} 的任务间方差估计为 0（任务太少，或成功率接近 0 或 1）。按 0 规划会建议每个任务做很多次试验、"
-                  f"任务越少越好，这多半是错的；下面改用它自助分布的 90% 分位数 {fmt(plan)} 规划。")
+            print(by_lang(f"注意：{s} 的任务间方差估计为 0（任务太少，或成功率接近 0 或 1）。按 0 规划会建议每个任务做很多次试验、"
+                          f"任务越少越好，这多半是错的；下面改用它自助分布的 90% 分位数 {fmt(plan)} 规划。",
+                          f"Note: the variance between tasks of {s} is estimated as 0 (too few tasks, or a success rate close to 0 or 1). Planning with 0 would suggest many trials "
+                          f"per task and as few tasks as possible, which is most likely wrong; what follows plans with the 90% quantile of its bootstrap distribution, {fmt(plan)}."))
         else:
-            print(f"注意：{s} 的任务间方差估计为 0，自助分布的 90% 分位数也是 0：数据里几乎没有失败（或几乎没有成功），"
-                  f"估不出任务之间的差别。下面只给只对这 {n} 个任务下结论时的宽度，不回答怎样分配预算；"
-                  f"借用一个没那么接近 0 或 1 的同类系统的 rho 再规划。")
+            print(by_lang(f"注意：{s} 的任务间方差估计为 0，自助分布的 90% 分位数也是 0：数据里几乎没有失败（或几乎没有成功），"
+                          f"估不出任务之间的差别。下面只给只对这 {n} 个任务下结论时的宽度，不回答怎样分配预算；"
+                          f"借用一个没那么接近 0 或 1 的同类系统的 rho 再规划。",
+                          f"Note: the variance between tasks of {s} is estimated as 0, and the 90% quantile of its bootstrap distribution is also 0: the data have almost no failures (or almost no successes), "
+                          f"so the differences between tasks cannot be estimated. What follows gives only the width for a conclusion about these {n} tasks and does not say how to divide a budget; "
+                          f"borrow the rho of a similar system that is less close to 0 or 1 and plan again."))
         s2t = plan
     blind = s2t <= 0
     if blind:
         print()
-        print(f"被测系统 {s}：{n} 个任务，每个任务约 {k} 次试验。只对这 {n} 个任务下结论时，{a.level:.0%} 区间的宽度约 "
-              f"{fmt(width_fixed(n, k, s2w, a.level))}（正态近似；接近 0 或 1 时改用以任务数为样本量的 Wilson 区间，见 intervals.py）。")
+        print(by_lang(f"被测系统 {s}：{n} 个任务，每个任务约 {k} 次试验。只对这 {n} 个任务下结论时，{a.level:.0%} 区间的宽度约 "
+                      f"{fmt(width_fixed(n, k, s2w, a.level))}（正态近似；接近 0 或 1 时改用以任务数为样本量的 Wilson 区间，见 intervals.py）。",
+                      f"System under test {s}: {n} tasks, about {k} trials per task. For a conclusion about these {n} tasks only, the width of the {a.level:.0%} interval is about "
+                      f"{fmt(width_fixed(n, k, s2w, a.level))} (normal approximation; close to 0 or 1, use the Wilson interval with the number of tasks as the sample size, see intervals.py)."))
     cur = width(n, k, s2t, s2w, a.level)
     if not blind:
         print()
-        print(f"被测系统 {s}：{n} 个任务，每个任务约 {k} 次试验。{a.level:.0%} 区间的宽度（正态近似）：")
-        print(f"  推广到同类任务：约 {fmt(cur)}；只对这 {n} 个任务下结论：约 {fmt(width_fixed(n, k, s2w, a.level))}")
+        print(by_lang(f"被测系统 {s}：{n} 个任务，每个任务约 {k} 次试验。{a.level:.0%} 区间的宽度（正态近似）：",
+                      f"System under test {s}: {n} tasks, about {k} trials per task. Width of the {a.level:.0%} interval (normal approximation):"))
+        print(by_lang(f"  推广到同类任务：约 {fmt(cur)}；只对这 {n} 个任务下结论：约 {fmt(width_fixed(n, k, s2w, a.level))}",
+                      f"  extended to tasks of the same kind: about {fmt(cur)}; for a conclusion about these {n} tasks only: about {fmt(width_fixed(n, k, s2w, a.level))}"))
         ns = [max(5, n // 2), n, 2 * n, 4 * n]
         ks = [1, 3, 5, 10, math.inf]
-        table = [[f"{m} 个任务"] + [fmt(width(m, kk, s2t, s2w, a.level)) for kk in ks] for m in ns]
-        dataset.print_table(["区间宽度", "1 次", "3 次", "5 次", "10 次", "无穷多次"], table)
+        table = [[by_lang(f"{m} 个任务", f"{m} tasks")] + [fmt(width(m, kk, s2t, s2w, a.level)) for kk in ks] for m in ns]
+        dataset.print_table(by_lang(
+            ["区间宽度", "1 次", "3 次", "5 次", "10 次", "无穷多次"],
+            ["Interval width", "1 trial", "3 trials", "5 trials", "10 trials", "infinitely many"]), table)
 
         h = halving(n, k, s2t, s2w, a.level)
         print()
-        print(f"把宽度缩小一半（到 {fmt(h['target'])}）：")
+        print(by_lang(f"把宽度缩小一半（到 {fmt(h['target'])}）：", f"Halving the width (to {fmt(h['target'])}):"))
         if h["trials"] is None:
-            print(f"  只加试验做不到：{n} 个任务时，试验次数无穷多，宽度也只能降到 {fmt(h['floor'])}"
-                  f"（只加试验做得到的条件是 rho < 1/(3k + 1) = {1 / (3 * k + 1):.3f}，这里 rho = {s2t / (s2t + s2w):.2f}）。")
+            print(by_lang(f"  只加试验做不到：{n} 个任务时，试验次数无穷多，宽度也只能降到 {fmt(h['floor'])}"
+                          f"（只加试验做得到的条件是 rho < 1/(3k + 1) = {1 / (3 * k + 1):.3f}，这里 rho = {s2t / (s2t + s2w):.2f}）。",
+                          f"  more trials alone cannot do it: with {n} tasks, even infinitely many trials only bring the width down to {fmt(h['floor'])}"
+                          f" (more trials alone are enough only if rho < 1/(3k + 1) = {1 / (3 * k + 1):.3f}; here rho = {s2t / (s2t + s2w):.2f})."))
         else:
-            print(f"  只加试验：每个任务约 {h['trials']} 次。")
-        print(f"  只加任务：每个任务仍做 {k} 次试验，需要约 {h['tasks']} 个任务（任务数乘以 4）。")
+            print(by_lang(f"  只加试验：每个任务约 {h['trials']} 次。", f"  more trials alone: about {h['trials']} per task."))
+        print(by_lang(f"  只加任务：每个任务仍做 {k} 次试验，需要约 {h['tasks']} 个任务（任务数乘以 4）。",
+                      f"  more tasks alone: still {k} trials per task, about {h['tasks']} tasks are needed (the number of tasks times 4)."))
 
         budget = a.budget if a.budget else n * (a.task_cost + k)
         best = best_allocation(s2t, s2w, a.task_cost, budget, a.level)
         kc = best_trials(s2t, s2w, a.task_cost)
         print()
-        print(f"固定预算的分配：预算 {budget:g} 个试验成本单位，增加一个任务的成本是一次试验的 {a.task_cost:g} 倍。")
-        print(f"  逐个查过每个整数试验次数，最窄的是每个任务 {best['k']} 次、{best['n']} 个任务，宽度 {fmt(best['width'])}"
-              f"（连续近似 k = √(c × 单次试验方差 / 任务间方差) = {'很大' if math.isinf(kc) else f'{kc:.2f}'}）。")
+        print(by_lang(f"固定预算的分配：预算 {budget:g} 个试验成本单位，增加一个任务的成本是一次试验的 {a.task_cost:g} 倍。",
+                      f"Dividing a fixed budget: {budget:g} units of the cost of one trial; adding a task costs {a.task_cost:g} times as much as one trial."))
+        print(by_lang(f"  逐个查过每个整数试验次数，最窄的是每个任务 {best['k']} 次、{best['n']} 个任务，宽度 {fmt(best['width'])}"
+                      f"（连续近似 k = √(c × 单次试验方差 / 任务间方差) = {'很大' if math.isinf(kc) else f'{kc:.2f}'}）。",
+                      f"  over every integer number of trials, the narrowest is {best['k']} per task with {best['n']} tasks, width {fmt(best['width'])}"
+                      f" (continuous approximation k = √(c × variance of one trial / variance between tasks) = {'very large' if math.isinf(kc) else f'{kc:.2f}'})."))
         show = sorted({1, 2, 3, 5, 10, best["k"]})
         for kk, nn, w in best["rows"]:
             if kk in show:
-                print(f"  每任务 {kk:>2} 次：{nn:4d} 个任务，宽度 {fmt(w)}{'  ← 最窄' if kk == best['k'] else ''}")
+                print(by_lang(f"  每任务 {kk:>2} 次：{nn:4d} 个任务，宽度 {fmt(w)}{'  ← 最窄' if kk == best['k'] else ''}",
+                              f"  {kk:>2} per task: {nn:4d} tasks, width {fmt(w)}{'  ← narrowest' if kk == best['k'] else ''}"))
         if best["k"] == 1:
-            print("  最优是每个任务 1 次时，仍要在一部分任务上做 2 次以上，否则估计不了两个方差分量，也看不出一致性。")
+            print(by_lang("  最优是每个任务 1 次时，仍要在一部分任务上做 2 次以上，否则估计不了两个方差分量，也看不出一致性。",
+                          "  when the best is 1 trial per task, still run 2 or more on some of the tasks, or neither variance component can be estimated and consistency cannot be seen."))
 
     if binary:
         print()
         x = np.array([np.nansum(g) for g in groups_of[s] if len(g)])
         m = np.array([len(g) for g in groups_of[s] if len(g)])
         f = beta_binomial_fit(x, m)
-        print(f"Beta-二项模型（{s}）：成功概率 Beta({f['alpha']:.2f}, {f['beta']:.2f})，均值 {f['mean']:.3f}，"
-              f"同一任务两次试验的相关 rho = {f['rho']:.2f}；对数似然 {f['loglik']:.1f}，二项模型 {f['loglik_binom']:.1f}，"
-              f"似然比 {f['lr']:.1f}（过度分散检验 p = {f['p']:.2g}）。")
+        print(by_lang(f"Beta-二项模型（{s}）：成功概率 Beta({f['alpha']:.2f}, {f['beta']:.2f})，均值 {f['mean']:.3f}，"
+                      f"同一任务两次试验的相关 rho = {f['rho']:.2f}；对数似然 {f['loglik']:.1f}，二项模型 {f['loglik_binom']:.1f}，"
+                      f"似然比 {f['lr']:.1f}（过度分散检验 p = {f['p']:.2g}）。",
+                      f"Beta-binomial model ({s}): success probability Beta({f['alpha']:.2f}, {f['beta']:.2f}), mean {f['mean']:.3f}, "
+                      f"correlation of two trials of the same task rho = {f['rho']:.2f}; log-likelihood {f['loglik']:.1f}, binomial model {f['loglik_binom']:.1f}, "
+                      f"likelihood ratio {f['lr']:.1f} (test for overdispersion p = {f['p']:.2g})."))
         kk = int(np.bincount(m.astype(int)).argmax())
         sel = m == kk
         obs = np.bincount(x[sel].astype(int), minlength=kk + 1)
         eb = binomial_pmf(kk, f["mean_binom"]) * sel.sum()
         ebb = beta_binomial_pmf(kk, f["alpha"], f["beta"]) * sel.sum()
-        print(f"  做满 {kk} 次的 {sel.sum()} 个任务里，成功次数的分布：")
-        dataset.print_table(["成功次数"] + [str(i) for i in range(kk + 1)],
-                            [["实际任务数"] + [str(v) for v in obs],
-                             ["二项模型的期望"] + [f"{v:.1f}" for v in eb],
-                             ["Beta-二项模型的期望"] + [f"{v:.1f}" for v in ebb]])
+        print(by_lang(f"  做满 {kk} 次的 {sel.sum()} 个任务里，成功次数的分布：",
+                      f"  distribution of the number of successes among the tasks with all {kk} trials done, {sel.sum()} tasks:"))
+        dataset.print_table([by_lang("成功次数", "Successes")] + [str(i) for i in range(kk + 1)],
+                            [[by_lang("实际任务数", "Observed tasks")] + [str(v) for v in obs],
+                             [by_lang("二项模型的期望", "Expected, binomial model")] + [f"{v:.1f}" for v in eb],
+                             [by_lang("Beta-二项模型的期望", "Expected, beta-binomial model")] + [f"{v:.1f}" for v in ebb]])
 
     cl = ds.info.get("cluster")
     if cl:
         print()
-        print(f"任务按 {cl} 成组。均值的标准误：按任务独立计算，与按组聚类计算；设计效应是两者平方之比。")
+        print(by_lang(f"任务按 {cl} 成组。均值的标准误：按任务独立计算，与按组聚类计算；设计效应是两者平方之比。",
+                      f"Tasks are grouped by {cl}. Standard error of the mean, computed with tasks as independent and clustered by group; the design effect is the ratio of their squares."))
         crow = []
         for sname in comps:
             tasks, means, _ = dataset.per_task(ds, sname, y, mask)
@@ -420,15 +453,19 @@ def main(argv: list[str]) -> None:
             lo, hi = mu - tq * cse, mu + tq * cse
             cut = ""
             if binary and (lo < 0 or hi > 1):
-                lo, hi, cut = max(lo, 0.0), min(hi, 1.0), "（截在 0 到 1）"
+                lo, hi, cut = max(lo, 0.0), min(hi, 1.0), by_lang("（截在 0 到 1）", " (cut to 0 to 1)")
             crow.append([sname, str(G), fmt(iid), fmt(cse), f"{(cse / iid) ** 2:.2f}",
                          f"{lo:.{digits}f} – {hi:.{digits}f}{cut}"])
-        dataset.print_table(["被测系统", "组数", "按任务独立", "按组聚类", "设计效应", f"{a.level:.0%} 区间（聚类，t 分布）"], crow)
-        print("  设计效应大于 1 说明同组任务的结果相关，按任务独立计算的区间偏窄。组少（不到二三十组）时，聚类标准误本身很不稳定，"
-              "常常偏小；区间用自由度为组数减一的 t 分布，仍可能偏窄。")
+        dataset.print_table(by_lang(
+            ["被测系统", "组数", "按任务独立", "按组聚类", "设计效应", f"{a.level:.0%} 区间（聚类，t 分布）"],
+            ["System", "Groups", "Tasks independent", "Clustered by group", "Design effect", f"{a.level:.0%} interval (clustered, t distribution)"]), crow)
+        print(by_lang("  设计效应大于 1 说明同组任务的结果相关，按任务独立计算的区间偏窄。组少（不到二三十组）时，聚类标准误本身很不稳定，"
+                      "常常偏小；区间用自由度为组数减一的 t 分布，仍可能偏窄。",
+                      "  A design effect above 1 means that the results of tasks in one group are correlated and the interval with tasks as independent is too narrow. With few groups (fewer than twenty or thirty), "
+                      "the clustered standard error is itself very unstable and often too small; the interval uses a t distribution with one degree of freedom fewer than the groups, and may still be too narrow."))
 
     if a.plot:
-        plot(a.plot, {**c, "s2_task": s2t}, a.level, f"{ds.name}，{s}（{ds.data_label}）")
+        plot(a.plot, {**c, "s2_task": s2t}, a.level, by_lang(f"{ds.name}，{s}（{ds.data_label}）", f"{ds.name}, {s} ({ds.data_label})"))
 
 
 if __name__ == "__main__":

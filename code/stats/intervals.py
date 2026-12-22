@@ -46,6 +46,7 @@ import numpy as np
 
 import dataset
 from dist import beta_ppf, norm_ppf, t_ppf
+from lang import by_lang
 
 
 def wilson(p: float, n: float, level: float = 0.95) -> tuple[float, float]:
@@ -134,7 +135,7 @@ def bootstrap(xs: np.ndarray, level: float = 0.95, reps: int = 2000, seed: int =
     return float(np.quantile(vals, (1 - level) / 2)), float(np.quantile(vals, 0.5 + level / 2))
 
 
-T_LABEL = "按任务：t 区间（任务间标准差）"
+T_LABEL = by_lang("按任务：t 区间（任务间标准差）", "By task: t interval (SD between tasks)")
 
 
 def binary_rows(rates: np.ndarray, k_trials: float, n_trials: float, level: float, seed: int) -> list[tuple[str, float, float]]:
@@ -143,33 +144,36 @@ def binary_rows(rates: np.ndarray, k_trials: float, n_trials: float, level: floa
     p = float(np.mean(rates))
     ne = effective_n(rates, n_trials, level)
     return [
-        ("按任务：Wilson 区间", *wilson(p, n, level)),
-        ("按任务：精确区间（Clopper-Pearson）", *clopper_pearson(p * n, n, level)),
-        ("按任务：Beta 后验区间（均匀先验）", *beta_posterior(p * n, n, level)),
-        (f"按任务：Wilson 区间（有效任务数 {ne:.0f}）", *wilson(p, ne, level)),
+        (by_lang("按任务：Wilson 区间", "By task: Wilson interval"), *wilson(p, n, level)),
+        (by_lang("按任务：精确区间（Clopper-Pearson）", "By task: exact interval (Clopper-Pearson)"), *clopper_pearson(p * n, n, level)),
+        (by_lang("按任务：Beta 后验区间（均匀先验）", "By task: beta posterior interval (uniform prior)"), *beta_posterior(p * n, n, level)),
+        (by_lang(f"按任务：Wilson 区间（有效任务数 {ne:.0f}）", f"By task: Wilson interval (effective number of tasks {ne:.0f})"), *wilson(p, ne, level)),
         (T_LABEL, *t_interval(rates, level)),
-        ("按任务：自助法（对任务重抽）", *bootstrap(rates, level, seed=seed)),
-        ("错误做法：全部试验当独立样本（Wilson）", *wilson(k_trials / n_trials, n_trials, level)),
+        (by_lang("按任务：自助法（对任务重抽）", "By task: bootstrap (tasks resampled)"), *bootstrap(rates, level, seed=seed)),
+        (by_lang("错误做法：全部试验当独立样本（Wilson）", "Wrong: all trials as independent samples (Wilson)"), *wilson(k_trials / n_trials, n_trials, level)),
     ]
 
 
 def continuous_rows(means: np.ndarray, level: float, seed: int) -> list[tuple[str, float, float]]:
     return [
         (T_LABEL, *t_interval(means, level)),
-        ("按任务：自助法（对任务重抽）", *bootstrap(means, level, seed=seed)),
+        (by_lang("按任务：自助法（对任务重抽）", "By task: bootstrap (tasks resampled)"), *bootstrap(means, level, seed=seed)),
     ]
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="成功率与连续结果的区间（第 14 章）。")
-    ap.add_argument("project", help="项目目录，例如 data/coding")
-    ap.add_argument("--system", help="只看一个被测系统")
-    ap.add_argument("--outcome", help="结果列，默认是项目的主要结果（例如 success、final_funds、beat_baseline）")
-    ap.add_argument("--level", type=float, default=0.95, help="置信水平，默认 0.95")
+    ap = argparse.ArgumentParser(description=by_lang("成功率与连续结果的区间（第 14 章）。", "Intervals for success rates and continuous outcomes (Chapter 14)."))
+    ap.add_argument("project", help=by_lang("项目目录，例如 data/coding", "project directory, for example data/coding"))
+    ap.add_argument("--system", help=by_lang("只看一个被测系统", "only this system under test"))
+    ap.add_argument("--outcome", help=by_lang("结果列，默认是项目的主要结果（例如 success、final_funds、beat_baseline）",
+                                      "outcome column, by default the main outcome of the project (for example success, final_funds, beat_baseline)"))
+    ap.add_argument("--level", type=float, default=0.95, help=by_lang("置信水平，默认 0.95", "confidence level, 0.95 by default"))
     ap.add_argument("--infra", choices=["exclude", "fail"], default="exclude",
-                    help="中断的试验：exclude 全部不计（默认）；fail 把超时和内存不足记为失败，"
-                         "接口限流和仿真器出错仍不计")
-    ap.add_argument("--seed", type=int, default=0, help="自助法的随机种子")
+                    help=by_lang("中断的试验：exclude 全部不计（默认）；fail 把超时和内存不足记为失败，"
+                           "接口限流和仿真器出错仍不计",
+                           "interrupted trials: exclude leaves all of them out (default); fail counts timeouts and "
+                           "out-of-memory as failures and still leaves out rate limits and simulator errors"))
+    ap.add_argument("--seed", type=int, default=0, help=by_lang("自助法的随机种子", "random seed of the bootstrap"))
     a = ap.parse_args(argv)
 
     ds = dataset.load(a.project)
@@ -180,34 +184,42 @@ def main(argv: list[str]) -> None:
     inf = dataset.infra(ds) & mask
     if a.infra == "exclude":
         mask = mask & ~dataset.infra(ds)
-        note = f"不计 {int(inf.sum())} 次基础设施失败的试验"
+        note = by_lang(f"不计 {int(inf.sum())} 次基础设施失败的试验", f"{int(inf.sum())} trials with infrastructure failures left out")
     else:
         lim = dataset.limit_like(ds) & mask
         rer = dataset.rerun_only(ds) & mask
         mask = mask & ~dataset.rerun_only(ds)
         y = np.where(lim, 0.0, y)
-        note = f"{int(lim.sum())} 次超时或内存不足记为失败，不计 {int(rer.sum())} 次接口限流或仿真器出错"
+        note = by_lang(f"{int(lim.sum())} 次超时或内存不足记为失败，不计 {int(rer.sum())} 次接口限流或仿真器出错",
+                 f"{int(lim.sum())} timeouts or out-of-memory counted as failures, {int(rer.sum())} rate limits or simulator errors left out")
     pct = f"{a.level:.0%}"
-    print(f"{ds.name}：{dataset.OUTCOME_NAMES.get(name, name)}的 {pct} 区间（{ds.data_label}；主设计，{note}）")
+    print(by_lang(f"{ds.name}：{dataset.OUTCOME_NAMES.get(name, name)}的 {pct} 区间（{ds.data_label}；主设计，{note}）",
+            f"{ds.name}: {pct} intervals of the {dataset.OUTCOME_NAMES.get(name, name)} ({ds.data_label}; main design, {note})"))
     systems = [a.system] if a.system else dataset.system_names(ds)
     fmt = (lambda v: f"{v:7.3f}") if binary or name == "expert_mean" else (lambda v: f"{v:9.1f}")
     for s in systems:
         tasks, rates, counts = dataset.per_task(ds, s, y, mask)
         k_trials = float(np.sum(rates * counts))
         print()
-        print(f"被测系统 {s}：{len(tasks)} 个任务，每个任务平均 {counts.mean():.1f} 次有效试验，"
-              f"{dataset.OUTCOME_NAMES.get(name, name)} {fmt(float(np.mean(rates))).strip()}")
+        print(by_lang(f"被测系统 {s}：{len(tasks)} 个任务，每个任务平均 {counts.mean():.1f} 次有效试验，"
+                f"{dataset.OUTCOME_NAMES.get(name, name)} {fmt(float(np.mean(rates))).strip()}",
+                f"System under test {s}: {len(tasks)} tasks, {counts.mean():.1f} valid trials per task on average, "
+                f"{dataset.OUTCOME_NAMES.get(name, name)} {fmt(float(np.mean(rates))).strip()}"))
         rows = binary_rows(rates, k_trials, float(counts.sum()), a.level, a.seed) if binary else continuous_rows(rates, a.level, a.seed)
-        dataset.print_table(["方法", "下限", "上限", "宽度"], [[label, fmt(lo).strip(), fmt(hi).strip(), fmt(hi - lo).strip()] for label, lo, hi in rows])
+        dataset.print_table(by_lang(["方法", "下限", "上限", "宽度"], ["Method", "Lower", "Upper", "Width"]), [[label, fmt(lo).strip(), fmt(hi).strip(), fmt(hi - lo).strip()] for label, lo, hi in rows])
         p, n = float(np.mean(rates)), len(rates)
         few = binary and few_events(p, n)
         if binary and any(label == T_LABEL and (lo < 0 or hi > 1) for label, lo, hi in rows):
             # 不截断：t 区间对 0/1 结果本来就可能越界，越界本身说明正态近似在这里不可靠。
-            print("注：t 区间超出了 0 到 1 的范围，成功率不可能取到那里；任务少或成功率接近 0、1 时正态近似不可靠，"
-                  f"看{'精确区间' if few else ' Wilson 区间'}。")
+            print(by_lang("注：t 区间超出了 0 到 1 的范围，成功率不可能取到那里；任务少或成功率接近 0、1 时正态近似不可靠，"
+                    f"看{'精确区间' if few else ' Wilson 区间'}。",
+                    "Note: the t interval extends beyond 0 to 1, where a success rate cannot be; with few tasks or a success rate "
+                    f"close to 0 or 1 the normal approximation is unreliable, so read the {'exact' if few else 'Wilson'} interval."))
         if few:
-            print(f"注：结果为 {'1' if p <= 0.5 else '0'} 的次数按任务折算（均值 × 任务数）只有 {min(p, 1 - p) * n:.1f} 次，"
-                  "不到 3 次：按全书的规则报告精确区间，Wilson 区间在这里覆盖率不够（第 14 章）。")
+            print(by_lang(f"注：结果为 {'1' if p <= 0.5 else '0'} 的次数按任务折算（均值 × 任务数）只有 {min(p, 1 - p) * n:.1f} 次，"
+                    "不到 3 次：按全书的规则报告精确区间，Wilson 区间在这里覆盖率不够（第 14 章）。",
+                    f"Note: results equal to {'1' if p <= 0.5 else '0'}, converted by task (mean × number of tasks), come to only {min(p, 1 - p) * n:.1f}, "
+                    "fewer than 3: by the rule of this book report the exact interval; the coverage of the Wilson interval is too low here (Chapter 14)."))
 
 if __name__ == "__main__":
     main(sys.argv[1:])

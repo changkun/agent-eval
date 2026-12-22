@@ -42,16 +42,17 @@ import numpy as np
 import dataset
 import intervals
 from dist import norm_ppf
+from lang import by_lang
 
 METHODS = ["wilson_n", "exact_n", "beta_n", "wilson_eff", "t", "boot", "pooled"]
 LABELS = {
-    "wilson_n": "按任务：Wilson 区间",
-    "exact_n": "按任务：精确区间（Clopper-Pearson）",
-    "beta_n": "按任务：Beta 后验区间（均匀先验）",
-    "wilson_eff": "按任务：Wilson 区间（有效任务数）",
-    "t": "按任务：t 区间（任务间标准差）",
-    "boot": "按任务：自助法（对任务重抽）",
-    "pooled": "错误做法：全部试验当独立样本（Wilson）",
+    "wilson_n": by_lang("按任务：Wilson 区间", "By task: Wilson interval"),
+    "exact_n": by_lang("按任务：精确区间（Clopper-Pearson）", "By task: exact interval (Clopper-Pearson)"),
+    "beta_n": by_lang("按任务：Beta 后验区间（均匀先验）", "By task: beta posterior interval (uniform prior)"),
+    "wilson_eff": by_lang("按任务：Wilson 区间（有效任务数）", "By task: Wilson interval (effective number of tasks)"),
+    "t": by_lang("按任务：t 区间（任务间标准差）", "By task: t interval (SD between tasks)"),
+    "boot": by_lang("按任务：自助法（对任务重抽）", "By task: bootstrap (tasks resampled)"),
+    "pooled": by_lang("错误做法：全部试验当独立样本（Wilson）", "Wrong: all trials as independent samples (Wilson)"),
 }
 
 
@@ -107,29 +108,33 @@ def truth_rates(project_dir: str) -> tuple[str, dict[str, np.ndarray]]:
     with open(os.path.join(project_dir, "truth.json"), encoding="utf-8") as f:
         tr = json.load(f)
     if "p" not in tr:
-        sys.exit(f"{project_dir}：truth.json 里没有各任务的真实成功概率（只有 coding、travel、robot 这三个成败项目有），"
-                 "无法在它上面数覆盖率；可以改用 --beta 指定任务成功概率的分布")
+        sys.exit(by_lang(f"{project_dir}：truth.json 里没有各任务的真实成功概率（只有 coding、travel、robot 这三个成败项目有），"
+                   "无法在它上面数覆盖率；可以改用 --beta 指定任务成功概率的分布",
+                   f"{project_dir}: truth.json has no true success probability per task (only the three success-or-failure projects "
+                   "coding, travel, and robot have it), so coverage cannot be counted on it; use --beta to give the distribution of the tasks' success probabilities"))
     level = next(iter(tr["p"]))  # 第一个水平是主条件：standard、U1、nominal
     return level, {s: np.array(v, float) for s, v in tr["p"][level].items() if not s.endswith("+")}
 
 
 def print_result(title: str, res: dict) -> None:
-    print(f"{title}：{res['n']} 个任务 × 每个任务 {res['r']} 次试验，模拟 {res['reps']} 次，真值 {res['target']:.3f}")
+    print(by_lang(f"{title}：{res['n']} 个任务 × 每个任务 {res['r']} 次试验，模拟 {res['reps']} 次，真值 {res['target']:.3f}",
+            f"{title}: {res['n']} tasks × {res['r']} trials per task, {res['reps']} simulations, true value {res['target']:.3f}"))
     w0 = res["methods"]["t"][1]
     rows = [[LABELS[m], f"{c:.1%}", f"{w:.3f}", f"{w / w0:.2f}"] for m, (c, w) in res["methods"].items()]
-    dataset.print_table(["方法", "覆盖率", "平均宽度", "宽度 / t 区间"], rows)
+    dataset.print_table(by_lang(["方法", "覆盖率", "平均宽度", "宽度 / t 区间"], ["Method", "Coverage", "Mean width", "Width / t interval"]), rows)
     print()
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="区间覆盖率的模拟（第 14 章）。")
-    ap.add_argument("project", nargs="?", help="项目目录，例如 data/coding（只用 coding、travel、robot 的 truth.json）")
-    ap.add_argument("--system", help="只看一个被测系统")
-    ap.add_argument("--tasks", type=int, help="每次抽多少个任务，默认与数据相同")
-    ap.add_argument("--trials", type=int, default=5, help="每个任务做几次试验，默认 5")
-    ap.add_argument("--beta", help="m,ρ：任务成功概率改从 Beta 分布抽，例如 0.03,0.5")
-    ap.add_argument("--fixed", action="store_true", help="固定这组任务，只重做试验")
-    ap.add_argument("--reps", type=int, default=10000, help="模拟次数，默认 10000")
+    ap = argparse.ArgumentParser(description=by_lang("区间覆盖率的模拟（第 14 章）。", "Simulated coverage of intervals (Chapter 14)."))
+    ap.add_argument("project", nargs="?", help=by_lang("项目目录，例如 data/coding（只用 coding、travel、robot 的 truth.json）",
+                                                     "project directory, for example data/coding (only the truth.json of coding, travel, and robot is used)"))
+    ap.add_argument("--system", help=by_lang("只看一个被测系统", "only this system under test"))
+    ap.add_argument("--tasks", type=int, help=by_lang("每次抽多少个任务，默认与数据相同", "how many tasks to draw each time, by default as many as in the data"))
+    ap.add_argument("--trials", type=int, default=5, help=by_lang("每个任务做几次试验，默认 5", "trials per task, 5 by default"))
+    ap.add_argument("--beta", help=by_lang("m,ρ：任务成功概率改从 Beta 分布抽，例如 0.03,0.5", "m,ρ: draw the tasks' success probabilities from a beta distribution instead, for example 0.03,0.5"))
+    ap.add_argument("--fixed", action="store_true", help=by_lang("固定这组任务，只重做试验", "keep this set of tasks fixed and redo only the trials"))
+    ap.add_argument("--reps", type=int, default=10000, help=by_lang("模拟次数，默认 10000", "number of simulations, 10000 by default"))
     ap.add_argument("--level", type=float, default=0.95)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args(argv)
@@ -138,21 +143,21 @@ def main(argv: list[str]) -> None:
         m, rho = (float(v) for v in a.beta.split(","))
         n = a.tasks or 20
         res = simulate(None, n, a.trials, a.reps, a.seed, beta=(m, rho), level=a.level)
-        print_result(f"模拟：任务成功概率 ~ Beta（均值 {m}，任务内相关 {rho}）", res)
+        print_result(by_lang(f"模拟：任务成功概率 ~ Beta（均值 {m}，任务内相关 {rho}）", f"Simulation: tasks' success probability ~ Beta (mean {m}, within-task correlation {rho})"), res)
         return
     if not a.project:
-        ap.error("给出项目目录，或用 --beta")
+        ap.error(by_lang("给出项目目录，或用 --beta", "give a project directory or use --beta"))
     level, rates = truth_rates(a.project)
     if a.system and a.system not in rates:
-        sys.exit(f"{a.project} 里没有被测系统 {a.system}；可选：{'、'.join(rates)}")
+        sys.exit(by_lang(f"{a.project} 里没有被测系统 {a.system}；可选：{'、'.join(rates)}", f"{a.project} has no system {a.system}; choose from {', '.join(rates)}"))
     systems = [a.system] if a.system else list(rates)
     name = os.path.basename(os.path.normpath(a.project))
     for i, s in enumerate(systems):
         ps = rates[s]
         n = len(ps) if a.fixed else (a.tasks or len(ps))
         res = simulate(ps, n, a.trials, a.reps, a.seed + i, fixed=a.fixed, level=a.level)
-        how = "固定这组任务" if a.fixed else "从同类任务中重抽"
-        print_result(f"{name} {s}（{level}，{how}；模拟数据的真值）", res)
+        how = by_lang("固定这组任务", "this set of tasks fixed") if a.fixed else by_lang("从同类任务中重抽", "resampled from tasks of the same kind")
+        print_result(by_lang(f"{name} {s}（{level}，{how}；模拟数据的真值）", f"{name} {s} ({level}, {how}; true values of the simulated data)"), res)
 
 
 if __name__ == "__main__":

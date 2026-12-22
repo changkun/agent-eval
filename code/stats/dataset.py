@@ -24,42 +24,45 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from lang import by_lang
+
 # 每个项目的主要结果、成组的列（聚类标准误用）、第二档因素及其默认取值。
 PROJECTS: dict[str, dict] = {
     "coding": {
-        "name": "无人审批的编码与运维 agent", "outcome": "success", "kind": "binary",
+        "name": by_lang("无人审批的编码与运维 agent", "Unattended coding and operations agent"), "outcome": "success", "kind": "binary",
         "cluster": "repo", "factor": "resource", "main": "standard", "other": "loose",
         "base": "M2-H1", "improved": "M2-H1+",
     },
     "travel": {
-        "name": "旅行预订与客服 agent", "outcome": "success", "kind": "binary",
+        "name": by_lang("旅行预订与客服 agent", "Travel booking and customer service agent"), "outcome": "success", "kind": "binary",
         "cluster": "domain", "factor": "user", "main": "U1", "other": "U2",
         "base": "M2-H1", "improved": "M2-H1+",
     },
     "operations": {
-        "name": "长期经营 agent", "outcome": "final_funds", "kind": "continuous", "binary": "beat_baseline",
+        "name": by_lang("长期经营 agent", "Long-running business agent"), "outcome": "final_funds", "kind": "continuous", "binary": "beat_baseline",
         "cluster": "family", "factor": None, "base": "M2-H1", "improved": "M2-H1+",
     },
     "research": {
-        "name": "开放式研究 agent", "outcome": "expert_mean", "kind": "continuous",
+        "name": by_lang("开放式研究 agent", "Open-ended research agent"), "outcome": "expert_mean", "kind": "continuous",
         "cluster": "area", "factor": None, "base": "M2-H1", "improved": "M2-H1+",
     },
     "robot": {
-        "name": "移动操作机器人", "outcome": "success", "kind": "binary",
+        "name": by_lang("移动操作机器人", "Mobile manipulation robot"), "outcome": "success", "kind": "binary",
         "cluster": "scene", "factor": "physics", "main": "nominal", "other": "perturbed",
         "base": "P3", "improved": "P3+",
     },
 }
 
 OUTCOME_NAMES = {
-    "success": "成功率", "final_funds": "期末资金", "expert_mean": "两名专家评分的均值",
-    "beat_baseline": "超过基线的比例", "score": "相对基线的得分",
+    "success": by_lang("成功率", "success rate"), "final_funds": by_lang("期末资金", "final funds"),
+    "expert_mean": by_lang("两名专家评分的均值", "mean of two experts' ratings"),
+    "beat_baseline": by_lang("超过基线的比例", "share above the baseline"), "score": by_lang("相对基线的得分", "score relative to the baseline"),
 }
 
 
 def fail(msg: str) -> None:
-    """以中文说明退出，不打印回溯。"""
-    print(f"错误：{msg}", file=sys.stderr)
+    """说明原因后退出，不打印回溯。"""
+    print(by_lang(f"错误：{msg}", f"error: {msg}"), file=sys.stderr)
     sys.exit(2)
 
 
@@ -105,11 +108,12 @@ class Dataset:
 
     @property
     def name(self) -> str:
-        return self.info["name"] if self.companion else f"{self.path}（按{self.info['name']}的格式）"
+        return self.info["name"] if self.companion else by_lang(
+            f"{self.path}（按{self.info['name']}的格式）", f"{self.path} (in the format of: {self.info['name']})")
 
     @property
     def data_label(self) -> str:
-        return "模拟数据" if self.companion else "读者数据"
+        return by_lang("模拟数据", "simulated data") if self.companion else by_lang("读者数据", "reader's data")
 
 
 def load(path: str) -> Dataset:
@@ -117,10 +121,12 @@ def load(path: str) -> Dataset:
     path = os.path.normpath(path)
     project = os.path.basename(path)
     if project not in PROJECTS:
-        fail(f"{path} 不是数据集的项目目录；应为 data/ 下的 {', '.join(PROJECTS)} 之一。")
+        fail(by_lang(f"{path} 不是数据集的项目目录；应为 data/ 下的 {', '.join(PROJECTS)} 之一。",
+               f"{path} is not a project directory of the data set; it should be one of {', '.join(PROJECTS)} under data/."))
     trials_path = os.path.join(path, "trials.csv")
     if not os.path.exists(trials_path):
-        fail(f"找不到 {trials_path}。先运行 node code/generate.ts 生成数据。")
+        fail(by_lang(f"找不到 {trials_path}。先运行 node code/generate.ts 生成数据。",
+               f"{trials_path} not found. Run node code/generate.ts first to generate the data."))
     daily_path = os.path.join(path, "daily.csv")
     return Dataset(
         project=project, path=path,
@@ -136,7 +142,7 @@ def column(ds: Dataset, name: str) -> np.ndarray:
     if name == "expert_mean" and "expert_1" in ds.trials:
         return (ds.trials["expert_1"] + ds.trials["expert_2"]) / 2
     if name not in ds.trials:
-        fail(f"项目 {ds.project} 的 trials.csv 没有 {name} 这一列。")
+        fail(by_lang(f"项目 {ds.project} 的 trials.csv 没有 {name} 这一列。", f"trials.csv of project {ds.project} has no column {name}."))
     return ds.trials[name]
 
 
@@ -206,7 +212,8 @@ def cells(ds: Dataset, y: np.ndarray, mask: np.ndarray, systems: list[str] | Non
 def per_task(ds: Dataset, system: str, y: np.ndarray, mask: np.ndarray) -> tuple[list[str], np.ndarray, np.ndarray]:
     """一个被测系统逐任务的平均结果与有效试验数；没有有效试验的任务被去掉。"""
     if system not in system_names(ds):
-        fail(f"项目 {ds.project} 没有被测系统 {system}；可选：{', '.join(system_names(ds))}。")
+        fail(by_lang(f"项目 {ds.project} 没有被测系统 {system}；可选：{', '.join(system_names(ds))}。",
+               f"project {ds.project} has no system {system}; choose from {', '.join(system_names(ds))}."))
     _, tasks, total, count = cells(ds, y, mask, systems=[system])
     keep = count[0] > 0
     return [t for t, k in zip(tasks, keep) if k], total[0, keep] / count[0, keep], count[0, keep]
@@ -242,7 +249,7 @@ def array_of(ds: Dataset, y: np.ndarray, mask: np.ndarray, axes: list[str], leve
 def cli_project(argv: list[str]) -> str:
     """命令行的第一个参数：项目目录。"""
     if not argv or argv[0].startswith("-"):
-        fail("请给出项目目录，例如 data/coding。")
+        fail(by_lang("请给出项目目录，例如 data/coding。", "give a project directory, for example data/coding."))
     return argv[0]
 
 
