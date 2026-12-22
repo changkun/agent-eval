@@ -148,7 +148,7 @@ const W_EN: typeof W_ZH = {
   projects: { coding: "Coding and operations", travel: "Travel booking and customer service", operations: "Long-running business", research: "Open-ended research", robotSim: "Robot (simulation)", robotReal: "Robot (real robot)" },
   read: "{project}: {props} change {nv} design variables and suggest {np} patterns. {added}",
   props0: "the seven properties",
-  propsN: "the seven properties and {k} scenario properties",
+  propsN: "the seven properties and {k} scenario propert{k:y/ies}",
   pick: "Pick a scenario property to see what it adds.",
   added: "\"{scen}\" adds variables: {vars}; adds patterns: {pats}.",
   already: "\"{scen}\" is already part of this project.",
@@ -216,9 +216,9 @@ function plan(p: P, lang: Lang): Plan {
 const CHIP_H = 24, GAP = 6, PADX = 8, SIZE = TYPE.body;
 const chipW = (s: string, bold: boolean) => Math.ceil(measure(s, SIZE, bold)) + 2 * PADX;
 
-function chip(x: number, y: number, s: string, state: "on" | "new" | "off" | "base" | "scen"): string {
+function chip(x: number, y: number, s: string, state: "on" | "new" | "off" | "base" | "scen", max = Infinity): string {
   const bold = state === "on" || state === "new" || state === "scen";
-  const w = chipW(s, bold);
+  const w = Math.min(chipW(s, bold), max);
   const st = {
     on: { stroke: R.sut, fill: R.sutSoft, sw: 1.4, cls: "fig-t-strong", ink: undefined as string | undefined },
     new: { stroke: R.mark, fill: C.paper, sw: 1.8, cls: "fig-t-strong", ink: R.mark },
@@ -241,7 +241,7 @@ function flow(items: { s: string; state: Parameters<typeof chip>[3] }[], x0: num
     const bold = it.state === "on" || it.state === "new" || it.state === "scen";
     const w = chipW(it.s, bold);
     if (x > x0 && x + w > W - 4) { x = x0; top += CHIP_H + GAP; }
-    out.push(chip(x, top, it.s, it.state));
+    out.push(chip(x, top, it.s, it.state, W - 4 - x)); // a chip wider than the column gives up padding
     x += w + GAP;
   }
   return { svg: out.join(""), end: top + CHIP_H };

@@ -143,7 +143,7 @@ const labels = {
     cOver: "C, which never makes a refund, scores above B (from p = {x}).",
     cUnder: "From p = {x}, C, which never makes a refund, scores above B.",
     noFull: "B skips two process checkpoints, so by this formula it never earns the half for full completion.",
-    describe: "A refund ticket task set for illustration, with six checkpoints, three on the process and three on the final state; four agents, 40 trials each. {rule}, p = {p} for each process checkpoint: A scores {a}, B {b}, C {c}; final-state success A {ea}, B {eb}, C 0.",
+    describe: "A task set for illustration, a support ticket that asks for a refund, with six checkpoints, three on the process and three on the final state; four agents, 40 trials each. {rule}, p = {p} for each process checkpoint: A scores {a}, B {b}, C {c}; final-state success A {ea}, B {eb}, C 0.",
   },
 };
 
@@ -201,7 +201,8 @@ function render(st: State<P>, lang: Lang): string {
   // On a phone three cells hold only the short form of each header.
   out.push(hdr(0, narrow ? L.processShort : L.process, C.ink3), hdr(3, narrow ? L.stateShort : L.state, R.env));
   const nameY = gTop + 24;
-  cps.forEach((s, i) => out.push(text(gx0 + (i + 0.5) * cw, nameY, s, { "font-size": TYPE.small, "text-anchor": "middle", class: "fig-t-strong", fill: i >= 3 ? R.env : undefined })));
+  const nameSize = lang === "en" && W < 340 ? 10 : TYPE.small; // the English names would touch on the narrowest phones
+  cps.forEach((s, i) => out.push(text(gx0 + (i + 0.5) * cw, nameY, s, { "font-size": nameSize, "text-anchor": "middle", class: "fig-t-strong", fill: i >= 3 ? R.env : undefined })));
   const cellH = narrow ? 24 : 22, rowTop = nameY + 8;
   passed.forEach((row, a) => {
     const y = rowTop + a * (cellH + 3);

@@ -152,7 +152,8 @@ function render(st: State<P>, lang: Lang): string {
   ]);
   const top = 14 + lg.height + 10;
   const cell = narrow ? 9 : 11, gap = 2, step = cell + gap, maxCols = Math.max(...DOMS.map((d) => by[d].length));
-  const mx = narrow ? 14 : 84, mw = maxCols * step - gap;
+  const names = Math.max(...DOMS.map((d) => labelWidth(L[d]))) * (TYPE.body / 12) * 1.05; // the widest row name, in bold
+  const mx = narrow ? 14 : Math.max(84, Math.ceil(names) + 16), mw = maxCols * step - gap;
   const ax0 = mx + mw + (narrow ? 20 : 28), ax1 = W - (narrow ? 16 : 56);
   const x = linear([0, 1], [ax0, ax1]);
   const rowH = K * step + (narrow ? 26 : 16);
