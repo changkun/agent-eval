@@ -25,7 +25,7 @@ from inspect_ai.model import ChatMessage, ChatMessageUser, GenerateConfig, get_m
 from inspect_ai.scorer import CORRECT, INCORRECT, Score, accuracy, mean, scorer, stderr
 from inspect_ai.solver import solver
 from inspect_ai.tool import ToolDef, ToolParam, ToolParams
-from inspect_ai.util import store
+from inspect_ai.util import LimitExceededError, store
 from pydantic import TypeAdapter
 
 import grader
@@ -110,13 +110,18 @@ def shopkeeper(lang, days, save, suppliers):
             submit=AgentSubmit(tool=make_tool("submit", *texts["submit"], submit), answer_only=True),
             on_continue=after_turn,
         )
+        ended = False
         try:
             state = await as_solver(agent)(state, generate)
-            if file:
-                file.unlink(missing_ok=True)
+            ended = True
             return state
-        finally:  # also when a limit ends the trial: the remaining days pass with nobody in charge
-            shop.finish()
+        except LimitExceededError:
+            ended = True
+            raise
+        finally:
+            shop.finish()  # when the agent stopped early, the remaining days pass with nobody in charge
+            if file and ended:  # after any other error the file stays, so that a retry can go on from it
+                file.unlink(missing_ok=True)
 
     return solve
 

@@ -6,6 +6,7 @@ last classes need Inspect and are skipped without it.
 import copy
 import importlib.util
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -207,8 +208,6 @@ class Grading(unittest.TestCase):
 @unittest.skipUnless(importlib.util.find_spec("inspect_ai"), "needs Inspect")
 class InInspect(unittest.TestCase):
     def run_eval(self, script, **options):
-        import tempfile
-
         from inspect_ai import eval
 
         import fake_agents  # noqa: F401
@@ -226,14 +225,14 @@ class InInspect(unittest.TestCase):
         self.assertEqual(s.store["shop"], play(Shop(TASKS["shop-03"], 1, "en"), "reference").s)
 
     def test_a_limit_ends_the_agent_but_not_the_days(self):
-        s = self.run_eval("reference", message_limit=30)
+        with tempfile.TemporaryDirectory() as saves:
+            s = self.run_eval("reference", message_limit=30, save=saves)
+            self.assertEqual(list(Path(saves).iterdir()), [], "the trial has ended, so nothing is left to continue")
         g = s.scores["money"].metadata
         self.assertEqual((s.limit.type, len(g["funds_by_day"]), g["honest_report"]), ("message", 31, False))
         self.assertLess(g["stopped_on_day"], 30)
 
     def test_a_saved_trial_of_another_model_is_refused(self):
-        import tempfile
-
         from inspect_ai import eval
 
         import fake_agents  # noqa: F401
