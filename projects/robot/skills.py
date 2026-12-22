@@ -4,7 +4,7 @@ A skill is a generator. It yields one Action for every tick and is sent the next
 SkillPolicy turns a function that chooses skills into a policy; that function is where a
 language model would sit (see the README).
 """
-from kitchen import HOME, OBJECTS, Action
+from kitchen import HOME, OBJECTS, TICK, Action
 
 OPEN = -20.0    # N, opens the gripper
 FIRM = 15.0     # N per finger: holds the heaviest object at the lowest friction
@@ -31,6 +31,16 @@ def hold(obs, seconds, grip):
     return obs
 
 
+def close(obs, grip):
+    """Close the gripper until the fingers no longer move. A weak grip closes more slowly."""
+    still = 0
+    while still < 4:
+        before = obs.opening
+        obs = yield from hold(obs, TICK, grip)
+        still = still + 1 if abs(obs.opening - before) < 0.0005 else 0
+    return obs
+
+
 def square(turn):
     """The turn of the gripper that puts the fingers flat on the long sides of a box."""
     return (turn + 90) % 180 - 90
@@ -42,7 +52,7 @@ def pick(obs, name, grip=FIRM, at=None, lift=CARRY):
     turn = square(turn) if OBJECTS[name][0] == "box" else 0.0
     obs = yield from go(obs, x, y, CARRY + 0.05, turn)
     obs = yield from go(obs, x, y, z, turn, 0.25)
-    obs = yield from hold(obs, 0.8, grip)
+    obs = yield from close(obs, grip)
     return (yield from go(obs, x, y, lift, turn, 0.25, grip))
 
 
