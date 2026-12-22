@@ -179,7 +179,9 @@ function render(st: State<P>, lang: Lang): string {
     const label = pct(s.mean), last = j === CHECKS.length - 1;
     const wLabel = label.length * TYPE.small * 0.65;
     const next = r.shares[j + 1];
-    const crowded = !last && next !== undefined && cx + 8 + wLabel + 6 > x(CHECKS[j + 1]) - 5 && Math.abs(y2(next.mean) - y2(s.mean)) < 16;
+    // The last share stands left of its mark, in the same gap as this one's.
+    const taken = next !== undefined && j + 1 === CHECKS.length - 1 ? 8 + pct(next.mean).length * TYPE.small * 0.65 : 5;
+    const crowded = !last && next !== undefined && cx + 8 + wLabel + 6 > x(CHECKS[j + 1]) - taken && Math.abs(y2(next.mean) - y2(s.mean)) < 16;
     if (crowded) {
       out.push(text(cx + 6, y2(s.lo) + 13, label, { "font-size": TYPE.small, "text-anchor": "start", class: "fig-t-num fig-t-halo" }));
     } else {
