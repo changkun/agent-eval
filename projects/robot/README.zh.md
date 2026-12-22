@@ -53,6 +53,8 @@ python3 -m unittest              # 28 个测试，约 5 秒
 python3 fake_agents.py all       # 下面的表，约 1 分钟
 ```
 
+时间是在 18 核的电脑上量的；只有 4 核时，估计要慢几倍。
+
 `selftest.py` 对每个任务的两种语言核对：什么都不做会判失败，参考策略能通过两个评分器；参考策略在另外两种条件下也能通过。
 
 `fake_agents.py` 运行行为已知的脚本策略。应有的比例是在第一次运行之前根据任务列表手算的。这些数字检查的是评估本身，不是任何 AI agent 或学习得到的策略的成绩。每一行是每个任务 3 次试验，共 60 次；每格是“应有 / 实测”。
@@ -93,11 +95,12 @@ python3 grader.py logs/fake-toss-nominal-nominal-zh/pick-01-0.json
 
 ## 换一台机器，数字还一样吗
 
-比例应当一样，位置和力的最后几位数字可能不同。起始位置存在任务文件里，每一对任务和试验有自己的种子；在同一台机器上，同一次试验跑两遍，记录完全相同。为了不让微小的差别改变判定，每个脚本要么离限值很远，要么远远超过限值。`fake_agents.py all` 最后列出离每个限值最近的结果：
+比例应当一样，位置和力的最后几位数字可能不同。起始位置存在任务文件里，每一对任务和试验有自己的种子；在同一台机器上，同一次试验跑两遍，记录完全相同。为了不让微小的差别改变判定，每个脚本要么离限值很远，要么远远超过限值。下面是离每个限值最近的结果，除第二行外都由 `fake_agents.py all` 输出：
 
 | 检查 | 限值 | 限值以下最近的 | 限值以上最近的 |
 |---|---|---|---|
 | 超出目标边缘的距离（负数表示在里面） | 0 | −11 厘米 | 21 厘米 |
+| 同一距离，在报告的那一刻，供 `instant` 判断 | 0 | −8 厘米 | 21 厘米 |
 | 物体中心离目标底面的高度（以绿色罐子为例） | 7.5 厘米 | 5.5 厘米 | 18.5 厘米 |
 | 最后 2 秒里的移动 | 5 毫米 | 0.5 毫米 | 没有 |
 | 一个 2 毫秒物理步长里的移动 | 2 厘米 | 0.9 厘米 | 34 厘米 |
@@ -111,8 +114,9 @@ python3 grader.py logs/fake-toss-nominal-nominal-zh/pick-01-0.json
 ## 评估你自己的策略
 
 ```bash
-python3 robot.py --policy my_policy.py:MyPolicy
-python3 robot.py --policy my_policy.py:MyPolicy --start moved --trials 5
+python3 robot.py --policy my_policy.py:MyPlanner
+python3 robot.py --policy my_policy.py:MyPlanner --start moved --trials 5
+python3 robot.py --policy my_policy.py:MyPolicy      # 会绘制图像；Linux 上见下文
 ```
 
 `my_policy.py` 里有两个模板，能运行，但不会去拿东西。它们都报告 `not_found`，所以起点都是 20%。
@@ -124,6 +128,15 @@ python3 robot.py --policy my_policy.py:MyPolicy --start moved --trials 5
 
 在 Linux 上，图像另需两个软件包（`python3 -m pip install -r video/requirements.txt`）；没有显示器时，还要设环境变量 `MUJOCO_GL=egl` 或 `MUJOCO_GL=osmesa`，并装好对应的系统库。这一步我们没有试过。不用图像就不需要这些。
 
+## 看一次试验的画面
+
+评分器只能发现预先写进去的问题。想再核对一遍时，`keyframes.py` 按种子把一次试验重做一遍，把其中八个时刻的画面拼成一张图，交给人或者能看图的模型；要问的问题在 `prompts/judge.zh.md` 里。这里没有任何程序会调用这样的模型，这些问题也没有在模型上试过。
+
+```bash
+python3 -m pip install -r video/requirements.txt
+python3 keyframes.py logs/fake-direct-nominal-nominal-zh/pick-05-0.json
+```
+
 ## 文件
 
 | 文件 | 内容 |
@@ -134,6 +147,7 @@ python3 robot.py --policy my_policy.py:MyPolicy --start moved --trials 5
 | `grader.py` | 三个评分器；读的是记录，以后可以重新评分 |
 | `skills.py` | 拿起、搬运、放下三种技能 |
 | `scripts.py`、`fake_agents.py`、`selftest.py`、`test_robot.py` | 各项检查 |
+| `keyframes.py`、`prompts/` | 一次试验的画面，以及要问人或模型的问题 |
 | `my_policy.py` | 接入你自己的策略的模板 |
 | `video/` | 视频和录制视频的程序 |
 

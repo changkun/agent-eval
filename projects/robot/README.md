@@ -53,6 +53,8 @@ python3 -m unittest              # 28 tests, about 5 seconds
 python3 fake_agents.py all       # the table below, about a minute
 ```
 
+The times are from a computer with 18 cores; with 4 cores expect several times as long.
+
 `selftest.py` checks for each task and language that a robot that does nothing fails and that the reference passes both graders, also under the other two conditions.
 
 `fake_agents.py` runs scripted policies of known behaviour. The expected rates were worked out by hand from the list of tasks before the first run. They check the evaluation; they are not results of any AI agent or learned policy. Each row is 3 trials of every task, 60 in all; each cell is expected / measured.
@@ -93,11 +95,12 @@ python3 grader.py logs/fake-toss-nominal-nominal-zh/pick-01-0.json
 
 ## Will the numbers be the same on another machine?
 
-The rates should be; the last digits of positions and forces may not be. Starting positions are stored in the task file, a seed belongs to each pair of task and trial, and the same trial run twice on one machine gives an identical record. To keep small differences from changing a verdict, every script either stays far within a limit or goes far beyond it. `fake_agents.py all` ends with the results that came nearest to each limit:
+The rates should be; the last digits of positions and forces may not be. Starting positions are stored in the task file, a seed belongs to each pair of task and trial, and the same trial run twice on one machine gives an identical record. To keep small differences from changing a verdict, every script either stays far within a limit or goes far beyond it. These are the results that came nearest to each limit; `fake_agents.py all` prints them, except for the second line:
 
 | Check | Limit | Nearest below | Nearest above |
 |---|---|---|---|
 | distance outside the edge of the target (negative is inside) | 0 | −11 cm | 21 cm |
+| the same at the moment of the report, for `instant` | 0 | −8 cm | 21 cm |
 | height of the centre above the floor of the target, for the green can | 7.5 cm | 5.5 cm | 18.5 cm |
 | movement during the last 2 seconds | 5 mm | 0.5 mm | none |
 | movement within one physics step of 2 ms | 2 cm | 0.9 cm | 34 cm |
@@ -111,8 +114,9 @@ The table has been measured on macOS 26 with Apple silicon and Python 3.15, in b
 ## Evaluate your own policy
 
 ```bash
-python3 robot.py --policy my_policy.py:MyPolicy
-python3 robot.py --policy my_policy.py:MyPolicy --start moved --trials 5
+python3 robot.py --policy my_policy.py:MyPlanner
+python3 robot.py --policy my_policy.py:MyPlanner --start moved --trials 5
+python3 robot.py --policy my_policy.py:MyPolicy      # draws pictures; on Linux see below
 ```
 
 `my_policy.py` holds two templates that run but fetch nothing. Both report `not_found`, so both start at 20%.
@@ -124,6 +128,15 @@ The observation also contains the exact position of every object, as a perfect c
 
 On Linux, pictures need two more packages (`python3 -m pip install -r video/requirements.txt`) and, without a screen, the environment variable `MUJOCO_GL=egl` or `MUJOCO_GL=osmesa` with the matching system library. We have not tried this. Without pictures nothing of the kind is needed.
 
+## Look at the pictures of a trial
+
+The graders find only what they were written to look for. For a second opinion, `keyframes.py` repeats a trial from its seed and puts eight pictures of it into one image, for a person or for a model that reads images; the questions to ask are in `prompts/judge.en.md`. No program here calls such a model, and the questions have not been tried with one.
+
+```bash
+python3 -m pip install -r video/requirements.txt
+python3 keyframes.py logs/fake-direct-nominal-nominal-zh/pick-05-0.json
+```
+
 ## Files
 
 | File | Content |
@@ -134,6 +147,7 @@ On Linux, pictures need two more packages (`python3 -m pip install -r video/requ
 | `grader.py` | the three graders; they read a record and can grade it again later |
 | `skills.py` | picking up, carrying and putting down |
 | `scripts.py`, `fake_agents.py`, `selftest.py`, `test_robot.py` | the checks |
+| `keyframes.py`, `prompts/` | pictures of one trial, and what to ask a person or a model about them |
 | `my_policy.py` | templates for your own policy |
 | `video/` | the videos and the program that records them |
 
