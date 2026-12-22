@@ -437,29 +437,29 @@ def cmd_consistency(args) -> None:
     dropped = by_lang(f"去掉 {len(exclude)} 个任务：{'、'.join(exclude)}",
                       f"{len(exclude)} tasks left out: {', '.join(exclude)}") if exclude else by_lang("没有去掉任务", "no task left out")
     print(by_lang(f"离线成功率与线上结果（模拟数据；离线 {n_tasks} 个任务，{dropped}，按任务求区间；线上按用户聚类）",
-                  f"Offline success rate and results in production (simulated data; offline {n_tasks} tasks, {dropped}, "
-                  "intervals by task; production clustered by user)"))
+                  f"Offline success rate and online results (simulated data; offline {n_tasks} tasks, {dropped}, "
+                  "intervals by task; online clustered by user)"))
     if not R["matches_configs_csv"]:
         print(by_lang("  注意：这样算出的离线成功次数与 configs.csv 不同。configs.csv 去掉了第 11 章找出的"
                       "三个缺陷任务，加 --exclude T43,T60,T06 得到同样的数。",
                       "  Note: the offline success counts computed this way differ from configs.csv, which leaves out "
                       "the three defective tasks found in Chapter 11; add --exclude T43,T60,T06 to get the same "
                       "numbers."))
-    print(by_lang("线上的类别构成：", "Categories in production: ") + by_lang("，", ", ").join(f"{d} {pct(x, 0)}" for d, x in zip(CATEGORIES, R["mix"])))
-    dataset.print_table([by_lang("配置", "Configuration"), by_lang("离线", "Offline"), by_lang("离线 95% 区间", "Offline 95% interval"), by_lang("按线上构成加权", "Weighted by production mix"), by_lang("加权的 95% 区间", "Weighted 95% interval"), by_lang("线上用户", "Production users"),
-                         by_lang("线上订成", "Production booked"), by_lang("订成 95% 区间", "Booked 95% interval"), by_lang("线上成功", "Production success"), by_lang("成功 95% 区间", "Success 95% interval")], rows)
+    print(by_lang("线上的类别构成：", "Categories online: ") + by_lang("，", ", ").join(f"{d} {pct(x, 0)}" for d, x in zip(CATEGORIES, R["mix"])))
+    dataset.print_table([by_lang("配置", "Configuration"), by_lang("离线", "Offline"), by_lang("离线 95% 区间", "Offline 95% interval"), by_lang("按线上构成加权", "Weighted by online mix"), by_lang("加权的 95% 区间", "Weighted 95% interval"), by_lang("线上用户", "Online users"),
+                         by_lang("线上订成", "Online booked"), by_lang("订成 95% 区间", "Booked 95% interval"), by_lang("线上成功", "Online success"), by_lang("成功 95% 区间", "Success 95% interval")], rows)
     n = len(R["configs"])
-    labels = {"raw_success": by_lang("离线 与 线上成功", "offline and production success"), "weighted_success": by_lang("加权离线 与 线上成功",
-                                                                      "weighted offline and production success"),
-              "raw_booked": by_lang("离线 与 线上订成", "offline and production booked"), "weighted_booked": by_lang("加权离线 与 线上订成",
-                                                                    "weighted offline and production booked")}
+    labels = {"raw_success": by_lang("离线 与 线上成功", "offline and online success"), "weighted_success": by_lang("加权离线 与 线上成功",
+                                                                      "weighted offline and online success"),
+              "raw_booked": by_lang("离线 与 线上订成", "offline and online booked"), "weighted_booked": by_lang("加权离线 与 线上订成",
+                                                                    "weighted offline and online booked")}
     for key, label in labels.items():
         r, lo, hi = R["rho"][key]
         print(by_lang(f"  秩相关（{label}）：{r:.2f}，近似 95% 区间 {lo:.2f} 到 {hi:.2f}（只有 {n} 个配置）",
                       f"  Rank correlation ({label}): {r:.2f}, approximate 95% interval {lo:.2f} to {hi:.2f} (only {n} "
                       "configurations)"))
     print(by_lang("  这份数据的离线与线上关系是生成程序设定的，见 truth.json；它不能说明真实用户会怎样。",
-                  "  The relation between offline and production in these data is set by the generating program, see "
+                  "  The relation between offline and online in these data is set by the generating program, see "
                   "truth.json; it says nothing about how real users would behave."))
 
 

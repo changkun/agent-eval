@@ -256,7 +256,7 @@ def travel(ds: dataset.Dataset, n_cal: int, level: float, seed: int, reps: int =
     left_out = by_lang(f"；不计任务 {'、'.join(exclude)}", f"; tasks left out: {', '.join(exclude)}") if exclude else ""
     print(by_lang(f"{ds.name}：评审模型的一致性与误差（{ds.data_label}；主设计，不计基础设施失败{left_out}；{len(ref)} 次试验）",
                   f"{ds.name}: agreement and error of the judge model ({ds.data_label}; main design, infrastructure "
-                  f"failures left out{left_out}; {len(ref)} trials)"))
+                  f"errors left out{left_out}; {len(ref)} trials)"))
     print()
     print(by_lang("一致性：", "Agreement:"))
     dataset.print_table([by_lang("比较", "Comparison"), by_lang("试验数", "Trials"), by_lang("一致率", "Percent agreement"), "Cohen's kappa", "Krippendorff's alpha"],
@@ -461,7 +461,7 @@ def route(ds: dataset.Dataset, n_cal: int, level: float, seed: int, exclude: tup
     err = j1 != ref
     print(by_lang(f"{ds.name}：交人工复核与校正（{ds.data_label}；主设计，不计基础设施失败{left_out}；{len(ref)} 次试验）",
                   f"{ds.name}: routing to human review and correction ({ds.data_label}; main design, infrastructure "
-                  f"failures left out{left_out}; {len(ref)} trials)"))
+                  f"errors left out{left_out}; {len(ref)} trials)"))
     print()
     print(by_lang(f"规则：评审模型对每次试验评两次，两次不一致的交人工复核。评审调用 {2 * len(ref)} 次（不交人工复核时 {len(ref)} 次）。",
                   "Rule: the judge model grades every trial twice, and a trial whose two verdicts differ goes to human "
@@ -728,7 +728,7 @@ def research(ds: dataset.Dataset) -> dict:
     sysv, task = t["system"][keep], t["task"][keep]
     print(by_lang(f"{ds.name}：专家与评审模型的一致性（{ds.data_label}；主设计，不计基础设施失败；{len(e1)} 份报告）",
                   f"{ds.name}: agreement between experts and judge model ({ds.data_label}; main design, infrastructure "
-                  f"failures left out; {len(e1)} reports)"))
+                  f"errors left out; {len(e1)} reports)"))
     print()
     print(by_lang("一致性（1–5 分）：", "Agreement (scores 1–5):"))
     dataset.print_table([by_lang("比较", "Comparison"), by_lang("报告数", "Reports"), by_lang("完全一致", "Identical"), by_lang("相差不超过 1", "Within 1"), "kappa", by_lang("加权 kappa", "Weighted kappa"), by_lang("alpha（有序）", "alpha (ordinal)"), by_lang("alpha（等距）",
