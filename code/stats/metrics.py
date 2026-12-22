@@ -267,7 +267,7 @@ def run_pareto(ds: dataset.Dataset, a: argparse.Namespace) -> None:
                      f"{fmt_cost(C[i], a.cost)} [{fmt_cost(clo, a.cost)}, {fmt_cost(chi, a.cost)}]",
                      by_lang("是", "yes") if not dom[i] else by_lang("否", "no"), by_lang("是", "yes") if i in hl else by_lang("否", "no"), f"{on[i] / a.boot:.2f}"])
     dataset.print_table([by_lang("被测系统", "System"), by_lang("成功率 [95% 范围]", "Success rate [95% range]"), by_lang(f"每次试验的{word.rstrip()} [95% 范围]",
-                                                         f"{word.rstrip()} per trial [95% range]"), by_lang("前沿", "Frontier"), by_lang("凸包前沿", "Convex hull"), by_lang("在前沿上的比例",
+                                                         f"{word.rstrip().capitalize()} per trial [95% range]"), by_lang("前沿", "Frontier"), by_lang("凸包前沿", "Convex hull"), by_lang("在前沿上的比例",
                                                                                                          "Share on the frontier")], rows)
 
 
