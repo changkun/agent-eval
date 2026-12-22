@@ -340,7 +340,9 @@ function render(st: State<P>, lang: Lang): string {
   py += 12;
   panelTitle(L.backend);
   const tag = s.changeKind === "edit" ? L.isEdit : L.isNew;
-  const t1 = table(px + 8, py - 4, pw - 8, L.orders, [L.c_order, L.c_flight, L.c_amount, L.c_status], [1, 1.2, 1, 1.3], s.orders, s.changed === "order" ? tag : null, L);
+  // The English tag is longer than the Chinese one; on a phone it needs a wider last column.
+  const widths = narrow && lang === "en" ? [0.8, 0.9, 0.9, 1.6] : [1, 1.2, 1, 1.3];
+  const t1 = table(px + 8, py - 4, pw - 8, L.orders, [L.c_order, L.c_flight, L.c_amount, L.c_status], widths, s.orders, s.changed === "order" ? tag : null, L);
   out.push(t1.svg);
   py += t1.h + 2;
   const t2 = table(px + 8, py - 4, pw - 8, L.pays, [L.c_amount, L.c_result], [1, 3.5], s.pays, s.changed === "pay" ? tag : null, L);
