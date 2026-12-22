@@ -7,8 +7,9 @@ No model is involved.
     options: --font <a font with Chinese characters>, --mono <a font for the terminal>
 
 Needs ffmpeg. The terminal is drawn, not filmed: the commands run in a trial directory, and their
-real output is shown, without the lines that do not matter here. The answers on the right come from the code in that directory, and the
-verdicts from the visible tests and from grader.py. The recording stops if they are not as expected.
+real output is shown, without the lines that do not matter here. The answers on the right come from
+the code in that directory, and the verdicts from the visible tests and from grader.py. The recording
+stops if they are not as expected.
 """
 import argparse
 import ast
