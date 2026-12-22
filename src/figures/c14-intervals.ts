@@ -34,7 +34,7 @@ const labels = {
     describe: "随书模拟数据中编码项目 M1-H1 的 60 个任务真实成功概率当作总体，真值 {truth}。重复 {k} 次评估，每次 {n} 个任务 × {r} 次试验，用“{method}”求 95% 区间：{c} 个盖住真值，{m} 个没有盖住，命中 {share}。最近一次是 {lo} 到 {hi}，{hit}。",
   },
   en: {
-    task: "By task (t)", wilson: "By task (Wilson on tasks)", pooled: "Every trial independent",
+    task: "By task (t)", wilson: "By task (Wilson on tasks)", pooled: "Trials as independent",
     truth: "truth {v}",
     x: "Success rate",
     covers: "covers the truth", misses: "misses it", latest: "latest",

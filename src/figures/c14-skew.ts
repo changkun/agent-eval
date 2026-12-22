@@ -31,8 +31,8 @@ const labels = {
     describe: "随书模拟数据，{proj} {sys}：{n} 个任务的平均 {mean}，t 区间 {tlo} 到 {thi}，自助法区间 {blo} 到 {bhi}，中位数 {med}，真值 {truth}。",
   },
   en: {
-    rowsOps: "One row per scenario; dots are trials' final funds, the tick is the scenario's mean",
-    rowsRes: "One row per topic; dots are trials' mean expert score, the tick is the topic's mean",
+    rowsOps: "One row per scenario; dots are the final funds of its trials, the tick is their mean",
+    rowsRes: "One row per topic; dots are the mean expert scores of its trials, the tick is their mean",
     xOps: "Final funds (simulated; starting funds 1,000)", xRes: "Mean of two experts' scores (1 to 5, simulated)",
     means: "Means of the 20 tasks, one dot per task",
     t: "t interval", boot: "bootstrap interval", median: "median", truth: "generator's true value",
@@ -153,7 +153,7 @@ function render(st: State<P>, lang: Lang): string {
     for (const xx of [x(lo), x(hi)]) out.push(el("line", { x1: xx, x2: xx, y1: y - 4, y2: y + 4, stroke: c, "stroke-width": 1.6 }));
     out.push(el("circle", { cx: x(s.mean), cy: y, r: 3, fill: c }));
     const lx = x(hi) + 8;
-    const fits = lx + name.length * 12 < right;
+    const fits = lx + measure(name, TYPE.small) < right;
     out.push(text(fits ? lx : x(lo) - 8, y + 4, name, { "font-size": TYPE.small, "text-anchor": fits ? "start" : "end", class: "fig-t-muted fig-t-halo" }));
     y += 16;
   }

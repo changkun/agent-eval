@@ -40,15 +40,15 @@ const labels = {
     x: "Success rate", xn: "Tasks",
     boot: "Bootstrap", t: "t interval", wilson: "Wilson (tasks)", truth: "truth {v}",
     read: "These {n} tasks have a success rate of {est}. Bootstrap interval {blo} to {bhi}, t interval {tlo} to {thi}, Wilson on the number of tasks {wlo} to {whi}. {zero}With {n} tasks the three cover the truth about {cb}, {ct} and {cw} of the time.",
-    zeroNote: "Not one success in this set: all {B} resample means are 0%, the bootstrap and t intervals shrink to a point, and only Wilson still gives an upper bound. ",
-    oneNote: "Every trial of this set succeeded: all resample means are 100%, the bootstrap and t intervals shrink to a point, and only Wilson still gives a lower bound. ",
+    zeroNote: "Not one success in this set: all {B} resample means are 0%, the bootstrap and t intervals shrink to a point, and only Wilson still gives an upper limit. ",
+    oneNote: "Every trial of this set succeeded: all resample means are 100%, the bootstrap and t intervals shrink to a point, and only Wilson still gives a lower limit. ",
     describe: "{n} simulated tasks, {k} trials each, mean task success {m}. This set's rate is {est}; bootstrap {blo} to {bhi}, t {tlo} to {thi}, Wilson {wlo} to {whi}. With {n} tasks the three cover about {cb}, {ct} and {cw}.",
   },
 };
 
 const params = {
   mean: {
-    kind: "choice", label: { en: "Mean success of the tasks", zh: "任务的平均成功率" }, default: "0.5", control: "buttons",
+    kind: "choice", label: { en: "Mean success rate of the tasks", zh: "任务的平均成功率" }, default: "0.5", control: "buttons",
     options: ["0.03", "0.1", "0.3", "0.5", "0.9"].map((v) => ({ value: v, label: { en: pct(Number(v)), zh: pct(Number(v)) } })),
   },
   tasks: {

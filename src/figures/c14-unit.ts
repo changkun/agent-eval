@@ -13,6 +13,7 @@ import { defineFigure, type Lang, type State } from "bookkit/figures/types.ts";
 import { el, g, svg, text } from "bookkit/figures/lib/svg.ts";
 import { C, TYPE } from "bookkit/figures/lib/theme.ts";
 import { tpl } from "bookkit/figures/lib/format.ts";
+import { measure } from "./lib/cards.ts";
 import { wrapNum } from "./lib/intervals.ts";
 import { R } from "./lib/roles.ts";
 import { rng } from "./lib/sim.ts";
@@ -248,9 +249,10 @@ function render(st: State<P>, lang: Lang): string {
   const body = p.mode === "crossed" ? renderCrossed(W, L, p) : renderTasks(W, L, p.mode === "nested");
   // Key for the trial squares.
   const ky = body.h + 10;
+  const kx = Math.max(64, 20 + measure(L.ok, TYPE.small) + 16);
   const key = g({},
     cell(4, ky, 11, 1), text(20, ky + 10, L.ok, { "font-size": TYPE.small, class: "fig-t-muted" }),
-    cell(64, ky, 11, 0), text(80, ky + 10, L.fail, { "font-size": TYPE.small, class: "fig-t-muted" }),
+    cell(kx, ky, 11, 0), text(kx + 16, ky + 10, L.fail, { "font-size": TYPE.small, class: "fig-t-muted" }),
   );
   return svg(W, ky + 20, describe(st, lang), body.svg, key);
 }

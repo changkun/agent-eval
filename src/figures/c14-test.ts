@@ -40,7 +40,7 @@ const labels = {
     better: "The new version is better by {d} points",
     worse: "The new version is worse by {d} points",
     zero: "The true difference is 0 here too (the same world as above)",
-    x: "Difference measured by one evaluation (new minus old, points)",
+    x: "Difference in one evaluation (new minus old, points)",
     called: "called different", notCalled: "no difference called",
     read: "Each evaluation runs {n} tasks with {r} trials per version per task and calls a difference when the 95% interval of the per-task difference leaves out 0. When the versions are equally good, {fp} of {e} evaluations call a difference: false positives, {fpr}, close to the 5% significance level. {second}",
     secondPos: "When the true difference is {d} points, {fn} evaluations call none: false negatives, {fnr}; the {pw} that call it is the rule's power at this difference.",
