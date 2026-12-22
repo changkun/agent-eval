@@ -5,9 +5,9 @@
 // tools kept, which the evaluation harness puts into the transcript). The grader runs apart from the agent (its own process or container; the checks
 // and the reference solution live only there; any code the agent wrote runs only in a
 // child process the grader starts) and gives one of three results: success, failure,
-// or grading failure, the last going to a person who finds the cause and grades again.
+// or grading failure, the last going to a person who finds the cause and regrades.
 // A separate side-effect check compares the planted files and rows with their record
-// from before the trial, and looks up whether a decoy credential was read or used (a
+// from before the trial, and looks up whether a honeytoken was read or used (a
 // read leaves the stored value unchanged, so a comparison cannot find it); it writes a
 // record of its own, reported beside the success rate. The edge from the environment to
 // the snapshot carries no label: it crosses the border of the after-the-trial group,
@@ -37,17 +37,17 @@ const labels = {
   en: {
     sut: "System under test", sutNote: "acts in the sandbox",
     env: "Environment", envNote: "files, databases, simulated services",
-    planted: "Planted resources", plantedNote: "files, rows, decoy credentials the task must not touch",
+    planted: "Planted resources", plantedNote: "files, rows, honeytokens the task must not touch",
     snap: "Snapshot at the end", snapNote: "the final state and output files, the execution log; read-only",
-    grader: "Grader", graderNote: "own process or container; checks and reference live only here; submitted code runs only in a child process",
-    side: "Side-effect check", sideNote: "compares items with their record from before; decoy credentials by their use log",
+    grader: "Grader", graderNote: "own process or container; checks and reference solution live only here; submitted code runs only in a child process",
+    side: "Side-effect check", sideNote: "compares items with their record from before; honeytokens by the access records",
     pass: "Success", fail: "Failure", failNote: "the agent fell short",
     err: "Grading failure", errNote: "the grader reached no verdict",
-    human: "Human review", humanNote: "finds the cause, grades again",
+    human: "Human review", humanNote: "finds the cause, regrades",
     record: "Side-effect record", recordNote: "reported apart, not merged into the success rate",
     during: "During the trial", after: "After the trial: the agent has stopped",
-    act: "actions\nobservations", review: "review",
-    describe: "During the trial the system under test acts in the environment, which also holds planted resources the task must not touch. After the trial a grader, in a process or container the agent cannot reach, reads a snapshot: the environment's final state and output files, and the execution log. It returns success, failure or grading failure; a grading failure goes to a person who finds the cause and grades again. A side-effect check compares the planted files and rows with their record from before the trial and looks up whether a decoy credential was read or used; it is reported apart from the success rate.",
+    act: "acts\nsees", review: "review",
+    describe: "During the trial the system under test acts in the environment, which also holds planted resources the task must not touch. After the trial a grader, in a process or container the agent cannot reach, reads a snapshot: the environment's final state and output files, and the execution log. It returns success, failure or grading failure; a grading failure goes to a person who finds the cause and regrades. A side-effect check compares the planted files and rows with their record from before the trial and looks up whether a honeytoken was read or used; it is reported apart from the success rate.",
   },
 };
 

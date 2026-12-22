@@ -1,20 +1,20 @@
 // Estimating a grader's two error rates from a hand-reviewed sample. Two systems, A and
 // B, each run 500 trials that one code grader scores. In this constructed example both
 // systems truly succeed in 60% of trials; the grader passes 5% of truly failed trials
-// for both (false-positive rate), and fails 5% of A's truly successful trials but 20%
+// for both (false positive rate), and fails 5% of A's truly successful trials but 20%
 // of B's, because its tests pin a detail that B's way of writing the fix does not have
-// (false-negative rate). A person reviews the first n of each system's trials, drawn
+// (false negative rate). A person reviews the first n of each system's trials, drawn
 // at random, and decides for each whether the task was done. From that sample come the
 // estimates, each with a 95% interval by the book's rule (Wilson; exact when the count
 // or its complement is 0 to 2, drawn dashed): the success rate by hand, the
-// false-positive rate (passed among truly failed) and the false-negative rate (failed
+// false positive rate (passed among truly failed) and the false negative rate (failed
 // among truly successful). The grader's own success rate uses all 500 trials. Upright
 // marks give the constructed true values. The order of the trials is a random draw. The
 // default (draw 1, seed 1014) is the one the chapter quotes; it was the fifth seed tried,
 // because under the first, 1010, the review of 100 trials happened to find A 11 points
 // ahead of B by hand. "Draw again" moves to the next seed, so the reader sees how much
 // one review of n trials varies: at n = 100 the interval of the difference in
-// false-negative rates excludes 0 in about three draws out of four (73.8% of 4,000
+// false negative rates excludes 0 in about three draws out of four (73.8% of 4,000
 // redraws), and draw 5 (seed 1018) is one where it does not. A larger n adds trials to
 // the same sample, so the estimates move only by what the new trials add.
 
@@ -110,20 +110,20 @@ const labels = {
     describe: "构造的例子，第 {d} 次抽样：两个系统真实的成功率都是 60%，评分器对 B 的假阴性率是 20%，对 A 是 5%。评分器报告 A {gA}、B {gB}。每个系统人工标注 {n} 次后，A 的假阴性率估计为 {nA}（区间 {nAlo} 到 {nAhi}），B 的为 {nB}（区间 {nBlo} 到 {nBhi}），B 减 A 的区间是 {flo} 到 {fhi}，{sep}；人判定的成功率 A 减 B 的区间是 {hlo} 到 {hhi}。",
   },
   en: {
-    grader: "success rate by the grader", human: "success rate by hand", fpr: "false-positive rate", fnr: "false-negative rate",
-    x: "Proportion (dot: estimate; line: 95% interval, dashed when exact)", truth: "constructed true value",
+    grader: "success rate, grader", human: "success rate, by hand", fpr: "false positive rate", fnr: "false negative rate",
+    x: "Proportion: estimate and 95% interval (dashed: exact)", truth: "constructed true value",
     sysA: "System A", sysB: "System B",
     row: "{sys}, {what}",
     note: "{k}/{n}",
-    read: "Draw {d}. Both systems truly succeed in 60% of trials. Over all {N} trials the grader gives A {gA} and B {gB}, {gd} points apart; both intervals are narrower than those from the review, but B's does not contain the true 60%. Reviewing {n} trials of each system by hand: the success rate by hand is A minus B {hd} points ({hlo} to {hhi}); the false-negative rate is A {nA} ({nAlo} to {nAhi}) and B {nB} ({nBlo} to {nBhi}), B minus A {fd} points ({flo} to {fhi}, {sep}); the false-positive rate is A {pA} ({pAlo} to {pAhi}), B {pB} ({pBlo} to {pBhi}).",
+    read: "Draw {d}. Both systems truly succeed in 60% of trials. Over all {N} trials the grader gives A {gA} and B {gB}, {gd} points apart; both intervals are narrower than those from the annotation, but B's does not contain the true 60%. Annotating {n} trials of each system by hand: the success rate by hand is A minus B {hd} points ({hlo} to {hhi}); the false negative rate is A {nA} ({nAlo} to {nAhi}) and B {nB} ({nBlo} to {nBhi}), B minus A {fd} points ({flo} to {fhi}, {sep}); the false positive rate is A {pA} ({pAlo} to {pAhi}), B {pB} ({pBlo} to {pBhi}).",
     sepYes: "excluding 0",
     sepNo: "containing 0: not separated",
-    describe: "A constructed example, draw {d}: both systems truly succeed in 60% of trials; the grader's false-negative rate is 20% on B and 5% on A. The grader reports A {gA} and B {gB}. After reviewing {n} trials of each system by hand, A's false-negative rate is estimated at {nA} (interval {nAlo} to {nAhi}) and B's at {nB} (interval {nBlo} to {nBhi}); B minus A runs from {flo} to {fhi}, {sep}; the success rate by hand, A minus B, runs from {hlo} to {hhi}.",
+    describe: "A constructed example, draw {d}: both systems truly succeed in 60% of trials; the grader's false negative rate is 20% on B and 5% on A. The grader reports A {gA} and B {gB}. After annotating {n} trials of each system by hand, A's false negative rate is estimated at {nA} (interval {nAlo} to {nAhi}) and B's at {nB} (interval {nBlo} to {nBhi}); B minus A runs from {flo} to {fhi}, {sep}; the success rate by hand, A minus B, runs from {hlo} to {hhi}.",
   },
 };
 
 const params = {
-  n: { kind: "choice", label: { en: "Trials reviewed by hand per system", zh: "每个系统人工标注的试验数" }, options: [50, 100, 200, 400].map((v) => ({ value: v, label: { en: String(v), zh: String(v) } })), default: 100, control: "buttons" },
+  n: { kind: "choice", label: { en: "Trials annotated by hand per system", zh: "每个系统人工标注的试验数" }, options: [50, 100, 200, 400].map((v) => ({ value: v, label: { en: String(v), zh: String(v) } })), default: 100, control: "buttons" },
   draw: { kind: "range", label: { en: "Draw", zh: "第几次抽样" }, min: 0, max: DRAWS - 1, default: 0, step: 1, control: false },
 } as const;
 

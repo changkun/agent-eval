@@ -36,7 +36,7 @@ const labels = {
     x: "Share of constraint checks met (by constraint)", y: "Share meeting every constraint (by task)",
     curve: "k independent constraints", diag: "a single constraint: both counts agree",
     common: "TravelPlanner's 8 commonsense constraints", hard: "TravelPlanner's hard constraints",
-    read: "With {k} constraints each met with probability {p}, all are met, if independent, with probability {q}: {p} by constraint, only {q} by task. On TravelPlanner (2024, GPT-4-Turbo, two-stage), 63.3% of the checks of the 8 commonsense constraints passed, and 2.0% of plans met all of them; 63.3% to the 8th power, as if independent, is about {c8}.",
+    read: "With {k} constraints each met with probability {p}, all are met, if independent, with probability {q}: {p} by constraint, only {q} by task. On TravelPlanner (2024, GPT-4-Turbo, two-stage), 63.3% of the checks of the 8 commonsense constraints were met, and 2.0% of plans met all of them; 63.3% to the 8th power, as if independent, is about {c8}.",
     describe: "With {k} constraints each met with probability {p}, independent constraints are all met with probability {q}. TravelPlanner's commonsense constraints: 63.3% by constraint, 2.0% by plan; hard constraints: 10.5% and 5.5%.",
   },
 };

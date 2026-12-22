@@ -113,7 +113,7 @@ const params = {
       { value: 0.5, label: { en: "TheAgentCompany", zh: "TheAgentCompany" } },
     ],
   },
-  fresh: { kind: "toggle", label: { en: "Count only conditions that do not hold at the start", zh: "只计开始时不成立的目标条件" }, default: false },
+  fresh: { kind: "toggle", label: { en: "Only goal conditions not met at the start", zh: "只计开始时不成立的目标条件" }, default: false },
 } as const;
 
 type P = { w: number; fresh: boolean };

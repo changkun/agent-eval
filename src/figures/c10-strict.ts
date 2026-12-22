@@ -82,7 +82,7 @@ const labels = {
     describe: "第 {k} 级检查下，16 个构造的修改里判为通过的 {np} 个，假阳性 {fp} 个，假阴性 {fn} 个。",
   },
   en: {
-    names: "standard library|calendar lookup|own month table|strptime|helper function|fromisoformat|ValueError subclass|strips spaces|unchanged|exits early|example only|rejects after 28|February only|leap every 4 years|returns None|raises KeyError",
+    names: "stdlib|calendar|own table|strptime|helper|ISO parser|subclass|strip first|unchanged|exits early|example only|28 days max|Feb. only|4-year rule|gives None|KeyError",
     right: "8 patches that are right", wrong: "8 patches that are wrong",
     tp: "passed", tn: "failed", fp: "false pos.", fn: "false neg.",
     lgTp: "passed", lgTn: "failed", lgFp: "wrong but passed (false positive)", lgFn: "right but failed (false negative)",
@@ -91,13 +91,13 @@ const labels = {
     l1: "plus the instruction's example (2024-02-30 raises ValueError), and the check ran to its end",
     l2: "plus cases that must keep passing (2024-02-29 and 2023-12-31 parse)",
     l3: "plus hidden edge cases (2023-02-29 and 2024-04-31 raise)",
-    l3c: "plus hidden edge cases (2023-02-29, 2024-04-31 and 1900-02-29 raise)",
+    l3c: "plus hidden edge cases (2023-02-29, 2024-04-31, and 1900-02-29 raise)",
     l4: "plus the error message must read exactly day is out of range for month (the standard library's text in Python 3.12 and 3.13)",
     l5: "plus the code must have a helper function named _days_in_month",
     none: "none",
-    count: "Level {k}: {fp} false positives, {fn} false negatives",
-    read: "Level {k}: {desc}. Of 16 patches, {np} pass; {fp} false positives ({fpList}) and {fn} false negatives ({fnList}).",
-    describe: "At check level {k}, {np} of 16 constructed patches pass, with {fp} false positives and {fn} false negatives.",
+    count: "Level {k}: false positives {fp}, false negatives {fn}",
+    read: "Level {k}: {desc}. Of 16 patches, {np} pass; false positives: {fp} ({fpList}); false negatives: {fn} ({fnList}).",
+    describe: "At check level {k}, {np} of 16 constructed patches pass, with false positives: {fp}, false negatives: {fn}.",
   },
 };
 
