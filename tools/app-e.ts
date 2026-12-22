@@ -1,20 +1,26 @@
-// Writes the tables of appendix E (zh/appendix/e-frameworks.md) from the catalogue in
-// src/figures/lib/app-e-tools.ts, so every table comes from the same rows. Each table in the appendix is a block `::: {.table #tbl-app-e-<name> ...}`;
+// Writes the tables of appendix E (zh/appendix/e-frameworks.md, and en/ once that page
+// exists) from the catalogue in src/figures/lib/app-e-tools.ts and its English in
+// app-e-tools.en.ts, so every table comes from the same rows. Each table in the appendix is a block `::: {.table #tbl-app-e-<name> ...}`;
 // everything between that line and the closing `:::` is replaced. The prose around the
 // tables is not touched.
 //
 //   node tools/app-e.ts           rewrite the tables in place
-//   node tools/app-e.ts --check   regenerate in memory and compare with the file; exit 1 if they differ
+//   node tools/app-e.ts --check   regenerate in memory and compare with the files; exit 1 if they differ
 //
-// Both stop when a section a tool points to does not name the tool (see sectionMap).
+// Both stop when a section a tool points to does not name the tool (see sectionMap), and
+// when an English string is missing, holds Chinese, or states other numbers.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { bookSections } from "./lib/book-sections.ts";
+import { bookSections, type Lang } from "./lib/book-sections.ts";
 import {
-  FNS, FUNCTIONS, GROUPS, NOT_LISTED, TOOLS, openLicence, zhDate, type Fn, type Group, type Tool,
+  FNS, FUNCTIONS, GROUPS, NOT_LISTED, REGION_EN, TOOLS, openLicence, zhDate, type Fn, type Group, type Tool,
 } from "../src/figures/lib/app-e-tools.ts";
+import {
+  FUNCTIONS_EN, NOT_DOCUMENTED, NOT_LISTED_EN, TOOLS_EN, labelEn, licenceEn, nameEn, pageEn, pairs, statusEn, usageEn,
+} from "../src/figures/lib/app-e-tools.en.ts";
+import { andList, enDates, faults } from "../src/figures/lib/english.ts";
 
-const file = new URL("../zh/appendix/e-frameworks.md", import.meta.url);
+const PAGE = "appendix/e-frameworks.md";
 const sectionsFile = new URL("../src/figures/lib/app-e-sections.ts", import.meta.url);
 const check = process.argv.includes("--check");
 
@@ -32,133 +38,170 @@ const whole = (s: string) => s.replace(/`([^`]+)`/g, (m, c: string) =>
 const cell = (s: string) => whole(s).replaceAll("|", "\\|");
 const row = (cells: string[]) => `| ${cells.map(cell).join(" | ")} |`;
 const table = (head: string[], rows: string[][]) =>
-  zhDate([row(head), `|${head.map(() => "---").join("|")}|`, ...rows.map(row)].join("\n"));
+  [row(head), `|${head.map(() => "---").join("|")}|`, ...rows.map(row)].join("\n");
 
-const cites = (t: Tool) => (t.cite.length ? ` [${t.cite.map((k) => "@" + k).join("; ")}]` : "");
-const see = (t: Tool) => "见 " + t.sections.map((s) => `[@${s}]`).join("、");
-const bench = (t: Tool) =>
-  !t.benchmark ? "" : `${t.benchmark === true ? "基准一面" : t.benchmark.zh.replace(/[A-Za-z0-9]$/, "$& ")}见 [@sec-app-benchmarks]。`;
-const what = (t: Tool) =>
-  `${t.what.zh}${t.label ? `（\`${t.name}\`）` : ""}${cites(t)}。${bench(t)}${see(t)}`;
-const source = (t: Tool) =>
-  t.region === "本书" ? "本书：随书代码" : `${t.region}：${t.maintainer.zh}；${t.licence}；${t.status}`;
-const inGroup = (g: Group) => TOOLS.filter((t) => t.groups.includes(g));
-// The book's own files are paths, set as code. A long path takes a short label in the
-// tables of a group, and the path follows the text beside it.
-const nameOf = (t: Tool) => (t.region === "本书" ? `\`${t.name}\`` : t.name);
-const nameIn = (t: Tool) => t.label ?? nameOf(t);
+// The English of every string is there and says the same numbers; no entry is left over.
+const wrong = pairs(TOOLS).filter(([, zh]) => zh).flatMap(([id, zh, en]) => faults(zh, en).map((f) => `${id}: ${f}`));
+for (const id of Object.keys(TOOLS_EN)) if (!byId.has(id)) wrong.push(`app-e-tools.en.ts: no tool ${id}`);
+if (FUNCTIONS_EN.length !== FUNCTIONS.length || FUNCTIONS_EN.some((f, k) => f.id !== FUNCTIONS[k].id)) wrong.push("FUNCTIONS_EN does not follow FUNCTIONS");
+if (NOT_LISTED_EN.length !== NOT_LISTED.length) wrong.push("NOT_LISTED_EN does not follow NOT_LISTED");
+if (wrong.length) throw new Error(`English of appendix E:\n  ${wrong.join("\n  ")}`);
 
-// The general table of a group: what each tool does, and where it comes from. A short
-// cell does not wrap (src/hooks.ts), so the region goes with the maintainer, not the name.
-const groupTable = (g: Group) =>
-  table(
-    ["工具", "做什么", "地区：维护方；许可证；状态"],
-    inGroup(g).map((t) => [nameIn(t), what(t), source(t)]),
-  );
+// The tables of one edition.
+const tables = (lang: Lang): Record<string, () => string> => {
+  const zh = lang === "zh";
+  const sep = zh ? "、" : ", ";
+  const semi = zh ? "；" : "; ";
+  const cites = (t: Tool) => (t.cite.length ? ` [${t.cite.map((k) => "@" + k).join("; ")}]` : "");
+  const secs = (t: Tool) => t.sections.map((s) => `[@${s}]`);
+  const see = (t: Tool) => (zh ? "见 " + secs(t).join("、") : `see ${andList(secs(t))}`);
+  const bench = (t: Tool) => {
+    if (!t.benchmark) return "";
+    if (zh) return `${t.benchmark === true ? "基准一面" : t.benchmark.zh.replace(/[A-Za-z0-9]$/, "$& ")}见 [@sec-app-benchmarks]。`;
+    const s = `${t.benchmark === true ? "its benchmark side is" : t.benchmark.en} in [@sec-app-benchmarks]. `;
+    return s[0].toUpperCase() + s.slice(1);
+  };
+  const what = (t: Tool) =>
+    zh ? `${t.what.zh}${t.label ? `（\`${t.name}\`）` : ""}${cites(t)}。${bench(t)}${see(t)}`
+      : `${t.what.en}${t.label ? ` (\`${t.name}\`)` : ""}${cites(t)}. ${bench(t)}See ${andList(secs(t))}`;
+  const maintainer = (t: Tool) => (zh ? t.maintainer.zh : t.maintainer.en);
+  const region = (r: Tool["region"]) => (zh ? r : REGION_EN[r]);
+  const source = (t: Tool) =>
+    t.region === "本书" ? (zh ? "本书：随书代码" : "This book: companion code")
+      : zh ? `${t.region}：${t.maintainer.zh}；${t.licence}；${t.status}`
+        : `${region(t.region)}: ${maintainer(t)}; ${licenceEn(t)}; ${statusEn(t)}`;
+  const inGroup = (g: Group) => TOOLS.filter((t) => t.groups.includes(g));
+  const group = (g: Group) => (zh ? GROUPS[g].zh : GROUPS[g].en);
+  // The book's own files are paths, set as code. A long path takes a short label in the
+  // tables of a group, and the path follows the text beside it.
+  const title = (t: Tool) => (zh ? t.name : nameEn(t));
+  const nameOf = (t: Tool) => (t.region === "本书" ? `\`${t.name}\`` : title(t));
+  const nameIn = (t: Tool) => (zh ? t.label : labelEn(t)) ?? nameOf(t);
 
-const fnName = (id: string) => (id === "hal" ? "HAL（已存档）" : byId.get(id)!.name);
-const fnTable = (a: [string, keyof (typeof FUNCTIONS)[number]], b: [string, keyof (typeof FUNCTIONS)[number]]) =>
-  table(["框架", a[0], b[0]], FUNCTIONS.map((f) => [fnName(f.id), f[a[1]], f[b[1]]]));
+  // The general table of a group: what each tool does, and where it comes from. A short
+  // cell does not wrap (src/hooks.ts), so the region goes with the maintainer, not the name.
+  const groupTable = (g: Group) =>
+    table(
+      zh ? ["工具", "做什么", "地区：维护方；许可证；状态"] : ["Tool", "What it does", "Region: maintainer; license; status"],
+      inGroup(g).map((t) => [nameIn(t), what(t), source(t)]),
+    );
 
-// Where a row's maintainer, licence and status were read: each repository with its
-// default branch and newest commit, the PyPI release, or the documentation page.
-const recordCell = (t: Tool) => {
-  const parts = (t.repo ?? []).map((r) => {
-    const arch = r.archived ? `，${r.archived} 存档` : "";
-    return `[\`${r.path}\`](https://github.com/${r.path})，\`${r.branch}\`，提交 \`${r.commit}\`（${r.date}${arch}）`;
-  });
-  if (t.pkg) parts.push(`PyPI [\`${t.pkg.name}\`](https://pypi.org/project/${t.pkg.name}/) ${t.pkg.version}${t.pkg.date ? `（${t.pkg.date}）` : ""}`);
-  if (t.page) parts.push(`[${t.page.label}](${t.page.url})`);
-  return parts.join("；");
+  const functions = zh ? FUNCTIONS : FUNCTIONS_EN;
+  const fnName = (id: string) => (id === "hal" ? (zh ? "HAL（已存档）" : "HAL (archived)") : title(byId.get(id)!));
+  type Column = [head: { zh: string; en: string }, key: keyof (typeof FUNCTIONS)[number]];
+  const fnTable = (a: Column, b: Column) =>
+    table([zh ? "框架" : "Framework", a[0][lang], b[0][lang]], functions.map((f) => [fnName(f.id), f[a[1]], f[b[1]]]));
+
+  // Where a row's maintainer, licence and status were read: each repository with its
+  // default branch and newest commit, the PyPI release, or the documentation page.
+  const recordCell = (t: Tool) => {
+    const parts = (t.repo ?? []).map((r) => {
+      const arch = !r.archived ? "" : zh ? `，${r.archived} 存档` : `, archived ${r.archived}`;
+      const link = `[\`${r.path}\`](https://github.com/${r.path})`;
+      return zh ? `${link}，\`${r.branch}\`，提交 \`${r.commit}\`（${r.date}${arch}）` : `${link}, \`${r.branch}\`, commit \`${r.commit}\` (${r.date}${arch})`;
+    });
+    if (t.pkg) parts.push(`PyPI [\`${t.pkg.name}\`](https://pypi.org/project/${t.pkg.name}/) ${t.pkg.version}${t.pkg.date ? (zh ? `（${t.pkg.date}）` : ` (${t.pkg.date})`) : ""}`);
+    if (t.page) parts.push(`[${zh ? t.page.label : pageEn(t)}](${t.page.url})`);
+    return parts.join(semi);
 };
 
 // Rows per group, and per region within it; a tool in two groups counts in both.
 const REGION_ORDER = ["中国", "欧洲", "北美", "国际", "未注明", "本书"] as const;
+const byRegion = (ts: Tool[]) => REGION_ORDER.map((r) => [r, ts.filter((t) => t.region === r).length] as const)
+  .filter(([, n]) => n > 0)
+  .map(([r, n]) => `${region(r)} ${n}`)
+  .join(zh ? "，" : ", ");
 const countsTable = () => {
   const rows = (Object.keys(GROUPS) as Group[]).map((g) => {
     const ts = inGroup(g);
-    const by = REGION_ORDER.map((r) => [r, ts.filter((t) => t.region === r).length] as const)
-      .filter(([, n]) => n > 0)
-      .map(([r, n]) => `${r} ${n}`)
-      .join("，");
-    return [GROUPS[g].zh, String(ts.length), by];
+    return [group(g), String(ts.length), byRegion(ts)];
   });
-  const total = REGION_ORDER.map((r) => [r, TOOLS.filter((t) => t.region === r).length] as const)
-    .filter(([, n]) => n > 0)
-    .map(([r, n]) => `${r} ${n}`)
-    .join("，");
-  rows.push(["全部（不重复计）", String(TOOLS.length), total]);
-  return table(["类别", "条目", "按地区"], rows);
+  rows.push([zh ? "全部（不重复计）" : "All (each counted once)", String(TOOLS.length), byRegion(TOOLS)]);
+  return table(zh ? ["类别", "条目", "按地区"] : ["Group", "Entries", "By region"], rows);
 };
 
-const TABLES: Record<string, () => string> = {
+return {
   "tbl-app-e-counts": countsTable,
   "tbl-app-e-framework": () => groupTable("framework"),
   "tbl-app-e-platform": () => groupTable("platform"),
-  "tbl-app-e-fn-tasks": () => fnTable(["任务定义", "tasks"], ["评分器", "graders"]),
-  "tbl-app-e-fn-stats": () => fnTable(["重复试验与种子", "repeats"], ["统计与区间", "stats"]),
-  "tbl-app-e-fn-online": () => fnTable(["线上监控", "online"], ["重评已有轨迹", "regrade"]),
+  "tbl-app-e-fn-tasks": () => fnTable([{ zh: "任务定义", en: "Task definition" }, "tasks"], [{ zh: "评分器", en: "Graders" }, "graders"]),
+  "tbl-app-e-fn-stats": () => fnTable([{ zh: "重复试验与种子", en: "Repeated trials and seeds" }, "repeats"], [{ zh: "统计与区间", en: "Statistics and intervals" }, "stats"]),
+  "tbl-app-e-fn-online": () => fnTable([{ zh: "线上监控", en: "Production monitoring" }, "online"], [{ zh: "重评已有轨迹", en: "Regrading existing transcripts" }, "regrade"]),
   "tbl-app-e-transcripts": () => groupTable("transcripts"),
   "tbl-app-e-transcripts-usage": () =>
-    table(["工具", "怎样开始"], inGroup("transcripts").map((t) => [nameIn(t), t.usage ?? "文档未说明"])),
+    table(zh ? ["工具", "怎样开始"] : ["Tool", "How to start"], inGroup("transcripts").map((t) => [nameIn(t), (zh ? t.usage : usageEn(t)) ?? (zh ? "文档未说明" : NOT_DOCUMENTED)])),
   "tbl-app-e-robot": () => groupTable("robot"),
   "tbl-app-e-china": () =>
     table(
-      ["工具", "发布机构", "类别与章节"],
+      zh ? ["工具", "发布机构", "类别与章节"] : ["Tool", "Released by", "Group and sections"],
       TOOLS.filter((t) => t.region === "中国").map((t) => [
-        t.name, t.maintainer.zh, `${GROUPS[t.groups[0]].zh}；${see(t)}`,
+        title(t), maintainer(t), `${group(t.groups[0])}${semi}${see(t)}`,
       ]),
     ),
   "tbl-app-e-execution": () => groupTable("execution"),
   "tbl-app-e-generation": () => groupTable("generation"),
   "tbl-app-e-analysis": () => groupTable("analysis"),
   "tbl-app-e-companion": () =>
-    table(["代码", "做什么", "章节"], inGroup("companion").map((t) => [nameOf(t), t.what.zh, t.sections.map((s) => `[@${s}]`).join("、")])),
+    table(zh ? ["代码", "做什么", "章节"] : ["Code", "What it does", "Sections"],
+      inGroup("companion").map((t) => [nameOf(t), zh ? t.what.zh : t.what.en, secs(t).join(sep)])),
   "tbl-app-e-record": () =>
     table(
-      ["工具", "仓库、分支与最近提交；发布版本或页面"],
-      TOOLS.filter((t) => t.basis === "live" && !t.partOf).map((t) => [t.name, recordCell(t)]),
+      zh ? ["工具", "仓库、分支与最近提交；发布版本或页面"] : ["Tool", "Repository, branch, and latest commit; released version or page"],
+      TOOLS.filter((t) => t.basis === "live" && !t.partOf).map((t) => [title(t), recordCell(t)]),
     ),
   // The figure's filters, for the reading without JavaScript: which rows carry each
   // recorded function, and which have an open licence.
   "tbl-app-e-functions": () =>
     table(
-      ["筛选项", "条目"],
+      zh ? ["筛选项", "条目"] : ["Filter", "Entries"],
       [
-        ...(Object.keys(FNS) as Fn[]).map((f) => [FNS[f].zh, TOOLS.filter((x) => (x.does ?? []).includes(f)).map(nameIn).join("、")]),
-        ["开源许可证", TOOLS.filter(openLicence).map(nameIn).join("、")],
+        ...(Object.keys(FNS) as Fn[]).map((f) => [zh ? FNS[f].zh : FNS[f].en, TOOLS.filter((x) => (x.does ?? []).includes(f)).map(nameIn).join(sep)]),
+        [zh ? "开源许可证" : "Open license", TOOLS.filter(openLicence).map(nameIn).join(sep)],
       ],
     ),
-  "tbl-app-e-unlisted": () => table(["名称", "为什么不单列"], NOT_LISTED.map((n) => [n.names, n.why])),
+  "tbl-app-e-unlisted": () => table(zh ? ["名称", "为什么不单列"] : ["Name", "Why it is not listed separately"], (zh ? NOT_LISTED : NOT_LISTED_EN).map((n) => [n.names, n.why])),
+};
 };
 
-const src = readFileSync(file, "utf8");
-const lines = src.split("\n");
-const out: string[] = [];
-const seen = new Set<string>();
-for (let i = 0; i < lines.length; i++) {
-  const line = lines[i];
-  out.push(line);
-  const m = /^::: \{\.table #(tbl-app-e-[\w-]+)/.exec(line);
-  if (!m) continue;
-  const gen = TABLES[m[1]];
-  if (!gen) throw new Error(`no generator for ${m[1]}`);
-  seen.add(m[1]);
-  let j = i + 1;
-  while (j < lines.length && lines[j] !== ":::") j++;
-  if (j === lines.length) throw new Error(`${m[1]} has no closing :::`);
-  out.push(gen(), ":::");
-  i = j;
-}
-const missing = Object.keys(TABLES).filter((k) => !seen.has(k));
-if (missing.length) throw new Error(`tables not in the appendix: ${missing.join(", ")}`);
+// A page with its tables written anew; dates are printed the way of its language.
+const fillPage = (src: string, lang: Lang) => {
+  const TABLES = tables(lang);
+  const dates = lang === "zh" ? zhDate : enDates;
+  const lines = src.split("\n");
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    out.push(line);
+    const m = /^::: \{\.table #(tbl-app-e-[\w-]+)/.exec(line);
+    if (!m) continue;
+    const gen = TABLES[m[1]];
+    if (!gen) throw new Error(`no generator for ${m[1]}`);
+    seen.add(m[1]);
+    let j = i + 1;
+    while (j < lines.length && lines[j] !== ":::") j++;
+    if (j === lines.length) throw new Error(`${m[1]} has no closing :::`);
+    out.push(dates(gen()), ":::");
+    i = j;
+  }
+  const missing = Object.keys(TABLES).filter((k) => !seen.has(k));
+  if (missing.length) throw new Error(`tables not in ${lang}/${PAGE}: ${missing.join(", ")}`);
+  return out.join("\n");
+};
 
-const next = out.join("\n");
+const pages = (["zh", "en"] as const).map((lang) => ({ lang, file: new URL(`../${lang}/${PAGE}`, import.meta.url) }))
+  .filter(({ lang, file }) => lang === "zh" || existsSync(file) || (console.log(`en/${PAGE} is not written yet`), false))
+  .map(({ lang, file }) => {
+    const src = readFileSync(file, "utf8");
+    return { lang, file, src, next: fillPage(src, lang) };
+  });
 
 // The figure links each tool to the sections that discuss it, with the page and the label
 // tools/lib/book-sections.ts computes from zh/book.yml and the chapters' headings.
 const sectionMap = () => {
-  const { all, text, outline } = bookSections(new URL("../", import.meta.url));
+  const root = new URL("../", import.meta.url);
+  const { all, text, outline } = bookSections(root);
+  const english = bookSections(root, "en").all;
   // The figure's cards also point to appendix D where a project has a row there.
   const used = [...new Set([
     ...TOOLS.flatMap((tool) => tool.sections),
@@ -180,21 +223,24 @@ const sectionMap = () => {
   // Against the built site, when there is one: the label the engine printed.
   const site = new URL("../_site/", import.meta.url);
   if (existsSync(site)) {
-    for (const s of used) {
-      const { href, label } = all.get(s)!;
+    for (const [s, { href, label }] of [all, english].flatMap((m) => used.map((s) => [s, m.get(s)!] as const))) {
       const html = readFileSync(new URL(href.split("#")[0], site), "utf8");
       const m = new RegExp(`id="${s}"[^>]*>(?:<span class="(?:sec|chapter)-num">([^<]*)</span>)?`).exec(html);
       if (!m) throw new Error(`${s} is not in ${href}`);
-      const built = m[1] ? (m[1].startsWith("第") ? m[1] : `第 ${m[1]} 节`) : undefined;
+      const built = m[1] ? (/^(第|附录|Chapter|Appendix)/.test(m[1]) ? m[1] : href.startsWith("zh/") ? `第 ${m[1]} 节` : `Section ${m[1]}`) : undefined;
       if (built && built.replace(/\s/g, " ") !== label && !label.startsWith("附录")) throw new Error(`${s}: built "${built}", computed "${label}"`);
     }
   }
-  const body = used.map((s) => `  "${s}": { href: "${all.get(s)!.href}", label: "${all.get(s)!.label}" },`).join("\n");
+  const body = (m: typeof all) => used.map((s) => `  "${s}": { href: "${m.get(s)!.href}", label: "${m.get(s)!.label}" },`).join("\n");
   return `// Written by tools/app-e.ts from zh/book.yml and the chapters' headings: where each section
 // the catalogue names lives, and the label the book prints for it. Do not edit by hand.
 
 export const SECTIONS: Record<string, { href: string; label: string }> = {
-${body}
+${body(all)}
+};
+
+export const SECTIONS_EN: typeof SECTIONS = {
+${body(english)}
 };
 `;
 };
@@ -202,8 +248,8 @@ const sections = sectionMap();
 const oldSections = existsSync(sectionsFile) ? readFileSync(sectionsFile, "utf8") : "";
 
 if (check) {
-  if (next !== src) {
-    console.error("zh/appendix/e-frameworks.md differs from src/figures/lib/app-e-tools.ts; run node tools/app-e.ts");
+  for (const { lang, src, next } of pages) if (next !== src) {
+    console.error(`${lang}/${PAGE} differs from src/figures/lib/app-e-tools.ts and its English; run node tools/app-e.ts`);
     process.exit(1);
   }
   if (sections !== oldSections) {
@@ -212,7 +258,7 @@ if (check) {
   }
   console.log("appendix E tables and section map match the catalogue");
 } else {
-  writeFileSync(file, next);
+  for (const { file, next } of pages) writeFileSync(file, next);
   writeFileSync(sectionsFile, sections);
-  console.log(`wrote ${seen.size} tables, ${TOOLS.length} tools, ${sections.split("\n").filter((l) => l.startsWith("  \"")).length} sections`);
+  console.log(`wrote the tables of ${pages.map((p) => p.lang).join(" and ")}, ${TOOLS.length} tools, ${sections.split("\n").filter((l) => l.startsWith("  \"")).length / 2} sections`);
 }

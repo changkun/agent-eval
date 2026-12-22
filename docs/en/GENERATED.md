@@ -36,17 +36,16 @@ needs both. The four tables are complete. **Left:** the prose and the hand-writt
 
 `tools/parity.py` skips the row-by-row comparison of these tables, because the order differs.
 
-## E, `tools/app-e.ts`: tools and frameworks
+## E, `tools/app-e.ts`: done
 
-1. `role`, `what`, `maintainer`, `FNS`, `GROUPS` and `REGION_EN` have English already; read it
-   against the Chinese. Without English are `licence`, `status`, the usage text, `FUNCTIONS` and
-   `NOT_LISTED`. Write them in `src/figures/lib/app-e-tools.en.ts`, keyed by the tool's `id` (for
-   the last two, by position, with a length check).
-2. `tools/lib/book-sections.ts` computes the page and label of a section from `zh/book.yml`. Give
-   `bookSections` a language: the folder in the address, and "Chapter 5", "Section 21.6",
-   "Appendix C". Appendices D and H need the same change, so do it once, first.
-3. `src/figures/lib/app-e-sections.ts` is generated and holds Chinese labels. Write a second
-   constant beside it for English, and let `src/figures/app-e-catalogue.ts` choose by language.
+The English of `role`, `what` and `maintainer` stands beside the Chinese in
+`src/figures/lib/app-e-tools.ts`; names, licences, statuses, usage lines, `FUNCTIONS` and
+`NOT_LISTED` are in `app-e-tools.en.ts`. Two parts serve the other appendices:
+
+- `bookSections(root, "en")` in `tools/lib/book-sections.ts` gives the pages and labels of the
+  English edition ("Section 21.6", "Appendix C");
+- `faults(zh, en)` in `src/figures/lib/english.ts` says what is wrong with an English string:
+  missing, Chinese in it, or other numbers than the Chinese. `enDay` writes a date.
 
 ## D, `tools/catalogue.ts`: benchmarks
 

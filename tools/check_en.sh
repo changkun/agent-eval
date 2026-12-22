@@ -21,7 +21,7 @@ for page in "$@"; do
   [ -z "$scripts" ] || step "program output" python3 tools/program_output.py --quiet $scripts
 done
 step "headings" python3 tools/headings.py
-step "appendix I" node tools/app-i.ts --check
+for g in catalogue app-e app-g app-h app-i refs-en; do step "$g" node "tools/$g.ts" --check; done
 out=$(mktemp -d); trap 'rm -rf "$out"' EXIT
 step "strict build" node node_modules/bookkit/bin/bookkit.ts build --out "$out/site"
 [ $bad = 0 ] && echo "all checks passed" || echo "something above has to be fixed"
