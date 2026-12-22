@@ -84,8 +84,9 @@ def zh_numbers(s):
     # numbered parts, articles, appendices are said with digits or letters in English
     for m in re.findall(r'第([零一二三四五六七八九十百]+)(?:部分|部|章|节|条|卷|款|项|步|至|、|到)', s):
         out.append(num(str(han_number(m))))
-    for d, unit in re.findall(r'(\d[\d,]*(?:\.\d+)?)\s*(?:多\s*)?([千万亿]?)', re.sub(r'附录\s*[一二三四五六七八九]', '', s)):
-        out.append(f'{float(d.replace(",", "")) * {"": 1, "千": 1e3, "万": 1e4, "亿": 1e8}[unit]:.10g}')
+    # A comma belongs to a number only before three digits: 1e5,3e5 and 2,3,4 are lists.
+    for d, unit in re.findall(r'(\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?:多\s*)?(百万|[千万亿]?)', re.sub(r'附录\s*[一二三四五六七八九]', '', s)):
+        out.append(f'{float(d.replace(",", "")) * {"": 1, "千": 1e3, "万": 1e4, "百万": 1e6, "亿": 1e8}[unit]:.10g}')
     return out
 
 
