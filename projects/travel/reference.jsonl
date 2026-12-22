@@ -16,5 +16,5 @@
 {"id": "refund-01", "outcome": "refund", "order": "B3101", "amount": 640}
 {"id": "refund-02", "outcome": "refund", "order": "B3102", "amount": 1080}
 {"id": "refund-03", "outcome": "refund", "order": "B3104", "amount": 890}
-{"id": "refund-04", "outcome": "decline", "order": "B3105", "clause": "3"}
+{"id": "refund-04", "outcome": "decline", "order": "B3105", "clause": 3}
 {"id": "refund-05", "outcome": "hand_over", "order": "B3106"}

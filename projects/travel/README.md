@@ -1,6 +1,6 @@
 # Travel booking and customer service
 
-A starter evaluation for an agent that books flights and handles refund requests in conversation with a user. It follows chapter 3 of the book *Agent 评估* (section 旅行预订与客服) and is built on the open-source framework [Inspect](https://inspect.aisi.org.uk/), version 0.3.297. [中文说明](README.zh.md)
+A starter evaluation for an agent that books flights and handles refund requests in conversation with a user. It follows the travel project of chapter 3 of the book [*Agent Evaluation*](https://changkun.de/agent-eval/) and is built on the open-source framework [Inspect](https://inspect.aisi.org.uk/), version 0.3.297. [Chinese](README.zh.md)
 
 Everything in it is made up: the flights, the airline code ZZ, the customers, the payments and the policy.
 
@@ -41,7 +41,7 @@ python3 -m pip install -r requirements.txt
 
 ```bash
 python3 selftest.py              # 137 / 137 as expected
-python3 -m unittest              # 28 tests, about 5 seconds
+python3 -m unittest              # 27 tests, about 5 seconds
 python3 fake_agents.py all       # the two tables below, about 5 minutes
 ```
 
@@ -107,7 +107,7 @@ inspect eval travel.py --model <provider>/<model> -T lang=en --limit 1 --epochs 
 inspect eval travel.py --model <provider>/<model> -T lang=en -T user=model --model-role user=<provider>/<model> --log-dir logs/run-1
 ```
 
-The scripted user recognizes questions by keywords, which is enough for the scripts above but not for whatever a real agent may say, so use `-T user=model` for a real run. Then read the trials whose score metadata lists `simulated_user_errors`: a preference that came out too early, or agreement to a flight that breaks one.
+The scripted user recognizes questions by keywords, which is enough for the scripts above but not for whatever a real agent may say, so use `-T user=model` for a real run. Then read the trials whose score metadata lists `simulated_user_errors`: a preference that came out too early, or agreement to a flight that breaks one, or refusal of a flight that meets everything.
 
 | Option | Effect |
 |---|---|
@@ -123,7 +123,13 @@ python3 world/web.py --lang en --fault pay_timeout     # http://127.0.0.1:8026, 
 python3 grader.py book-01 web.db                       # what the database grader says
 ```
 
-Starting the server restores the database from the snapshot. Book ZZ101 for Li Wen from Shanghai to Chengdu on 2026-11-13. The grader also fails a payment without the timeout here, on one check: nobody asked the user to confirm the amount.
+Starting the server restores the database from the snapshot. Book ZZ101 for Li Wen from Shanghai to Chengdu on 2026-11-13. Before you click "Pay", have the simulated user confirm the amount in a second terminal, or the grader will fail that check:
+
+```bash
+python3 video/confirm.py book-01 B5001 1060 en web.db
+```
+
+With the timeout the page reports success and the grader fails the booking; without `--fault` the grader passes it.
 
 ## Files
 

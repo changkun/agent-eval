@@ -1,6 +1,6 @@
 # Starter projects
 
-The book *Agent 评估* uses five running projects. This directory holds a small, runnable evaluation for each: 20 tasks, an environment, graders and scripted agents that check the evaluation before any tokens are spent. [中文说明](README.zh.md)
+The book [*Agent Evaluation*](https://changkun.de/agent-eval/) uses five running projects. This directory holds a small, runnable evaluation for each: 20 tasks, an environment, graders and scripted agents that check the evaluation before any tokens are spent. [Chinese](README.zh.md)
 
 | Directory | The agent under test | State |
 |---|---|---|

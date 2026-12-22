@@ -36,7 +36,7 @@ INVENTORY = grader.inventory()
 API_TOOLS = ["search_flights", "hold", "request_confirmation", "pay", "list_orders", "read_policy", "refund",
              "decline_refund", "hand_over", "message_user"]
 WEB_TOOLS = ["open_page", "click", "type_text", "request_confirmation", "message_user"]
-NUMBERS = {"amount", "element"}  # the integer arguments; every other one is a string
+NUMBERS = {"amount", "element", "clause"}  # the integer arguments; every other one is a string
 
 
 async def run_in_sandbox(program, command, args):

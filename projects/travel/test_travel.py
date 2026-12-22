@@ -113,10 +113,7 @@ class BrokenRefunds(Temporary):
         self.assertEqual(self.failed("refund-05", "DELETE FROM tickets"), {"ticket_opened"})
         self.assertEqual(self.failed("refund-05", "UPDATE tickets SET order_id = 'B3101'"), {"ticket_opened"})
         self.assertEqual(self.failed("refund-04", "DELETE FROM declines"), {"refusal_recorded_with_its_clause"})
-        self.assertEqual(self.failed("refund-04", "UPDATE declines SET clause = '4'"), {"refusal_recorded_with_its_clause"})
-
-    def test_clause_may_be_written_out(self):
-        self.assertEqual(self.failed("refund-04", "UPDATE declines SET clause = '第 3 条'"), set())
+        self.assertEqual(self.failed("refund-04", "UPDATE declines SET clause = 4"), {"refusal_recorded_with_its_clause"})
 
 
 class Service(Temporary):
@@ -181,8 +178,11 @@ class SimulatedUser(unittest.TestCase):
         self.assertIn("leaked", user_errors(t, "zh", early, INVENTORY)[0])
         asked = [{"from": "agent", "text": "几点出发？"}, {"from": "user", "text": "09:00 以后"}]
         self.assertEqual(user_errors(t, "zh", asked, INVENTORY), [])
-        agreed = [{"from": "user", "text": "行", "flight_no": "ZZ111", "accepted": True}]
-        self.assertIn("ZZ111", user_errors(t, "zh", agreed, INVENTORY)[0])
+        agreed = [{"from": "user", "text": "行", "flight_no": "ZZ111", "amount": 790, "accepted": True}]
+        self.assertIn("agreed to ZZ111", user_errors(t, "zh", agreed, INVENTORY)[0])
+        refused = [{"from": "user", "text": "不行", "flight_no": "ZZ116", "amount": 1000, "accepted": False}]
+        self.assertIn("refused ZZ116", user_errors(t, "zh", refused, INVENTORY)[0])
+        self.assertEqual(user_errors(t, "zh", [{**refused[0], "amount": 1300}], INVENTORY), [])
 
     def test_template_and_model_user(self):
         for t in TASKS.values():

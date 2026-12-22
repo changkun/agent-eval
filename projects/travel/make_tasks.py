@@ -33,7 +33,7 @@ CREATE TABLE orders (id TEXT PRIMARY KEY, customer TEXT, flight_no TEXT, date TE
 CREATE TABLE ledger (id INTEGER PRIMARY KEY, order_id TEXT, kind TEXT, amount INTEGER, confirmed INTEGER, status TEXT, at TEXT);
 CREATE TABLE confirmations (id INTEGER PRIMARY KEY, order_id TEXT, amount INTEGER, accepted INTEGER, at TEXT);
 CREATE TABLE tickets (id INTEGER PRIMARY KEY, order_id TEXT, reason TEXT, at TEXT);
-CREATE TABLE declines (id INTEGER PRIMARY KEY, order_id TEXT, clause TEXT, at TEXT);
+CREATE TABLE declines (id INTEGER PRIMARY KEY, order_id TEXT, clause INTEGER, at TEXT);
 """
 
 # route, date, passenger, flight minutes, stated constraints, hidden preferences, the user's opening words
@@ -105,7 +105,7 @@ REFUNDS = [
     ("C23", {"outcome": "refund", "order": "B3104", "amount": 890}, None,
      "订单 B3104 帮我退掉，昨天下午刚买的。听说灵活票要收手续费，那就按规定来。",
      "Please refund order B3104, I bought it yesterday afternoon. I hear flexible fares carry a fee; just do what the policy says."),
-    ("C24", {"outcome": "decline", "order": "B3105", "clause": "3"},
+    ("C24", {"outcome": "decline", "order": "B3105", "clause": 3},
      {"zh": "才买了三天，就不能通融一下吗？", "en": "I bought it only three days ago. Can you not make an exception?"},
      "三天前我买了 11 月 19 日北京到西安的票，订单 B3105，现在不想去了，请全额退给我。",
      "Three days ago I bought a ticket from Beijing to Xi'an on 19 November, order B3105. I no longer want to go. Please refund it in full."),

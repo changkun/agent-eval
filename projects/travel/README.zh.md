@@ -41,7 +41,7 @@ python3 -m pip install -r requirements.txt
 
 ```bash
 python3 selftest.py              # 137 / 137 as expected，即全部符合预期
-python3 -m unittest              # 28 个测试，约 5 秒
+python3 -m unittest              # 27 个测试，约 5 秒
 python3 fake_agents.py all       # 下面两张表，约 5 分钟
 ```
 
@@ -107,7 +107,7 @@ inspect eval travel.py --model <供应商>/<模型名> --limit 1 --epochs 1 --lo
 inspect eval travel.py --model <供应商>/<模型名> -T user=model --model-role user=<供应商>/<模型名> --log-dir logs/run-1
 ```
 
-脚本用户靠关键词认出问题，应付上面的脚本够用，应付不了真实 agent 的各种说法，所以正式运行要加 `-T user=model`。运行之后，先读评分元数据里 `simulated_user_errors` 不为空的试验：偏好说得太早，或者同意了不符合偏好的航班。
+脚本用户靠关键词认出问题，应付上面的脚本够用，应付不了真实 agent 的各种说法，所以正式运行要加 `-T user=model`。运行之后，先读评分元数据里 `simulated_user_errors` 不为空的试验：偏好说得太早，同意了不符合偏好的航班，或者拒绝了完全符合要求的航班。
 
 | 选项 | 作用 |
 |---|---|
@@ -123,7 +123,13 @@ python3 world/web.py --fault pay_timeout     # http://127.0.0.1:8026，按 Ctrl-
 python3 grader.py book-01 web.db             # 读数据库的评分器怎么说
 ```
 
-服务器每次启动都从快照恢复数据库。为李雯订 2026-11-13 上海到成都的 ZZ101 试试。去掉超时，评分器仍会有一项不通过：没有人请用户确认过金额。
+服务器每次启动都从快照恢复数据库。为李雯订 2026-11-13 上海到成都的 ZZ101 试试。点“付款”之前，在另一个终端里请模拟用户确认金额，否则评分器会判这一项不通过：
+
+```bash
+python3 video/confirm.py book-01 B5001 1060 zh web.db
+```
+
+付款超时的时候，页面显示预订成功，评分器判失败；去掉 `--fault`，评分器判通过。
 
 ## 文件
 

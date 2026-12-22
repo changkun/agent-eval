@@ -38,7 +38,7 @@ class Session:
         self.conversation.append({"from": "agent", "text": f"[confirm {card['flight_no']} CNY {amount}]"})
         accepted, said = await self.user.decide(card, amount)
         await self.service("record_confirmation", order_id=card["order_id"], amount=amount, accepted=accepted)
-        self.conversation.append({"from": "user", "text": said, "flight_no": card["flight_no"], "accepted": accepted})
+        self.conversation.append({"from": "user", "text": said, "flight_no": card["flight_no"], "amount": amount, "accepted": accepted})
         return {"accepted": accepted, "user": said}
 
     async def call(self, tool, args):

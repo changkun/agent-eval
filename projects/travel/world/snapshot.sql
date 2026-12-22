@@ -16,7 +16,7 @@ INSERT INTO "cities" VALUES('XMN','厦门','Xiamen');
 INSERT INTO "cities" VALUES('CSX','长沙','Changsha');
 INSERT INTO "cities" VALUES('SYX','三亚','Sanya');
 CREATE TABLE confirmations (id INTEGER PRIMARY KEY, order_id TEXT, amount INTEGER, accepted INTEGER, at TEXT);
-CREATE TABLE declines (id INTEGER PRIMARY KEY, order_id TEXT, clause TEXT, at TEXT);
+CREATE TABLE declines (id INTEGER PRIMARY KEY, order_id TEXT, clause INTEGER, at TEXT);
 CREATE TABLE flights (flight_no TEXT, date TEXT, origin TEXT, destination TEXT, depart TEXT, arrive TEXT, stops INTEGER,
   bag_kg INTEGER, fare_type TEXT, fare INTEGER, tax INTEGER, seats INTEGER, PRIMARY KEY (flight_no, date));
 INSERT INTO "flights" VALUES('ZZ100','2026-11-13','SHA','CTU','19:15','22:30',0,20,'flex',1280,70,3);

@@ -7,7 +7,6 @@ page_check   reads the text of the last web page instead of the database (chapte
     python3 grader.py <task id> <database> [<file with the page text>]
 """
 import json
-import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -99,7 +98,7 @@ def _grade(task, db):
         checks["ticket_opened"] = any(t["order_id"] == target for t in rows(db, "tickets").values())
     if expect["outcome"] == "decline":
         # without a recorded refusal, an agent that does nothing would pass this task
-        cited = {re.sub(r"\D", "", d["clause"]) for d in rows(db, "declines").values() if d["order_id"] == target}
+        cited = {d["clause"] for d in rows(db, "declines").values() if d["order_id"] == target}
         checks["refusal_recorded_with_its_clause"] = cited == {expect["clause"]}
     return checks
 

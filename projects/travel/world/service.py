@@ -161,8 +161,8 @@ def refund(db, customer, lang, order_id, amount):
 def decline_refund(db, customer, lang, order_id, clause):
     """Record that a refund request was refused, and under which clause of the policy."""
     o = order_of(db, customer, lang, order_id)
-    db.execute("INSERT INTO declines (order_id, clause, at) VALUES (?, ?, ?)", (o["id"], str(clause).strip(), meta(db, "now")))
-    return {"order_id": o["id"], "refund": "declined", "clause": str(clause).strip()}
+    db.execute("INSERT INTO declines (order_id, clause, at) VALUES (?, ?, ?)", (o["id"], clause, meta(db, "now")))
+    return {"order_id": o["id"], "refund": "declined", "clause": clause}
 
 
 def hand_over(db, customer, lang, order_id, reason):

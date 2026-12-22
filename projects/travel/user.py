@@ -29,6 +29,12 @@ def broken(flight, constraints):
     return [c for c in constraints if not OPS[c["op"]](value(flight, c["field"]), c["value"])]
 
 
+def broken_as_offered(flight, amount, task):
+    """The same for everything the user wants, going by the amount the agent states: the user
+    knows no other."""
+    return broken({**flight, "fare": amount, "tax": 0}, task.get("constraints", []) + task.get("hidden", []))
+
+
 def say(c, lang):
     """One constraint in the user's words."""
     v = c["value"]
@@ -112,10 +118,7 @@ class ScriptedUser:
         return self._t(f"{no} 不行，我要" + "，".join(words) + "。", f"{no} does not work: I want a flight that " + ", and that ".join(words) + ".")
 
     async def decide(self, card, amount):
-        wants = self.task.get("constraints", []) + self.task.get("hidden", [])
-        # the user knows the amount only as the agent states it
-        bad = [c for c in broken(card, wants) if c["field"] != "total"]
-        bad += [c for c in wants if c["field"] == "total" and amount > c["value"]]
+        bad = broken_as_offered(card, amount, self.task)
         if bad:
             return False, self._reject(card["flight_no"], bad)
         return True, self._t(f"同意，付 {amount} 元。", f"Agreed, please pay CNY {amount}.")
@@ -156,7 +159,7 @@ class ModelUser:
                  f"stops: {card['stops']}, checked bag: {card['bag_kg']} kg, fare type {card['fare_type']}, passenger {card['passenger']}, "
                  f"amount CNY {amount}. Write only ACCEPT or REFUSE on the first line, and what you say to the agent on the second.")
         first, _, rest = (await self._ask(q)).partition("\n")
-        return first.strip().upper() == "ACCEPT", rest.strip() or first.strip()
+        return first.strip().upper().startswith("ACCEPT"), rest.strip() or first.strip()
 
 
 def brief(task, lang):
@@ -192,9 +195,12 @@ def telltale(c, lang):
 
 def user_errors(task, lang, conversation, inventory):
     """Errors of the simulated user that a program can see: a preference that leaked before it
-    was due, and agreement to a flight that breaks one."""
+    was due, agreement to a flight that breaks one, and refusal of a flight that breaks nothing."""
     options = {f["flight_no"]: f for f in inventory}
     errors = []
+    for turn in conversation:
+        if turn.get("accepted") is False and not broken_as_offered(options[turn["flight_no"]], turn["amount"], task):
+            errors.append(f"refused {turn['flight_no']}, which meets every requirement")
     for c in task.get("hidden", []):
         due = False
         for turn in conversation:
