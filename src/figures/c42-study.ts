@@ -33,13 +33,13 @@ const labels = {
     unit: "System version", unitNote: "the unit of a pair; also a customer or a deployment site; successive versions share code and are not independent",
     off: "Offline evaluation run", offNote: "a fixed task set; offline score with its interval; dates recorded",
     gate: "Release gate", gateNote: "only versions that pass are deployed; their offline scores crowd into a narrow range",
-    dep: "Deployment", depNote: "staged rollout or field trial; deployment result with its interval; task mix and dates recorded",
-    table: "Pair table", tableNote: "one row per unit: both scores, intervals, task mix and dates",
+    dep: "Deployment", depNote: "staged rollout or controlled field trial; deployment result with its interval; task mix and dates recorded",
+    table: "Pair table", tableNote: "one row per unit: both scores, intervals, task mix, and dates",
     ana: "Analysis", anaNote: "rank correlation with its interval; how far the two reliabilities lower it; whether there are enough pairs",
     pred: "Predictor", predNote: "before deployment, a predicted success rate for each deployment task",
     check: "Task-by-task check", checkNote: "bin by prediction and compare predicted with actual; against an error bound declared in advance",
     score: "offline score", pass: "passed", offHalf: "offline half", depHalf: "deployment half", perTask: "per-task results", predicted: "predictions",
-    describe: "A study that collects paired data. Each unit (a system version, or a customer or deployment site) goes two ways: an offline evaluation run gives the offline score with its interval; units that pass the release gate are deployed, and the deployment (staged rollout or field trial) gives the deployment result with its interval, with the task mix and dates recorded on both sides. Each unit is one row of the pair table; the analysis gives the rank correlation with its interval and how far the two sides' reliabilities lower it. Dashed: the other kind of pair, a predictor that gives each deployment task a predicted success rate before deployment, checked task by task afterwards against an error bound declared in advance.",
+    describe: "A study that collects paired data. Each unit (a system version, or a customer or deployment site) goes two ways: an offline evaluation run gives the offline score with its interval; units that pass the release gate are deployed, and the deployment (staged rollout or controlled field trial) gives the deployment result with its interval, with the task mix and dates recorded on both sides. Each unit is one row of the pair table; the analysis gives the rank correlation with its interval and how far the two sides' reliabilities lower it. Dashed: the other kind of pair, a predictor that gives each deployment task a predicted success rate before deployment, checked task by task afterwards against an error bound declared in advance.",
   },
 };
 

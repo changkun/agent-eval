@@ -11,7 +11,7 @@
 //
 // Upper panel: one row per model, ordered by the chosen simulation column, with the
 // simulation score (ring) and the real score (dot) on one 0-100% scale; the note gives
-// the model's rank on each side. The release gives no trial counts, so no point carries
+// the model's rank on each side. The release notes give no trial counts, so no point carries
 // an interval.
 // Lower panel: the exact null distribution of Spearman's rank correlation for six
 // systems, over all 720 orderings (no ties in any column, so rho = 1 - sum d^2 / 35). The
@@ -94,15 +94,15 @@ const labels = {
   },
   en: {
     sim: "Simulation score", real: "Real-robot score",
-    libero: "LIBERO", simAvg: "mean of four simulators",
-    franka: "single-arm atomic skills", cobot: "dual-arm atomic skills", psr: "real mean process success",
+    libero: "LIBERO", simAvg: "mean of four simulation benchmarks",
+    franka: "single-arm atomic skills", cobot: "dual-arm atomic skills", psr: "mean process success rate",
     top: "Scores of the six models (ordered by the chosen simulation score)", x: "Success rate",
     ringSim: "simulation: {sim}", dotReal: "real robot: {real}",
     note: "rank {a} → {b}",
     bottom: "Rank correlation over the 720 orderings of six systems", bx: "Rank correlation", by: "Orderings",
     obs: "chosen columns {r}", tail: "both ends {t} (the two-sided 5% region)", rest: "other orderings",
-    read: "Ranked by {sim} and {real}, the six models have a rank correlation of {r}. Of the 720 orderings, {k} have an absolute rank correlation of {ra} or more, a share of {p} (exact two-sided p); to be told apart from a random ordering at the two-sided 5% level takes at least {crit}. Approximate 95% interval {lo} to {hi}. Pearson's r {pe}, {pe5} without SmolVLA. The release gives no trial counts, so no point carries an interval. Scores from BAAI's release of August 2026; correlations, the ordering distribution and the interval are the book's.",
-    describe: "FlagEval-Robo's six models, {sim} against {real}: {list}. Rank correlation {r}, exact two-sided p {p}, approximate 95% interval {lo} to {hi}; the two-sided 5% level needs at least {crit}. Pearson's r {pe}, {pe5} without SmolVLA.",
+    read: "Ranked by {sim} and {real}, the six models have a rank correlation of {r}. Of the 720 orderings, {k} have an absolute rank correlation of {ra} or more, a share of {p} (exact two-sided p-value); to be told apart from a random ordering at the two-sided 5% level takes at least {crit}. Approximate 95% interval {lo} to {hi}. Pearson's r {pe}, {pe5} without SmolVLA. The release notes give no trial counts, so no point carries an interval. Scores from BAAI's release notes of August 2026; correlations, the ordering distribution, and the interval were computed by this book.",
+    describe: "FlagEval-Robo's six models, {sim} against {real}: {list}. Rank correlation {r}, exact two-sided p-value {p}, approximate 95% interval {lo} to {hi}; the two-sided 5% level needs at least {crit}. Pearson's r {pe}, {pe5} without SmolVLA.",
   },
 };
 

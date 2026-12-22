@@ -95,7 +95,7 @@ const labels = {
     x: "Pairs (log scale)", y: "Rank correlation",
     lObs: "expected observed correlation", lTrue: "true correlation", lBand: "approximate 95% interval", l80: "pairs for 80% power",
     at80: "80% power: {n80} pairs", over: "80% power: over {max} pairs",
-    bottom: "One simulated sample at {n} pairs (simulated data)", sx: "Offline score (standardised)", sy: "Deployment result (standardised)",
+    bottom: "One simulated sample at {n} pairs (simulated data)", sx: "Offline score (standardized)", sy: "Deployment result (standardized)",
     read: "True correlation {rho}, reliabilities {ro} and {rd}: the correlation one expects to see is about {r}. At {n} pairs its approximate 95% interval is {lo} to {hi}, and the power to find it above 0 at the two-sided 5% level is about {pow}; 80% power takes {need}. The simulated sample below has a rank correlation of {rs} (approximate 95% interval {slo} to {shi}).",
     need: "{k} pairs", needInf: "more than 100,000 pairs",
     describe: "True correlation {rho}, offline reliability {ro}, deployment reliability {rd}, expected observed correlation about {r}; at {n} pairs approximate 95% interval {lo} to {hi}, power about {pow}, 80% power needs {need}.",
