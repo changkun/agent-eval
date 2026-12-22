@@ -268,7 +268,7 @@ statistics/15-one-system.md	####	sec-one-system-adv-uneven	各任务的试验次
 statistics/15-one-system.md	####	sec-one-system-adv-cluster	设计效应与聚类标准误	The design effect and the cluster-robust standard error
 statistics/15-one-system.md	####	sec-one-system-adv-alloc3	三层的预算分配	Allocating a budget across three levels
 statistics/15-one-system.md	####	sec-one-system-adv-betabinom	Beta-二项模型	The beta-binomial model
-statistics/15-one-system.md	####	sec-one-system-adv-sequential	对照门槛中途查看的误差	The error of checking against a threshold midway
+statistics/15-one-system.md	####	sec-one-system-adv-sequential	对照门槛中途查看的误差	The error of interim looks against a threshold
 statistics/15-one-system.md	##	sec-one-system-exercises	设计练习	Design exercises
 statistics/15-one-system.md	exercise	exr-c15-1	给你的项目画一张区间宽度图，决定下一笔预算	Draw the interval-width chart of your project and decide the next budget
 statistics/15-one-system.md	exercise	exr-c15-2	在模拟数据上检查分组与过度分散	Check grouping and overdispersion on simulated data
@@ -278,7 +278,7 @@ statistics/16-variance.md	##	sec-variance-kinds	三类来源	Three kinds of sour
 statistics/16-variance.md	##	sec-variance-runs	最简单的检查：同一配置做三次评估运行	The simplest check: three evaluation runs of the same configuration
 statistics/16-variance.md	##	sec-variance-decompose	把总方差拆到各个来源	Splitting the total variance among its sources
 statistics/16-variance.md	##	sec-variance-infra	基础设施失败是另一种来源	Infrastructure errors are another source
-statistics/16-variance.md	##	sec-variance-conditions	资源、模拟用户与物理参数：条件之差是否超出噪声	Resources, simulated users, and physical parameters: does the difference between conditions exceed the noise?
+statistics/16-variance.md	##	sec-variance-conditions	资源、模拟用户与物理参数：条件之差是否超出噪声	Resources, simulated users, and physics parameters: does the difference between conditions exceed the noise?
 statistics/16-variance.md	##	sec-variance-graders	评分器带来的方差	Variance introduced by graders
 statistics/16-variance.md	##	sec-variance-physical	物理环境的方差	Variance of the physical environment
 statistics/16-variance.md	##	sec-variance-drift	随时间的漂移	Drift over time
@@ -739,7 +739,7 @@ appendix/c-stats.md	##	sec-app-stats-proportion	一个比例	One proportion
 appendix/c-stats.md	###		Wilson 区间	The Wilson interval
 appendix/c-stats.md	###		精确区间	The exact interval
 appendix/c-stats.md	###		单侧 95% 界与阈值	One-sided 95% bounds and thresholds
-appendix/c-stats.md	###		零事件上限	Upper limits with zero events
+appendix/c-stats.md	###		零事件上限	Upper bounds with zero events
 appendix/c-stats.md	##	sec-app-stats-newcombe	两组单位不同的比例之差	The difference of two proportions with different units
 appendix/c-stats.md	###		Newcombe 区间	The Newcombe interval
 appendix/c-stats.md	##	sec-app-stats-tasks	一个系统在一组任务上的成功率	One system's success rate on a set of tasks

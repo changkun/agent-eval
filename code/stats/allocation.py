@@ -462,7 +462,7 @@ def main(argv: list[str]) -> None:
         print(by_lang("  设计效应大于 1 说明同组任务的结果相关，按任务独立计算的区间偏窄。组少（不到二三十组）时，聚类标准误本身很不稳定，"
                       "常常偏小；区间用自由度为组数减一的 t 分布，仍可能偏窄。",
                       "  A design effect above 1 means that the results of tasks in one group are correlated and the interval with tasks as independent is too narrow. With few groups (fewer than twenty or thirty), "
-                      "the clustered standard error is itself very unstable and often too small; the interval uses a t distribution with one degree of freedom fewer than the groups, and may still be too narrow."))
+                      "the cluster-robust standard error is itself very unstable and often too small; the interval uses a t distribution with one degree of freedom fewer than the groups, and may still be too narrow."))
 
     if a.plot:
         plot(a.plot, {**c, "s2_task": s2t}, a.level, by_lang(f"{ds.name}，{s}（{ds.data_label}）", f"{ds.name}, {s} ({ds.data_label})"))

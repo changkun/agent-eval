@@ -48,7 +48,7 @@ const labels = {
     travel_task: "here: 60 customer-service tasks", travel_env: "here: simulated users U1 and U2; seeds shared by the systems", travel_grader: "here: a judge model grades twice; the two disagree on 11.4% of trials",
     operations_task: "here: 20 scenarios of the business", operations_env: "here: a year of demand shocks; seeds shared by the systems", operations_grader: "here: final funds, computed by code",
     research_task: "here: 20 research tasks", research_env: "here: each task's compute budget", research_grader: "here: a judge model grades twice; two experts, crossed with the systems",
-    robot_task: "here: 30 manipulation tasks", robot_env: "here: shared simulator seeds, two sets of physical parameters; on a real robot, the initial positions, lighting, and motor temperature", robot_grader: "here: a success check",
+    robot_task: "here: 30 manipulation tasks", robot_env: "here: shared simulator seeds, two sets of physics parameters; on a real robot, the initial positions, lighting, and motor temperature", robot_grader: "here: a success check",
     describe: "A trial starts from a task and passes through the system under test, the environment, and the grader to a score. Task sampling, the trial, the environment's seeds and simulated roles, and the grader are sources of random error; the model provider and external services drift over time; the system's configuration and the resource limits are fixed and reported; infrastructure errors are recorded separately and redone after the fix. {proj}",
   },
 };

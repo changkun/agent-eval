@@ -74,7 +74,7 @@ Explained in [@sec-safety-rare], [@sec-metrics-safety]. Compute: the last two ro
 
 @tbl-c15-few in [@sec-one-system-expensive] uses exactly this lower bound; the interim looks in the same section use the exact lower bound for every number of successes.
 
-### Upper limits with zero events
+### Upper bounds with zero events
 
 $$
 1 - 0.05^{1/n} \approx \frac{3}{n}, \qquad n \ge \frac{\ln 0.05}{\ln(1 - t)}

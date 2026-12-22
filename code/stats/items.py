@@ -667,7 +667,7 @@ def main(argv: list[str]) -> None:
         also = by_lang("轨迹", "the transcripts") if cont or S <= FEW_SYSTEMS else by_lang(" a 与轨迹", "a and the transcripts")  # 长期经营没有 a；系统太少时 a 不读
         print(by_lang(f"{S} 个系统时，一个与能力无关的题目，题目与总分的相关不大于 -0.5 的机会约 {null_r_below(-0.5, S):.0%}；区分度为负要连同{also}一起判断。",
                       f"With {S} systems, an item unrelated to ability has a chance of about {null_r_below(-0.5, S):.0%} "
-                      "of an item-total correlation of -0.5 or lower; judge a negative discrimination together with "
+                      "of an item-rest correlation of -0.5 or lower; judge a negative discrimination together with "
                       f"{also}."))
     if not cont and S <= FEW_SYSTEMS:
         print(by_lang(f"只有 {S} 个系统：两参数模型的几列（能力 theta、a、b、拟合卡方与 p 值）只为列全，不要读；"
