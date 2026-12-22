@@ -48,16 +48,16 @@ const labels = {
     p: "精确率", r: "召回率", min: "{n}",
   },
   en: {
-    x: "Share v of unlabelled findings that are valid", yP: "Precision", yR: "Recall",
-    nameA: "A (cautious)", nameB: "B (talkative)", aug: "counting valid unlabelled findings", grd: "against the labels only (dashed)",
-    matched: "matches a label", valid: "unlabelled but valid", fa: "false alarm",
+    x: "Proportion v of valid outside findings", yP: "Precision", yR: "Recall",
+    nameA: "A (cautious)", nameB: "B (talkative)", aug: "valid findings outside the annotations counted", grd: "against the annotations only (dashed)",
+    matched: "hits an annotation", valid: "outside but valid", fa: "false alarm",
     bars: "Comments per 100 pull requests", note: "{f} false alarms, {m} min",
-    illus: "Numbers for illustration: 100 pull requests, 120 labelled issues",
-    readP: "At v = {v}, A's precision against the labels is {ga}, counting valid findings {aa}; B's is {gb} and {ab}.",
-    readR: "At v = {v}, A's recall against the labels is {ga}, counting valid findings {aa} (denominator {da}); B's is {gb} and {ab} (denominator {db}). The denominators differ, so the augmented recalls of A and B cannot be compared directly.",
-    readR0: "At v = {v} there are no valid findings outside the labels, so both counts agree: A's recall is {ga}, B's is {gb}, both over {da}. Above 0 each denominator grows with that agent's own valid findings.",
+    illus: "Illustration: 100 pull requests, 120 annotated problems",
+    readP: "At v = {v}, A's precision is {ga} against the annotations and {aa} with the valid findings counted; B's is {gb} and {ab}.",
+    readR: "At v = {v}, A's recall is {ga} against the annotations and {aa} with the valid findings counted (denominator {da}); B's is {gb} and {ab} (denominator {db}). The denominators differ, so the expanded recalls of A and B cannot be compared directly.",
+    readR0: "At v = {v} there are no valid findings outside the annotations, so the two ways of counting agree: A's recall is {ga}, B's is {gb}, both over {da}. Above 0 each denominator grows with that agent's own valid findings.",
     readCost: "At {c} minutes per false alarm, the reviewers spend per 100 pull requests: A {ma} minutes, B {mb} minutes.",
-    describe: "A code-review example for illustration: A writes 60 comments, 30 matching a label; B writes 150, 42 matching. At v = {v}, A's {metric} is {ga} against the labels and {aa} counting valid unlabelled findings; B's is {gb} and {ab}. At {c} minutes per false alarm, A's false alarms take {ma} minutes and B's {mb}.",
+    describe: "A code review example set for illustration: A makes 60 comments, 30 of which hit an annotation; B makes 150, 42 of which are hits. At v = {v}, A's {metric} is {ga} against the annotations and {aa} with the valid findings outside them counted; B's is {gb} and {ab}. At {c} minutes per false alarm, A's false alarms take {ma} minutes and B's {mb}.",
     p: "precision", r: "recall", min: "{n}",
   },
 };
@@ -70,7 +70,7 @@ const params = {
       { value: "recall", label: { en: "Recall", zh: "召回率" } },
     ],
   },
-  v: { kind: "range", label: { en: "Share of unlabelled findings that are valid v", zh: "标注之外的发现中有效的比例 v" }, min: 0, max: 1, default: 0.4, step: 0.05, percent: true },
+  v: { kind: "range", label: { en: "Proportion of valid findings outside the annotations v", zh: "标注之外的发现中有效的比例 v" }, min: 0, max: 1, default: 0.4, step: 0.05, percent: true },
   c: { kind: "range", label: { en: "Reviewer minutes per false alarm c", zh: "每条误报耗费评审者的分钟数 c" }, min: 0, max: 10, default: 3, step: 0.5 },
 } as const;
 
@@ -179,7 +179,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c25-review",
-  title: { en: "Two ways to count a code-review agent, and the cost of its false alarms", zh: "代码评审 agent 的两种算法与误报的代价" },
+  title: { en: "Two ways of counting for a code review agent, and the cost of false alarms", zh: "代码评审 agent 的两种算法与误报的代价" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

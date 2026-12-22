@@ -49,12 +49,12 @@ const labels = {
     describeRatio: "同一组数据换成与人写补丁合并率之比：五个 agent 在 0.41 到 0.75 之间，区间计入了人写补丁合并率的不确定性。当前选中 {name}，比值 {r}，95% 区间 {lo} 至 {hi}。",
   },
   en: {
-    gold: "Original human patches", x: "Share of test-passing patches maintainers would merge", xr: "Merge rate relative to the human patches",
-    same: "same as human patches (ratio 1)", legDot: "Merge rate with Wilson 95% interval", legGold: "Human patches' merge rate and its interval", legRatio: "Ratio with 95% interval (Katz log method)",
-    read: "{name}: of {n} test-passing patches, maintainers would merge {k} as they stand, {p} (95% interval {lo} to {hi}). Of {gn} original human patches they would merge {gk}, {gp} ({glo} to {ghi}): the maintainers' judgement is itself noisy.",
-    readRatio: "{name}'s merge rate is {r} of the human patches' (95% interval {lo} to {hi}). The interval counts the uncertainty of the {gn} human patches, which METR's adjustment leaves out. Read it with care: METR cautions that the two kinds of patch were produced under different conditions, and the interval treats the two samples as independent although they share issues and maintainers.",
-    describe: "METR's March 2026 note, appendix A1: of five agents' patches that pass SWE-bench Verified's tests, maintainers would merge 28% to 51% as they stand; of the original human patches, 68% (32/47). Counts read from the appendix figure by the book; Wilson 95% intervals computed by the book. Selected: {name}, {k}/{n}.",
-    describeRatio: "The same data as a ratio to the human patches' merge rate: the five agents lie between 0.41 and 0.75, with intervals that count the uncertainty of the human patches' rate. Selected: {name}, ratio {r}, 95% interval {lo} to {hi}.",
+    gold: "Human-written patches", x: "Share that maintainers would merge", xr: "Ratio to the merge rate of human-written patches",
+    same: "same as human-written patches (ratio 1)", legDot: "Merge rate with Wilson 95% interval", legGold: "Merge rate of the human-written patches and its interval", legRatio: "Ratio with 95% interval (Katz log method)",
+    read: "{name}: of {n} patches that pass the tests, maintainers would merge {k} as is, {p} (95% interval {lo} to {hi}). Of {gn} original human-written patches they would merge {gk}, {gp} ({glo} to {ghi}): the maintainers' judgment is itself noisy.",
+    readRatio: "The merge rate of {name} is {r} times that of the human-written patches (95% interval {lo} to {hi}). The interval includes the uncertainty of the {gn} human-written patches, which METR's correction leaves out. Read it with care: METR cautions that the two kinds of patch were produced under different conditions and should not be compared directly; the interval also assumes that the two samples are independent, while they share issues and maintainers.",
+    describe: "METR's March 2026 note, Appendix A1: of the patches of five agents that pass the tests of SWE-bench Verified, maintainers would merge 28% to 51% as is; of the original human-written patches, 68% (32/47). Counts read from the appendix figure by this book; Wilson 95% intervals computed by this book. Selected: {name}, {k}/{n}.",
+    describeRatio: "The same data as a ratio to the merge rate of the human-written patches: the five agents lie between 0.41 and 0.75, with intervals that include the uncertainty of the merge rate of the human-written patches. Selected: {name}, ratio {r}, 95% interval {lo} to {hi}.",
   },
 };
 
@@ -63,7 +63,7 @@ const params = {
     kind: "choice", label: { en: "Show", zh: "显示" }, default: "rate", control: "buttons",
     options: [
       { value: "rate", label: { en: "Merge rate", zh: "合并率" } },
-      { value: "ratio", label: { en: "Ratio to human patches", zh: "与人写补丁之比" } },
+      { value: "ratio", label: { en: "Ratio to human-written patches", zh: "与人写补丁之比" } },
     ],
   },
   m: {
@@ -171,7 +171,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c25-merge",
-  title: { en: "Test-passing patches that maintainers would merge", zh: "通过测试的补丁里，维护者会合并多少" },
+  title: { en: "How many of the patches that pass the tests maintainers would merge", zh: "通过测试的补丁里，维护者会合并多少" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
