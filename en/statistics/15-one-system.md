@@ -18,7 +18,7 @@ Any team that reports the success rate of its own system faces the same two laye
 
 ## Two layers of randomness: whom the conclusion holds for {#sec-one-system-layers}
 
-[@sec-intervals-estimate] used the coding project of the companion simulated data to tell two true values apart. The system under test M1-H1 ran 5 trials on each of 60 tasks, and leaving out infrastructure failures its success rate is 64.0%. The average success probability on these 60 tasks is 60.4%, and the population average over tasks of the same kind is 63.9%. The two true values correspond to two kinds of conclusion. "The success rate of M1-H1 on these 60 tasks" is one; "the success rate of M1-H1 on tasks of this kind" is the other. Their intervals differ in width, because they have to include different sources of randomness.
+[@sec-intervals-estimate] used the coding project of the companion simulated data to tell two true values apart. The system under test M1-H1 ran 5 trials on each of 60 tasks, and leaving out infrastructure errors its success rate is 64.0%. The average success probability on these 60 tasks is 60.4%, and the population average over tasks of the same kind is 63.9%. The two true values correspond to two kinds of conclusion. "The success rate of M1-H1 on these 60 tasks" is one; "the success rate of M1-H1 on tasks of this kind" is the other. Their intervals differ in width, because they have to include different sources of randomness.
 
 The first layer of randomness is within a task. When the same task is done twice, the model's sampling, what the tools return, and the timing of the environment may all differ, and so the result differs. The second layer is between tasks: these 60 tasks are only a part of the tasks of the same kind that could be written, and with another batch of tasks the success rate would change too. In the notation of [@sec-intervals-adv-twolevel], $\sigma^2_{\text{task}}$ is the variance between tasks of their true success probabilities, and $\sigma^2_{\text{within}}$ is the variance of a single trial within the same task (the average of $p_t(1-p_t)$ over tasks). With n tasks and k trials per task:
 
@@ -224,7 +224,7 @@ So $\rho = \sigma^2_{\text{task}}/\big(\mu(1-\mu)\big)$: the sum of the two vari
 
 #### Estimating variance components and their standard errors {#sec-one-system-adv-anova}
 
-Task $t$ has $k_t$ valid trials (infrastructure failures are not counted), $K = \sum_t k_t$ in total. The between-group and within-group mean squares are
+Task $t$ has $k_t$ valid trials (infrastructure errors are not counted), $K = \sum_t k_t$ in total. The between-group and within-group mean squares are
 
 $$
 \begin{aligned}
