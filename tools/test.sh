@@ -2,6 +2,8 @@
 # Every check that needs no browser, side by side: types, the companion code's unit tests,
 # and the generated files against their sources. Prints the output of what failed.
 cd "$(dirname "$0")/.." || exit 1
+# The processes share the cores; numpy must not start a thread per core in each of them.
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 out=$(mktemp -d); trap 'rm -rf "$out"' EXIT
 run() { name=$1; shift; { "$@" >"$out/$name.log" 2>&1; echo $? >"$out/$name.exit"; } & }
 run types npx tsc --noEmit
