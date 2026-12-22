@@ -47,7 +47,7 @@ const labels = {
     product_model: "frozen: the shipped version", product_reasoning: "frozen: the product's settings", product_serving: "frozen: the service the product calls",
     product_harness: "frozen: the product's prompt and loop", product_tools: "frozen: the tools the product exposes", product_budget: "frozen: the product's limits",
     ceiling_model: "frozen; with the weights, fine-tuning counts as elicitation", ceiling_reasoning: "varied: try each level, keep the best", ceiling_serving: "frozen: the official API or a reference stack",
-    ceiling_harness: "varied: improved on a development set", ceiling_tools: "varied: add the tools that are missing", ceiling_budget: "varied: opened up, drawn as a curve",
+    ceiling_harness: "varied: improved on a development set", ceiling_tools: "varied: add the tools that are missing", ceiling_budget: "varied: limit raised, drawn as a curve",
     sut: "System under test: every item fixed and recorded", runs: "runs", caps: "caps",
     describe_product: "The six configuration items of a system under test: model, reasoning settings, inference provider, agent harness, tools, and budget, each fixed and recorded. A product evaluation freezes all six at what the product ships.",
     describe_ceiling: "The six configuration items of a system under test: model, reasoning settings, inference provider, agent harness, tools, and budget, each fixed and recorded. A capability-ceiling evaluation freezes the model and the inference provider (with the weights at hand, fine-tuning counts as elicitation too) and varies the reasoning settings, harness, tools, and budget on a development set, keeping the best configuration it finds.",

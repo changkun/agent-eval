@@ -1,6 +1,6 @@
 // What one system's trials spend, and how well the cheapest cap is known, on the book's
 // simulated companion data (coding project, main design, infrastructure errors left
-// out). Upper panel: every trial's total tokens with the budget opened up, one dot per
+// out). Upper panel: every trial's total tokens with the limit lifted, one dot per
 // trial (filled if it succeeded, hollow if not), with the median, the mean and the 90th
 // percentile, and the cap at which tokens per success are lowest (lib/budget.ts). Lower
 // panel: a task bootstrap of that minimum, as budget.py --boot computes it with the same
@@ -31,12 +31,12 @@ const labels = {
     describe: "编码与运维项目 {s} 的模拟数据：每次试验的 token 平均 {mean} 万、中位数 {med} 万；每次成功的 token 最低点在上限 {cap} 万处，自助法 95% 范围 {blo} 万到 {bhi} 万。",
   },
   en: {
-    ok: "succeeded", fail: "failed", med: "median", mean: "mean", p90: "90th percentile", cap: "cap at the minimum",
+    ok: "succeeded", fail: "failed", med: "median", mean: "mean", p90: "90th percentile", cap: "limit at the minimum",
     boot: "minimum in one resample", est: "minimum on the data, 95% ranges",
-    x1: "Tokens per trial (budget opened up, log scale)", x2: "Cap at the minimum (log scale)", y2: "Lowest tokens per success",
+    x1: "Tokens per trial (limit lifted, log scale)", x2: "Limit at the minimum (log scale)", y2: "Lowest tokens per success",
     w: "{v}",
-    read: "Coding project, {s} (simulated data, {nt} tasks, {n} trials, infrastructure errors left out): with the budget opened up a trial uses {mean} tokens on average, median {med}, 90th percentile {p90}; the longest 10% of trials use {top}% of all tokens and {fs}% goes to failed trials. Tokens per success are lowest at a cap of {cap}, at {val}. Over {reps} bootstrap resamples by task, the cap at the minimum has a 95% range of {blo} to {bhi}, and the lowest value {vlo} to {vhi} tokens.",
-    describe: "Coding project, {s}, simulated data: {mean} tokens per trial on average, median {med}; tokens per success are lowest at a cap of {cap}, bootstrap 95% range {blo} to {bhi}.",
+    read: "Coding project, {s} (simulated data, {nt} tasks, {n} trials, infrastructure errors left out): with the limit lifted a trial uses {mean} tokens on average, median {med}, 90th percentile {p90}; the longest 10% of trials use {top}% of all tokens and {fs}% goes to failed trials. Tokens per success are lowest at a limit of {cap}, at {val}. Over {reps} bootstrap resamples by task, the limit at the minimum has a 95% range of {blo} to {bhi}, and the lowest value {vlo} to {vhi} tokens.",
+    describe: "Coding project, {s}, simulated data: {mean} tokens per trial on average, median {med}; tokens per success are lowest at a limit of {cap}, bootstrap 95% range {blo} to {bhi}.",
   },
 };
 
@@ -138,7 +138,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c09-spend",
-  title: { en: "What the trials spend, and how well the cheapest cap is known", zh: "试验的花费，以及最低点估得有多准" },
+  title: { en: "What the trials spend, and how well the cheapest limit is known", zh: "试验的花费，以及最低点估得有多准" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

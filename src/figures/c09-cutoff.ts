@@ -37,7 +37,7 @@ const labels = {
     rate: "Success rate under a budget of {b} tokens", cost: "Tokens per success (log scale)", x: "Token budget (log scale)",
     note: "{c}", none: "no success", h1: "H1: filled dot, solid line", h2: "H2: hollow dot, dashed line", low: "lowest", cap: "budget",
     w: "{v}",
-    read: "{name}, budget {b} tokens (simulated data, {n} tasks per system): ranked by success rate, {order} (\">\" where the paired difference of two neighboring systems, matched by task, has a 95% interval that excludes 0, \"≈\" where it does not). The top system, {top}, uses {topc} tokens per success; {cheapNote} With the budget opened up, {inf} ranks first. The two harnesses of M1 differ by {d} points (95% interval {lo} to {hi}).",
+    read: "{name}, budget {b} tokens (simulated data, {n} tasks per system): ranked by success rate, {order} (\">\" where the paired difference of two neighboring systems, matched by task, has a 95% interval that excludes 0, \"≈\" where it does not). The top system, {top}, uses {topc} tokens per success; {cheapNote} With the limit lifted, {inf} ranks first. The two harnesses of M1 differ by {d} points (95% interval {lo} to {hi}).",
     describe: "{name}, simulated data, budget {b} tokens: ranked {order}; the fewest tokens per success is {cheap}.",
     name_coding: "Coding project", name_travel: "Travel booking project", sep: ", ",
     cheapOther: "the fewest per success is {cheap} ({cheapc}).", cheapSame: "it is also the one with the fewest per success.", cheapNone: "no system succeeds.",
@@ -52,7 +52,7 @@ const params = {
       { value: "travel", label: { en: "Travel booking", zh: "旅行预订与客服" } },
     ],
   },
-  budget: { kind: "range", label: { en: "Token budget", zh: "token 预算" }, min: 5, max: 1000, default: 20, scale: "log", unit: { en: "× 10⁴ tokens", zh: "万 token" } },
+  budget: { kind: "range", label: { en: "Token budget", zh: "token 预算" }, min: 5, max: 1000, default: 20, scale: "log", unit: { en: "× 10,000 tokens", zh: "万 token" } },
 } as const;
 
 type P = { project: BudgetProject; budget: number };
@@ -210,7 +210,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c09-cutoff",
-  title: { en: "Choosing a budget cut-off", zh: "选一个预算上限" },
+  title: { en: "Choosing a budget limit", zh: "选一个预算上限" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
