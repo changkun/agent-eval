@@ -11,7 +11,7 @@
 // and travel projects, a simulated business advanced day by day for the operations project
 // (where the checkpoint store matters most), a simulator cluster for the robot, whose
 // policies that pass in simulation go on to a queue of real robots with an emergency stop,
-// a person on watch, a scene reset and a log of hardware wear. For the research project
+// a spotter, a scene reset and a log of hardware wear. For the research project
 // the sandbox runs code and GPU experiments behind a network allowlist, the meter also
 // counts GPU hours against each task's compute budget, and the checkpoint store keeps the
 // experiments' intermediate results. The parts follow the chapter's text; the diagram
@@ -76,13 +76,13 @@ const labels = {
     model: "Model API", modelNote: "the provider's API, limited in requests and tokens per minute",
     ckpt: "Checkpoint store", ckptNote: "state and sandbox snapshots of long trials; an interrupted trial resumes from the latest",
     ckptResearch: "Experiment checkpoints", ckptResearchNote: "the agent's state and the experiments' intermediate results, so an interruption does not cost hours of compute",
-    real: "Real-robot queue", realNote: "emergency stop, a person on watch, scene reset; hardware wear logged",
+    real: "Real-robot queue", realNote: "emergency stop, a spotter, scene reset; hardware wear logged",
     dispatch: "dispatch", usage: "usage and time", stop: "stop at\nthe cap", record: "one record\nper attempt",
     tool: "tool calls", call: "model calls", limit: "requests within limits", snap: "state and snapshots", pass: "policies that passed in simulation",
     describe: "The execution layer ({p}): the scheduler hands trials to a worker pool, and each trial runs its tool calls in its own {box}; model calls go through a gateway that keeps concurrency within the provider's limits and retries rate-limited calls with backoff; a budget meter adds up each trial's tokens, cost and wall-clock time, and the scheduler stops a trial at its cap; each attempt's ending and transcript go to the result store, and a rerun overwrites nothing. {extra}",
     extraCoding: "The state of long trials is kept in a checkpoint store.",
     extraOps: "A trial of the long-running business project takes hours, so the checkpoint store keeps the simulated business and the agent's state, and an interrupted trial resumes from the latest checkpoint.",
-    extraRobot: "Policies that pass in simulation go to a queue of real robots, with an emergency stop, a person on watch and a scene reset, and hardware wear is logged.",
+    extraRobot: "Policies that pass in simulation go to a queue of real robots, with an emergency stop, a spotter and a scene reset, and hardware wear is logged.",
     extraResearch: "The research sandbox runs code and GPU experiments behind a network that admits only the search API and data sources; the budget meter also counts GPU hours, and running out of compute is an ending at the limit; the experiments' intermediate results go to checkpoints.",
   },
 };
