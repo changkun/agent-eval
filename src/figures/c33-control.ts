@@ -44,14 +44,14 @@ const labels = {
   },
   en: {
     yTitle: "Probability of reporting a difference (power)",
-    x: "Tasks per group (this many old and this many fresh)",
-    ctrl: "Context-removed control test", date: "Full evaluation, old vs fresh", eighty: "80%",
-    note: "constructed for illustration",
-    read: "{q} of the old tasks are memorized, so the full evaluation's success rate rises from {p0} to {pOld}, {infl} points too high. The context-removed control test is expected to hit {cOld} on old tasks and {f} on fresh ones, {dC} points apart; with {n} tasks per group the Newcombe interval's lower end is above zero with probability {powC}. Comparing the full evaluation on old and fresh tasks, {infl} points apart, gives {powD} at the same size. For 80% power the control test needs {nC}, the date comparison {nD}.",
+    x: "Tasks per group (this many old and this many new)",
+    ctrl: "Context-removed control test", date: "Full evaluation compared by date", eighty: "80%",
+    note: "set for illustration",
+    read: "{q} of the old tasks are memorized, so the full evaluation's success rate rises from {p0} to {pOld}, {infl} points too high. The context-removed control test is expected to hit {cOld} on old tasks and {f} on new ones, {dC} points apart; with {n} tasks per group the Newcombe interval's lower end is above zero with probability {powC}. Comparing the full evaluation on old and new tasks, {infl} points apart, gives {powD} at the same size. For 80% power the control test needs {nC}, the comparison by date {nD}.",
     none: "No old task is memorized, so either comparison reports a difference only by chance, about 2.5% of the time (at most about 3% within the figure's ranges).",
     flat: "The control test hits memorized tasks no more often than its floor, so it cannot find the memorization; the full evaluation compared by date reports a difference with probability {powD} at {n} tasks per group and needs {nD} for 80%.",
     about: "about {v} tasks per group", over: "over 5,000 tasks per group",
-    describe: "Constructed for illustration: {q} of the old tasks are memorized, inflating the full evaluation by {infl} points; the control test hits {r} on memorized tasks and {f} on others. With {n} tasks per group the control test reports a difference with probability {powC}, the date comparison {powD}; 80% power takes {nC} for the control test and {nD} for the date comparison.",
+    describe: "Set for illustration: {q} of the old tasks are memorized, inflating the full evaluation by {infl} points; the control test hits {r} on memorized tasks and {f} on others. With {n} tasks per group the control test reports a difference with probability {powC}, the full evaluation compared by date with probability {powD}; 80% power takes {nC} for the control test and {nD} for the comparison by date.",
   },
 };
 
@@ -221,7 +221,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c33-control",
-  title: { en: "Finding memorized tasks: a control test against a date comparison", zh: "查出记住的任务：对照测试与按日期比较" },
+  title: { en: "Finding memorized tasks: the control test and comparison by date", zh: "查出记住的任务：对照测试与按日期比较" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
