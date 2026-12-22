@@ -39,6 +39,7 @@ import { rng } from "bookkit/figures/lib/random.ts";
 import { el, g, linePath, svg, text } from "bookkit/figures/lib/svg.ts";
 import { C, TYPE } from "bookkit/figures/lib/theme.ts";
 import { pct, tpl } from "bookkit/figures/lib/format.ts";
+import { enDay } from "./lib/english.ts";
 import { R } from "./lib/roles.ts";
 import { numWidth, readoutNum } from "./lib/intervals.ts";
 
@@ -175,15 +176,15 @@ const labels = {
   },
   en: {
     x: "Benchmark release date", y: "Months since the benchmark's release",
-    hit: "a model reached the threshold", cens: "not yet reached (as of the last result)", born: "reached before release (no time counted)", edge: "longest time observable by 16 December 2026",
+    hit: "a model reached the threshold", cens: "not yet reached (as of the last result)", born: "reached before release (no time counted)", edge: "longest time observable by December 16, 2026",
     outside: "outside the observed period", picked: "Circled: {name}",
-    read: "Threshold {thr}: of {n} benchmarks, {hit} have been reached by a model, {cens} not yet, and {born} were reached before release. Leaving those {born} out, the Kaplan-Meier median time is {med} (bootstrap 95% interval {mlo} to {mhi}) and the share reached within 12 months of release {p12} ({plo} to {phi}); counting them at 0 months, {zmed} ({zmlo} to {zmhi}) and {zp12} ({zplo} to {zphi}).",
+    read: "Threshold {thr}: of {n} benchmarks, {hit} have been reached by a model, {cens} not yet, and {born} were reached before release. Leaving those {born} out, the Kaplan–Meier median time is {med} (bootstrap 95% interval {mlo} to {mhi}) and the proportion reached within 12 months of release {p12} ({plo} to {phi}); counting them at 0 months, {zmed} ({zmlo} to {zmhi}) and {zp12} ({zplo} to {zphi}).",
     mo: "{v} months", inf: "beyond the observed period",
     pickHit: "{name}: released {rel}; the first model to reach {thr} was {model} (released {mrel}) with {score}, {t} months after the benchmark's release.",
     pickCens: "{name}: released {rel}; no model reached {thr} by the last result ({last}); best {best} ({model}); censored at {t} months.",
     pickBorn: "{name}: released {rel}; a model had reached {thr} before release: {model} (released {mrel}) with {score}.",
-    date: "{m}/{y}",
-    describe: "Time from release to the first model reaching {thr} for {n} benchmarks: {hit} reached, {cens} censored, {born} reached before release; median {med}, share reached within 12 months {p12}.",
+    date: "{m} {y}",
+    describe: "Time from release to the first model reaching {thr} for {n} benchmarks: {hit} reached, {cens} censored, {born} reached before release; median {med}, proportion reached within 12 months {p12}.",
   },
 };
 
@@ -200,7 +201,7 @@ const params = {
 
 type P = { thr: number; pick: string };
 
-function dateStr(s: string, lang: Lang) { return tpl(labels[lang].date, { y: s.slice(0, 4), m: String(+s.slice(5, 7)) }); }
+function dateStr(s: string, lang: Lang) { return lang === "en" ? enDay(s.slice(0, 7)) : tpl(labels[lang].date, { y: s.slice(0, 4), m: String(+s.slice(5, 7)) }); }
 function mo(v: number, lang: Lang) { return Number.isFinite(v) ? tpl(labels[lang].mo, { v: v.toFixed(1) }) : labels[lang].inf; }
 
 function vars(p: P, lang: Lang) {

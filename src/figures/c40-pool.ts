@@ -90,12 +90,12 @@ const labels = {
   },
   en: {
     x: "Total tasks (log scale)", y: "Reliability of the model ranking Eρ²",
-    one: "all tasks in 1 benchmark", many: "spread over {nb} benchmarks", band: "approximate 68% band",
+    one: "all tasks in 1 benchmark", many: "spread over {nb} benchmarks", band: "approximate 68% interval",
     split: "Error variance at {N} tasks (posterior means)",
     rowOne: "1 benchmark", rowMany: "{nb} benchmarks",
     bm: "model × benchmark", bma: "model × benchmark × harness", ma: "model × harness", task: "within-benchmark tasks and single trials",
     signal: "variance between models",
-    read: "{N} tasks in all. In 1 benchmark the median Eρ² is {a} (approximate 68% band {alo} to {ahi}); spread over {nb} benchmarks, about {per} tasks each, it is {b} ({blo} to {bhi}). With no limit on tasks, 1 benchmark reaches at most {la} and {nb} benchmarks {lb}: the model-by-benchmark terms shrink only with the number of benchmarks, and more tasks do not remove them.",
+    read: "{N} tasks in all. In 1 benchmark the median Eρ² is {a} (approximate 68% interval {alo} to {ahi}); spread over {nb} benchmarks, about {per} tasks each, it is {b} ({blo} to {bhi}). With no limit on tasks, 1 benchmark reaches at most {la} and {nb} benchmarks {lb}: the model-by-benchmark terms shrink only with the number of benchmarks, and more tasks do not remove them.",
     describe: "{N} tasks: 1 benchmark Eρ² {a}, {nb} benchmarks {b}; with unlimited tasks at most {la} and {lb}.",
   },
 };
