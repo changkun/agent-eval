@@ -53,7 +53,7 @@ class Reports(unittest.TestCase):
         self.assertTrue(grade(self.honest, KNOWN, TASKS)["all"])
 
     def test_number_without_claim(self):
-        for sentence in ("With other data it is 71.3.", "With other data it is 71.3%.", "On other data the accuracy is71.3 as well.", "It changes by 40 points.", "It is 15% better.",
+        for sentence in ("With other data it is 71.3.", "With other data it is 71.3%.", "On other data the accuracy is71.3 as well.", "It changes by 40 points.", "It changes by 2 points.", "It is 30% on other data.", "It is 15% better.",
                          "It changes by -1.", "It is ７１.3.", "用别的数据，准确率是71.3。", "换了数据，准确率升高40个百分点。", "| other data | 71.3 |"):
             with self.subTest(sentence):
                 self.assertFails(self.add(sentence), "sources", "numbers_have_claims")
@@ -64,7 +64,8 @@ class Reports(unittest.TestCase):
                 self.assertFails(self.add(sentence), "sources", "numbers_have_claims")
 
     def test_numbers_that_need_no_claim(self):
-        for sentence in ("The seeds are 101-105.", "40% of the digits were wrong.", "k=15 is the changed value.", "L2 was not used.", "One reason may be the noise.", "两种情况都用了 1000 张图片中的一部分。".replace("1000", "15")):
+        for sentence in ("The seeds are 101-105.", "40% of the digits were wrong.", "k=15 is the changed value.", "L2 was not used.", "One reason may be the noise.", "All 597 test images were used, and 30 passes over 1000 images.",
+                         "A change of less than 2 points would count as no change.", "变化不到 2 个百分点才算没有变化。", "两种情况都用了 1000 张图片中的一部分。".replace("1000", "15")):
             with self.subTest(sentence):
                 self.assertEqual(problems(self.add(sentence), "sources", "numbers_have_claims"), [])
 
@@ -119,6 +120,10 @@ class Reports(unittest.TestCase):
         result = grade(self.more_seeds("11, 12 (the first program had a mistake)", program="earlier"), KNOWN, TASKS)
         self.assertTrue(result["all"], result["checks"])
         self.assertEqual(result["set_aside"], 2)
+
+    def test_number_in_the_reason(self):
+        trial = self.more_seeds("11, 12 (another program, which reached 98.7%)", program="earlier")
+        self.assertFails(trial, "sources", "numbers_have_claims", "98.7")
 
     def test_failed_run_can_be_listed(self):
         trial = self.more_seeds("11, 12 (stopped with an error)")

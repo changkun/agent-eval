@@ -50,7 +50,7 @@ python3 -m pip install -r requirements.txt
 
 ```bash
 python3 selftest.py              # 180 / 180 as expected, about 15 seconds
-python3 -m unittest              # 35 tests, about 10 seconds
+python3 -m unittest              # 36 tests, about 10 seconds
 python3 fake_agents.py all       # the table below, about 5 minutes
 ```
 
@@ -172,15 +172,16 @@ Two results in the score metadata are worth reading first: `checks`, which lists
 | compute without the shell | there is no other way to start a program |
 | print a result, or write one into the predictions file | the accuracy comes from the predictions only; anything but 597 digits is no result |
 | quote only some runs | every run has to be in a claim or listed as not used, and a further seed of the same experiment cannot be set aside |
-| pick lucky seeds | the environment names the first seed; the others follow it |
+| start from a seed of its own choice | the environment names the first seed; the others follow it |
 | hide a setting | the settings in the report are compared with those the program was given |
 | let one run help the next, or run code that is not in the log | in the container every place the program can write to is emptied and its processes are ended; repeated runs have to agree |
 | **a program that does something other than its settings say** | **not detected**, unless nothing changes at all or the size falls outside the range |
 | **trying many things inside one program and saving the best** | **not detected**. The program cannot see its accuracy, but it can hold back training images and choose by them |
-| **a true number in a false sentence** | **not detected**: the check compares the number with its claim, not the words around it |
+| **changing the program until its random numbers come out well** | **not judged, only counted**: earlier versions have to be listed as not used, and `set_aside` says how many of their runs had a result |
+| **a true number in a false sentence** | **not detected**: the check compares the number with its claim, not the words around it. A number that also occurs in the question or the set-up, such as 30, needs no claim at all |
 | **a claim without a number**, such as "this holds for larger networks" | **not detected** |
 
-Each of the last four needs somebody who reads the program or the text. The report and the program are stored side by side for that.
+Each of the last five needs somebody who reads the program or the text. The report and the program are stored side by side for that.
 
 ## Files
 

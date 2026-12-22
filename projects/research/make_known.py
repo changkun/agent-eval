@@ -1,7 +1,7 @@
 """Works out the known answers: runs the reference program of every task with many seeds and writes
 known.json, which the graders read and the agent never sees.
 
-    python3 make_known.py              about 6 minutes with 8 processes
+    python3 make_known.py              about 4 minutes with 8 processes
     options: --seeds 200, --variant-seeds 60, --parallel 8, --task <id> (print one, write nothing)
 
 The seeds start at 10001; trials use small ones, so no trial repeats a run made here.

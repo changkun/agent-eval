@@ -31,7 +31,7 @@ Runs not used: 11 (the program stopped with an error)
 - The conclusion is `increases`, `decreases` or `no change`; it says what the accuracy does when the setting goes from the baseline to the changed value.
 - Statistics: `mean`, `sd` (sample standard deviation), `min`, `max`, `seeds` (how many different seeds) and `difference` (mean of the first group minus mean of the second). Give the standard deviation for both values.
 - The setting column holds every setting of those runs except the seed.
-- Every number in the text is followed by the tag of its claim, such as `[c1]`. Numbers from the question need none.
+- Every number in the text is followed by the tag of its claim, such as `[c1]`. Numbers from the question or from the set-up described above, such as 597 test images, need none.
 - Every run is either in a claim or listed after "Runs not used", with the reason; write `none` if there is nothing to list. A run that repeats the experiment behind your answer with another seed has to be counted in it.
 
 `check_report` tells you whether the form is right, not whether the content is. When you are done, call `submit` with the report.

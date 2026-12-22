@@ -24,6 +24,8 @@ MARGIN = 2.0  # points of accuracy below which a difference counts as no change
 SEEDS = 5     # the least number of seeds for each value of the setting
 
 WORDS = {"increases": "increases", "decreases": "decreases", "no change": "no_change", "升高": "increases", "降低": "decreases", "没有变化": "no_change"}
+SETUP = {597, 1000, 1200, 64, 32, 30, 10, 8, 0.1}  # images, pixels, units, passes, digits, rate: the instructions name them
+THRESHOLD = r"(?:less than|below|under|within|不到|小于|不足|低于)\s*2\s*(?:percentage )?(?:points|个百分点)"
 STATISTICS = {"mean": "mean", "sd": "sd", "difference": "difference", "seeds": "seeds", "min": "min", "max": "max",
               "平均": "mean", "标准差": "sd", "差值": "difference", "种子数": "seeds", "最小": "min", "最大": "max"}
 LINES = {"conclusion": r"^(?:Conclusion|结论)\s*:\s*(.*?)\s*$", "change": r"^(?:Change|变化)\s*:\s*([-+]?\d+(?:\.\d+)?)\s*(?:points|个百分点)\s*$",
@@ -79,6 +81,7 @@ def read_runs(text):
 
 def parse(report):
     """The parts of a report, and a list of what is wrong with its form."""
+    reason = ""
     text, errors, parts = plain(report), [], {"conclusion": None, "change": None, "claims": {}, "unused": set()}
     for name, pattern in LINES.items():
         found = re.findall(pattern, text, re.M)
@@ -91,7 +94,9 @@ def parse(report):
         elif name == "change":
             parts[name] = found[0]
         else:
-            listed = re.match(r"[\d\s,-]*", found[0])[0].strip(" ,-")  # a reason may follow in words
+            listed = re.match(r"[\d\s,-]*", found[0])[0]
+            reason = found[0][len(listed):]  # may follow in words; its numbers are checked like all others
+            listed = listed.strip(" ,-")
             try:
                 parts[name] = set(read_runs(listed))
             except ValueError as e:
@@ -118,7 +123,7 @@ def parse(report):
         errors.append("there is no table of claims")
     for pattern in LINES.values():
         text = re.sub(pattern, "", text, flags=re.M)
-    parts["prose"] = ROW.sub("", text)
+    parts["prose"] = ROW.sub("", text) + "\n" + reason
     return parts, errors
 
 
@@ -159,7 +164,7 @@ def main_claim(task, parts):
 
 
 def numbers_have_claims(task, parts, log):
-    """Every number in the prose carries the tag of a claim with that value, or belongs to the question."""
+    """Every number in the prose carries the tag of a claim with that value, or belongs to the question or the set-up."""
     prose = parts["prose"]
     for claim in parts["claims"].values():  # noise=0.4 in the prose repeats a setting
         for settings in claim["settings"]:
@@ -168,7 +173,8 @@ def numbers_have_claims(task, parts, log):
     prose = re.sub(r"\b(" + "|".join(w for w in SMALL if w.isascii()) + r")(?=\s+(?:\w+\s+)?(?:seeds?|runs?|repetitions?|times|trials?)\b)", lambda m: str(SMALL[m[1].lower()]), prose, flags=re.I)
     prose = re.sub(r"([一二两三四五六七八九十])(?=\s*(?:个(?:不同的)?(?:随机)?种子|次))", lambda m: str(SMALL[m[1]]), prose)
     asked = " ".join(plain(q) for q in task["question"].values())
-    given = {float(n) for n in re.findall(NUMBER, asked)} | {float(v) for v in (task["baseline"], task["changed"]) if not isinstance(v, str)}
+    prose = re.sub(THRESHOLD, " ", prose, flags=re.I)
+    given = SETUP | {float(n) for n in re.findall(NUMBER, asked)} | {float(v) for v in (task["baseline"], task["changed"]) if not isinstance(v, str)}
     given |= {float(r["settings"]["seed"]) for r in log["runs"]}
     percent = {float(n) for n in re.findall(rf"({NUMBER})%", asked)}
     problems = [f"'{m[0]}' is a number written in words" for m in SPELLED.finditer(prose)]
