@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from statistics import NormalDist
+from lang import by_lang
 
 _N = NormalDist()
 
@@ -91,7 +92,7 @@ def t_ppf(q: float, df: float) -> float:
 
 if __name__ == "__main__":
     # 与常见表值对照。
-    print("Φ⁻¹(0.975) =", round(norm_ppf(0.975), 6), "（1.959964）")
-    print("t₀.₉₇₅(19) =", round(t_ppf(0.975, 19), 6), "（2.093024）")
-    print("Beta(3, 7) 的 0.025 分位数 =", round(beta_ppf(0.025, 3, 7), 6), "（0.074855）")
-    print("I₀.₃(2, 5) =", round(betainc(2, 5, 0.3), 6), "（0.579825）")
+    print("Φ⁻¹(0.975) =", round(norm_ppf(0.975), 6), by_lang("（1.959964）", "(1.959964)"))
+    print("t₀.₉₇₅(19) =", round(t_ppf(0.975, 19), 6), by_lang("（2.093024）", "(2.093024)"))
+    print(by_lang("Beta(3, 7) 的 0.025 分位数 =", "0.025 quantile of Beta(3, 7) ="), round(beta_ppf(0.025, 3, 7), 6), by_lang("（0.074855）", "(0.074855)"))
+    print("I₀.₃(2, 5) =", round(betainc(2, 5, 0.3), 6), by_lang("（0.579825）", "(0.579825)"))
