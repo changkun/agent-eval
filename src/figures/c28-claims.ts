@@ -33,15 +33,15 @@ const labels = {
     describe: "论断核查的结构。被测系统交出报告，评审模型把它拆成单条论断并标出种类。报告实验数字的论断由代码对照环境一侧写下的执行日志，查出这个数字由哪一次执行算出；能重新计算的论断由代码在沙箱里重跑，与参考结果比较；引用来源的论断由评审模型打开来源判断是否支持；判断与解释由评审模型按领域专家写下的必要条件评分。领域专家写必要条件，用双人标注的校准样本给出评审模型的错误率，并复核评审模型判不了的论断。每类论断分开计数、分开报告。",
   },
   en: {
-    report: "Report", reportNote: "the conclusions, numbers and citations the system under test hands in",
-    extract: "Split into claims", extractNote: "a judge model splits the report into single claims and marks each one's kind; the split is tested against a human split for what it misses",
-    log: "Claims of experimental numbers", logNote: "code finds the number in the execution log the environment wrote, then the run that computed it",
-    exec: "Claims that can be recomputed", execNote: "code reruns the program or query in the sandbox and compares result sets with the reference",
-    src: "Claims that cite a source", srcNote: "a judge model opens the cited paper or page and decides whether it supports the claim; claims with no source are counted apart",
-    rubric: "Judgements and interpretation", rubricNote: "a judge model scores them against the necessary conditions a domain expert wrote",
-    expert: "Domain experts", expertNote: "write the necessary conditions; label a random calibration sample twice, giving the judge's error rate on each kind of claim; review the claims the judge cannot settle; spot-check the results of every kind of check at random",
+    report: "Report", reportNote: "the conclusions, numbers, and citations the system under test hands in",
+    extract: "Split into claims", extractNote: "a judge model splits the report into single claims and marks the kind of each; the splitting itself is compared with a split by people to measure how much it misses",
+    log: "Claims of experimental numbers", logNote: "code looks for the number in the execution log written on the environment side, then for the execution that computed it",
+    exec: "Claims that can be recomputed", execNote: "code reruns the program or query in the sandbox and compares it with the reference result, result set by result set",
+    src: "Claims that cite a source", srcNote: "a judge model opens the cited paper or page and decides whether it supports the claim; claims without a source are counted separately",
+    rubric: "Judgments and interpretation", rubricNote: "a judge model scores them one by one against the necessary conditions a domain expert wrote",
+    expert: "Domain experts", expertNote: "write the necessary conditions; annotate a random calibration sample, two people each, which gives the judge model's error rate on each kind of claim; review the claims the judge model cannot decide; spot-check at random the results for every kind of claim",
     code: "Code checks", judge: "Judge model", cal: "calibrate, review",
-    describe: "The structure of claim checking. The system under test hands in a report; a judge model splits it into single claims and marks their kinds. Code checks claims of experimental numbers against the execution log the environment wrote, down to the run that computed each number, and reruns claims that can be recomputed in the sandbox against a reference; a judge model checks claims that cite a source by opening the source, and scores judgements against the necessary conditions a domain expert wrote. Domain experts write those conditions, give the judge's error rates from a calibration sample labelled twice, and review the claims the judge cannot settle. Each kind of claim is counted and reported apart.",
+    describe: "The structure of claim checking. The system under test hands in a report; a judge model splits it into single claims and marks their kinds. Code checks claims of experimental numbers against the execution log written on the environment side, down to the execution that computed each number, and reruns claims that can be recomputed in the sandbox against a reference; a judge model checks claims that cite a source by opening the source, and scores judgments against the necessary conditions a domain expert wrote. Domain experts write those conditions, give the judge model's error rates from a calibration sample with double annotation, and review the claims the judge model cannot decide. Each kind of claim is counted and reported separately.",
   },
 };
 

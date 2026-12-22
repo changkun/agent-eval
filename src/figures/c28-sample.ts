@@ -31,16 +31,16 @@ const labels = {
     describe: "为说明而设：真实的无依据比例为 {p}，从 {n} 份报告里各抽一条论断检查。一条问题也看不到的概率是 {p0}；看到 0 条时精确区间上端 {hi0}，单侧 95% 上限 {one}。最常见的结果是 {mode} 条，95% 区间 {lo} 到 {hi}。",
   },
   en: {
-    head: "One claim drawn at random from each of {n} reports, checked by hand against its source and the execution log (constructed for illustration)",
-    k: "unsupported", prob: "chance", axis: "Share of unsupported claims: 95% interval",
-    truth: "true rate", wilson: "Wilson interval", exact: "exact interval (0 to 2 found, or n − 2 and more)", miss: "interval misses the true rate",
-    read: "True rate {p}, {n} claims checked: the chance of finding no problem at all is {p0}. After finding none, all one can say is that the rate is most likely below {one} (one-sided 95% bound; the two-sided exact interval reaches {hi0}). The most common result is {mode}, with 95% interval {lo} to {hi}. Over all possible results, the interval covers the true rate with probability {cov}.",
-    describe: "Constructed for illustration: with a true unsupported rate of {p}, one claim is checked from each of {n} reports. The chance of finding no problem is {p0}; after finding none the exact interval reaches {hi0} and the one-sided 95% bound is {one}. The most common result is {mode}, with 95% interval {lo} to {hi}.",
+    head: "One claim drawn at random from each of {n} reports, checked by hand against its source and the execution log (set for illustration)",
+    k: "unsupported", prob: "probability", axis: "Proportion of unsupported claims: 95% interval",
+    truth: "true proportion", wilson: "Wilson interval", exact: "exact interval (0 to 2 claims, or n − 2 or more)", miss: "interval does not cover the true proportion",
+    read: "True proportion {p}, {n} claims checked: the probability of seeing no problem at all is {p0}. After seeing 0, one can only say that the proportion is very likely below {one} (one-sided 95% upper bound; the upper end of the two-sided exact interval is {hi0}). The most common result is {mode}, with a 95% interval of {lo} to {hi}. Over all possible results, the interval covers the true proportion with probability {cov}.",
+    describe: "Set for illustration: with a true proportion of unsupported claims of {p}, one claim is checked from each of {n} reports. The probability of seeing no problem at all is {p0}; after seeing 0 the upper end of the exact interval is {hi0} and the one-sided 95% upper bound is {one}. The most common result is {mode}, with a 95% interval of {lo} to {hi}.",
   },
 };
 
 const params = {
-  p: { kind: "range" as const, label: { en: "True rate of unsupported claims", zh: "真实的无依据比例" }, min: 0, max: 0.3, step: 0.01, default: 0.05, percent: true },
+  p: { kind: "range" as const, label: { en: "True proportion unsupported", zh: "真实的无依据比例" }, min: 0, max: 0.3, step: 0.01, default: 0.05, percent: true },
   n: {
     kind: "choice" as const, label: { en: "Claims checked", zh: "抽查条数" },
     options: [{ value: 20, label: { en: "20", zh: "20" } }, { value: 50, label: { en: "50", zh: "50" } }, { value: 100, label: { en: "100", zh: "100" } }],
@@ -164,7 +164,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c28-sample",
-  title: { en: "What a hand check of n claims can tell", zh: "人工抽查 n 条论断能说明什么" },
+  title: { en: "What a manual spot check of n claims can show", zh: "人工抽查 n 条论断能说明什么" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
