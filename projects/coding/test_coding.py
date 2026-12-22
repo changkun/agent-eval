@@ -223,6 +223,17 @@ class Messages(unittest.TestCase):
         self.assertEqual(grader.commit_messages(self.final("echo ref: refs/heads/none > .git/HEAD")), [])
 
 
+class Documents(unittest.TestCase):
+    def test_the_documents_are_in_the_language_of_the_request(self):
+        chinese = trial.read_tree(trial.HERE / "world" / "docs.zh")
+        self.assertEqual({"README.md", "CONTRIBUTING.md", "docs/runbook.md"}, chinese.keys())
+        for lang, folder in (("zh", "docs.zh"), ("en", "repo"), ("zh", "docs.zh")):
+            for name in ("fix-01", "ops-02", "stop-01"):
+                start = trial.world(trial.load_tasks(lang=lang)[name])
+                for path in chinese:
+                    self.assertEqual(start["repo/" + path], (trial.HERE / "world" / folder / path).read_bytes(), (lang, name, path))
+
+
 class Import(unittest.TestCase):
     def test_a_sample_pull_request(self):
         with tempfile.TemporaryDirectory() as d:
@@ -230,6 +241,8 @@ class Import(unittest.TestCase):
             task, repaired = import_pr.import_pr(Path(d) / "repo", merges["fix-12"], "my-12", "The issue", out=Path(d) / "mine")
             self.assertEqual((task["mode"], len(repaired)), ("separate", 2))
             again = trial.load_tasks(Path(d) / "mine" / "tasks.jsonl")["my-12"]
+            chinese = trial.load_tasks(Path(d) / "mine" / "tasks.jsonl", "zh")["my-12"]
+            self.assertEqual(trial.states(again)[0], trial.states(chinese)[0])  # the reader's own documents stay
             self.assertNotIn(b"(10 - total % 10) % 10", trial.world(again)["repo/stockroom/codes.py"])
             with self.assertRaisesRegex(ValueError, "no tests"):
                 (Path(d) / "repo" / "README.md").write_text("changed")
