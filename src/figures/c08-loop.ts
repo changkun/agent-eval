@@ -34,7 +34,7 @@ const labels = {
     grader: "Grader", graderNote: "checks the final state, reads the transcript",
     review: "Manual spot check", reviewNote: "reads a sample of transcripts and marks the simulated user's errors",
     onlyUser: "to the\nsimulated\nuser only",
-    talk: "conversation", agentTools: "agent\ntools", userTools: "user's tools\n(dual control)",
+    talk: "conversation", agentTools: "agent\ntools", userTools: "user's tools,\ndual control",
     state: "final state", transcript: "transcript", sample: "sample", calibrate: "compare",
     describe: "An evaluation loop with a simulated user: the scenario instructions go to the simulated user only; the simulated user talks with the system under test, and both may act on a shared environment (under dual control); the grader reads the final state and the transcript; a manual spot check reads some transcripts and marks the simulated user's own errors; real people doing the same tasks are compared with the simulated user.",
   },

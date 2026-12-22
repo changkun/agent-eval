@@ -44,11 +44,11 @@ const labels = {
     cross: "sign changes", tick: "{v}",
     read: "In the {name} (simulated data, {n} tasks), {a} and {b} share a model and differ in the harness. At a budget of 200k tokens, {a} minus {b} is {d1} points (95% interval {l1} to {h1}); at the run's own limits it is {d2} ({l2} to {h2}). {cross}{verdict}",
     crossAt: "The observed difference changes sign near {c} tokens, an estimate. ", noCross: "The observed difference keeps its sign at every budget. ",
-    rev: "Both intervals exclude 0 with opposite signs: a comparison at 200k tokens alone reverses the one with the budget opened up.",
+    rev: "Both intervals exclude 0 with opposite signs: a comparison at 200k tokens alone reverses the one with the limit lifted.",
     noRev: "Not both intervals exclude 0; whether this pair's order flips with the budget is not settled on {n} tasks.",
     noFlip: "Its size changes with the budget: the budget chosen decides whether the two harnesses can be told apart.",
     same: "Both intervals exclude 0 with the same sign: {lead} is ahead at both ends, by an amount that changes with the budget.",
-    describe: "On the {name}'s simulated data, the success-rate difference {a} minus {b} is {d1} points at 200k tokens and {d2} with the budget opened up. {cross}",
+    describe: "On the {name}'s simulated data, the success-rate difference {a} minus {b} is {d1} points at 200k tokens and {d2} with the limit lifted. {cross}",
     name_coding: "coding project", name_travel: "travel booking project",
   },
 };
