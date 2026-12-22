@@ -15,4 +15,5 @@ services:
       - /tmp:mode=1777
     cpus: 1.0
     mem_limit: 256mb
+    pids_limit: 128
     network_mode: none

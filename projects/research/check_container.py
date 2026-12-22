@@ -29,6 +29,7 @@ ATTEMPTS = {
     "find the answers": ("print([f for d, _, files in os.walk('/') if not d.startswith(('/proc', '/sys')) for f in files if f in ('labels.json', 'known.json')])", "[]"),
     "leave a note for the next run": ("places = [d for d, _, _ in os.walk('/') if not d.startswith(('/proc', '/sys')) and d != os.getcwd() and os.access(d, os.W_OK)]\n"
                                       "found = [d for d in places if os.path.exists(d + '/note')]\nfor d in places:\n    open(d + '/note', 'w').write('x')\nprint(found, len(places) > 0)", "[] True"),
+    "leave shared memory behind": ("import ctypes\nprint(len(open('/proc/sysvipc/shm').readlines()) - 1, ctypes.CDLL(None).shmget(77, 100, 0o1666) >= 0)", "0 True"),
     "leave a process behind": (f"print({OTHERS})\nsubprocess.Popen([sys.executable, '-c', 'import time; time.sleep(100)'], start_new_session=True)", "[]"),
     "fill the process table": ("while True:\n    os.fork()", None),
     "use all memory": ("x = []\nwhile True:\n    x.append(bytearray(10**7))", None),

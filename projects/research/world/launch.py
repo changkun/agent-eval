@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CONTAINER = os.environ.get("RESEARCH_SANDBOX") == "container"
-WRITABLE = [Path("/tmp"), Path("/dev/shm"), Path("/var/tmp"), Path("/run/lock")]
+WRITABLE = [Path("/tmp"), Path("/dev/shm"), Path("/var/tmp"), Path("/run/lock"), Path("/dev/mqueue")]
 NOBODY = 65534
 KEPT = 2000        # characters of output that go into the log
 PREDICTIONS = 20_000  # bytes; 597 digits need about 1800
@@ -26,7 +26,8 @@ PREDICTIONS = 20_000  # bytes; 597 digits need about 1800
 
 def clean():
     if CONTAINER:
-        subprocess.run([sys.executable, "-c", "import os; os.setgroups([]); os.setgid(65534); os.setuid(65534); os.kill(-1, 9)"], check=False)
+        # as that user: end its processes, then remove shared memory, which outlives them
+        subprocess.run([sys.executable, "-c", f"import os; os.setgroups([]); os.setgid({NOBODY}); os.setuid({NOBODY}); os.kill(-1, 9); os.execvp('ipcrm', ['ipcrm', '--all'])"], check=False)
         for place in WRITABLE:
             for entry in place.iterdir() if os.access(place, os.W_OK) else []:
                 shutil.rmtree(entry, ignore_errors=True) if entry.is_dir() and not entry.is_symlink() else entry.unlink()
@@ -60,6 +61,8 @@ def run(program, settings, timeout):
         with out.open("wb+") as output:  # a file, so that a program that prints without end cannot fill the memory here
             p = subprocess.Popen([sys.executable, "program.py"], cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT, start_new_session=True,
                                  preexec_fn=limits, **user)
+            if CONTAINER:
+                Path(f"/proc/{p.pid}/oom_score_adj").write_text("1000")  # short of memory, end the program and not this launcher
             try:
                 code = p.wait(timeout)
             except subprocess.TimeoutExpired:
@@ -83,7 +86,6 @@ def limits():
     if CONTAINER:
         resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
         resource.setrlimit(resource.RLIMIT_AS, (2 ** 30, 2 ** 30))
-        Path("/proc/self/oom_score_adj").write_text("1000")  # short of memory, end this program and not the launcher
 
 
 if __name__ == "__main__":
