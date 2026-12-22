@@ -3,7 +3,7 @@ status: done
 ---
 # Statistics Reference {#sec-app-stats}
 
-This appendix collects the formulas, thresholds, and rules used throughout the book. Each entry gives the formula, when to use it, when not to use it, the chapter that explains it, and the script and command that compute it. All commands are run from the root of the repository and need Python 3.10 or later and numpy; the simulated data that come with the book are under `data/`, and all options of the scripts are in `code/README.md`. The sample size tables in the last section are computed by `code/stats/sizes.py`.
+This appendix collects the formulas, thresholds, and rules used throughout the book. Each entry gives the formula, when to use it, when not to use it, the chapter that explains it, and the script and command that compute it. All commands are run from the root of the repository and need Python 3.10 or later and numpy; the companion simulated data are under `data/`, and all options of the scripts are in `code/README.md`. The sample size tables in the last section are computed by `code/stats/sizes.py`.
 
 A few rules are used again and again in the book:
 
@@ -15,7 +15,7 @@ A few rules are used again and again in the book:
 | The difference of two proportions with different units | The Newcombe interval |
 | Two systems do the same tasks | Pair task by task, and compute the 95% interval of the difference |
 | A new version is no worse than the old one | The lower end of the two-sided 95% interval of the difference is above the negative of the margin |
-| The error rates of a grader | For the overall row, the pooled proportion and a bootstrap over tasks; for the small cells of each system, the Wilson interval, and the exact interval when there are 0 to 2 errors |
+| The error rates of a grader | For the overall row, the pooled proportion and a bootstrap over tasks; for the small cells of each system, the Wilson interval, and the exact interval when the count is 0 to 2 |
 | Power computed exactly from the binomial distribution | Plan with the sample size from which the power never again falls below 80% |
 
 ## One proportion {#sec-app-stats-proportion}
@@ -72,7 +72,7 @@ The lower bound mirrors the upper bound: the lower bound for k successes is 1 mi
 
 Explained in [@sec-safety-rare], [@sec-metrics-safety]. Compute: the last two rows of the table printed by `python3 code/stats/sizes.py interval 8 58 --lang en`; for the numbers needed, see @tbl-app-c-zero and @tbl-app-c-stable.
 
-@tbl-c15-few in [@sec-one-system-expensive] uses exactly this lower bound; the interim looks in the same section use the exact lower bound for every number of successes.
+@tbl-c15-few in [@sec-one-system-expensive] uses exactly this lower bound; the looks midway in the same section use the exact lower bound for every number of successes.
 
 ### Upper limits with zero events
 
@@ -103,7 +103,7 @@ $d = \hat p_2 - \hat p_1$, and $[l_i,\,u_i]$ is the Wilson interval of group i.
 
 | Use for | Do not use for |
 |---|---|
-| Two groups with different units: the error rates in the separate calibration samples of two systems, the old and the new group of tasks in a comparison test, two systems on two different sets of tasks | Two systems that do the same tasks: pair task by task, and the interval is much narrower; grouped units (several sessions of the same user): compute the variance by group ([@sec-app-stats-clusters]) |
+| Two groups with different units: the error rates in the separate calibration samples of two systems, the old and the new group of tasks in a control test, two systems on two different sets of tasks | Two systems that do the same tasks: pair task by task, and the interval is much narrower; grouped units (several sessions of the same user): compute the variance by group ([@sec-app-stats-clusters]) |
 
 Explained in [@sec-code-grading-rates], [@sec-comparison-paired]. Compute: `python3 code/stats/sizes.py diff 13 20 14 20 --lang en`, which is the example of a human baseline and an agent in [@sec-comparison-paired].
 
@@ -194,7 +194,7 @@ The false positive rate is the proportion of trials that the grader judges a suc
 
 | Use for | Do not use for |
 |---|---|
-| The overall row: pool all labels to compute the proportion, with a bootstrap over tasks for the interval; when each task is labeled only once, use the Wilson interval directly. The small cells of each system: the Wilson interval, and the exact interval when there are 0 to 2 errors | Computing the error rate of each task first and then averaging: some tasks have a denominator of 0. The Wilson interval of each system treats several labels of the same task as independent, and is too narrow when the labels are clustered by task; say so in the report |
+| The overall row: pool all labels to compute the proportion, with a bootstrap over tasks for the interval; when each task is labeled only once, use the Wilson interval directly. The small cells of each system: the Wilson interval, and the exact interval when the count is 0 to 2 | Computing the error rate of each task first and then averaging: some tasks have a denominator of 0. The Wilson interval of each system treats several labels of the same task as independent, and is too narrow when the labels are clustered by task; say so in the report |
 
 Explained in [@sec-code-grading-rates], [@sec-model-grading-correction]. Compute:
 
@@ -316,7 +316,7 @@ n &= \left(\frac{(z_{0.975} + z_{0.8})\,s_d}{\delta}\right)^2, \\
 \end{aligned}
 $$
 
-$z_{0.975} = 1.960$ and $z_{0.8} = 0.842$. The smallest difference that n tasks can detect with 80% power is $(z_{0.975} + z_{0.8})\,s_d/\sqrt n$. With K trials per task, replace $s_d$ by $\sqrt{\sigma^2_{\Delta} + \sigma^2_{\varepsilon}/K}$. For a non-inferiority test, replace δ by the margin; this gives the number of tasks that pass with 80% power when the two versions are truly the same.
+$z_{0.975} = 1.960$ and $z_{0.8} = 0.842$. The minimum detectable difference with n tasks at 80% power is $(z_{0.975} + z_{0.8})\,s_d/\sqrt n$. With K trials per task, replace $s_d$ by $\sqrt{\sigma^2_{\Delta} + \sigma^2_{\varepsilon}/K}$. For a non-inferiority test, replace δ by the margin; this gives the number of tasks that pass with 80% power when the two versions are truly the same.
 
 | Use for | Do not use for |
 |---|---|
@@ -392,7 +392,7 @@ python3 code/stats/allocation.py data/coding --task-cost 10 --budget 900 --lang 
 
 ### Statements a few trials can support
 
-@tbl-c15-few is based on the one-sided 95% exact lower bound: it takes 14 successes out of 14 to say that the success rate is at least 80%, 29 out of 29 to say at least 90%, and 46 trials when there is 1 failure. The last two numbers are the "0 events" and "At most 1" of the row for a threshold of 10% in @tbl-app-c-zero, with the threshold read as 1 minus the success rate. A "3/5" on a single task says almost nothing; what can support a conclusion is the summary over tasks.
+@tbl-c15-few is based on the one-sided 95% exact lower bound: it takes 14 successes out of 14 to say that the success rate is at least 80%, 29 out of 29 to say at least 90%, and 46 trials when there is 1 failure. The last two numbers are the "0 events" and "At most 1 event" of the row for a threshold of 10% in @tbl-app-c-zero, with the threshold read as 1 minus the success rate. A "3/5" on a single task says almost nothing; what can support a conclusion is the summary over tasks.
 
 Explained in [@sec-one-system-expensive]. Compute: `python3 code/stats/sizes.py interval 14 14 --lang en`, which prints a one-sided 95% lower bound of 80.7%; for `interval 29 29` it is 90.2%.
 
@@ -405,7 +405,7 @@ Explained in [@sec-one-system-expensive]. Compute: `python3 code/stats/sizes.py 
 | Confidence sequence | Constructed by betting; the interval is updated after every pair of results and holds whenever one stops | When you want to be able to stop at any time; it saves the most when the true difference is larger than the design assumed |
 | Stop when the goal is out of reach | Stop when the threshold could not be reached even if all remaining trials succeeded | Does not change the conclusion, only saves trials |
 
-If one looks with an ordinary interval after every trial and stops as soon as the condition is met, the probability of a wrong call rises with the number of looks: for one system against a threshold of 80%, with at most 30 trials and the rule that the one-sided 95% exact lower bound is above the threshold, the probability of a wrong call is 4.42% when looking only once at the end and rises to 8.55% when looking every time, above the nominal one-sided 5%; with at most 60 trials it is 12.51%. The one-sided levels of the three boundaries for the paired difference, each taken alone, are 0.03%, 0.71%, and 2.25%, which add up to more than 2.5% because the three looks are correlated; counted as the error rate newly spent at each look, they are about 0.026%, 0.69%, and 1.78% in turn, 2.5% in all. The three boundaries for one system are set for a one-sided 5% and are 0.15%, 1.81%, and 4.36% when each is taken alone; computed exactly from the number of successes, the probability of a wrong call is at most 4.86% for all thresholds and maximum numbers of trials. How one step is defined and how many to do at most is written down in advance; on a real robot, trials of the same period are not independent, so update by block.
+If one looks with an ordinary interval after every trial and stops as soon as the condition is met, the probability of a wrong claim rises with the number of looks: for one system against a threshold of 80%, with at most 30 trials and the rule that the one-sided 95% exact lower bound is above the threshold, the probability of a wrong claim is 4.42% when looking only once at the end and rises to 8.55% when looking every time, above the nominal one-sided 5%; with at most 60 trials it is 12.51%. The one-sided levels of the three boundaries for the paired difference, each taken alone, are 0.03%, 0.71%, and 2.25%, which add up to more than 2.5% because the three looks are correlated; counted as the error rate newly spent at each look, they are about 0.026%, 0.69%, and 1.78% in turn, 2.5% in all. The three boundaries for one system are set for a one-sided 5% and are 0.15%, 1.81%, and 4.36% when each is taken alone; computed exactly from the number of successes, the probability of a wrong claim is at most 4.86% for all thresholds and maximum numbers of trials. How one step is defined and how many to do at most is written down in advance; on a real robot, trials of the same period are not independent, so update by block.
 
 Explained in [@sec-one-system-expensive], [@sec-one-system-adv-sequential], [@sec-comparison-sequential], [@sec-comparison-adv-groupseq]. The three looks for one system are computed exactly from the number of successes in @fig-c15-sequential; to compute a confidence sequence:
 
@@ -447,7 +447,7 @@ E\rho^2 &= \frac{\sigma^2_s}{\sigma^2_s + \sigma^2_\delta}, \qquad
 \end{aligned}
 $$
 
-The general rule: each component $\sigma^2_\alpha$ is divided by $d_\alpha$, the product of the sample sizes of the facets in α other than the object of measurement; components that contain only the object of measurement go into the universe score variance τ; those that contain the object of measurement and at least one random facet go into both $\sigma^2_\delta$ and $\sigma^2_\Delta$; those that do not contain the object of measurement but contain at least one random facet go only into $\sigma^2_\Delta$. Fixed facets change two things: a component that contains the object of measurement and whose other subscripts are all fixed facets goes into τ; one that does not contain the object of measurement and whose subscripts are all fixed facets goes into neither. The rest stays the same.
+The general rule: each component $\sigma^2_\alpha$ is divided by $d_\alpha$, the product of the sample sizes of the facets in α other than the object of measurement; components that contain only the object of measurement go into the universe score variance τ; those that contain the object of measurement and at least one random facet go into both $\sigma^2_\delta$ and $\sigma^2_\Delta$; those that do not contain the object of measurement but contain at least one random facet go only into $\sigma^2_\Delta$. Fixed facets change two things: a component that contains the object of measurement and whose other subscripts are all fixed facets goes into τ; one that does not contain the object of measurement and whose subscripts are all fixed facets goes into none of them. The rest stays the same.
 
 | Use for | Do not use for |
 |---|---|
@@ -486,7 +486,7 @@ Explained in [@sec-variance-dstudy]. Compute: `python3 code/stats/variance.py da
 
 For the flagging rules, see @tbl-c18-defects: pooled success rate ≤ 5%, success rate ≥ 95%, correlation ≤ −0.5 and a < 0, poor fit or large rater disagreement, 30% or more interrupted. The output of the rules is a list of items to read, and no conclusion is drawn about any of them before its transcripts have been read. With only a few systems, what can be read is the order of the difficulties and of the abilities; the size of discrimination cannot be estimated well, and it serves as a reason to read transcripts only when its sign is reversed and the correlation and a point the same way.
 
-**Differential item functioning.** The model is $\operatorname{logit} P_{sci} = \theta_{sc} - b_i - \gamma_i x_c$, with $x_c$ equal to 1 under the focal condition. $\operatorname{Var}(\hat\gamma_i) = 1/W_F + 1/W_R$, where the $W$ are the sums of $w_{sci}$ for this item under the two conditions; the Wald statistic is $z_i = \hat\gamma_i/\text{SE}$. When I items are tested at the same time, the Bonferroni threshold is $|z| > z_{1 - 0.025/I}$, which is 3.14 for 30 items.
+**Differential item functioning.** The model is $\operatorname{logit} P_{sci} = \theta_{sc} - b_i - \gamma_i x_c$, with $x_c$ equal to 1 for the focal group. $\operatorname{Var}(\hat\gamma_i) = 1/W_F + 1/W_R$, where the $W$ are the sums of $w_{sci}$ for this item under the two conditions; the Wald statistic is $z_i = \hat\gamma_i/\text{SE}$. When I items are tested at the same time, the Bonferroni threshold is $|z| > z_{1 - 0.025/I}$, which is 3.14 for 30 items.
 
 **Linking.** The mean-sigma method: $A = \operatorname{sd}(b^{\text{reference}})/\operatorname{sd}(b^{\text{new}})$, $B = \overline{b^{\text{reference}}} - A\,\overline{b^{\text{new}}}$, with the means and standard deviations computed over the anchor items; for 1PL, A = 1 and B is the average difference of the anchor items' difficulties. Anchor items stay unchanged across versions and are run every time; they have no defects themselves, their distribution of difficulty is close to that of the whole item set, and there are enough of them: in the simulation of [@sec-items-adv-linking], the standard error of linking with 20 anchor items is about 0.2 units of ability. Before linking, check each anchor item for differential item functioning of its own, and remove from the anchor items any whose change in difficulty is clearly out of line with the others ([@sec-integrity-prevention]).
 
@@ -508,7 +508,7 @@ python3 code/stats/items.py data/coding --band 0.3,0.7 --link 20 --dif --lang en
 | Bradley-Terry | $\Pr(i \text{ beats } j) = \sigma(\theta_i - \theta_j)$; the estimate does not exist when a system wins everything (@eq-c12-bt, [@sec-human-grading-bt], [@sec-human-grading-exist]) |
 | Person-hours | $n \cdot t \cdot (g + r\,a)$: the number of samples, the time per sample, the number of raters per sample, the proportion adjudicated, and the time for adjudication as a multiple (@eq-c12-cost) |
 
-High agreement does not mean accuracy: kappa and alpha describe the raters among themselves, and the error of a grader relative to people is described by the two error rates ([@sec-app-stats-grader]). When a judge model does pairwise comparisons, compare every pair twice with the order swapped, and count an output as the winner only when both comparisons favor it ([@sec-model-grading-forms], [@sec-model-grading-bias]).
+A high percent agreement does not mean accuracy: kappa and alpha describe the raters among themselves, and the error of a grader relative to people is described by the two error rates ([@sec-app-stats-grader]). When a judge model does pairwise comparisons, compare every pair twice with the order swapped, and count an output as the winner only when both comparisons favor it ([@sec-model-grading-forms], [@sec-model-grading-bias]).
 
 Compute: `python3 code/stats/agreement.py data/research --lang en`, `python3 code/stats/pairwise.py --simulate 600 --lang en`.
 
@@ -564,7 +564,7 @@ The tables below are computed by the subcommands of `code/stats/sizes.py`, with 
 With several trials per task, read n as the number of tasks: the Wilson interval with the number of tasks as the sample size has the width in the table, which is too wide but never too narrow; by the normal approximation of @eq-c14-var, the width actually needed is about the value in the table times $\sqrt{\rho + (1-\rho)/k}$.
 
 ::: {.table #tbl-app-c-zero title="The smallest number of trials for which the one-sided 95% upper bound is below the threshold, with the exact upper bound for 0 to 2 occurrences; also the number needed to show, with all successes or at most 1 failure, that the success rate is at least 1 − threshold (python3 code/stats/sizes.py zero --lang en)"}
-| Threshold | 0 events | At most 1 |
+| Threshold | 0 events | At most 1 event |
 |---|---|---|
 | 10% | 29 | 46 |
 | 5% | 59 | 93 |
