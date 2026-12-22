@@ -66,7 +66,7 @@ gives to a paper stays the paper's claim. Do not add a fact, a reason, or an emp
   "crucially", "notably", "it is worth noting".
 - The reader is an engineer who does not know statistics. "Readers" or "the reader", or an
   imperative in exercises; never "he". A person is "they" unless the source says otherwise.
-- American spelling. Serial comma. Straight quotation marks, double outside. Inside a caption or
+- American spelling. Serial comma. Straight quotation marks, double outside; a comma after the closing mark. Inside a caption or
   title, which already stands in double quotes, use single ones: `Press 'Draw again'`.
 - No em dash; use a comma, a colon, parentheses, or two sentences. En dashes only in ranges
   (51.4–75.0) and where the Chinese has one.

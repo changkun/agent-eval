@@ -198,7 +198,7 @@ Every section so far makes the same kind of tradeoff: fixing a condition buys re
 
 The long-running business project is an exception: its environment is simulated to begin with, and there is no real market to compare it with. Here only the simulator itself can be checked: how much the no-op baseline should lose and how much a simple rule-based policy should earn can be computed when the scenario configuration is written. If the simulator's results deviate from these, check the simulator first.
 
-Realistic and reproducible do not have to exclude each other either. One evaluation can have two layers. The main part sits in the reproducible environment and serves to compare versions and to run regressions; a small, more realistic subset is run regularly under real conditions and serves to find the problems that the reproducible environment misses. The decision table of [@sec-decisions] requires that a project with "real risk during the evaluation: yes" do only a small confirmation sample in the real environment, and this is a special case of such layering.
+Realistic and reproducible do not have to exclude each other either. One evaluation can have two layers. The main part sits in the reproducible environment and serves to compare versions and to run regressions; a small, more realistic subset is run regularly under real conditions and serves to find the problems that the reproducible environment misses. The decision table of [@sec-decisions] requires that a project with "real risk during evaluation: yes" do only a small confirmation sample in the real environment, and this is a special case of such layering.
 
 ## The environment specification, and changing one condition {#sec-environments-spec}
 
