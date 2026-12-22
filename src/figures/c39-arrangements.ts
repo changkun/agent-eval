@@ -31,7 +31,7 @@
 //         drawn as a party with no arrow.
 //   vol   Voluntary arrangements between frontier developers and outside evaluators
 //         (METR, the UK AI Security Institute, the US CAISI): pre-release access under a
-//         non-disclosure agreement, publication after the developer's review.
+//         nondisclosure agreement, publication after the developer's review.
 
 import { defineFigure, type Lang, type State } from "bookkit/figures/types.ts";
 import { tpl } from "bookkit/figures/lib/format.ts";
@@ -131,7 +131,7 @@ const en: Record<string, Regime> = {
   eu: {
     parties: {
       dev: ["Model provider", "evaluates under Article\u00a055, including adversarial testing; signatories follow the Code's Appendix\u00a03", true],
-      eval: ["Independent external evaluator", "Appendix\u00a03.5: required save few exceptions; usually at least 20\u00a0business days", true],
+      eval: ["Independent external evaluator", "Appendix\u00a03.5: required with few exceptions; generally at least 20\u00a0business days", true],
       reg: ["EU AI Office", "supervises and enforces the chapter on general-purpose models for the Commission (Article\u00a088)", true],
       buyer: ["Downstream user", "not covered here", false],
       pub: ["Public", "summaries of the reports where necessary (Measure\u00a010.2); external evaluators may publish", true],
@@ -142,22 +142,22 @@ const en: Record<string, Regime> = {
       ["dev", "pub", "summary"],
       ["eval", "pub", "own publication", { dashed: true }],
     ],
-    describe: "EU, general-purpose models with systemic risk: the provider evaluates the model under Article 55 of the AI Act, including adversarial testing; signatories of the Code bring in independent external evaluators (Appendix 3.5, with few exceptions) with enough access and time (usually at least 20 business days). The provider sends its model report to the AI Office and publishes summaries where necessary; the Commission has exclusive powers to supervise and enforce the chapter on general-purpose models and entrusts them to the AI Office (Article 88(1)); external evaluators keep control over publishing their findings.",
+    describe: "EU, general-purpose models with systemic risk: the provider evaluates the model under Article 55 of the AI Act, including adversarial testing; signatories of the Code bring in independent external evaluators (Appendix 3.5, with few exceptions) with enough access and time (generally at least 20 business days). The provider sends its model report to the AI Office and publishes summaries where necessary; the Commission has exclusive powers to supervise and enforce the chapter on general-purpose models and entrusts them to the AI Office (Article 88(1)); external evaluators keep control over publishing their findings.",
   },
   cn: {
     parties: {
-      dev: ["Service provider", "services with public-opinion attributes or social-mobilisation capacity: security assessment and filing", true],
+      dev: ["Service provider", "services with public opinion attributes or social mobilization capacity: security assessment and filing", true],
       eval: ["Third-party evaluator", "GB/T\u00a045654, a recommended standard, is also a reference for third-party assessors", true],
       reg: ["Cyberspace and sector authorities", "sensitive fields: filing, testing, recall of faulty products", true],
       buyer: ["Users and buyers", "third-party results as a reference when choosing an agent", true],
       pub: ["Public", "not covered here", false],
     },
     edges: [
-      ["dev", "eval", "brief\nresults", { both: true }],
+      ["dev", "eval", "request\nresults", { both: true }],
       ["dev", "reg", "assessment, filing"],
       ["eval", "buyer", "results"],
     ],
-    describe: "China, generative AI services and agents: services with public-opinion attributes or social-mobilisation capacity undergo a security assessment and filing under Article 17 of the 2023 interim measures; the recommended standard GB/T 45654 lists what to assess and also serves third-party assessors; the May 2026 implementing opinions call for filing, testing and recall in sensitive fields and for third-party evaluation services that help users choose agents.",
+    describe: "China, generative AI services and agents: providers of services with public opinion attributes or social mobilization capacity carry out a security assessment and filing under the relevant state provisions (Article 17 of the Interim Measures for the Management of Generative AI Services); the recommended standard GB/T 45654 lists what to assess and is also a reference for third-party assessors; the Implementation Opinions of May 2026 require filing, testing, and recall of faulty products in sensitive fields, and call for developing third-party evaluation services as a reference for users choosing agents.",
   },
   ca: {
     parties: {
@@ -168,12 +168,12 @@ const en: Record<string, Regime> = {
       pub: ["Public", "sees the framework and transparency reports; may report critical safety incidents", true],
     },
     edges: [
-      ["dev", "eval", "per\nframework", { both: true, dashed: true }],
+      ["dev", "eval", "as\nset out", { both: true, dashed: true }],
       ["dev", "reg", "incidents, summaries"],
       ["dev", "pub", "framework, reports"],
       ["pub", "reg", "incident reports"],
     ],
-    describe: "California SB 53, Business and Professions Code sections 22757.12 and 22757.13: a large frontier developer publishes a frontier AI framework on its website, describing how it uses third parties to assess catastrophic risks and the effectiveness of mitigations; before or when it deploys a new frontier model or a substantially modified one, it publishes a transparency report, which for a large frontier developer states the extent to which third-party evaluators were involved. The transparency report and critical safety incident reports bind every frontier developer, not only large ones; the figure draws a large one. The Office of Emergency Services receives critical safety incident reports, and receives confidentially large frontier developers' summaries of assessments of catastrophic risk from internal use of their frontier models, every three months or on another reasonable schedule the developer communicates in writing; according to the office's reporting page, members of the public can report critical safety incidents. The sections are in appendix I.",
+    describe: "California SB 53, Business and Professions Code sections 22757.12 and 22757.13: a large frontier developer publishes a frontier AI framework on its website, describing how it uses third parties to assess catastrophic risks and the effectiveness of mitigations; before or when it deploys a new frontier model or a substantially modified one, it publishes a transparency report, which for a large frontier developer states the extent to which third-party evaluators were involved. The transparency report and critical safety incident reports bind every frontier developer, not only large ones; the figure draws a large one. The Office of Emergency Services receives critical safety incident reports, and receives confidentially large frontier developers' summaries of assessments of catastrophic risk from internal use of their frontier models, every three months or on another reasonable schedule the developer communicates in writing; according to the office's reporting page, members of the public can report critical safety incidents. The sections are in Appendix I.",
   },
   nyc: {
     parties: {
@@ -184,26 +184,26 @@ const en: Record<string, Regime> = {
       pub: ["Applicants and public", "audit date and summary on the employer's website", true],
     },
     edges: [
-      ["dev", "eval", "history\ndata"],
+      ["dev", "eval", "past\ndata"],
       ["eval", "buyer", "data, results", { both: true }],
       ["buyer", "pub", "summary"],
     ],
-    describe: "New York City Local Law 144: an employer or employment agency may use or keep using an automated employment decision tool only if its latest independent bias audit is no more than a year old; the auditor has never been involved in using, developing or distributing the tool, and during the audit has no employment relationship and no direct or material indirect financial interest with an employer or agency that seeks to use or continue to use the tool or a vendor that developed or distributes it. The audit uses historical data, the employer's own or the vendor's pooled data from several employers; to rely on an audit that uses others' data, the employer must have given the auditor its own data or never used the tool; test data may be used when historical data is insufficient for a statistically significant audit. The employer publishes the audit date and a summary of results on its website. The Department of Consumer and Worker Protection enforces the law; the audit results do not go to it.",
+    describe: "New York City Local Law 144: an employer or employment agency may use or keep using an automated employment decision tool only if its latest independent bias audit is no more than a year old; the auditor has never been involved in using, developing, or distributing the tool, and during the audit has no employment relationship with, and no direct or material indirect financial interest in, an employer or employment agency that seeks to use or continue to use the tool or a vendor that developed or distributes it. The audit uses historical data, the employer's own or the vendor's pooled data from several employers; to rely on an audit that uses others' data, the employer must have given the auditor its own data or never used the tool; test data may be used when historical data is insufficient for a statistically significant audit. The employer publishes the audit date and a summary of results on its website. The Department of Consumer and Worker Protection enforces the law; the audit results do not go to it.",
   },
   vol: {
     parties: {
-      dev: ["Frontier developer", "pre-release checkpoints and less-safeguarded versions; non-disclosure agreement", true],
-      eval: ["Outside evaluator", "METR, UK AI Security Institute, US CAISI and others; developer reviews before publication", true],
+      dev: ["Frontier developer", "pre-release checkpoints and less-safeguarded versions; nondisclosure agreement", true],
+      eval: ["External evaluator", "METR, UK AI Security Institute, US CAISI, and others; developer reviews before publication", true],
       reg: ["Regulator", "agreed between the two sides, not required by law", false],
       buyer: ["User", "not covered here", false],
-      pub: ["Public", "outside reports; summaries in system cards", true],
+      pub: ["Public", "external reports; summaries in system cards", true],
     },
     edges: [
       ["dev", "eval", "access\nfindings", { both: true }],
       ["eval", "pub", "report"],
       ["dev", "pub", "system card"],
     ],
-    describe: "Voluntary third-party evaluation: before release, a frontier developer gives outside evaluators (METR, the UK AI Security Institute, the US CAISI and others) checkpoints and versions with fewer safeguards under a non-disclosure agreement; findings go to the developer first, and public reports are reviewed, and in some arrangements approved, by the developer before publication; the developer publishes summaries in system cards. The arrangement is agreed between the two sides, not required by law.",
+    describe: "Voluntary third-party evaluation: before release, a frontier developer gives external evaluators (METR, the UK AI Security Institute, the US CAISI, and others) checkpoints and versions with fewer safeguards under a nondisclosure agreement; findings go to the developer first, and public reports are reviewed, and in some arrangements approved, by the developer before publication; the developer publishes summaries in system cards. The arrangement is agreed between the two sides, not required by law.",
   },
 };
 

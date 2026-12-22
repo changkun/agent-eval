@@ -58,11 +58,11 @@ const labels = {
     m_asian: "Male · Asian", f_asian: "Female · Asian",
     sex: "By sex", race: "By race", inter: "Intersection of sex and race",
     xRatio: "Impact ratio", xRate: "Selection rate",
-    refRatio: "four fifths (0.8)", refRate: "4/5 of the reference rate",
+    refRatio: "four fifths (0.8)", refRate: "four fifths of the reference rate",
     refNote: "ref.",
     readRatio: "{set}, the reference is {ref} (selection rate {refRate}, {refN} applications). The lowest impact ratio is {min}'s: {ir}, 95% interval {lo} to {hi}. The intervals are this narrow because each category has thousands to tens of thousands of applications; the reference category's rate is an estimate too, and the interval includes its error.",
     readRate: "{set}: selection rates run from {min}'s {minRate} ({lo} to {hi}) to {max}'s {maxRate}. The dashed line is four fifths of the reference rate, {cut}; a dot left of it means an impact ratio below 0.8.",
-    describe: "PwC's bias audit under New York City Local Law 144 (completed 21 May 2026, read 16 December 2026), {set}, {view}. The lowest impact ratio is {min}'s, {ir}, 95% interval {lo} to {hi}.",
+    describe: "PwC's bias audit under New York City Local Law 144 (completed May 21, 2026, accessed December 16, 2026), {set}, {view}. The lowest impact ratio is {min}'s, {ir}, 95% interval {lo} to {hi}.",
     vRatio: "impact ratios with Katz intervals", vRate: "selection rates with Wilson intervals",
   },
 };
@@ -136,7 +136,7 @@ function render(st: State<P>, lang: Lang): string {
   // the ratio view its row is the highlighted one, in the rate view the reference's is.
   const minKey = data.reduce((a, b) => (b.ir < a.ir ? b : a)).key;
   const items: IntervalRow[] = data.map((s) => {
-    const name = `${L[s.key]}（${nn(s.n)}）`;
+    const name = lang === "zh" ? `${L[s.key]}（${nn(s.n)}）` : `${L[s.key]} (${nn(s.n)})`;
     const color = s.key === minKey ? R.s1 : R.s2;
     if (ratio) {
       return {
