@@ -62,6 +62,7 @@ import numpy as np
 import dataset
 from dist import t_cdf, t_ppf
 from intervals import clopper_pearson, few_events
+from lang import by_lang
 
 
 def trial_columns(ds: dataset.Dataset, unit: str) -> tuple[np.ndarray, np.ndarray]:
@@ -146,7 +147,8 @@ def paired(ds: dataset.Dataset, a: str, b: str, at: np.ndarray, mask: np.ndarray
     d = np.array([xa[t] - xb[t] for t in common])
     n = len(d)
     if n < 2:
-        dataset.fail(f"{a} 与 {b} 都有有效试验的任务不足 2 个，求不出配对区间。")
+        dataset.fail(by_lang(f"{a} 与 {b} 都有有效试验的任务不足 2 个，求不出配对区间。",
+                             f"fewer than 2 tasks have valid trials of both {a} and {b}, so there is no paired interval."))
     mean = float(d.mean())
     se = float(d.std(ddof=1)) / math.sqrt(n)
     half = t_ppf(0.5 + level / 2, n - 1) * se
@@ -240,116 +242,160 @@ def default_budgets(at: np.ndarray, total: np.ndarray, mask: np.ndarray) -> list
 
 def fmt_amount(v: float, unit: str) -> str:
     if math.isinf(v):
-        return "不设上限"
+        return by_lang("不设上限", "no limit")
     if unit == "steps":
-        return f"{v:.0f} 步"
+        return by_lang(f"{v:.0f} 步", f"{v:.0f} steps")
     if v >= 1e8:
-        return f"{v / 1e8:.3g} 亿"
+        return by_lang(f"{v / 1e8:.3g} 亿", f"{float(f'{v / 1e6:.3g}'):g}M")
     if v >= 1e4:
-        return f"{v / 1e4:.4g} 万"
+        return by_lang(f"{v / 1e4:.4g} 万",
+                       f"{float(f'{v / 1e6:.4g}'):g}M" if v >= 1e6 else f"{v / 1e3:.4g}k")
     return f"{v:.0f}"
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="成功率随预算变化的曲线与每次成功的用量（第 9 章）。")
-    ap.add_argument("project", help="项目目录，例如 data/coding")
-    ap.add_argument("--systems", help="只看这些系统，逗号分隔，例如 M1-H1,M1-H2")
-    ap.add_argument("--budgets", help="预算的取值，逗号分隔，例如 1e5,3e5,1e6；inf 表示不设上限")
-    ap.add_argument("--unit", choices=["tokens", "steps"], default="tokens", help="预算的单位，默认 token")
-    ap.add_argument("--a", help="配对比较的第一个系统")
-    ap.add_argument("--b", help="配对比较的第二个系统")
+    ap = argparse.ArgumentParser(description=by_lang("成功率随预算变化的曲线与每次成功的用量（第 9 章）。",
+                                                     "Success rate as a function of the budget, and usage per success "
+                                                     "(Chapter 9)."))
+    ap.add_argument("project", help=by_lang("项目目录，例如 data/coding", "project directory, for example data/coding"))
+    ap.add_argument("--systems", help=by_lang("只看这些系统，逗号分隔，例如 M1-H1,M1-H2",
+                                              "only these systems, separated by commas, for example M1-H1,M1-H2"))
+    ap.add_argument("--budgets", help=by_lang("预算的取值，逗号分隔，例如 1e5,3e5,1e6；inf 表示不设上限",
+                                              "budgets, separated by commas, for example 1e5,3e5,1e6; inf means no "
+                                              "limit"))
+    ap.add_argument("--unit", choices=["tokens", "steps"], default="tokens", help=by_lang("预算的单位，默认 token",
+                                                                                          "unit of the budget, tokens by default"))
+    ap.add_argument("--a", help=by_lang("配对比较的第一个系统", "first system of the paired comparison"))
+    ap.add_argument("--b", help=by_lang("配对比较的第二个系统", "second system of the paired comparison"))
     ap.add_argument("--level", type=float, default=0.95)
     ap.add_argument("--infra", choices=["exclude", "fail"], default="exclude",
-                    help="中断的试验：exclude 全部不计（默认）；fail 把超时和内存不足记为失败、"
-                         "token 照计，接口限流和仿真器出错仍不计")
-    ap.add_argument("--tasks", type=int, help="只用随机抽出的这么多个任务（例如 20）")
-    ap.add_argument("--trials", type=int, help="每个任务只用前这么多次试验（例如 3）")
-    ap.add_argument("--seed", type=int, default=0, help="抽任务的随机种子")
-    ap.add_argument("--boot", type=int, help="用任务自助法重抽这么多次，给出最低点的 95%% 范围（例如 1000）")
-    ap.add_argument("--boot-seed", type=int, default=9, help="自助法的随机种子（默认与第 9 章的图相同）")
+                    help=by_lang("中断的试验：exclude 全部不计（默认）；fail 把超时和内存不足记为失败、"
+                                 "token 照计，接口限流和仿真器出错仍不计",
+                                 "interrupted trials: exclude leaves all of them out (default); fail counts timeouts "
+                                 "and out-of-memory as failures with their tokens, and still leaves out rate limits "
+                                 "and simulator errors"))
+    ap.add_argument("--tasks", type=int, help=by_lang("只用随机抽出的这么多个任务（例如 20）",
+                                                      "use only this many randomly drawn tasks (for example 20)"))
+    ap.add_argument("--trials", type=int, help=by_lang("每个任务只用前这么多次试验（例如 3）",
+                                                       "use only this many first trials of each task (for example 3)"))
+    ap.add_argument("--seed", type=int, default=0, help=by_lang("抽任务的随机种子", "random seed for drawing the tasks"))
+    ap.add_argument("--boot", type=int, help=by_lang("用任务自助法重抽这么多次，给出最低点的 95%% 范围（例如 1000）",
+                                                     "resample this many times with a bootstrap over tasks to give the "
+                                                     "95%% range of the lowest point (for example 1000)"))
+    ap.add_argument("--boot-seed", type=int, default=9, help=by_lang("自助法的随机种子（默认与第 9 章的图相同）",
+                                                                     "random seed of the bootstrap (by default the same as in the "
+                                                                     "figure of Chapter 9)"))
     a = ap.parse_args(argv)
 
     ds = dataset.load(a.project)
     if a.unit == "steps" and "success" not in ds.trials:
-        dataset.fail("按步数作预算只适用于有 success 列的项目（coding、travel、robot）。")
+        dataset.fail(by_lang("按步数作预算只适用于有 success 列的项目（coding、travel、robot）。",
+                             "a budget in steps applies only to projects with a success column (coding, travel, robot)."))
     at, total = trial_columns(ds, a.unit)
     mask = subsample(ds, mask_of(ds, a.infra == "fail"), a.tasks, a.trials, a.seed)
     systems = a.systems.split(",") if a.systems else dataset.system_names(ds)
     for s in systems + [x for x in (a.a, a.b) if x]:
         if s not in dataset.system_names(ds):
-            dataset.fail(f"项目 {ds.project} 没有被测系统 {s}；可选：{', '.join(dataset.system_names(ds))}。")
+            dataset.fail(by_lang(f"项目 {ds.project} 没有被测系统 {s}；可选：{', '.join(dataset.system_names(ds))}。",
+                                 f"project {ds.project} has no system {s}; choose from "
+                                 f"{', '.join(dataset.system_names(ds))}."))
     budgets = [float(x) for x in a.budgets.split(",")] if a.budgets else default_budgets(at, total, mask)
-    word = "步数" if a.unit == "steps" else "token"
+    word = by_lang("步数", "steps") if a.unit == "steps" else by_lang("token", "tokens")
     sp = "" if a.unit == "steps" else " "
-    note = "不计基础设施失败的试验" if a.infra == "exclude" else "超时和内存不足记为失败、token 照计，不计接口限流和仿真器出错"
+    note = by_lang("不计基础设施失败的试验", "trials with infrastructure failures left out") if a.infra == "exclude" else by_lang("超时和内存不足记为失败、token 照计，不计接口限流和仿真器出错",
+                                                              "timeouts and out-of-memory counted as failures with their "
+                                                              "tokens, rate limits and simulator errors left out")
     if a.tasks or a.trials:
-        note += f"；抽样：{a.tasks or '全部'} 个任务，每个前 {a.trials or '全部'} 次试验，种子 {a.seed}"
+        note += by_lang(f"；抽样：{a.tasks or '全部'} 个任务，每个前 {a.trials or '全部'} 次试验，种子 {a.seed}",
+                        f"; sample: {a.tasks or 'all'} tasks, the first {a.trials or 'all'} trials of each, seed "
+                        f"{a.seed}")
     pct = f"{a.level * 100:g}%"
-    print(f"{ds.name}：成功率随{sp}{word}{sp}预算的变化（{ds.data_label}；主设计，{note}）")
+    print(by_lang(f"{ds.name}：成功率随{sp}{word}{sp}预算的变化（{ds.data_label}；主设计，{note}）",
+                  f"{ds.name}: success rate as a function of the budget in {word} ({ds.data_label}; main design, {note})"))
     if a.unit == "steps":
-        print("数据只记了总步数：“成功且总步数 ≤ S”是在 S 步之内成功的下限。")
+        print(by_lang("数据只记了总步数：“成功且总步数 ≤ S”是在 S 步之内成功的下限。",
+                      'The data record only the total number of steps: "succeeded with a total of at most S steps" is '
+                      "a lower bound on success within S steps."))
     if ds.project in ("operations", "research"):
-        print("这个项目要到试验结束才知道成败，曲线只有一级台阶，在整次试验的 token 数上。")
+        print(by_lang("这个项目要到试验结束才知道成败，曲线只有一级台阶，在整次试验的 token 数上。",
+                      "In this project success is known only at the end of the trial, so the curve has a single step, "
+                      "at the tokens of the whole trial."))
 
     curves = {s: curve(ds, s, at, total, mask, budgets, a.level) for s in systems}
     starred = any(c["exact"] for s in systems for c in curves[s])
     mark = lambda c: "*" if c["exact"] else ""
     print()
-    print(f"成功率与 {pct} 区间（以任务为单位）")
-    dataset.print_table(["预算"] + systems, [
+    print(by_lang(f"成功率与 {pct} 区间（以任务为单位）", f"Success rate and {pct} interval (unit: the task)"))
+    dataset.print_table([by_lang("预算", "Budget")] + systems, [
         [fmt_amount(b, a.unit)] + [f"{c[i]['rate']:.3f} [{c[i]['lo']:.3f}, {c[i]['hi']:.3f}]{mark(c[i])}" for c in (curves[s] for s in systems)]
         for i, b in enumerate(budgets)])
     if starred:
-        print("  其余是 t 区间；标 * 的是精确区间：成功或失败（成功率 × 任务数）只有 0 到 2 次，t 区间在这里会缩成一点或偏窄，"
-              "按全书的规则改用精确区间（第 14 章）。")
+        print(by_lang("  其余是 t 区间；标 * 的是精确区间：成功或失败（成功率 × 任务数）只有 0 到 2 次，t 区间在这里会缩成一点或偏窄，"
+                      "按全书的规则改用精确区间（第 14 章）。",
+                      "  The others are t intervals; those marked * are exact intervals: with only 0 to 2 successes or "
+                      "failures (success rate × number of tasks), the t interval would shrink to a point or be too "
+                      "narrow, so the exact interval is used, by the rule of the whole book (Chapter 14)."))
     print()
-    print(f"每次成功的{sp}{word}（全部试验在这一预算下用掉的{sp}{word}{sp}之和 ÷ 成功次数；括号里是每次试验的{sp}{word}）")
-    dataset.print_table(["预算"] + systems, [
+    print(by_lang(f"每次成功的{sp}{word}（全部试验在这一预算下用掉的{sp}{word}{sp}之和 ÷ 成功次数；括号里是每次试验的{sp}{word}）",
+                  f"{word.capitalize()} per success (all {word} used by the trials under this budget ÷ number of "
+                  f"successes; in parentheses, {word} per trial)"))
+    dataset.print_table([by_lang("预算", "Budget")] + systems, [
         [fmt_amount(b, a.unit)] + [
-            ("无成功" if math.isnan(c[i]["per_success"]) else fmt_amount(c[i]["per_success"], a.unit)) + f"（{fmt_amount(c[i]['per_trial'], a.unit)}）"
+            (by_lang("无成功", "no success") if math.isnan(c[i]["per_success"]) else fmt_amount(c[i]["per_success"], a.unit)) + by_lang(f"（{fmt_amount(c[i]['per_trial'], a.unit)}）",
+                                                                                                              f" ({fmt_amount(c[i]['per_trial'], a.unit)})")
             for c in (curves[s] for s in systems)]
         for i, b in enumerate(budgets)])
     print()
-    print(f"每次成功的{sp}{word}{sp}最低的预算（逐一查过每个可能的取值）")
+    print(by_lang(f"每次成功的{sp}{word}{sp}最低的预算（逐一查过每个可能的取值）",
+                  f"Budget with the fewest {word} per success (every possible value checked)"))
     rows = []
     for s in systems:
         c = cheapest(ds, s, at, total, mask)
         if c is None:
-            rows.append([s, "无成功", "", "", ""])
+            rows.append([s, by_lang("无成功", "no success"), "", "", ""])
             continue
         rows.append([s, fmt_amount(c["budget"], a.unit), fmt_amount(c["per_success"], a.unit), f"{c['rate']:.3f}",
-                     f"{c['rate_full']:.3f}（{fmt_amount(c['per_success_full'], a.unit)}）"])
-    dataset.print_table(["被测系统", "预算", f"每次成功的{sp}{word}", "这时的成功率", "不设上限时的成功率（每次成功的用量）"], rows)
+                     by_lang(f"{c['rate_full']:.3f}（{fmt_amount(c['per_success_full'], a.unit)}）",
+                             f"{c['rate_full']:.3f} ({fmt_amount(c['per_success_full'], a.unit)})")])
+    dataset.print_table([by_lang("被测系统", "System"), by_lang("预算", "Budget"), by_lang(f"每次成功的{sp}{word}", f"{word.capitalize()} per success"), by_lang("这时的成功率", "Success rate there"), by_lang("不设上限时的成功率（每次成功的用量）",
+                                                                             "Success rate with no limit (usage per success)")], rows)
     if a.boot:
         print()
-        print(f"最低点的 {pct} 范围（任务自助法，{a.boot} 次，种子 {a.boot_seed}）")
+        print(by_lang(f"最低点的 {pct} 范围（任务自助法，{a.boot} 次，种子 {a.boot_seed}）",
+                      f"{pct} range of the lowest point (bootstrap over tasks, {a.boot} resamples, seed {a.boot_seed})"))
         rows = []
         for s in systems:
             bt = cheapest_boot(ds, s, at, total, mask, a.boot, a.boot_seed, a.level)
             if bt is None:
-                rows.append([s, "无成功", ""])
+                rows.append([s, by_lang("无成功", "no success"), ""])
                 continue
-            rows.append([s, " 到 ".join(fmt_amount(v, a.unit) for v in bt["budget"]),
-                         " 到 ".join(fmt_amount(v, a.unit) for v in bt["per_success"])])
-        dataset.print_table(["被测系统", "最低点所在的预算", f"最低的每次成功的{sp}{word}"], rows)
+            rows.append([s, by_lang(" 到 ", " to ").join(fmt_amount(v, a.unit) for v in bt["budget"]),
+                         by_lang(" 到 ", " to ").join(fmt_amount(v, a.unit) for v in bt["per_success"])])
+        dataset.print_table([by_lang("被测系统", "System"), by_lang("最低点所在的预算", "Budget of the lowest point"), by_lang(f"最低的每次成功的{sp}{word}", f"Fewest {word} per success")], rows)
 
     if a.a and a.b:
         print()
-        print(f"{a.a} 减 {a.b} 的逐任务差与 {pct} 区间（配对；区间逐点成立）")
+        print(by_lang(f"{a.a} 减 {a.b} 的逐任务差与 {pct} 区间（配对；区间逐点成立）",
+                      f"Per-task difference {a.a} minus {a.b} and {pct} interval (paired; each interval holds for its "
+                      "own budget)"))
         rows = []
         ps = [paired(ds, a.a, a.b, at, mask, b, a.level) for b in budgets]
         adj = holm([p["p"] for p in ps])
         for b, p, h in zip(budgets, ps, adj):
             rows.append([fmt_amount(b, a.unit), p["n"], f"{p['mean'] * 100:+.1f}", f"[{p['lo'] * 100:+.1f}, {p['hi'] * 100:+.1f}]",
-                         "区间不含 0" if p["lo"] > 0 or p["hi"] < 0 else "区间含 0", f"{p['p']:.3f}", f"{h:.3f}"])
-        dataset.print_table(["预算", "任务数", "差（百分点）", "区间", "", "双侧 p 值", "Holm 校正后"], rows)
+                         by_lang("区间不含 0", "interval without 0") if p["lo"] > 0 or p["hi"] < 0 else by_lang("区间含 0", "interval contains 0"), f"{p['p']:.3f}", f"{h:.3f}"])
+        dataset.print_table([by_lang("预算", "Budget"), by_lang("任务数", "Tasks"), by_lang("差（百分点）", "Difference (percentage points)"), by_lang("区间", "Interval"), "", by_lang("双侧 p 值", "Two-sided p-value"), by_lang("Holm 校正后", "After Holm")], rows)
         if len(budgets) > 1:
-            print(f"Holm 校正把 {len(budgets)} 档预算当作一族比较；校正后的 p 值小于 0.05 的档，族错误率控制在 5% 以内。")
+            print(by_lang(f"Holm 校正把 {len(budgets)} 档预算当作一族比较；校正后的 p 值小于 0.05 的档，族错误率控制在 5% 以内。",
+                          f"The Holm procedure treats the {len(budgets)} budgets as one family of comparisons; for the "
+                          "budgets whose corrected p-value is below 0.05, the family-wise error rate stays within 5%."))
         ch = sign_changes(ds, a.a, a.b, at, mask)
         if ch:
-            print(f"观察到的差改变符号的预算（估计，不是检验）：{', '.join(fmt_amount(c, a.unit) for c in ch)}")
+            print(by_lang(f"观察到的差改变符号的预算（估计，不是检验）：{', '.join(fmt_amount(c, a.unit) for c in ch)}",
+                          "Budgets at which the observed difference changes sign (an estimate, not a test): "
+                          f"{', '.join(fmt_amount(c, a.unit) for c in ch)}"))
         else:
-            print("观察到的差在全部预算上符号不变。")
+            print(by_lang("观察到的差在全部预算上符号不变。", "The observed difference keeps its sign at all budgets."))
 
 
 if __name__ == "__main__":
