@@ -178,7 +178,7 @@ export function cost(p: Project, w: Way): Cost {
 const sig = (x: number, d = 2) => {
   if (x === 0) return 0;
   const k = Math.pow(10, d - 1 - Math.floor(Math.log10(Math.abs(x))));
-  return Math.round(x * k) / k;
+  return Number((Math.round(x * k) / k).toPrecision(12)); // so that 1 million is not 999,999.99…
 };
 const grouped = (x: number) => {
   const [i, f] = String(x).split(".");
