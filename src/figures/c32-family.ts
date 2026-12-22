@@ -49,8 +49,8 @@ const labels = {
     ind: "independent tasks",
     fam: "instances of {g} templates",
     floor: "half-width limit as instances grow: ±{f}",
-    read: "{g} templates, ρ_g = {rho}: with {m} instances per template, {n} in all, the design effect is {deff}, worth about {neff} independent tasks, a half-width of about ±{hw} points; however many instances, the half-width stays above ±{floor} points. Reaching ±10 takes at least {gmin} templates. Independent tasks reach ±10 at 58 and ±5 at 231.",
-    describe: "{g} templates, ρ_g = {rho}: {m} instances per template give a design effect of {deff}, about {neff} independent tasks, ±{hw} points, limit ±{floor}; at least {gmin} templates reach ±10.",
+    read: "{g} templates, ρ_group = {rho}: with {m} instances per template, {n} in all, the design effect is {deff}, worth about {neff} independent tasks, a half-width of about ±{hw} points; however many instances, the half-width is never below ±{floor} points. Reaching ±10 takes at least {gmin} templates. Independent tasks: 58 for ±10, 231 for ±5.",
+    describe: "{g} templates, ρ_group = {rho}: {m} instances per template give a design effect of {deff}, about {neff} independent tasks, ±{hw} points, limit ±{floor}; at least {gmin} templates reach ±10.",
   },
 };
 
@@ -60,7 +60,7 @@ const params = {
     options: [5, 10, 20, 40].map((v) => ({ value: v, label: { en: String(v), zh: String(v) } })),
   },
   rho: {
-    kind: "choice", label: { en: "Correlation within a template ρ_g", zh: "同一模板内的相关 ρ组" }, default: 0.3, control: "buttons",
+    kind: "choice", label: { en: "Correlation within a template, ρ", zh: "同一模板内的相关 ρ组" }, default: 0.3, control: "buttons",
     options: [0.1, 0.3, 0.5].map((v) => ({ value: v, label: { en: String(v), zh: String(v) } })),
   },
 } as const;

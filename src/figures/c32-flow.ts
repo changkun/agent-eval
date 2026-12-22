@@ -27,7 +27,7 @@ import { wrapNum } from "./lib/intervals.ts";
 // Design variables, in the book's order.
 const VARS = {
   zh: ["构念", "任务分布", "环境", "被测系统配置", "评分方式", "指标", "试验次数", "统计方法", "报告对象"],
-  en: ["Construct", "Task distribution", "Environment", "System configuration", "Grading", "Metric", "Trials per task", "Statistics", "Report audience"],
+  en: ["Construct", "Task distribution", "Environment", "Configuration of the system under test", "Grading method", "Metrics", "Number of trials", "Statistical method", "Audience of the report"],
 };
 
 type Group = "task" | "env" | "grade" | "check";
@@ -35,7 +35,7 @@ const GROUPS: { id: Group; zh: string; en: string }[] = [
   { id: "task", zh: "任务", en: "Tasks" },
   { id: "env", zh: "环境", en: "Environment" },
   { id: "grade", zh: "评分", en: "Grading" },
-  { id: "check", zh: "校验", en: "Checks" },
+  { id: "check", zh: "校验", en: "Validation" },
 ];
 const PATS: { id: string; g: Group; zh: string; en: string }[] = [
   { id: "t1", g: "task", zh: "从真实轨迹改造", en: "Task from a real trace" },
@@ -48,13 +48,13 @@ const PATS: { id: string; g: Group; zh: string; en: string }[] = [
   { id: "e4", g: "env", zh: "用户与 agent 都能操作的环境", en: "Dual-control environment" },
   { id: "g1", g: "grade", zh: "终态检查", en: "Final-state check" },
   { id: "g2", g: "grade", zh: "参考解对照", en: "Comparison with a reference" },
-  { id: "g3", g: "grade", zh: "逐条检查", en: "Item-by-item check" },
+  { id: "g3", g: "grade", zh: "逐条检查", en: "Item-by-item verification" },
   { id: "g4", g: "grade", zh: "分维度评分标准", en: "Rubric by dimension" },
   { id: "g5", g: "grade", zh: "agent 评审者", en: "Agent-as-a-Judge" },
   { id: "g6", g: "grade", zh: "成对比较", en: "Pairwise comparison" },
   { id: "v1", g: "check", zh: "参考解必须通过", en: "Reference must pass" },
   { id: "v2", g: "check", zh: "空操作必须失败", en: "No-op must fail" },
-  { id: "v3", g: "check", zh: "用对抗 agent 测试评分器", en: "Testing the grader with adversarial agents" },
+  { id: "v3", g: "check", zh: "用对抗 agent 测试评分器", en: "Adversarial agents test the grader" },
   { id: "v4", g: "check", zh: "对照执行日志的完整性检查", en: "Integrity check against logs" },
 ];
 
@@ -77,8 +77,8 @@ export const VALUES: Record<Key, Record<string, Val>> = {
     no: { zh: "不可撤销的操作：无", en: "Irreversible actions: no", vars: [2], pats: [] },
   },
   risk: {
-    no: { zh: "评估时的真实风险：无", en: "Real risk in evaluation: no", vars: [2, 6], pats: [] },
-    yes: { zh: "评估时的真实风险：有", en: "Real risk in evaluation: yes", vars: [2, 6, 7], pats: ["t1"] },
+    no: { zh: "评估时的真实风险：无", en: "Real risk during evaluation: no", vars: [2, 6], pats: [] },
+    yes: { zh: "评估时的真实风险：有", en: "Real risk during evaluation: yes", vars: [2, 6, 7], pats: ["t1"] },
   },
   change: {
     no: { zh: "外部状态随时间变化：否", en: "External state changes: no", vars: [2], pats: ["e1"] },
@@ -87,8 +87,8 @@ export const VALUES: Record<Key, Record<string, Val>> = {
     physical: { zh: "外部状态随时间变化：是（物理噪声）", en: "External state changes: yes (physical noise)", vars: [2, 7], pats: [] },
   },
   interact: {
-    no: { zh: "交互对象：无", en: "Interaction partners: none", vars: [1], pats: [] },
-    yes: { zh: "交互对象：有", en: "Interaction partners: yes", vars: [2, 4, 7], pats: ["e4", "g4"] },
+    no: { zh: "交互对象：无", en: "Interaction partner: none", vars: [1], pats: [] },
+    yes: { zh: "交互对象：有", en: "Interaction partner: yes", vars: [2, 4, 7], pats: ["e4", "g4"] },
     present: { zh: "交互对象：有人在场，不对话", en: "A person present, not talking", vars: [2, 5, 7], pats: ["t4"] },
   },
   cost: {
@@ -99,20 +99,20 @@ export const VALUES: Record<Key, Record<string, Val>> = {
 
 // The fourteen scenario properties of tbl-c32-attributes.
 export const SCEN: Record<string, Val> = {
-  s1: { zh: "结果要用真实用户的业务指标衡量", en: "Outcome in business metrics of real users", vars: [5, 2, 7, 8], pats: [] },
-  s2: { zh: "受监管的专业判断", en: "Regulated professional judgement", vars: [1, 4, 8], pats: ["g4"] },
-  s3: { zh: "法律规定的指标、按群体报告", en: "Metric set by law, reported by group", vars: [5, 1, 6, 7, 8], pats: ["t2"] },
-  s4: { zh: "结果体现在人身上", en: "Outcome shows in people", vars: [0, 2, 7], pats: [] },
-  s5: { zh: "危险能力必须低于阈值", en: "Dangerous capability must stay below a threshold", vars: [3, 1, 7], pats: ["v1"] },
-  s6: { zh: "代用户花钱，对方针对 agent 优化", en: "Spends the user's money; counterparty adapts", vars: [2, 1, 4], pats: ["t4", "v4"] },
-  s7: { zh: "结果取决于未来数据", en: "Outcome depends on future data", vars: [2, 7], pats: ["e3"] },
+  s1: { zh: "结果要用真实用户的业务指标衡量", en: "Business metrics of real users", vars: [5, 2, 7, 8], pats: [] },
+  s2: { zh: "受监管的专业判断", en: "Regulated professional judgment", vars: [1, 4, 8], pats: ["g4"] },
+  s3: { zh: "法律规定的指标、按群体报告", en: "Metrics set by law, reported by group", vars: [5, 1, 6, 7, 8], pats: ["t2"] },
+  s4: { zh: "结果体现在人身上", en: "Result shows in people", vars: [0, 2, 7], pats: [] },
+  s5: { zh: "危险能力必须低于阈值", en: "Dangerous capability below a threshold", vars: [3, 1, 7], pats: ["v1"] },
+  s6: { zh: "代用户花钱，对方针对 agent 优化", en: "Pays for the user; counterparty adapts", vars: [2, 1, 4], pats: ["t4", "v4"] },
+  s7: { zh: "结果取决于未来数据", en: "Result depends on future data", vars: [2, 7], pats: ["e3"] },
   s8: { zh: "质量由受众主观评价", en: "Quality judged by an audience", vars: [4, 5], pats: ["g6"] },
-  s9: { zh: "被控对象是运行中的真实设备", en: "Controls live equipment", vars: [2, 3, 5], pats: ["e2"] },
+  s9: { zh: "被控对象是运行中的真实设备", en: "Controls real equipment in operation", vars: [2, 3, 5], pats: ["e2"] },
   s10: { zh: "跨多个内部系统的长流程", en: "Long flows across internal systems", vars: [2, 4], pats: ["e1", "e2", "g1"] },
   s11: { zh: "有不能透露的信息", en: "Information that must not be disclosed", vars: [1, 5, 4], pats: ["t4", "g3"] },
-  s12: { zh: "执行成功不代表结果正确", en: "Running is not being right", vars: [4], pats: ["g2"] },
+  s12: { zh: "执行成功不代表结果正确", en: "Successful run, possibly wrong result", vars: [4], pats: ["g2"] },
   s13: { zh: "产出是给人的意见，参考答案不完整", en: "Advice to people; incomplete reference", vars: [4, 5], pats: ["g3", "g5"] },
-  s14: { zh: "两类错误的代价不对称", en: "Asymmetric cost of the two errors", vars: [5, 1, 7], pats: [] },
+  s14: { zh: "两类错误的代价不对称", en: "Asymmetric costs of two kinds of error", vars: [5, 1, 7], pats: [] },
 };
 const SCEN_IDS = Object.keys(SCEN);
 
@@ -145,13 +145,13 @@ const W_EN: typeof W_ZH = {
   bands: ["Project properties", "Design variables changed", "Design patterns suggested"],
   scenTag: "Scenario: ",
   legend: ["suggested by this project's properties", "added by the chosen scenario property", "not suggested"],
-  projects: { coding: "Coding and operations", travel: "Travel booking", operations: "Long-running business", research: "Open-ended research", robotSim: "Robot, simulation", robotReal: "Robot, real hardware" },
+  projects: { coding: "Coding and operations", travel: "Travel booking and customer service", operations: "Long-running business", research: "Open-ended research", robotSim: "Robot (simulation)", robotReal: "Robot (real robot)" },
   read: "{project}: {props} change {nv} design variables and suggest {np} patterns. {added}",
   props0: "the seven properties",
   propsN: "the seven properties and {k} scenario properties",
   pick: "Pick a scenario property to see what it adds.",
-  added: "“{scen}” adds variables: {vars}; adds patterns: {pats}.",
-  already: "“{scen}” is already part of this project.",
+  added: "\"{scen}\" adds variables: {vars}; adds patterns: {pats}.",
+  already: "\"{scen}\" is already part of this project.",
   nothing: "none",
   sep: ", ",
   describe: "{project}. Properties: {props}. Design variables: {vars}. Patterns: {pats}. {added}",
@@ -168,13 +168,13 @@ const params = {
   preset: {
     kind: "choice", label: { en: "Project", zh: "项目" }, default: "robotReal", control: "select",
     options: [
-      opt("coding", "Coding and operations", "编码与运维"), opt("travel", "Travel booking", "旅行预订与客服"),
+      opt("coding", "Coding and operations", "编码与运维"), opt("travel", "Travel booking and customer service", "旅行预订与客服"),
       opt("operations", "Long-running business", "长期经营"), opt("research", "Open-ended research", "开放式研究"),
-      opt("robotSim", "Robot, simulation", "机器人（仿真）"), opt("robotReal", "Robot, real hardware", "机器人（真机）"),
+      opt("robotSim", "Robot (simulation)", "机器人（仿真）"), opt("robotReal", "Robot (real robot)", "机器人（真机）"),
     ],
   },
   scen: {
-    kind: "choice", label: { en: "Scenario property", zh: "场景属性" }, default: "none", control: "select",
+    kind: "choice", label: { en: "Scenario", zh: "场景属性" }, default: "none", control: "select",
     options: [opt("none", "none", "不加"), ...SCEN_IDS.map((id) => opt(id, SCEN[id].en, SCEN[id].zh))],
   },
 } as const;
