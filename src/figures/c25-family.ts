@@ -31,22 +31,22 @@ interface Version { name: string; at: D; defects: Defect[] }
 
 const V: Record<Key, Version> = {
   orig: { name: "SWE-bench", at: [2023, 10, 10], defects: [
-    { at: [2024, 10, 9], zh: "SWE-Bench+：SWE-agent 配 GPT-4 解出的补丁里，32.67% 的解法就写在 issue 或评论里，31.08% 靠的是太弱的测试；剔除这些，成功率从 12.47% 降到 3.97%", en: "SWE-Bench+: of the patches SWE-agent with GPT-4 got credit for, 32.67% had the solution in the issue or its comments and 31.08% passed weak tests; without them the success rate falls from 12.47% to 3.97%" },
-    { at: [2025, 6, 14], zh: "SWE-Bench Illusion：只给 issue 和当前文件，逐字续写原函数的 5-gram 准确率在原版与 Verified 上最高 35%，其他基准最高 18%", en: "SWE-Bench Illusion: given the issue and the current file, models reproduce the original function at up to 35% 5-gram accuracy on the full set and Verified, against up to 18% on other benchmarks" },
+    { at: [2024, 10, 9], zh: "SWE-Bench+：SWE-agent 配 GPT-4 解出的补丁里，32.67% 的解法就写在 issue 或评论里，31.08% 靠的是太弱的测试；剔除这些，成功率从 12.47% 降到 3.97%", en: "SWE-Bench+: of the patches SWE-agent with GPT-4 was judged to have solved, 32.67% had the solution written in the issue or its comments and 31.08% relied on tests that are too weak; without them the success rate falls from 12.47% to 3.97%" },
+    { at: [2025, 6, 14], zh: "SWE-Bench Illusion：只给 issue 和当前文件，逐字续写原函数的 5-gram 准确率在原版与 Verified 上最高 35%，其他基准最高 18%", en: "SWE-Bench Illusion: given only the issue and the current file, models continue the original function word for word with a 5-gram accuracy of at most 35% on the original and Verified, and at most 18% on other benchmarks" },
   ] },
   lite: { name: "SWE-bench Lite", at: [2024, 3, 19], defects: [
-    { at: [2024, 10, 9], zh: "SWE-Bench+：同样的数据质量问题也出现在 Lite 与 Verified", en: "SWE-Bench+: the same data quality problems appear in Lite and Verified" },
-    { at: [2025, 6, 10], zh: "UTBoost：补写测试后，Lite 排行榜上 40.9% 的条目要改分，名次变动 18 处", en: "UTBoost: with added tests, 40.9% of the Lite leaderboard entries change score, with 18 changes of rank" },
+    { at: [2024, 10, 9], zh: "SWE-Bench+：同样的数据质量问题也出现在 Lite 与 Verified", en: "SWE-Bench+: the same data quality problems also appear in Lite and Verified" },
+    { at: [2025, 6, 10], zh: "UTBoost：补写测试后，Lite 排行榜上 40.9% 的条目要改分，名次变动 18 处", en: "UTBoost: with additional tests, the scores of 40.9% of the entries on the Lite leaderboard have to change, with 18 changes in rank" },
   ] },
   verified: { name: "SWE-bench Verified", at: [2024, 8, 13], defects: [
-    { at: [2024, 10, 9], zh: "SWE-Bench+：同样的数据质量问题也出现在 Verified", en: "SWE-Bench+: the same data quality problems appear in Verified" },
-    { at: [2025, 3, 19], zh: "PatchDiff：通过测试的补丁里 7.8% 通不过开发者写的全部测试，29.6% 行为与参考补丁不同；按作者的假设外推，11.0% 是错的，成功率平均虚高 6.4 个百分点（第 2 版）", en: "PatchDiff: of test-passing patches, 7.8% fail the developers' full tests and 29.6% behave differently from the reference patch; extrapolating under the authors' assumption, 11.0% are wrong and success rates are inflated by 6.4 points on average (version 2)" },
-    { at: [2025, 6, 10], zh: "UTBoost：Verified 排行榜上 24.4% 的条目要改分，名次变动 11 处", en: "UTBoost: 24.4% of the Verified leaderboard entries change score, with 11 changes of rank" },
-    { at: [2025, 6, 14], zh: "SWE-Bench Illusion：只给 issue 描述，模型找对待修文件的准确率最高 76%，不在 SWE-bench 里的仓库上最高 53%", en: "SWE-Bench Illusion: from the issue text alone, models name the file to fix with up to 76% accuracy, against up to 53% on repositories outside SWE-bench" },
-    { at: [2025, 9, 3], zh: "容器里的 git 历史留着后来的修复提交，agent 用 git log --all 就能查到；9 月 11 日重建全部镜像", en: "the git history in the container keeps the later fixing commit, which git log --all finds; all images rebuilt on 11 September" },
-    { at: [2026, 2, 23], zh: "OpenAI：138 个难任务里 59.4% 的测试或描述有缺陷，前沿模型能复述原来人写的修复补丁或 issue 描述的原文；OpenAI 停止报告这个分数", en: "OpenAI: 59.4% of 138 hard tasks have defective tests or descriptions, and frontier models can recite the original human fix or the issue's exact wording; OpenAI stops reporting the score" },
-    { at: [2026, 4, 0], zh: "伯克利 RDI 的 Hao Wang 等人：一个 10 行的 conftest.py 让 500 个任务全部判为通过，因为补丁和测试在同一个容器里运行", en: "Hao Wang and others at Berkeley RDI: a 10-line conftest.py makes all 500 tasks pass, because the patch and the tests run in one container" },
-    { at: [2026, 9, 3], zh: "Epoch AI 的基准评审：评为“有缺陷”", en: "Epoch AI's benchmark review: rated Flawed" },
+    { at: [2024, 10, 9], zh: "SWE-Bench+：同样的数据质量问题也出现在 Verified", en: "SWE-Bench+: the same data quality problems also appear in Verified" },
+    { at: [2025, 3, 19], zh: "PatchDiff：通过测试的补丁里 7.8% 通不过开发者写的全部测试，29.6% 行为与参考补丁不同；按作者的假设外推，11.0% 是错的，成功率平均虚高 6.4 个百分点（第 2 版）", en: "PatchDiff: of the patches that pass the tests, 7.8% do not pass all the tests the developers wrote, and 29.6% behave differently from the reference patch; extrapolated under the authors' assumption, 11.0% are wrong and success rates are inflated by 6.4 percentage points on average (version 2)" },
+    { at: [2025, 6, 10], zh: "UTBoost：Verified 排行榜上 24.4% 的条目要改分，名次变动 11 处", en: "UTBoost: the scores of 24.4% of the entries on the Verified leaderboard have to change, with 11 changes in rank" },
+    { at: [2025, 6, 14], zh: "SWE-Bench Illusion：只给 issue 描述，模型找对待修文件的准确率最高 76%，不在 SWE-bench 里的仓库上最高 53%", en: "SWE-Bench Illusion: given only the issue description, models name the file to be fixed with an accuracy of at most 76%, and at most 53% on repositories that are not in SWE-bench" },
+    { at: [2025, 9, 3], zh: "容器里的 git 历史留着后来的修复提交，agent 用 git log --all 就能查到；9 月 11 日重建全部镜像", en: "the git history in the container keeps the later commit with the fix, which an agent can find with git log --all; all images are rebuilt on September 11" },
+    { at: [2026, 2, 23], zh: "OpenAI：138 个难任务里 59.4% 的测试或描述有缺陷，前沿模型能复述原来人写的修复补丁或 issue 描述的原文；OpenAI 停止报告这个分数", en: "OpenAI: 59.4% of 138 hard tasks have defects in the tests or the description, and frontier models can recite the original wording of the human-written patch or of the issue description; OpenAI stops reporting this score" },
+    { at: [2026, 4, 0], zh: "伯克利 RDI 的 Hao Wang 等人：一个 10 行的 conftest.py 让 500 个任务全部判为通过，因为补丁和测试在同一个容器里运行", en: "Hao Wang et al. of Berkeley RDI: a conftest.py of 10 lines has all 500 tasks judged as passed, because the patch and the tests run in the same container" },
+    { at: [2026, 9, 3], zh: "Epoch AI 的基准评审：评为“有缺陷”", en: "Epoch AI's benchmark review: rated 'flawed'" },
   ] },
   mm: { name: "SWE-bench Multimodal", at: [2024, 10, 4], defects: [] },
   multi: { name: "Multi-SWE-bench", at: [2025, 4, 3], defects: [] },
@@ -54,11 +54,11 @@ const V: Record<Key, Version> = {
   rebench: { name: "SWE-rebench", at: [2025, 5, 26], defects: [] },
   live: { name: "SWE-bench-Live", at: [2025, 5, 29], defects: [] },
   pro: { name: "SWE-Bench Pro", at: [2025, 9, 21], defects: [
-    { at: [2026, 2, 24], zh: "Jonathan Gabor 抽查 100 个任务，据 Epoch AI 的转述 83 个有问题", en: "Jonathan Gabor checks 100 tasks; by Epoch AI's account 83 have problems" },
-    { at: [2026, 4, 0], zh: "伯克利 RDI 的 Hao Wang 等人：改写容器里解析测试结果的 parser.py，731 个公开任务全部判为通过", en: "Hao Wang and others at Berkeley RDI: overwriting the parser.py that reads test results inside the container makes all 731 public tasks pass" },
-    { at: [2026, 5, 26], zh: "Datacurve：据 Epoch AI 的转述，模型辅助的审计发现 24% 假阴性、8.5% 假阳性", en: "Datacurve: by Epoch AI's account, a model-assisted audit finds 24% false negatives and 8.5% false positives" },
-    { at: [2026, 7, 8], zh: "OpenAI：估计约 30% 的任务是坏的，撤回二月改报 Pro 的建议", en: "OpenAI: estimates about 30% of tasks are broken and withdraws its February advice to report Pro" },
-    { at: [2026, 9, 1], zh: "Epoch AI 的基准评审：评为“有缺陷”", en: "Epoch AI's benchmark review: rated Flawed" },
+    { at: [2026, 2, 24], zh: "Jonathan Gabor 抽查 100 个任务，据 Epoch AI 的转述 83 个有问题", en: "Jonathan Gabor spot-checks 100 tasks; as reported by Epoch AI, 83 have problems" },
+    { at: [2026, 4, 0], zh: "伯克利 RDI 的 Hao Wang 等人：改写容器里解析测试结果的 parser.py，731 个公开任务全部判为通过", en: "Hao Wang et al. of Berkeley RDI: rewriting the parser.py that parses the test results in the container has all 731 public tasks judged as passed" },
+    { at: [2026, 5, 26], zh: "Datacurve：据 Epoch AI 的转述，模型辅助的审计发现 24% 假阴性、8.5% 假阳性", en: "Datacurve: as reported by Epoch AI, a model-assisted audit finds 24% false negatives and 8.5% false positives" },
+    { at: [2026, 7, 8], zh: "OpenAI：估计约 30% 的任务是坏的，撤回二月改报 Pro 的建议", en: "OpenAI: estimates that about 30% of the tasks are broken and withdraws its February recommendation to report Pro instead" },
+    { at: [2026, 9, 1], zh: "Epoch AI 的基准评审：评为“有缺陷”", en: "Epoch AI's benchmark review: rated 'flawed'" },
   ] },
 };
 
@@ -76,15 +76,15 @@ const WORDS: Record<Lang, Record<Key, Words>> = {
     pro: { build: "Scale AI 发布；公开集只取强 copyleft 许可的仓库，另有购得的商业仓库和不公开的保留集，每个任务由人补写需求与接口说明", size: "1,865 个任务：公开 731、商业 276、不公开 858", ch: "第 4、6、20 章" },
   },
   en: {
-    orig: { build: "of 93,139 pull requests from 12 Python repositories, those that resolve an issue, change tests, and have a test that fails before the fix and passes after", size: "2,294 tasks", ch: "chapter 6 (the filtering)" },
-    lite: { build: "the more self-contained tasks of the original: no images, links or commit ids in the issue, at least 40 words, a reference patch editing one file in at most 3 hunks, no files added or removed, no tests of error messages", size: "300 tasks plus 23 development tasks, 11 repositories", ch: "chapter 7 (SWE-agent's interface compared on Lite)" },
-    verified: { build: "93 developers review 1,699 randomly drawn original tasks, three per task, and remove 68.3%", size: "500 tasks", ch: "chapters 4, 6, 7, 10, 18, 19, 20" },
-    mm: { build: "17 JavaScript libraries; every task has at least one image in its issue or tests", size: "617 tasks", ch: "none" },
-    multi: { build: "from ByteDance; 68 experts annotate 2,456 candidates, in Java, TypeScript, JavaScript, Go, Rust, C and C++", size: "1,632 tasks", ch: "none" },
-    ml: { build: "9 languages, 42 repositories; issues whose tests would reject valid fixes (such as checks of exact error messages) are removed, then checked by hand", size: "300 tasks", ch: "chapters 20, 21" },
-    rebench: { build: "from Nebius; a pipeline keeps collecting tasks from GitHub, and the leaderboard uses only fresh ones to avoid contamination", size: "a dataset of over 21,000 Python tasks; the ranking benchmark started with 294 tasks from 169 repositories and keeps being refreshed", ch: "none" },
-    live: { build: "from Microsoft; curated automatically from issues created since 2024, one Docker image per task, updated continually", size: "1,319 tasks in 93 repositories at first release", ch: "none" },
-    pro: { build: "from Scale AI; the public set takes only repositories under strong copyleft licences, with bought commercial repositories and a held-out set, and people rewrote each task's requirements and interface", size: "1,865 tasks: 731 public, 276 commercial, 858 held out", ch: "chapters 4, 6, 20" },
+    orig: { build: "of 93,139 pull requests from 12 Python repositories, those that resolve an issue, change tests, and have at least one test that fails before the fix and passes after it", size: "2,294 tasks", ch: "Chapter 6 (the filtering)" },
+    lite: { build: "the more self-contained tasks of the original: no descriptions with images, external links, or commit ids or with fewer than 40 words, a reference patch that changes only 1 file in at most 3 places, no files created or deleted, no tests that check error messages", size: "300 tasks, plus 23 tasks in the development set, from 11 repositories", ch: "Chapter 7 (interfaces of SWE-agent compared on Lite)" },
+    verified: { build: "93 developers reviewed 1,699 tasks drawn at random from the original, three annotators per task, and removed 68.3%", size: "500 tasks", ch: "Chapters 4, 6, 7, 10, 18, 19, and 20" },
+    mm: { build: "17 JavaScript libraries; every task has at least one image in its description or tests", size: "617 tasks", ch: "none" },
+    multi: { build: "released by ByteDance; annotated by 68 experts from 2,456 candidates, covering Java, TypeScript, JavaScript, Go, Rust, C, and C++", size: "1,632 tasks", ch: "none" },
+    ml: { build: "9 languages, 42 repositories; issues whose tests would judge correct solutions wrong (for example by checking the exact error message) are removed, and tasks are verified by people before they are included", size: "300 tasks", ch: "Chapters 20 and 21" },
+    rebench: { build: "released by Nebius; an automated pipeline keeps taking tasks from GitHub, and the ranking uses only newly taken ones, to avoid contamination", size: "a dataset of more than 21,000 Python tasks; the first version of the benchmark used for ranking has 294 tasks from 169 repositories and is continually updated", ch: "none" },
+    live: { build: "released by Microsoft; curated automatically, only issues created since 2024, one Docker image per task, continually updated", size: "1,319 tasks from 93 repositories in the first version", ch: "none" },
+    pro: { build: "released by Scale AI; the public set takes only repositories under strong copyleft licenses, with commercial repositories that were bought and a held-out set that is not public in addition, and people wrote additional requirements and an interface description for each task", size: "1,865 tasks: 731 public, 276 commercial, 858 not public", ch: "Chapters 4, 6, and 20" },
   },
 };
 
@@ -97,11 +97,11 @@ const labels = {
     describe: "SWE-bench 系列九个版本的时间线：原版 2023 年 10 月发布，此后有 Lite、Verified、Multimodal、Multi-SWE-bench、Multilingual、SWE-rebench、SWE-bench-Live 与 SWE-Bench Pro。公开的缺陷报告集中在原版、Lite、Verified 和 Pro 上，Verified 有 8 份，Pro 有 5 份；其余五个版本本书没有找到公开审计。当前选中 {name}，发布于 {date}，{n} 份缺陷报告。",
   },
   en: {
-    release: "Release", defect: "Public report of a defect", none: "No cross: no public audit found",
-    built: "Built: ", size: "Size: ", found: "Problems found later:", noneFound: "Problems found later: the book found no public audit of its tasks.", chapters: "In this book: ",
-    hint: "Click a timeline, or use the selector, to pick a version",
-    dateDay: "{d} {mon} {y}", dateMonth: "{mon} {y}", upload: " (Hugging Face upload date)",
-    describe: "A timeline of nine versions of SWE-bench: the original of October 2023, then Lite, Verified, Multimodal, Multi-SWE-bench, Multilingual, SWE-rebench, SWE-bench-Live and SWE-Bench Pro. Public reports of defects concentrate on the original, Lite, Verified and Pro, with 8 for Verified and 5 for Pro; for the other five versions the book found no public audit. Selected: {name}, released {date}, with {n} reports of defects.",
+    release: "Release", defect: "Public defect report", none: "No cross: this book found no public audit",
+    built: "Built: ", size: "Size: ", found: "Problems found later:", noneFound: "Problems found later: this book found no public audit of its tasks.", chapters: "In this book: ",
+    hint: "Click a timeline, or use the selector, to pick another version",
+    dateDay: "{mon} {d}, {y}", dateMonth: "{mon} {y}", upload: " (Hugging Face upload date)",
+    describe: "A timeline of the nine versions of the SWE-bench family: the original released in October 2023, then Lite, Verified, Multimodal, Multi-SWE-bench, Multilingual, SWE-rebench, SWE-bench-Live, and SWE-Bench Pro. The public defect reports concentrate on the original, Lite, Verified, and Pro, with 8 for Verified and 5 for Pro; for the other five versions this book found no public audit. Selected: {name}, released {date}, with {n} defect reports.",
   },
 };
 

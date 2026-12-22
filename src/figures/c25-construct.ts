@@ -52,25 +52,25 @@ const zh: Texts = {
 
 const en: Texts = {
   parts: [
-    { name: "Locate", note: "understand the issue, find the place to change, reproduce the problem" },
-    { name: "Change", note: "change the behaviour asked for without breaking anything else" },
-    { name: "Verify", note: "write and run tests that show the change works" },
-    { name: "Follow conventions", note: "style, documentation, interface design, maintainable later" },
+    { name: "Locate", note: "understand the issue, find the place in the repository to change, reproduce the problem" },
+    { name: "Change", note: "get the behavior asked for right, without breaking other functions" },
+    { name: "Verify", note: "write and run its own tests to confirm that the change works" },
+    { name: "Follow the repository's conventions", note: "style, documentation, interface design; easy to maintain later" },
   ],
   graders: [
-    { name: "Hidden tests", note: "automatic, cheap, repeatable (chapter 10)" },
-    { name: "Static checks", note: "lint, format, types, size of the change" },
-    { name: "Judge model reading the diff", note: "one model call, needs calibrating (chapter 11)" },
-    { name: "Maintainer review", note: "most costly, itself noisy (chapter 12)" },
+    { name: "Hidden tests", note: "automatic, cheap, reproducible (Chapter 10)" },
+    { name: "Static checks", note: "lint, formatting, types, size of the change" },
+    { name: "Judge model that reads the diff", note: "one model call, has to be calibrated (Chapter 11)" },
+    { name: "Maintainer review", note: "costs the most, itself noisy (Chapter 12)" },
   ],
   cells: [
-    [[1, "only when a fix in the wrong place makes a test fail"], [0, "does not see it"], [1, "can check the touched files against the issue"], [2, "sees it"]],
-    [[2, "scores it directly, but only the behaviour the tests cover"], [1, "type checks catch some errors"], [1, "reads obvious logic errors, not runtime behaviour"], [2, "core functionality and breaking other code, two of METR's reasons to reject"]],
-    [[0, "hidden tests replace the agent's own; writing tests does not change the score"], [1, "coverage tools show whether the change is tested"], [1, "can see whether the diff adds tests of this change"], [2, "sees it"]],
-    [[0, "does not see it"], [1, "style, format and type annotations can be checked"], [1, "can read against the contribution guide; needs calibrating"], [2, "sees it: METR's code quality reason"]],
+    [[1, "shows only when a change in the wrong place makes a test fail"], [0, "not seen"], [1, "can check against the issue which files were changed"], [2, "seen"]],
+    [[2, "graded directly, but only the behavior the tests spell out"], [1, "type checks catch some of the errors"], [1, "can read obvious logic errors, does not see runtime behavior"], [2, "core functionality and breaking other code, two of METR's reasons for rejection"]],
+    [[0, "the hidden tests replace the agent's own; whether it wrote tests does not affect the score"], [1, "coverage tools can show whether the change is tested"], [1, "can see whether the diff has new tests, and whether they test this change"], [2, "seen"]],
+    [[0, "not seen"], [1, "style, formatting, and type annotations can be checked automatically"], [1, "can read it against the contribution guide; its judgment has to be calibrated"], [2, "seen; METR's category 'code quality'"]],
   ],
-  lv: ["does not see it", "in part or indirectly", "scores it directly"],
-  describe: "The construct of a coding task in four parts: locate, change, verify, follow the repository's conventions. Hidden tests score only the change directly, and only the behaviour they cover; locating shows only indirectly, and verifying and conventions not at all. Static checks and a judge model reading the diff each add a part; a maintainer's review sees all four but costs most and is itself noisy.",
+  lv: ["not seen", "in part or indirectly", "graded directly"],
+  describe: "The construct of a coding task in four parts: locate, change, verify, follow the repository's conventions. Hidden tests directly grade only the change, and only the behavior they spell out; locating shows only indirectly, and verifying and the repository's conventions are not seen. Static checks and a judge model that reads the diff each add a part; a maintainer's review sees all four parts but costs the most and is itself noisy.",
 };
 const T: Record<Lang, Texts> = { zh, en };
 
@@ -174,7 +174,7 @@ function describe(_st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c25-construct",
-  title: { en: "The parts of a coding task and the graders that see them", zh: "编码任务的构念与看得到它的评分器" },
+  title: { en: "The construct of a coding task and the graders that can see it", zh: "编码任务的构念与看得到它的评分器" },
   labels,
   params: {},
   render: (st, lang) => render(st as State<P>, lang),
