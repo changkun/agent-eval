@@ -157,3 +157,9 @@ html[lang="en"] .callout-advanced > summary .callout-label::after { content: " Â
   html[lang="en"] .stack-wide td + td::before { content: attr(data-label) ":\00a0"; }
   html[lang="en"] .stack-wide td + td:not(:last-child)::after { content: "; "; }
 }
+
+/* A list whose longest entry is wider than a phone (the chapter titles of appendix H in
+   English) shrinks with the figure instead of widening the page. */
+.fig-controls:has(> .fig-select) { min-width: 0; }
+.fig-select .fig-ctl-name { flex-shrink: 0; }
+.fig-select select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }

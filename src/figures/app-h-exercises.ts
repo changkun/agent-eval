@@ -36,6 +36,7 @@ const CHAPTERS = Object.keys(CHAPTER_INDEX).map(Number).sort((a, b) => a - b);
 const L = {
   en: {
     head: "{project}: {n} exercises",
+    headOne: "{project}: 1 exercise",
     headAll: "{project}: all {n} exercises",
     total: "The first way shown on each card, summed: {tokens}; {machine}; {person} of human work.",
     totalEach: "The first way shown on each card, summed for each project:",
@@ -49,6 +50,7 @@ const L = {
   },
   zh: {
     head: "{project}：{n} 个练习",
+    headOne: "{project}：1 个练习",
     headAll: "{project}：全部 {n} 个练习",
     total: "按每张卡片的第一种做法合计：{tokens}；{machine}；人工{person}。",
     totalEach: "按每张卡片上各项目的第一种做法合计：",
@@ -183,7 +185,7 @@ function headLines(p: P, hits: Hit[], w: number, lang: Lang): string[] {
   const T = L[lang];
   const all = EXERCISES.length;
   const pname = p.project === "all" ? T.allProjects : nameOf(p.project as Project, lang);
-  const head = hits.length === all ? fill(T.headAll, { project: pname, n: all }) : fill(T.head, { project: pname, n: hits.length });
+  const head = hits.length === all ? fill(T.headAll, { project: pname, n: all }) : fill(hits.length === 1 ? T.headOne : T.head, { project: pname, n: hits.length });
   if (!hits.length) return [head];
   if (p.project !== "all") return [head, ...wrap(keep(fill(T.total, totalsOf(hits, p.project as Project, lang)), lang), w, TYPE.small)];
   const shown = PROJECT_KEYS.filter((proj) => hits.some((h) => h.rows.some((r) => r.proj === proj)));

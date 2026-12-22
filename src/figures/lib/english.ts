@@ -28,7 +28,7 @@ const zhQuantities = (s: string) =>
   [...s.matchAll(/([一二两三四五六七八九十])(成|十万|百万|千万|万|亿)/g)].map((m) =>
     (m[1] === "两" ? 2 : HAN.indexOf(m[1])) * { 成: 10, 万: 1e4, 十万: 1e5, 百万: 1e6, 千万: 1e7, 亿: 1e8 }[m[2]]!);
 const zhNumbers = (s: string) =>
-  [...s.matchAll(new RegExp(`(${DIGITS.source})\\s*(?:多\\s*)?([万亿]?)`, "g"))].map((m) => exact(value(m[1]) * ({ 万: 1e4, 亿: 1e8 }[m[2]] ?? 1)));
+  [...s.matchAll(new RegExp(`(${DIGITS.source})\\s*(?:多\\s*)?(百万|[万亿]?)`, "g"))].map((m) => exact(value(m[1]) * ({ 万: 1e4, 百万: 1e6, 亿: 1e8 }[m[2]] ?? 1)));
 // 上册 and 下册 are Volume 1 and Volume 2 in English.
 const enNumbers = (text: string) => {
   const s = text.replace(/\bVolume [12]\b/g, "");
