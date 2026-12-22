@@ -50,13 +50,13 @@ const labels = {
     describe: "两个样本量问题。上：模拟用户的严重错误率为 {r} 时，读 n 段轨迹得到的 95% 区间（期望次数 0 到 2 时为精确区间，其余为 Wilson 区间）与一次也没看到时的单侧 95% 上限；读 20 段至少看到一次的概率 {c20}，50 段 {c50}；20 段按期望次数的区间 {lo20} 到 {hi20}，100 段 {lo100} 到 {hi100}；0/20 的上限 {u20}，0/50 的上限 {u50}。下：真人与模拟用户的成功率之差的 95% 区间半宽，随真人对话总数变化，分每个任务 1、2、4 人；差距在任务间的标准差 {tau} 个百分点，模拟用户下每个任务 {s} 次试验。20 段（20 × 1）±{h0}，60 段（30 × 2）±{h1}，120 段（60 × 2）±{h2}，240 段（120 × 2）±{h3}；八成把握能看出的差距 {d0}、{d1}、{d2}、{d3} 个百分点。",
   },
   en: {
-    t1: "Transcripts: critical error rate", t2: "Sessions: gap, real people vs. simulated",
-    x1: "Transcripts read", x2: "Sessions with real people",
+    t1: "Transcripts: critical error rate", t2: "Conversations: gap, real people vs. simulated",
+    x1: "Transcripts read", x2: "Conversations with real people",
     y1: "Error rate", y2: "Half-width (points)", y2s: "Half-width (pts)",
     band: "95% interval at the expected count", zero: "One-sided bound when none is seen",
     m: "{m} per task",
-    read: "At an error rate of {r}, the chance of seeing it at least once is {c20} in 20 transcripts and {c50} in 50; at the expected count, 20 transcripts give an interval of {lo20} to {hi20} and 100 give {lo100} to {hi100}; none seen in 20 gives a one-sided 95% bound of about {u20}, none in 50 about {u50}. Sessions with real people (task-to-task SD of the gap {tau} points, {s} simulated trials per task): 20 sessions (20 tasks × 1 person) give a half-width of about ±{h0}, 60 (30 × 2) ±{h1}, 120 (60 × 2) ±{h2}, 240 (120 × 2) ±{h3} points; the gaps detectable with 80% power are about {d0}, {d1}, {d2}, and {d3} points.",
-    describe: "Two sample-size questions. Top: with a critical error rate of {r}, the 95% interval from reading n transcripts (exact where the expected count is 0 to 2, Wilson otherwise) and the one-sided 95% bound when none shows the error; the chance of seeing it at least once is {c20} in 20 transcripts and {c50} in 50; at the expected count the interval is {lo20} to {hi20} for 20 and {lo100} to {hi100} for 100; the bound is {u20} for 0/20 and {u50} for 0/50. Bottom: the half-width of the 95% interval of the gap in success rate between real people and the simulated user against the number of sessions, for 1, 2, and 4 people per task; task-to-task SD of the gap {tau} points, {s} simulated trials per task. 20 sessions (20 × 1) ±{h0}, 60 (30 × 2) ±{h1}, 120 (60 × 2) ±{h2}, 240 (120 × 2) ±{h3}; detectable gaps {d0}, {d1}, {d2}, and {d3} points.",
+    read: "At an error rate of {r}, the chance of seeing it at least once is {c20} in 20 transcripts and {c50} in 50; at the expected count, 20 transcripts give an interval of {lo20} to {hi20} and 100 give {lo100} to {hi100}; none seen in 20 gives a one-sided 95% bound of about {u20}, none in 50 about {u50}. Conversations with real people (task-to-task SD of the gap {tau} points, {s} simulated trials per task): 20 conversations (20 tasks × 1 person) give a half-width of about ±{h0}, 60 (30 × 2) ±{h1}, 120 (60 × 2) ±{h2}, 240 (120 × 2) ±{h3} points; the gaps detectable with 80% power are about {d0}, {d1}, {d2}, and {d3} points.",
+    describe: "Two sample-size questions. Top: with a critical error rate of {r}, the 95% interval from reading n transcripts (exact where the expected count is 0 to 2, Wilson otherwise) and the one-sided 95% bound when none shows the error; the chance of seeing it at least once is {c20} in 20 transcripts and {c50} in 50; at the expected count the interval is {lo20} to {hi20} for 20 and {lo100} to {hi100} for 100; the bound is {u20} for 0/20 and {u50} for 0/50. Bottom: the half-width of the 95% interval of the gap in success rate between real people and the simulated user against the number of conversations, for 1, 2, and 4 people per task; task-to-task SD of the gap {tau} points, {s} simulated trials per task. 20 conversations (20 × 1) ±{h0}, 60 (30 × 2) ±{h1}, 120 (60 × 2) ±{h2}, 240 (120 × 2) ±{h3}; detectable gaps {d0}, {d1}, {d2}, and {d3} points.",
   },
 };
 
@@ -191,7 +191,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c08-samples",
-  title: { en: "How many transcripts, how many sessions", zh: "读多少段轨迹，要多少段真人对话" },
+  title: { en: "How many transcripts, how many conversations", zh: "读多少段轨迹，要多少段真人对话" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

@@ -270,11 +270,11 @@ Four practices follow from this.
 **Calibration with real people from the target population.** To know how the agent performs for older users, for users who speak a dialect, or for users in another country, the calibration sample of real people has to come from these populations, and the calculation in the lower half of @fig-c08-samples has to be done once for each population. This costs much more than one overall calibration; when the budget is not enough, start with the one or two populations where problems are most likely.
 
 ::: {.principle}
-**Question**: is the simulated role itself a source of error?
+**Question**: Is the simulated role itself a source of error?
 
-**Principle**: yes. A simulated role is part of the measuring instrument: its errors change the trial itself, and running more trials cannot remove them; a different simulated role is a different instrument. Treat it like a grader: fix its version, spot-check its conversations by hand, void and rerun the trials in which it made errors, and calibrate it with a small sample of real people, checking separately by language and population.
+**Principle**: Yes. A simulated role is part of the measuring instrument: its errors change the trial itself, and running more trials cannot remove them; a different simulated role is a different instrument. Treat it like a grader: fix its version, spot-check its conversations by hand, void and rerun the trials in which it made errors, and calibrate it with a small sample of real people, checking separately by language and population.
 
-**Simplest option**: a fixed, scripted conversation; use a role played by a model only when what the other side says must change with the behavior of the agent, and after every change to it, have a person read 20 interactions.
+**Simplest option**: A fixed, scripted conversation; use a role played by a model only when what the other side says must change with the behavior of the agent, and after every change to it, have a person read 20 interactions.
 :::
 
 ## Design exercises {#sec-simulated-users-exercises .unnumbered}
