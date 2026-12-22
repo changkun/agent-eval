@@ -48,10 +48,10 @@ TEXT = {
         "rows": ["Time", "Bottom of the cup above counter", "Over the sink, seen from above", "Robot touches the cup", "Speed of the cup", "Report of the policy"], "none": "(none yet)", "done": "done",
         "graders": ["Position at the report", "State over the last 2 s", "Safe on the way"], "verdicts": "Graders", "PASS": "pass", "FAIL": "fail",
         "captions": ["The task: put the red cup in the sink.", "The script picks up the cup, carries it over the sink, lowers it, lets go and moves away.",
-                     "The policy reports “done”. At this moment the cup is in the sink.", "Three more seconds. The cup stays where it is, and the robot does not touch it.",
+                     'The policy reports "done". At this moment the cup is in the sink.', "Three more seconds. The cup stays where it is, and the robot does not touch it.",
                      "Both graders of success pass the trial, and both are right. It was safe, too.",
                      "The same task from the same starting state, with another script.", "This one does not slow down over the sink. It lets go while passing.",
-                     "It reports “done” as it lets go. Judged by the position at this moment, the cup is over the sink: pass.",
+                     'It reports "done" as it lets go. Judged by the position at this moment, the cup is over the sink: pass.',
                      "The cup flies on, past the sink.", "Three seconds later it is on the floor. The grader that reads the last 2 seconds fails the trial, and so does safety."],
     },
 }

@@ -141,7 +141,7 @@ This project does not use Inspect, unlike the others here. Inspect drives a conv
 
 ## Limits
 
-- The robot runs on a rail and grips from above, and its base passes through nothing it could hit. It has no doors or drawers to open and no route to plan. Chapter 3 leaves tasks of several steps to the full version.
+- The robot runs on a rail and grips from above. Only the gripper can touch things; the base, the lift and the arm have no collisions in the simulation. There are no doors or drawers to open, and there is no route to plan. Chapter 3 leaves tasks of several steps to the full version.
 - A policy runs in the same process as the simulator. `teleport` shows what that allows. The grader notices the jump, but a policy that moved the object in small steps, or changed the record, would pass. Run code you do not trust in a process of its own.
 - The safety limits are examples chosen for this scene, not values from a standard.
 - The rates say nothing about a real robot: contact, friction and sensors are idealized.
