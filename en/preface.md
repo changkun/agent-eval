@@ -32,7 +32,7 @@ Each chapter ends with design exercises. The exercises give the number of tasks,
 
 ## The five running projects {#sec-preface-projects}
 
-All exercises in the book are done on five running projects: an unattended coding and operations agent, a travel booking and customer service agent, a long-running business agent, an open-ended research agent, and a mobile manipulation robot. They were chosen for their differences in evaluation design: whether the outcome can be verified automatically, whether there is a completion condition, and how much one trial costs all vary among them. [@sec-projects] gives their specifications. Readers choose one there and do the exercises of every later chapter on it; how each exercise is done on the five projects is in the comparison table of its chapter and in [@sec-app-exercises].
+All exercises in the book are done on five running projects: an unattended coding and operations agent, a travel booking and customer service agent, a long-running business agent, an open-ended research agent, and a mobile manipulation robot. They were chosen for their differences in evaluation design: whether the outcome can be verified automatically, whether there is a completion condition, and how much one trial costs all vary among them. [@sec-projects] gives their specifications. Readers choose one there and do the exercises of every later chapter on it; how each exercise is done on the five projects is in the comparison table of that chapter and in [@sec-app-exercises].
 
 ## Companion material {#sec-preface-materials}
 
