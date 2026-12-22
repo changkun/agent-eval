@@ -78,9 +78,10 @@ import numpy as np
 
 import dataset
 from dist import norm_cdf, norm_ppf, t_cdf, t_ppf
+from lang import by_lang
 
 
-INFRA_NAMES = {"rate_limit": "接口限流", "sim_error": "仿真器出错", "timeout": "超时", "oom": "内存不足"}
+INFRA_NAMES = {"rate_limit": by_lang("接口限流", "rate limit"), "sim_error": by_lang("仿真器出错", "simulator error"), "timeout": by_lang("超时", "timeout"), "oom": by_lang("内存不足", "out of memory")}
 
 
 def drop_tasks(ds: dataset.Dataset, ids: list[str]) -> dataset.Dataset:
@@ -88,7 +89,8 @@ def drop_tasks(ds: dataset.Dataset, ids: list[str]) -> dataset.Dataset:
     known = set(dataset.task_names(ds))
     bad = [t for t in ids if t not in known]
     if bad:
-        dataset.fail(f"没有任务 {'、'.join(bad)}；任务编号见 tasks.csv。")
+        dataset.fail(by_lang(f"没有任务 {'、'.join(bad)}；任务编号见 tasks.csv。",
+                             f"no task {', '.join(bad)}; the task ids are in tasks.csv."))
     keep_tr = ~np.isin(ds.trials["task"], ids)
     keep_ta = ~np.isin(ds.tasks["task"], ids)
     return dataclasses.replace(ds, trials={k: v[keep_tr] for k, v in ds.trials.items()},
@@ -102,11 +104,11 @@ def interruptions(ds: dataset.Dataset, systems: list[str]) -> str:
     for s in systems:
         kinds = ds.trials["infra_error"][block & (ds.trials["system"] == s) & dataset.infra(ds)]
         if len(kinds) == 0:
-            parts.append(f"{s} 没有")
+            parts.append(by_lang(f"{s} 没有", f"{s} none"))
             continue
         names, counts = np.unique(kinds, return_counts=True)
-        parts.append(f"{s} " + "、".join(f"{INFRA_NAMES.get(k, k)} {c}" for k, c in zip(names, counts)))
-    return "；".join(parts)
+        parts.append(f"{s} " + by_lang("、", ", ").join(f"{INFRA_NAMES.get(k, k)} {c}" for k, c in zip(names, counts)))
+    return by_lang("；", "; ").join(parts)
 
 
 def task_means(ds: dataset.Dataset, systems: list[str], infra_as_fail: bool = False) -> tuple[list[str], np.ndarray]:
@@ -116,7 +118,9 @@ def task_means(ds: dataset.Dataset, systems: list[str], infra_as_fail: bool = Fa
     mask = dataset.main_block(ds)
     if infra_as_fail:
         if ds.info["kind"] != "binary":
-            dataset.fail("连续结果没有“失败”可记；基础设施失败的试验只能不计。")
+            dataset.fail(by_lang("连续结果没有“失败”可记；基础设施失败的试验只能不计。",
+                                 'a continuous outcome has no "failure" to record; trials with infrastructure failures '
+                                 "can only be left out."))
         y = np.where(dataset.limit_like(ds), 0.0, y)
         mask = mask & ~dataset.rerun_only(ds)
     else:
@@ -190,7 +194,9 @@ def components(ds: dataset.Dataset, a: str, b: str, infra_as_fail: bool = False)
         if len(ks) >= 2:
             within.append(np.var([vb[j] - va[j] for j in ks], ddof=1))
     if not within:
-        dataset.fail("配对的试验太少，拆不开任务之间与试验之间的方差（至少要有任务做了两对以上的试验）。")
+        dataset.fail(by_lang("配对的试验太少，拆不开任务之间与试验之间的方差（至少要有任务做了两对以上的试验）。",
+                             "too few paired trials to separate the variance between tasks from the variance between "
+                             "trials (at least some tasks need two or more pairs of trials)."))
     _, M = task_means(ds, [a, b], infra_as_fail)
     d = M[:, 1] - M[:, 0]
     s2_d = float(np.var(d, ddof=1))
@@ -316,7 +322,7 @@ def adjust(p: np.ndarray) -> dict[str, np.ndarray]:
     return {"bonferroni": bonf, "holm": holm, "bh": bh}
 
 
-VERDICTS = {"pass": "通过", "block": "拦下", "undecided": "待定"}
+VERDICTS = {"pass": by_lang("通过", "pass"), "block": by_lang("拦下", "block"), "undecided": by_lang("待定", "inconclusive")}
 EXIT_CODES = {"pass": 0, "block": 1, "undecided": 3}
 
 
@@ -336,7 +342,7 @@ def trials_per_task(ds: dataset.Dataset, systems: list[str]) -> int:
     for s, t in zip(ds.trials["system"][mask], ds.trials["task"][mask]):
         count[(s, t)] = count.get((s, t), 0) + 1
     if not count:
-        dataset.fail(f"没有 {'、'.join(systems)} 的试验。")
+        dataset.fail(by_lang(f"没有 {'、'.join(systems)} 的试验。", f"no trials of {', '.join(systems)}."))
     vals, freq = np.unique(list(count.values()), return_counts=True)
     return int(vals[np.argmax(freq)])
 
@@ -352,7 +358,8 @@ def gate(ds: dataset.Dataset, a: str, b: str, margin: float, level: float = 0.95
     d = M[:, 1] - M[:, 0]
     n = len(d)
     if n < 2:
-        dataset.fail("两个系统共同的任务不到 2 个，无法判定。")
+        dataset.fail(by_lang("两个系统共同的任务不到 2 个，无法判定。",
+                             "the two systems have fewer than 2 tasks in common, so there is no verdict."))
     k = trials_per_task(ds, [a, b])
     if k >= 2:
         comp = components(ds, a, b, infra_as_fail)
@@ -373,7 +380,8 @@ def logit_shift(p: np.ndarray, delta: float) -> np.ndarray:
     lp = np.log(p) - np.log1p(-p)
     target = float(p.mean()) + delta
     if not 0 < target < 1:
-        dataset.fail(f"平均成功率 {p.mean():.3f} 加上 {delta:+.3f} 落在 0 到 1 之外。")
+        dataset.fail(by_lang(f"平均成功率 {p.mean():.3f} 加上 {delta:+.3f} 落在 0 到 1 之外。",
+                             f"the mean success rate {p.mean():.3f} plus {delta:+.3f} falls outside 0 to 1."))
     lo, hi = -20.0, 20.0
     for _ in range(100):
         mid = (lo + hi) / 2
@@ -429,30 +437,61 @@ def fmt(v: float, ds: dataset.Dataset) -> str:
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="配对比较、功效、非劣效、多重比较与序贯比较（第 17 章）。")
-    ap.add_argument("project", help="项目目录，例如 data/coding")
-    ap.add_argument("--a", help="旧系统，默认项目的基础版本")
-    ap.add_argument("--b", help="新系统，默认项目的改进版本")
+    ap = argparse.ArgumentParser(description=by_lang("配对比较、功效、非劣效、多重比较与序贯比较（第 17 章）。",
+                                                     "Paired comparison, power, non-inferiority, multiple comparisons, "
+                                                     "and sequential comparison (Chapter 17)."))
+    ap.add_argument("project", help=by_lang("项目目录，例如 data/coding", "project directory, for example data/coding"))
+    ap.add_argument("--a", help=by_lang("旧系统，默认项目的基础版本", "old system, by default the project's base version"))
+    ap.add_argument("--b", help=by_lang("新系统，默认项目的改进版本", "new system, by default the project's improved version"))
     ap.add_argument("--level", type=float, default=0.95)
-    ap.add_argument("--delta", type=float, help="功效分析中想检出的差，默认成功率取 0.02、0.05、0.10")
-    ap.add_argument("--trials", default="1,3,5,10", help="功效分析中每个任务的试验次数，逗号分隔（默认 1,3,5,10）")
-    ap.add_argument("--margin", type=float, help="非劣效检验中可以接受的最大退步，与结果同一单位")
-    ap.add_argument("--pairs", action="store_true", help="比较所有基础系统两两之间的差，并做多重比较校正")
-    ap.add_argument("--sequential", action="store_true", help="把任务按随机顺序一个一个加进来，给出置信序列与停下的位置")
-    ap.add_argument("--reps", type=int, default=0, help="与 --sequential 同用：有放回地重抽任务、重复这么多次，看停下所需任务数的分布")
-    ap.add_argument("--max", type=int, default=0, help="与 --reps 同用：每次最多加多少个任务（默认手头任务数的 10 倍）")
-    ap.add_argument("--bounds", help="连续结果的序贯比较：逐任务差的下界与上界，写成 --bounds=-5000,5000")
+    ap.add_argument("--delta", type=float, help=by_lang("功效分析中想检出的差，默认成功率取 0.02、0.05、0.10",
+                                                        "the difference to detect in the power analysis; 0.02, 0.05, "
+                                                        "and 0.10 by default for a success rate"))
+    ap.add_argument("--trials", default="1,3,5,10", help=by_lang("功效分析中每个任务的试验次数，逗号分隔（默认 1,3,5,10）",
+                                                                 "trials per task in the power analysis, separated by commas "
+                                                                 "(1,3,5,10 by default)"))
+    ap.add_argument("--margin", type=float, help=by_lang("非劣效检验中可以接受的最大退步，与结果同一单位",
+                                                         "largest acceptable regression in the non-inferiority test, "
+                                                         "in the unit of the outcome"))
+    ap.add_argument("--pairs", action="store_true", help=by_lang("比较所有基础系统两两之间的差，并做多重比较校正",
+                                                                 "compare all pairs of base systems, with corrections for "
+                                                                 "multiple comparisons"))
+    ap.add_argument("--sequential", action="store_true", help=by_lang("把任务按随机顺序一个一个加进来，给出置信序列与停下的位置",
+                                                                      "add the tasks one by one in random order, and give the "
+                                                                      "confidence sequence and the stopping point"))
+    ap.add_argument("--reps", type=int, default=0, help=by_lang("与 --sequential 同用：有放回地重抽任务、重复这么多次，看停下所需任务数的分布",
+                                                                "with --sequential: resample the tasks with replacement this "
+                                                                "many times and show the distribution of the number of tasks "
+                                                                "needed to stop"))
+    ap.add_argument("--max", type=int, default=0, help=by_lang("与 --reps 同用：每次最多加多少个任务（默认手头任务数的 10 倍）",
+                                                               "with --reps: the most tasks to add each time (by default 10 "
+                                                               "times the number at hand)"))
+    ap.add_argument("--bounds", help=by_lang("连续结果的序贯比较：逐任务差的下界与上界，写成 --bounds=-5000,5000",
+                                             "sequential comparison of a continuous outcome: lower and upper bound of "
+                                             "the per-task difference, written --bounds=-5000,5000"))
     ap.add_argument("--gate", action="store_true",
-                    help="与 --margin 同用：回归门禁，只计试验噪声，给出通过、拦下或待定，退出码 0、1、3（第 24 章）")
+                    help=by_lang("与 --margin 同用：回归门禁，只计试验噪声，给出通过、拦下或待定，退出码 0、1、3（第 24 章）",
+                                 "with --margin: regression gate; counts trial noise only and gives pass, block, or "
+                                 "inconclusive, exit codes 0, 1, 3 (Chapter 24)"))
     ap.add_argument("--simulate-gate", type=int, metavar="K",
-                    help="与 --margin 同用：每个任务 K 次试验时，模拟门禁在不同真实变化下通过、待定、拦下的比例")
+                    help=by_lang("与 --margin 同用：每个任务 K 次试验时，模拟门禁在不同真实变化下通过、待定、拦下的比例",
+                                 "with --margin: with K trials per task, simulate how often the gate gives pass, "
+                                 "inconclusive, and block under different true changes"))
     ap.add_argument("--changes", default="",
-                    help="与 --simulate-gate 同用：要模拟的真实变化，逗号分隔，写成 --changes=-0.1,-0.05,0（默认一组）")
-    ap.add_argument("--seed", type=int, default=0, help="--sequential 的任务顺序与重抽用的随机种子")
+                    help=by_lang("与 --simulate-gate 同用：要模拟的真实变化，逗号分隔，写成 --changes=-0.1,-0.05,0（默认一组）",
+                                 "with --simulate-gate: the true changes to simulate, separated by commas, written "
+                                 "--changes=-0.1,-0.05,0 (a default set if omitted)"))
+    ap.add_argument("--seed", type=int, default=0, help=by_lang("--sequential 的任务顺序与重抽用的随机种子",
+                                                                "random seed for the task order and the resampling of "
+                                                                "--sequential"))
     ap.add_argument("--infra", choices=["exclude", "fail"], default="exclude",
-                    help="中断的试验：exclude 全部不计（默认）；fail 把超时和内存不足记为失败，"
-                         "接口限流和仿真器出错仍不计")
-    ap.add_argument("--exclude", default="", help="去掉这些任务再比较，逗号分隔，例如 T43,T60,T06")
+                    help=by_lang("中断的试验：exclude 全部不计（默认）；fail 把超时和内存不足记为失败，"
+                                 "接口限流和仿真器出错仍不计",
+                                 "interrupted trials: exclude leaves all of them out (default); fail counts timeouts "
+                                 "and out-of-memory as failures and still leaves out rate limits and simulator errors"))
+    ap.add_argument("--exclude", default="", help=by_lang("去掉这些任务再比较，逗号分隔，例如 T43,T60,T06",
+                                                          "leave these tasks out of the comparison, separated by "
+                                                          "commas, for example T43,T60,T06"))
     a = ap.parse_args(argv)
 
     ds = dataset.load(a.project)
@@ -464,7 +503,8 @@ def main(argv: list[str]) -> None:
     B = a.b or ds.info["improved"]
     for s in (A, B):
         if s not in names:
-            dataset.fail(f"没有被测系统 {s}；可选的有 {'、'.join(names)}。")
+            dataset.fail(by_lang(f"没有被测系统 {s}；可选的有 {'、'.join(names)}。",
+                                 f"no system {s}; choose from {', '.join(names)}."))
     fail_ = a.infra == "fail"
     what = dataset.OUTCOME_NAMES.get(ds.info["outcome"], ds.info["outcome"])
     tasks, M = task_means(ds, [A, B], fail_)
@@ -473,43 +513,67 @@ def main(argv: list[str]) -> None:
     pair = dataset.main_block(ds) & np.isin(ds.trials["system"], [A, B])
     if fail_:
         lim, rer = int((dataset.limit_like(ds) & pair).sum()), int((dataset.rerun_only(ds) & pair).sum())
-        note = f"{lim} 次超时或内存不足记为失败，不计 {rer} 次接口限流或仿真器出错"
+        note = by_lang(f"{lim} 次超时或内存不足记为失败，不计 {rer} 次接口限流或仿真器出错",
+                       f"{lim} timeouts or out-of-memory counted as failures, {rer} rate limits or simulator errors "
+                       "left out")
     else:
-        note = f"不计 {int((dataset.infra(ds) & pair).sum())} 次基础设施失败的试验"
+        note = by_lang(f"不计 {int((dataset.infra(ds) & pair).sum())} 次基础设施失败的试验",
+                       f"{int((dataset.infra(ds) & pair).sum())} trials with infrastructure failures left out")
     if dropped:
-        note += f"；去掉 {len(dropped)} 个任务：{'、'.join(dropped)}"
-    print(f"{ds.name}：比较 {A} 与 {B}（{ds.data_label}；主设计；结果是{what}；{note}）")
-    print(f"中断的试验（主设计，按原因）：{interruptions(ds, [A, B])}。")
-    print(f"{r['n']} 个任务，两个系统都在上面运行过。{A} 的均值 {M[:, 0].mean():.4g}，{B} 的均值 {M[:, 1].mean():.4g}。")
+        note += by_lang(f"；去掉 {len(dropped)} 个任务：{'、'.join(dropped)}",
+                        f"; {len(dropped)} tasks left out: {', '.join(dropped)}")
+    print(by_lang(f"{ds.name}：比较 {A} 与 {B}（{ds.data_label}；主设计；结果是{what}；{note}）",
+                  f"{ds.name}: comparing {A} and {B} ({ds.data_label}; main design; the outcome is {what}; {note})"))
+    print(by_lang(f"中断的试验（主设计，按原因）：{interruptions(ds, [A, B])}。",
+                  f"Interrupted trials (main design, by cause): {interruptions(ds, [A, B])}."))
+    print(by_lang(f"{r['n']} 个任务，两个系统都在上面运行过。{A} 的均值 {M[:, 0].mean():.4g}，{B} 的均值 {M[:, 1].mean():.4g}。",
+                  f"{r['n']} tasks, on which both systems were run. Mean of {A} {M[:, 0].mean():.4g}, mean of {B} "
+                  f"{M[:, 1].mean():.4g}."))
     print()
     rows = [
-        ["配对（逐任务求差）", fmt(r["mean"], ds), f"{r['se']:.3g}", f"[{fmt(r['ci'][0], ds)}, {fmt(r['ci'][1], ds)}]", f"{r['p']:.3g}"],
-        ["配对，自助法", fmt(r["mean"], ds), "", f"[{fmt(r['boot'][0], ds)}, {fmt(r['boot'][1], ds)}]", ""],
-        ["不配对（错误的对照）", fmt(r["mean"], ds), f"{r['se_unpaired']:.3g}", f"[{fmt(r['ci_unpaired'][0], ds)}, {fmt(r['ci_unpaired'][1], ds)}]", f"{r['p_unpaired']:.3g}"],
+        [by_lang("配对（逐任务求差）", "Paired (difference per task)"), fmt(r["mean"], ds), f"{r['se']:.3g}", f"[{fmt(r['ci'][0], ds)}, {fmt(r['ci'][1], ds)}]", f"{r['p']:.3g}"],
+        [by_lang("配对，自助法", "Paired, bootstrap"), fmt(r["mean"], ds), "", f"[{fmt(r['boot'][0], ds)}, {fmt(r['boot'][1], ds)}]", ""],
+        [by_lang("不配对（错误的对照）", "Unpaired (the wrong way, for contrast)"), fmt(r["mean"], ds), f"{r['se_unpaired']:.3g}", f"[{fmt(r['ci_unpaired'][0], ds)}, {fmt(r['ci_unpaired'][1], ds)}]", f"{r['p_unpaired']:.3g}"],
     ]
-    dataset.print_table(["做法", f"差 {B} - {A}", "标准误", f"{lv} 区间", "双侧 p 值"], rows)
-    print(f"  两个系统的逐任务相关 r = {r['r']:.2f}；配对的标准误是不配对的 {r['se'] / r['se_unpaired']:.2f} 倍。")
+    dataset.print_table([by_lang("做法", "Method"), by_lang(f"差 {B} - {A}", f"Difference {B} - {A}"), by_lang("标准误", "Standard error"), by_lang(f"{lv} 区间", f"{lv} interval"), by_lang("双侧 p 值", "Two-sided p-value")], rows)
+    print(by_lang(f"  两个系统的逐任务相关 r = {r['r']:.2f}；配对的标准误是不配对的 {r['se'] / r['se_unpaired']:.2f} 倍。",
+                  f"  The per-task correlation of the two systems is r = {r['r']:.2f}; the paired standard error is "
+                  f"{r['se'] / r['se_unpaired']:.2f} times the unpaired one."))
     d = r["d"]
     tol = 1e-9
-    print(f"  逐任务：{int((d > tol).sum())} 个任务变好，{int((d < -tol).sum())} 个变差，{int((abs(d) <= tol).sum())} 个不变。")
+    print(by_lang(f"  逐任务：{int((d > tol).sum())} 个任务变好，{int((d < -tol).sum())} 个变差，{int((abs(d) <= tol).sum())} 个不变。",
+                  f"  By task: {int((d > tol).sum())} tasks improve, {int((d < -tol).sum())} get worse, "
+                  f"{int((abs(d) <= tol).sum())} do not change."))
     order = np.argsort(d)
     up = [i for i in order[::-1][:5] if d[i] > tol]
     down = [i for i in order[:5] if d[i] < -tol]
     if up:
-        print(f"  变好最多的任务：{'、'.join(f'{tasks[i]}（{fmt(d[i], ds)}）' for i in up)}")
+        print(by_lang(f"  变好最多的任务：{'、'.join(f'{tasks[i]}（{fmt(d[i], ds)}）' for i in up)}",
+                      f"  Tasks that improve most: {', '.join(f'{tasks[i]} ({fmt(d[i], ds)})' for i in up)}"))
     if down:
-        print(f"  变差最多的任务：{'、'.join(f'{tasks[i]}（{fmt(d[i], ds)}）' for i in down)}")
+        print(by_lang(f"  变差最多的任务：{'、'.join(f'{tasks[i]}（{fmt(d[i], ds)}）' for i in down)}",
+                      f"  Tasks that get worse most: {', '.join(f'{tasks[i]} ({fmt(d[i], ds)})' for i in down)}"))
 
     comp = components(ds, A, B, fail_)
     print()
-    print(f"逐任务差的方差拆分（{comp['n']} 个任务，设计是每个任务 {comp['k']} 次试验；单次试验的噪声按试验序号配对估计）：")
-    print(f"  任务之间真实差的方差 σ²_Δ ≈ {comp['s2_delta']:.4g}（粗略的标准误 {comp['se_delta']:.2g}），"
-          f"单次试验的噪声 σ²_e ≈ {comp['s2_e']:.4g}。")
-    print("  每个任务 k 次试验时，逐任务差的标准差约为 √(σ²_Δ + σ²_e/k)。σ²_Δ 比它的标准误小时，"
-          "手头的任务分不清增益在任务之间差多少，下表“试验无穷多”一列只能当作下限的粗估。")
+    print(by_lang(f"逐任务差的方差拆分（{comp['n']} 个任务，设计是每个任务 {comp['k']} 次试验；单次试验的噪声按试验序号配对估计）：",
+                  f"Variance of the per-task difference, split ({comp['n']} tasks, a design of {comp['k']} trials per "
+                  "task; the noise of a single trial is estimated by pairing trials by their number):"))
+    print(by_lang(f"  任务之间真实差的方差 σ²_Δ ≈ {comp['s2_delta']:.4g}（粗略的标准误 {comp['se_delta']:.2g}），"
+                  f"单次试验的噪声 σ²_e ≈ {comp['s2_e']:.4g}。",
+                  f"  Variance of the true difference between tasks σ²_Δ ≈ {comp['s2_delta']:.4g} (rough standard error "
+                  f"{comp['se_delta']:.2g}), noise of a single trial σ²_e ≈ {comp['s2_e']:.4g}."))
+    print(by_lang("  每个任务 k 次试验时，逐任务差的标准差约为 √(σ²_Δ + σ²_e/k)。σ²_Δ 比它的标准误小时，"
+                  "手头的任务分不清增益在任务之间差多少，下表“试验无穷多”一列只能当作下限的粗估。",
+                  "  With k trials per task, the standard deviation of the per-task difference is about √(σ²_Δ + "
+                  "σ²_e/k). When σ²_Δ is smaller than its standard error, the tasks at hand cannot tell how much the "
+                  'gain differs between tasks, and the column "Unlimited trials" below is only a rough estimate of the '
+                  "floor."))
 
     print()
-    print(f"功效（双侧 alpha = 0.05，80% 功效；手头逐任务差的标准差 s_d = {r['sd']:.3g}）：")
+    print(by_lang(f"功效（双侧 alpha = 0.05，80% 功效；手头逐任务差的标准差 s_d = {r['sd']:.3g}）：",
+                  "Power (two-sided alpha = 0.05, 80% power; standard deviation of the per-task difference at hand s_d "
+                  f"= {r['sd']:.3g}):"))
     if a.delta:
         deltas = [a.delta]
     elif ds.info["kind"] == "binary":
@@ -518,37 +582,52 @@ def main(argv: list[str]) -> None:
         base = abs(float(M[:, 0].mean()))
         deltas = [round(base * f, 3 - len(str(int(base * f)))) for f in (0.05, 0.1, 0.2)]
     ks = [float(v) for v in a.trials.split(",") if v.strip()]
-    head = ["想检出的差", "手头的 s_d"] + [f"每个任务 {k:g} 次" for k in ks] + ["试验无穷多"]
+    head = [by_lang("想检出的差", "Difference to detect"), by_lang("手头的 s_d", "s_d at hand")] + [by_lang(f"每个任务 {k:g} 次", f"{k:g} per task") for k in ks] + [by_lang("试验无穷多", "Unlimited trials")]
     rows = []
     for dl in deltas:
         row = [f"{dl:g}", f"{math.ceil(tasks_needed(r['sd'], dl))}"]
         for k in ks:
             n = math.ceil(tasks_needed(sd_at(comp, k), dl))
-            row.append(f"{n}（{int(2 * n * k)} 次）")
+            row.append(by_lang(f"{n}（{int(2 * n * k)} 次）", f"{n} ({int(2 * n * k)} trials)"))
         row.append(f"{math.ceil(tasks_needed(sd_at(comp, math.inf), dl))}" if comp["s2_delta"] > 0 else "—")
         rows.append(row)
     dataset.print_table(head, rows)
-    print(f"  表中是需要的任务数，括号里是两个系统合计的试验次数。“手头的 s_d”一列用手头的设计（每个任务 {comp['k']} 次）；")
-    print(f"  其余各列用上面的方差拆分。{r['n']} 个任务时，80% 功效能检出的最小差约为 {detectable(r['sd'], r['n']):.3g}。")
+    print(by_lang(f"  表中是需要的任务数，括号里是两个系统合计的试验次数。“手头的 s_d”一列用手头的设计（每个任务 {comp['k']} 次）；",
+                  "  The table gives the number of tasks needed, with the trials of the two systems together in "
+                  f"parentheses. The column \"s_d at hand\" uses the design at hand ({comp['k']} trials per task);"))
+    print(by_lang(f"  其余各列用上面的方差拆分。{r['n']} 个任务时，80% 功效能检出的最小差约为 {detectable(r['sd'], r['n']):.3g}。",
+                  f"  the other columns use the variance split above. With {r['n']} tasks, the minimum detectable "
+                  f"difference at 80% power is about {detectable(r['sd'], r['n']):.3g}."))
     nt = tasks_needed_t(r["sd"], deltas[-1])
     nz = math.ceil(tasks_needed(r["sd"], deltas[-1]))
     if nt != nz:
-        print(f"  任务少时按 t 分布逐个检查：检出 {deltas[-1]:g} 约需 {nt} 个任务（正态近似 {nz} 个）。")
-    print(f"  s_d 是从 {r['n']} 个任务估计的，本身约有 ±{100 / math.sqrt(2 * (r['n'] - 1)):.0f}% 的误差，任务数相应约有 ±{200 / math.sqrt(2 * (r['n'] - 1)):.0f}% 的出入。")
+        print(by_lang(f"  任务少时按 t 分布逐个检查：检出 {deltas[-1]:g} 约需 {nt} 个任务（正态近似 {nz} 个）。",
+                      f"  With few tasks, checked one by one with the t distribution: detecting {deltas[-1]:g} takes "
+                      f"about {nt} tasks (normal approximation {nz})."))
+    print(by_lang(f"  s_d 是从 {r['n']} 个任务估计的，本身约有 ±{100 / math.sqrt(2 * (r['n'] - 1)):.0f}% 的误差，任务数相应约有 ±{200 / math.sqrt(2 * (r['n'] - 1)):.0f}% 的出入。",
+                  f"  s_d is estimated from {r['n']} tasks and itself has an error of about ±{100 / math.sqrt(2 * (r['n'] - 1)):.0f}%, "
+                  f"so the number of tasks may be off by about ±{200 / math.sqrt(2 * (r['n'] - 1)):.0f}%."))
 
     if a.margin is not None:
         # The lower end of the two-sided interval, i.e. a one-sided test at (1 - level) / 2.
         alpha = 1 - a.level
         lo1 = r["mean"] - t_ppf(1 - alpha / 2, r["n"] - 1) * r["se"]
         print()
-        print(f"非劣效（可接受的最大退步 {a.margin:g}；看双侧 {lv} 区间的下端，即单侧 {alpha / 2 * 100:g}%）：下端 {fmt(lo1, ds)}，",
-              f"{'高于' if lo1 > -a.margin else '不高于'} -{a.margin:g}，",
-              f"{'可以' if lo1 > -a.margin else '不能'}说 {B} 不比 {A} 差。", sep="")
+        print(by_lang(f"非劣效（可接受的最大退步 {a.margin:g}；看双侧 {lv} 区间的下端，即单侧 {alpha / 2 * 100:g}%）：下端 {fmt(lo1, ds)}，",
+                      f"Non-inferiority (largest acceptable regression {a.margin:g}; look at the lower end of the "
+                      f"two-sided {lv} interval, that is, one-sided {alpha / 2 * 100:g}%): the lower end is "
+                      f"{fmt(lo1, ds)}, "),
+              by_lang(f"{'高于' if lo1 > -a.margin else '不高于'} -{a.margin:g}，",
+                      f"{'above' if lo1 > -a.margin else 'not above'} -{a.margin:g}, so "),
+              by_lang(f"{'可以' if lo1 > -a.margin else '不能'}说 {B} 不比 {A} 差。",
+                      f"it {'can' if lo1 > -a.margin else 'cannot'} be said that {B} is not worse than {A}."), sep="")
         nz = math.ceil(tasks_needed(r['sd'], a.margin, alpha, 0.8))
         nt = tasks_needed_t(r["sd"], a.margin, alpha, 0.8)
-        extra = f"；按 t 分布逐个检查约 {nt} 个" if nt != nz else ""
-        print(f"  真实差为 0 时，以 80% 功效通过这一检验约需 {nz} 个任务{extra}"
-              "（上面的功效表是检出一个差用的，不是这个数）。")
+        extra = by_lang(f"；按 t 分布逐个检查约 {nt} 个", f"; checked one by one with the t distribution, about {nt}") if nt != nz else ""
+        print(by_lang(f"  真实差为 0 时，以 80% 功效通过这一检验约需 {nz} 个任务{extra}"
+                      "（上面的功效表是检出一个差用的，不是这个数）。",
+                      f"  If the true difference is 0, passing this test with 80% power takes about {nz} tasks{extra} "
+                      "(the power table above is for detecting a difference and does not give this number)."))
 
     if a.pairs:
         base = [s for s in names if s != ds.info.get("improved")]
@@ -560,7 +639,8 @@ def main(argv: list[str]) -> None:
         p = np.array([x["p"] for x in res])
         adj = adjust(p)
         print()
-        print(f"所有 {len(base)} 个基础系统两两比较，共 {m} 对（{len(tasks)} 个共同任务）：")
+        print(by_lang(f"所有 {len(base)} 个基础系统两两比较，共 {m} 对（{len(tasks)} 个共同任务）：",
+                      f"All {len(base)} base systems compared in pairs, {m} pairs ({len(tasks)} tasks in common):"))
         rows = []
         for k, ((i, j), x) in enumerate(zip(pairs, res)):
             mark = lambda v: f"{v:.3g}" + (" *" if v < 0.05 else "")
@@ -568,9 +648,12 @@ def main(argv: list[str]) -> None:
             rows.append([f"{base[j]} - {base[i]}", fmt(x["mean"], ds), f"[{fmt(x['ci'][0], ds)}, {fmt(x['ci'][1], ds)}]",
                          f"[{fmt(w[0], ds)}, {fmt(w[1], ds)}]",
                          mark(p[k]), mark(adj["bonferroni"][k]), mark(adj["holm"][k]), mark(adj["bh"][k])])
-        dataset.print_table(["比较", "差", f"{lv} 区间", "Bonferroni 区间", "p 值", "Bonferroni", "Holm", "BH"], rows)
-        print(f"  * 表示低于 0.05。Bonferroni 区间的水平是 1 - {1 - a.level:g}/{m}。未校正时 {int((p < 0.05).sum())} 对显著；"
-              f"Holm 校正后 {int((adj['holm'] < 0.05).sum())} 对，BH 校正后 {int((adj['bh'] < 0.05).sum())} 对。")
+        dataset.print_table([by_lang("比较", "Comparison"), by_lang("差", "Difference"), by_lang(f"{lv} 区间", f"{lv} interval"), by_lang("Bonferroni 区间", "Bonferroni interval"), by_lang("p 值", "p-value"), "Bonferroni", "Holm", "BH"], rows)
+        print(by_lang(f"  * 表示低于 0.05。Bonferroni 区间的水平是 1 - {1 - a.level:g}/{m}。未校正时 {int((p < 0.05).sum())} 对显著；"
+                      f"Holm 校正后 {int((adj['holm'] < 0.05).sum())} 对，BH 校正后 {int((adj['bh'] < 0.05).sum())} 对。",
+                      f"  * means below 0.05. The level of the Bonferroni interval is 1 - {1 - a.level:g}/{m}. "
+                      f"Significant pairs: {int((p < 0.05).sum())} uncorrected, {int((adj['holm'] < 0.05).sum())} after "
+                      f"the Holm procedure, {int((adj['bh'] < 0.05).sum())} after the BH procedure."))
 
     if a.sequential:
         if ds.info["kind"] == "binary":
@@ -578,15 +661,20 @@ def main(argv: list[str]) -> None:
         elif a.bounds:
             lo, hi = (float(v) for v in a.bounds.split(","))
         else:
-            dataset.fail("连续结果没有天然的上下界；用 --bounds 给出逐任务差可能取到的最小值与最大值。")
+            dataset.fail(by_lang("连续结果没有天然的上下界；用 --bounds 给出逐任务差可能取到的最小值与最大值。",
+                                 "a continuous outcome has no natural bounds; give the smallest and largest possible "
+                                 "per-task difference with --bounds."))
         if d.min() < lo or d.max() > hi:
-            dataset.fail(f"有逐任务差落在 [{lo:g}, {hi:g}] 之外，放宽 --bounds。")
+            dataset.fail(by_lang(f"有逐任务差落在 [{lo:g}, {hi:g}] 之外，放宽 --bounds。",
+                                 f"some per-task differences fall outside [{lo:g}, {hi:g}]; widen --bounds."))
         alpha = 1 - a.level
         rng = np.random.default_rng(a.seed)
         order = rng.permutation(len(d))
         cs = betting_cs(d[order], lo, hi, alpha)
         print()
-        print(f"序贯比较（任务按随机顺序加入，种子 {a.seed}；{lv} 置信序列，下注式，任何时刻停下都成立）：")
+        print(by_lang(f"序贯比较（任务按随机顺序加入，种子 {a.seed}；{lv} 置信序列，下注式，任何时刻停下都成立）：",
+                      f"Sequential comparison (tasks added in random order, seed {a.seed}; {lv} confidence sequence by "
+                      "betting, valid whenever you stop):"))
         marks = sorted(set([5, 10, 20, 30, 40, 60, 80, 100, 150, 200, len(d)]) & set(range(1, len(d) + 1)))
         rows = []
         for t in marks:
@@ -595,11 +683,16 @@ def main(argv: list[str]) -> None:
             hw = t_ppf(0.5 + a.level / 2, t - 1) * dd.std(ddof=1) / math.sqrt(t) if t > 1 else float("nan")
             rows.append([str(t), fmt(dd.mean(), ds), f"[{fmt(cs['lower'][t - 1], ds)}, {fmt(cs['upper'][t - 1], ds)}]",
                          f"[{fmt(dd.mean() - hw, ds)}, {fmt(dd.mean() + hw, ds)}]" if t > 1 else ""])
-        dataset.print_table(["已加入的任务", "平均差", "置信序列", "普通 t 区间（只在事先定好的这一刻成立）"], rows)
+        dataset.print_table([by_lang("已加入的任务", "Tasks added"), by_lang("平均差", "Mean difference"), by_lang("置信序列", "Confidence sequence"), by_lang("普通 t 区间（只在事先定好的这一刻成立）",
+                                                              "Ordinary t interval (valid only at this one point if fixed "
+                                                              "in advance)")], rows)
         if cs["stop"]:
-            print(f"  第 {cs['stop']} 个任务时置信序列第一次不含 0，可以停下。")
+            print(by_lang(f"  第 {cs['stop']} 个任务时置信序列第一次不含 0，可以停下。",
+                          f"  At task {cs['stop']} the confidence sequence excludes 0 for the first time, and you can "
+                          "stop."))
         else:
-            print(f"  {len(d)} 个任务用完，置信序列仍含 0。")
+            print(by_lang(f"  {len(d)} 个任务用完，置信序列仍含 0。",
+                          f"  All {len(d)} tasks are used, and the confidence sequence still contains 0."))
         if a.reps:
             top = a.max or 10 * len(d)
             stops = []
@@ -609,21 +702,36 @@ def main(argv: list[str]) -> None:
             stops = np.array(stops, float)
             fixed = math.ceil(tasks_needed(r["sd"], abs(r["mean"]))) if r["mean"] != 0 else None
             print()
-            print(f"有放回地从这 {len(d)} 个逐任务差中抽任务，重复 {a.reps} 次，每次最多 {top} 个（这时的真实差就是手头的平均差 {fmt(r['mean'], ds)}）：")
+            print(by_lang(f"有放回地从这 {len(d)} 个逐任务差中抽任务，重复 {a.reps} 次，每次最多 {top} 个（这时的真实差就是手头的平均差 {fmt(r['mean'], ds)}）：",
+                          f"Tasks drawn with replacement from these {len(d)} per-task differences, {a.reps} "
+                          f"repetitions, at most {top} tasks each (the true difference is then the mean difference at "
+                          f"hand, {fmt(r['mean'], ds)}):"))
             q = [f"{np.mean(stops <= v) * 100:.0f}%" for v in (len(d), 2 * len(d), 5 * len(d), top)]
-            print(f"  到 {len(d)}、{2 * len(d)}、{5 * len(d)}、{top} 个任务时停下的比例：{'、'.join(q)}；停下所需任务数的中位数："
-                  f"{'超过 ' + str(top) if np.median(stops) > top else int(np.median(stops))}。")
+            print(by_lang(f"  到 {len(d)}、{2 * len(d)}、{5 * len(d)}、{top} 个任务时停下的比例：{'、'.join(q)}；停下所需任务数的中位数："
+                          f"{'超过 ' + str(top) if np.median(stops) > top else int(np.median(stops))}。",
+                          f"  Share stopped by {len(d)}, {2 * len(d)}, {5 * len(d)}, and {top} tasks: {', '.join(q)}; "
+                          "median number of tasks needed to stop: "
+                          f"{'more than ' + str(top) if np.median(stops) > top else int(np.median(stops))}."))
             if fixed:
-                print(f"  对照：固定样本量、以 80% 功效检出这个差，约需 {fixed} 个任务；到那时停下的比例是 {np.mean(stops <= fixed) * 100:.0f}%。")
-            print("  序贯比较省下的，是真实差比设计时假定的大的那些情形；真实差恰好等于假定值时，它往往比固定样本量用得多。")
+                print(by_lang(f"  对照：固定样本量、以 80% 功效检出这个差，约需 {fixed} 个任务；到那时停下的比例是 {np.mean(stops <= fixed) * 100:.0f}%。",
+                              "  For comparison: with a fixed sample size, detecting this difference with 80% power "
+                              f"takes about {fixed} tasks; the share stopped by then is "
+                              f"{np.mean(stops <= fixed) * 100:.0f}%."))
+            print(by_lang("  序贯比较省下的，是真实差比设计时假定的大的那些情形；真实差恰好等于假定值时，它往往比固定样本量用得多。",
+                          "  A sequential comparison saves tasks when the true difference is larger than the design "
+                          "assumed; when the true difference equals the assumed value exactly, it often takes more "
+                          "than a fixed sample size."))
 
     if a.simulate_gate is not None:
         if a.margin is None:
-            dataset.fail("--simulate-gate 要和 --margin 一起用，例如 --margin 0.05 --simulate-gate 5。")
+            dataset.fail(by_lang("--simulate-gate 要和 --margin 一起用，例如 --margin 0.05 --simulate-gate 5。",
+                                 "--simulate-gate goes together with --margin, for example --margin 0.05 "
+                                 "--simulate-gate 5."))
         if ds.info["kind"] != "binary":
-            dataset.fail("--simulate-gate 只用于成败结果（coding、travel、robot）。")
+            dataset.fail(by_lang("--simulate-gate 只用于成败结果（coding、travel、robot）。",
+                                 "--simulate-gate works only for success-or-failure outcomes (coding, travel, robot)."))
         if a.simulate_gate < 1:
-            dataset.fail("--simulate-gate 的试验次数至少是 1。")
+            dataset.fail(by_lang("--simulate-gate 的试验次数至少是 1。", "--simulate-gate needs at least 1 trial."))
         y = dataset.outcome(ds).astype(float)
         mask = dataset.main_block(ds) & ~dataset.infra(ds)
         _, mean_a, count_a = dataset.per_task(ds, A, y, mask)
@@ -635,40 +743,70 @@ def main(argv: list[str]) -> None:
             changes = sorted({-0.15, -0.10, -a.margin, -a.margin / 2, 0.0, 0.025, 0.05})
         k = a.simulate_gate
         print()
-        print(f"门禁的误拦与漏拦（模拟；回归集是 {A} 的 {len(p_a)} 个任务，各任务的真实成功概率取手头的逐任务成功率、"
-              f"向 0.5 稍作收缩；每个任务两个版本各 {k} 次试验；界值 {a.margin:g}；重复 {reps} 次，种子 {a.seed}）：")
+        print(by_lang(f"门禁的误拦与漏拦（模拟；回归集是 {A} 的 {len(p_a)} 个任务，各任务的真实成功概率取手头的逐任务成功率、"
+                      f"向 0.5 稍作收缩；每个任务两个版本各 {k} 次试验；界值 {a.margin:g}；重复 {reps} 次，种子 {a.seed}）：",
+                      f"False blocks and false passes of the gate (simulated; the regression set is the {len(p_a)} "
+                      f"tasks of {A}, and each task's true success probability is its success rate at hand, shrunk "
+                      f"slightly toward 0.5; {k} trials per task for each of the two versions; margin {a.margin:g}; "
+                      f"{reps} repetitions, seed {a.seed}):"))
         rows = []
         for ch in changes:
             g = gate_rates(p_a, ch, k, a.margin, reps, a.level, a.seed)
-            kind = "误拦率" if ch >= 0 else ("漏拦率" if ch <= -a.margin + 1e-12 else "")
+            kind = by_lang("误拦率", "false block rate") if ch >= 0 else (by_lang("漏拦率", "false pass rate") if ch <= -a.margin + 1e-12 else "")
             rate = 1 - g["pass"] if ch >= 0 else (g["pass"] if kind else float("nan"))
             rows.append([f"{ch:+.3f}", f"{g['pass'] * 100:.1f}%", f"{g['undecided'] * 100:.1f}%", f"{g['block'] * 100:.1f}%",
-                         f"{g['approx_pass'] * 100:.1f}%", f"{kind} {rate * 100:.1f}%" if kind else "容许范围内"])
-        dataset.print_table(["真实变化", "通过", "待定", "拦下", "正态近似：通过", "这一行的错误"], rows)
+                         f"{g['approx_pass'] * 100:.1f}%", f"{kind} {rate * 100:.1f}%" if kind else by_lang("容许范围内",
+                                                                                                            "within tolerance")])
+        dataset.print_table([by_lang("真实变化", "True change"), by_lang("通过", "Pass"), by_lang("待定", "Inconclusive"), by_lang("拦下", "Block"), by_lang("正态近似：通过", "Normal approximation: pass"), by_lang("这一行的错误", "Error in this row")], rows)
         g0 = gate_rates(p_a, 0.0, k, a.margin, 1, a.level, a.seed)
-        print(f"  两个版本相同时，这组任务上单次试验之差的方差约 {g0['s2_e']:.3f}，标准误约 {g0['se'] * 100:.2f} 个百分点。"
-              "变化不小于 0 而没有通过是误拦；退步达到界值或更多而通过了是漏拦；两者之间是容许的范围，哪种结论都不算错。")
-        print(f"  模拟的比例本身有误差：{reps} 次重复时，50% 附近约 ±{100 * 1.96 * math.sqrt(0.25 / reps):.1f} 个百分点，"
-              f"2.5% 附近约 ±{100 * 1.96 * math.sqrt(0.025 * 0.975 / reps):.1f}。")
+        print(by_lang(f"  两个版本相同时，这组任务上单次试验之差的方差约 {g0['s2_e']:.3f}，标准误约 {g0['se'] * 100:.2f} 个百分点。"
+                      "变化不小于 0 而没有通过是误拦；退步达到界值或更多而通过了是漏拦；两者之间是容许的范围，哪种结论都不算错。",
+                      "  When the two versions are the same, the variance of the difference between single trials on "
+                      f"these tasks is about {g0['s2_e']:.3f} and the standard error about {g0['se'] * 100:.2f} "
+                      "percentage points. A change of at least 0 that does not pass is a false block; a regression of "
+                      "the margin or more that passes is a false pass; between the two lies the tolerated range, where "
+                      "no verdict counts as wrong."))
+        print(by_lang(f"  模拟的比例本身有误差：{reps} 次重复时，50% 附近约 ±{100 * 1.96 * math.sqrt(0.25 / reps):.1f} 个百分点，"
+                      f"2.5% 附近约 ±{100 * 1.96 * math.sqrt(0.025 * 0.975 / reps):.1f}。",
+                      f"  The simulated shares have errors of their own: with {reps} repetitions, about ±{100 * 1.96 * math.sqrt(0.25 / reps):.1f} "
+                      f"percentage points near 50% and about ±{100 * 1.96 * math.sqrt(0.025 * 0.975 / reps):.1f} near "
+                      "2.5%."))
 
     if a.gate:
         if a.margin is None:
-            dataset.fail("--gate 要和 --margin 一起用，例如 --margin 0.10 --gate。")
+            dataset.fail(by_lang("--gate 要和 --margin 一起用，例如 --margin 0.10 --gate。",
+                                 "--gate goes together with --margin, for example --margin 0.10 --gate."))
         g = gate(ds, A, B, a.margin, a.level, fail_)
         lo, hi = g["ci"]
         print()
-        print(f"回归门禁（{A} 是锚定版本，{B} 是新版本；界值 {a.margin:g}；结论只对这 {g['n']} 个任务成立）：")
+        print(by_lang(f"回归门禁（{A} 是锚定版本，{B} 是新版本；界值 {a.margin:g}；结论只对这 {g['n']} 个任务成立）：",
+                      f"Regression gate ({A} is the anchor version, {B} the new version; margin {a.margin:g}; the "
+                      f"verdict holds only for these {g['n']} tasks):"))
         if g["how"] == "trials":
-            print(f"  每个任务 {g['k']} 次试验，单次试验之差的方差 σ²_e ≈ {g['s2_e']:.3g}，标准误 √(σ²_e/(n k)) = {g['se']:.3g}。")
+            print(by_lang(f"  每个任务 {g['k']} 次试验，单次试验之差的方差 σ²_e ≈ {g['s2_e']:.3g}，标准误 √(σ²_e/(n k)) = {g['se']:.3g}。",
+                          f"  {g['k']} trials per task, variance of the difference between single trials σ²_e ≈ "
+                          f"{g['s2_e']:.3g}, standard error √(σ²_e/(n k)) = {g['se']:.3g}."))
         else:
-            print(f"  每个任务只有 1 次试验，任务内的噪声估不出，改用逐任务差的标准差：标准误 {g['se']:.3g}（偏保守）。")
-        print(f"  差 {fmt(g['mean'], ds)}，{lv} 区间 [{fmt(lo, ds)}, {fmt(hi, ds)}]，-界值 = {-a.margin:+g}。")
+            print(by_lang(f"  每个任务只有 1 次试验，任务内的噪声估不出，改用逐任务差的标准差：标准误 {g['se']:.3g}（偏保守）。",
+                          "  With only 1 trial per task, the noise within tasks cannot be estimated, so the standard "
+                          f"deviation of the per-task difference is used instead: standard error {g['se']:.3g} "
+                          "(somewhat conservative)."))
+        print(by_lang(f"  差 {fmt(g['mean'], ds)}，{lv} 区间 [{fmt(lo, ds)}, {fmt(hi, ds)}]，-界值 = {-a.margin:+g}。",
+                      f"  Difference {fmt(g['mean'], ds)}, {lv} interval [{fmt(lo, ds)}, {fmt(hi, ds)}], -margin = "
+                      f"{-a.margin:+g}."))
         why = {
-            "pass": "区间的下端高于 -界值：在这批任务上，新版本的退步不超过界值。",
-            "block": "区间的上端也低于 -界值：新版本的退步超过了界值。",
-            "undecided": "区间跨过 -界值：数据还分不出来。按事先定好的查看加试验，或交给人决定；不要重跑一遍取好的那次。",
+            "pass": by_lang("区间的下端高于 -界值：在这批任务上，新版本的退步不超过界值。",
+                            "The lower end of the interval is above -margin: on these tasks, the new version's "
+                            "regression does not exceed the margin."),
+            "block": by_lang("区间的上端也低于 -界值：新版本的退步超过了界值。",
+                             "The upper end of the interval is also below -margin: the new version's regression "
+                             "exceeds the margin."),
+            "undecided": by_lang("区间跨过 -界值：数据还分不出来。按事先定好的查看加试验，或交给人决定；不要重跑一遍取好的那次。",
+                                 "The interval spans -margin: the data cannot tell yet. Add trials at the looks fixed "
+                                 "in advance, or hand the decision to a person; do not rerun and keep the better "
+                                 "result."),
         }[g["verdict"]]
-        print(f"  结论：{VERDICTS[g['verdict']]}。{why}")
+        print(by_lang(f"  结论：{VERDICTS[g['verdict']]}。{why}", f"  Verdict: {VERDICTS[g['verdict']]}. {why}"))
         sys.exit(EXIT_CODES[g["verdict"]])
 
 
