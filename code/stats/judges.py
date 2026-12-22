@@ -65,6 +65,7 @@ import numpy as np
 import compare
 import dataset
 from dist import norm_ppf
+from lang import by_lang
 
 
 def cohen_kappa(x: np.ndarray, y: np.ndarray, weights: str | None = None) -> float:
@@ -252,25 +253,36 @@ def travel(ds: dataset.Dataset, n_cal: int, level: float, seed: int, reps: int =
     j2 = t["judge_2"][keep].astype(int)
     sysv = t["system"][keep]
     task = t["task"][keep]
-    left_out = f"；不计任务 {'、'.join(exclude)}" if exclude else ""
-    print(f"{ds.name}：评审模型的一致性与误差（{ds.data_label}；主设计，不计基础设施失败{left_out}；{len(ref)} 次试验）")
+    left_out = by_lang(f"；不计任务 {'、'.join(exclude)}", f"; tasks left out: {', '.join(exclude)}") if exclude else ""
+    print(by_lang(f"{ds.name}：评审模型的一致性与误差（{ds.data_label}；主设计，不计基础设施失败{left_out}；{len(ref)} 次试验）",
+                  f"{ds.name}: agreement and error of the judge model ({ds.data_label}; main design, infrastructure "
+                  f"failures left out{left_out}; {len(ref)} trials)"))
     print()
-    print("一致性：")
-    dataset.print_table(["比较", "试验数", "一致率", "Cohen's kappa", "Krippendorff's alpha"],
-                        agreement_rows([("评审模型两次评分", j1, j2), ("评审模型第一次 vs 程序判定", j1, ref)], False))
+    print(by_lang("一致性：", "Agreement:"))
+    dataset.print_table([by_lang("比较", "Comparison"), by_lang("试验数", "Trials"), by_lang("一致率", "Percent agreement"), "Cohen's kappa", "Krippendorff's alpha"],
+                        agreement_rows([(by_lang("评审模型两次评分", "judge model, first vs second grading"), j1, j2), (by_lang("评审模型第一次 vs 程序判定",
+                                                                       "judge model, first grading vs program verdict"), j1, ref)], False))
     fpr, fnr = error_rates(j1, ref)
     print()
-    print(f"评审模型（第一次评分）相对程序判定：假阳性率 {fpr:.1%}，假阴性率 {fnr:.1%}（用全部试验算出）。")
+    print(by_lang(f"评审模型（第一次评分）相对程序判定：假阳性率 {fpr:.1%}，假阴性率 {fnr:.1%}（用全部试验算出）。",
+                  f"Judge model (first grading) against the program verdict: false positive rate {fpr:.1%}, false "
+                  f"negative rate {fnr:.1%} (computed from all trials)."))
     dis = {}
     for tk in dataset.task_names(ds):
         m = task == tk
         if m.any():
             dis[tk] = float((j1[m] != ref[m]).mean())
     top = sorted(dis, key=lambda k: -dis[k])[:5]
-    print(f"  评审模型与程序判定最不一致的任务：{'、'.join(f'{k}（{dis[k]:.0%}）' for k in top)}；"
-          f"中位数 {np.median(list(dis.values())):.0%}。")
-    print("  不一致集中在少数任务上时，先读这些任务的轨迹：可能是评审模型错了，也可能是任务本身有缺陷"
-          "（参考答案错了，或指令有两种读法）；确认是任务的缺陷，修好之前用 --exclude 把它们排除在外。")
+    print(by_lang(f"  评审模型与程序判定最不一致的任务：{'、'.join(f'{k}（{dis[k]:.0%}）' for k in top)}；"
+                  f"中位数 {np.median(list(dis.values())):.0%}。",
+                  "  Tasks on which the judge model and the program verdict disagree most: "
+                  f"{', '.join(f'{k} ({dis[k]:.0%})' for k in top)}; median {np.median(list(dis.values())):.0%}."))
+    print(by_lang("  不一致集中在少数任务上时，先读这些任务的轨迹：可能是评审模型错了，也可能是任务本身有缺陷"
+                  "（参考答案错了，或指令有两种读法）；确认是任务的缺陷，修好之前用 --exclude 把它们排除在外。",
+                  "  When the disagreements concentrate on a few tasks, read the transcripts of these tasks first: the "
+                  "judge model may be wrong, or the task itself may be defective (the reference answer is wrong, or "
+                  "the instructions can be read in two ways). Once a defect in the task is confirmed, leave the task "
+                  "out with --exclude until it is fixed."))
 
     rng = np.random.default_rng(seed)
     systems = dataset.system_names(ds)
@@ -278,8 +290,11 @@ def travel(ds: dataset.Dataset, n_cal: int, level: float, seed: int, reps: int =
         cals = {s: rng.choice(np.flatnonzero(sysv == s), size=min(n_cal, int((sysv == s).sum())), replace=False)
                 for s in systems}
         print()
-        print(f"校正：每个被测系统各按种子 {seed} 抽 {n_cal} 次试验作为校准样本，由人标注（这里用程序判定充当人工标签），"
-              "各自估计错误率、各自校正。")
+        print(by_lang(f"校正：每个被测系统各按种子 {seed} 抽 {n_cal} 次试验作为校准样本，由人标注（这里用程序判定充当人工标签），"
+                      "各自估计错误率、各自校正。",
+                      f"Correction: for each system, {n_cal} trials are drawn with seed {seed} as its own calibration "
+                      "sample and annotated by people (here the program verdict stands in for the human labels); each "
+                      "system has its own error rates and its own correction."))
     else:
         cal = rng.choice(len(ref), size=min(n_cal, len(ref)), replace=False)
         cals = {s: cal for s in systems}
@@ -288,12 +303,17 @@ def travel(ds: dataset.Dataset, n_cal: int, level: float, seed: int, reps: int =
         # 第 14 章的规则：误判 0 到 2 次（或只差 0 到 2 次就全错）时用精确区间，其余 Wilson。
         fp = simple_rate(j1[cal] == 1, ref[cal] == 0, level)
         fn = simple_rate(j1[cal] == 0, ref[cal] == 1, level)
-        kind = lambda r: "精确区间" if r["exact"] else "Wilson 区间"
+        kind = lambda r: by_lang("精确区间", "exact interval") if r["exact"] else by_lang("Wilson 区间", "Wilson interval")
         pc = lambda v: f"{v:.2%}" if 0 < v < 0.01 else f"{v:.1%}"
         print()
-        print(f"校正：从中按种子 {seed} 抽 {len(cal)} 次试验作为校准样本，由人标注（这里用程序判定充当人工标签），"
-              f"其中人判为失败 {n0} 次、成功 {n1} 次；估计出假阳性率 {cfpr:.1%}（95% {kind(fp)} {pc(fp['lo'])} 到 {pc(fp['hi'])}）、"
-              f"假阴性率 {cfnr:.1%}（{kind(fn)} {pc(fn['lo'])} 到 {pc(fn['hi'])}）。")
+        print(by_lang(f"校正：从中按种子 {seed} 抽 {len(cal)} 次试验作为校准样本，由人标注（这里用程序判定充当人工标签），"
+                      f"其中人判为失败 {n0} 次、成功 {n1} 次；估计出假阳性率 {cfpr:.1%}（95% {kind(fp)} {pc(fp['lo'])} 到 {pc(fp['hi'])}）、"
+                      f"假阴性率 {cfnr:.1%}（{kind(fn)} {pc(fn['lo'])} 到 {pc(fn['hi'])}）。",
+                      f"Correction: {len(cal)} trials are drawn from these with seed {seed} as the calibration sample "
+                      "and annotated by people (here the program verdict stands in for the human labels). The human "
+                      f"verdict is failure on {n0} of them and success on {n1}. The estimated false positive rate is "
+                      f"{cfpr:.1%} (95% {kind(fp)}, {pc(fp['lo'])} to {pc(fp['hi'])}), the estimated false negative "
+                      f"rate {cfnr:.1%} ({kind(fn)}, {pc(fn['lo'])} to {pc(fn['hi'])})."))
     rows = []
     out = {"fpr": fpr, "fnr": fnr, "systems": {}}
     if not by_system:
@@ -325,24 +345,37 @@ def travel(ds: dataset.Dataset, n_cal: int, level: float, seed: int, reps: int =
         rows.append(row)
         out["systems"][s] = {"reference": float(per_r.mean()), "judge": q, "corrected": p, "ci": (float(lo), float(hi)),
                              "ci_delta": (d_lo, d_hi), "cal_fpr": sf, "cal_fnr": sn}
-    head = ["被测系统", "程序判定的成功率", "评审模型的成功率"]
+    head = [by_lang("被测系统", "System"), by_lang("程序判定的成功率", "Success rate, program verdict"), by_lang("评审模型的成功率", "Success rate, judge model")]
     if by_system:
-        head += ["本系统校准样本上的假阳性率", "假阴性率"]
-    head += ["校正后", f"{level:.0%} 区间（自助法）", f"{level:.0%} 区间（delta 法）"]
+        head += [by_lang("本系统校准样本上的假阳性率", "False positive rate, own calibration sample"), by_lang("假阴性率", "False negative rate")]
+    head += [by_lang("校正后", "Corrected"), by_lang(f"{level:.0%} 区间（自助法）", f"{level:.0%} interval (bootstrap)"), by_lang(f"{level:.0%} 区间（delta 法）", f"{level:.0%} interval (delta method)")]
     dataset.print_table(head, rows)
-    print("  评审模型的假阳性把低成功率抬高、假阴性把高成功率压低，系统之间的差距被压缩；校正把它拉回来，代价是区间变宽。")
-    print("  两种区间都同时计入任务抽样与校准样本的不确定；delta 法的方差公式见第 11 章进阶小节。")
+    print(by_lang("  评审模型的假阳性把低成功率抬高、假阴性把高成功率压低，系统之间的差距被压缩；校正把它拉回来，代价是区间变宽。",
+                  "  The judge model's false positives raise low success rates and its false negatives lower high "
+                  "ones, so the differences between systems shrink. The correction restores them, at the price of a "
+                  "wider interval."))
+    print(by_lang("  两种区间都同时计入任务抽样与校准样本的不确定；delta 法的方差公式见第 11 章进阶小节。",
+                  "  Both intervals count the uncertainty of task sampling and of the calibration sample. The variance "
+                  "formula of the delta method is in the advanced section of Chapter 11."))
 
     labels = np.vstack([ref, j1, j2]).T
     fit = dawid_skene(labels)
     print()
-    print("没有参考答案时：Dawid-Skene 模型只用三列标签（程序判定、评审模型两次评分）估计各自的错误率：")
-    dataset.print_table(["评分者", "估计的假阳性率", "估计的假阴性率"],
+    print(by_lang("没有参考答案时：Dawid-Skene 模型只用三列标签（程序判定、评审模型两次评分）估计各自的错误率：",
+                  "Without a reference answer: the Dawid-Skene model estimates each rater's error rates from three "
+                  "columns of labels alone (the program verdict and the judge model's two gradings):"))
+    dataset.print_table([by_lang("评分者", "Rater"), by_lang("估计的假阳性率", "Estimated false positive rate"), by_lang("估计的假阴性率", "Estimated false negative rate")],
                         [[name, f"{fit['fpr'][i]:.1%}", f"{fit['fnr'][i]:.1%}"]
-                         for i, name in enumerate(["程序判定", "评审模型第一次", "评审模型第二次"])])
-    print(f"  估计的成功率 {fit['prevalence']:.3f}；有参考答案时评审模型的假阳性率 {fpr:.1%}、假阴性率 {fnr:.1%}。")
-    print("  模型假定给定真实结果时各评分者的错误彼此独立。评审模型的两次评分在同一次试验上容易一起错，"
-          "违反这个假定：模型把两次评分的一致当成证据，低估评审模型的误差，把分歧算到程序判定头上。")
+                         for i, name in enumerate([by_lang("程序判定", "program verdict"), by_lang("评审模型第一次", "judge model, first grading"), by_lang("评审模型第二次", "judge model, second grading")])])
+    print(by_lang(f"  估计的成功率 {fit['prevalence']:.3f}；有参考答案时评审模型的假阳性率 {fpr:.1%}、假阴性率 {fnr:.1%}。",
+                  f"  Estimated success rate {fit['prevalence']:.3f}. With the reference answer, the judge model's "
+                  f"false positive rate is {fpr:.1%} and its false negative rate {fnr:.1%}."))
+    print(by_lang("  模型假定给定真实结果时各评分者的错误彼此独立。评审模型的两次评分在同一次试验上容易一起错，"
+                  "违反这个假定：模型把两次评分的一致当成证据，低估评审模型的误差，把分歧算到程序判定头上。",
+                  "  The model assumes that the raters' errors are independent of each other given the true result. "
+                  "The judge model's two gradings tend to be wrong together on the same trial, which violates this "
+                  "assumption: the model takes the agreement of the two gradings as evidence, underestimates the judge "
+                  "model's error, and assigns the disagreements to the program verdict."))
     out["dawid_skene"] = {"prevalence": fit["prevalence"], "fpr": fit["fpr"].tolist(), "fnr": fit["fnr"].tolist()}
     return out
 
@@ -423,37 +456,62 @@ def route(ds: dataset.Dataset, n_cal: int, level: float, seed: int, exclude: tup
     sysv, task = t["system"][keep], t["task"][keep]
     systems = dataset.system_names(ds)
     z = float(norm_ppf((1 + level) / 2))
-    left_out = f"；不计任务 {'、'.join(exclude)}" if exclude else ""
+    left_out = by_lang(f"；不计任务 {'、'.join(exclude)}", f"; tasks left out: {', '.join(exclude)}") if exclude else ""
     split = j1 != j2
     err = j1 != ref
-    print(f"{ds.name}：交人工复核与校正（{ds.data_label}；主设计，不计基础设施失败{left_out}；{len(ref)} 次试验）")
+    print(by_lang(f"{ds.name}：交人工复核与校正（{ds.data_label}；主设计，不计基础设施失败{left_out}；{len(ref)} 次试验）",
+                  f"{ds.name}: routing to human review and correction ({ds.data_label}; main design, infrastructure "
+                  f"failures left out{left_out}; {len(ref)} trials)"))
     print()
-    print(f"规则：评审模型对每次试验评两次，两次不一致的交人工复核。评审调用 {2 * len(ref)} 次（不交人工复核时 {len(ref)} 次）。")
-    print(f"  交人工复核的试验 {int(split.sum())} 次（{split.mean():.1%}）；评审模型第一次评分判错的 {int(err.sum())} 次里，"
-          f"{int((err & split).sum())} 次落在交人工复核的一侧（{(err & split).sum() / err.sum():.0%}）。")
+    print(by_lang(f"规则：评审模型对每次试验评两次，两次不一致的交人工复核。评审调用 {2 * len(ref)} 次（不交人工复核时 {len(ref)} 次）。",
+                  "Rule: the judge model grades every trial twice, and a trial whose two verdicts differ goes to human "
+                  f"review. Judge calls: {2 * len(ref)} (without routing: {len(ref)})."))
+    print(by_lang(f"  交人工复核的试验 {int(split.sum())} 次（{split.mean():.1%}）；评审模型第一次评分判错的 {int(err.sum())} 次里，"
+                  f"{int((err & split).sum())} 次落在交人工复核的一侧（{(err & split).sum() / err.sum():.0%}）。",
+                  f"  Trials routed to human review: {int(split.sum())} ({split.mean():.1%}). Of the {int(err.sum())} "
+                  f"trials the judge model's first grading gets wrong, {int((err & split).sum())} fall on the routed "
+                  f"side ({(err & split).sum() / err.sum():.0%})."))
     fa, na = error_rates(j1[~split], ref[~split])
     fr, nr = error_rates(j1[split], ref[split])
-    print(f"  不交人工复核的一侧，评审模型的假阳性率 {fa:.1%}、假阴性率 {na:.1%}；交人工复核的一侧是 {fr:.0%} 和 {nr:.0%}"
-          "（用全部试验算出，这里只为说明）。")
+    print(by_lang(f"  不交人工复核的一侧，评审模型的假阳性率 {fa:.1%}、假阴性率 {na:.1%}；交人工复核的一侧是 {fr:.0%} 和 {nr:.0%}"
+                  "（用全部试验算出，这里只为说明）。",
+                  f"  On the side that is not routed, the judge model's false positive rate is {fa:.1%} and its false "
+                  f"negative rate {na:.1%}; on the routed side they are {fr:.0%} and {nr:.0%} (computed from all "
+                  "trials, for illustration only)."))
     rng = np.random.default_rng(seed)
     cal = rng.choice(len(ref), size=min(n_cal, len(ref)), replace=False)
     in_r = int(split[cal].sum())
     plain = routed_rates(ref, j1, np.zeros(len(ref), bool), sysv, task, systems, cal, z)
     rt = routed_rates(ref, j1, split, sysv, task, systems, cal, z)
     print()
-    print(f"校准样本：按种子 {seed} 从全部试验中抽 {len(cal)} 次由人标注（这里用程序判定充当人工标签）。")
-    print(f"  其中 {in_r} 次落在交人工复核的一侧，本来就由人评；其余 {len(cal) - in_r} 次是不交人工复核一侧的校准样本，"
-          f"人判失败 {rt['n_neg']} 次、成功 {rt['n_pos']} 次，假阳性率 {rt['fpr']:.1%}、假阴性率 {rt['fnr']:.1%}。")
+    print(by_lang(f"校准样本：按种子 {seed} 从全部试验中抽 {len(cal)} 次由人标注（这里用程序判定充当人工标签）。",
+                  f"Calibration sample: {len(cal)} trials drawn from all trials with seed {seed} and annotated by "
+                  "people (here the program verdict stands in for the human labels)."))
+    print(by_lang(f"  其中 {in_r} 次落在交人工复核的一侧，本来就由人评；其余 {len(cal) - in_r} 次是不交人工复核一侧的校准样本，"
+                  f"人判失败 {rt['n_neg']} 次、成功 {rt['n_pos']} 次，假阳性率 {rt['fpr']:.1%}、假阴性率 {rt['fnr']:.1%}。",
+                  f"  Of these, {in_r} fall on the routed side and are graded by people anyway. The other "
+                  f"{len(cal) - in_r} are the calibration sample of the side that is not routed: human verdict failure "
+                  f"{rt['n_neg']}, success {rt['n_pos']}, false positive rate {rt['fpr']:.1%}, false negative rate "
+                  f"{rt['fnr']:.1%}."))
     fp, fn = round(rt["fpr"] * rt["n_neg"]), round(rt["fnr"] * rt["n_pos"])
     lo_f, hi_f = clopper_pearson(fp, rt["n_neg"], level)
     lo_n, hi_n = clopper_pearson(fn, rt["n_pos"], level)
-    print(f"  错判只有 {fp} 次和 {fn} 次，用精确区间：假阳性率 {level:.0%} 区间 {lo_f:.1%} 到 {hi_f:.1%}，"
-          f"假阴性率 {lo_n:.1%} 到 {hi_n:.1%}。这是一次抽取的结果，换种子会变。")
+    print(by_lang(f"  错判只有 {fp} 次和 {fn} 次，用精确区间：假阳性率 {level:.0%} 区间 {lo_f:.1%} 到 {hi_f:.1%}，"
+                  f"假阴性率 {lo_n:.1%} 到 {hi_n:.1%}。这是一次抽取的结果，换种子会变。",
+                  f"  There are only {fp} and {fn} misjudgments, so the exact interval is used: the {level:.0%} "
+                  f"interval of the false positive rate is {lo_f:.1%} to {hi_f:.1%}, that of the false negative rate "
+                  f"{lo_n:.1%} to {hi_n:.1%}. This is the result of one draw; another seed gives other values."))
     n_lab = len(cal) - in_r
-    print(f"  人工判定合计：不交人工复核时 {len(cal)} 次（全部是校准标注）；交人工复核时 {rt['labels']} 次"
-          f"（交人工复核的 {int(split.sum())} 次，加上 {n_lab} 次校准标注）。")
-    print(f"  人工小时：交人工复核每次 {REVIEW_MIN:g} 分钟，{int(split.sum()) * REVIEW_MIN / 60:.1f} 小时；校准标注按第 12 章"
-          f"双人独立评分加仲裁，每次 {REVIEW_MIN:g} × {DOUBLE:g} 分钟，{n_lab * REVIEW_MIN * DOUBLE / 60:.1f} 小时。")
+    print(by_lang(f"  人工判定合计：不交人工复核时 {len(cal)} 次（全部是校准标注）；交人工复核时 {rt['labels']} 次"
+                  f"（交人工复核的 {int(split.sum())} 次，加上 {n_lab} 次校准标注）。",
+                  f"  Human verdicts in total: {len(cal)} without routing (all of them calibration annotations); "
+                  f"{rt['labels']} with routing ({int(split.sum())} routed trials plus {n_lab} calibration annotations)."))
+    print(by_lang(f"  人工小时：交人工复核每次 {REVIEW_MIN:g} 分钟，{int(split.sum()) * REVIEW_MIN / 60:.1f} 小时；校准标注按第 12 章"
+                  f"双人独立评分加仲裁，每次 {REVIEW_MIN:g} × {DOUBLE:g} 分钟，{n_lab * REVIEW_MIN * DOUBLE / 60:.1f} 小时。",
+                  f"  Human hours: routed trials take {REVIEW_MIN:g} minutes each, "
+                  f"{int(split.sum()) * REVIEW_MIN / 60:.1f} hours; calibration annotations use the independent double "
+                  f"grading with adjudication of Chapter 12, {REVIEW_MIN:g} × {DOUBLE:g} minutes each, "
+                  f"{n_lab * REVIEW_MIN * DOUBLE / 60:.1f} hours."))
     print()
     rows = []
     for s in systems:
@@ -461,15 +519,24 @@ def route(ds: dataset.Dataset, n_cal: int, level: float, seed: int, exclude: tup
         rows.append([s, f"{b['routed']:.1%}", f"{a['reference']:.3f}", f"{a['judge']:.3f}",
                      f"{a['estimate']:.3f} [{a['ci'][0]:.3f}, {a['ci'][1]:.3f}]",
                      f"{b['estimate']:.3f} [{b['ci'][0]:.3f}, {b['ci'][1]:.3f}]", f"{a['floor']:.3f}"])
-    dataset.print_table(["被测系统", "交人工复核的份额", "程序判定", "评审模型", f"不交人工复核，校正后 [{level:.0%} 区间]",
-                         f"交人工复核后，校正后 [{level:.0%} 区间]", "只有任务抽样时的半宽"], rows)
+    dataset.print_table([by_lang("被测系统", "System"), by_lang("交人工复核的份额", "Share routed"), by_lang("程序判定", "Program verdict"), by_lang("评审模型", "Judge model"), by_lang(f"不交人工复核，校正后 [{level:.0%} 区间]",
+                                                                     f"No routing, corrected [{level:.0%} interval]"),
+                         by_lang(f"交人工复核后，校正后 [{level:.0%} 区间]", f"Routing, corrected [{level:.0%} interval]"), by_lang("只有任务抽样时的半宽",
+                                                                 "Half-width from task sampling alone")], rows)
     hp = np.median([v["half"] for v in plain["systems"].values()])
     hr = np.median([v["half"] for v in rt["systems"].values()])
     fl = np.median([v["floor"] for v in rt["systems"].values()])
-    print(f"  区间半宽的中位数：不交人工复核 {hp:.3f}，交人工复核 {hr:.3f}；只有任务抽样时（参考标签的逐任务均值）{fl:.3f}，"
-          "这是人评全部试验也去不掉的部分。")
-    print("  两者的区间都同时计入任务抽样与校准样本。这里的参考就是程序判定，所以“与参考差多少”只反映评分，"
-          "不反映任务抽样；评分带来的误差看估计与参考之差，或看区间超出下限的部分。")
+    print(by_lang(f"  区间半宽的中位数：不交人工复核 {hp:.3f}，交人工复核 {hr:.3f}；只有任务抽样时（参考标签的逐任务均值）{fl:.3f}，"
+                  "这是人评全部试验也去不掉的部分。",
+                  f"  Median half-width of the interval: {hp:.3f} without routing, {hr:.3f} with routing; from task "
+                  f"sampling alone (per-task means of the reference labels) {fl:.3f}. This last part remains even when "
+                  "people grade every trial."))
+    print(by_lang("  两者的区间都同时计入任务抽样与校准样本。这里的参考就是程序判定，所以“与参考差多少”只反映评分，"
+                  "不反映任务抽样；评分带来的误差看估计与参考之差，或看区间超出下限的部分。",
+                  "  Both intervals count task sampling and the calibration sample. The reference here is the program "
+                  "verdict, so the difference from the reference reflects grading only and not task sampling. To see "
+                  "the error that grading brings, look at the difference between estimate and reference, or at how far "
+                  "the half-width exceeds that of task sampling alone."))
     return {"plain": plain, "routed": rt, "split": split, "cal": cal}
 
 
@@ -480,9 +547,14 @@ def regrade(ds: dataset.Dataset, fix: tuple[str, ...], level: float) -> dict:
     v1 = t["success"][keep].astype(int)
     v2 = np.where(np.isin(task, list(fix)), 1 - v1, v1)
     systems = dataset.system_names(ds)
-    print(f"{ds.name}：评分器修正后重评（{ds.data_label}；主设计，不计基础设施失败；{len(v1)} 次试验）")
-    print(f"  修正：任务 {'、'.join(fix)} 的成功条件写反了，第 2 版把它改正。对存下的全部试验用第 2 版重评，不重做试验；"
-          "第 1 版的评分行保留。")
+    print(by_lang(f"{ds.name}：评分器修正后重评（{ds.data_label}；主设计，不计基础设施失败；{len(v1)} 次试验）",
+                  f"{ds.name}: regrading after a grader fix ({ds.data_label}; main design, infrastructure failures left "
+                  f"out; {len(v1)} trials)"))
+    print(by_lang(f"  修正：任务 {'、'.join(fix)} 的成功条件写反了，第 2 版把它改正。对存下的全部试验用第 2 版重评，不重做试验；"
+                  "第 1 版的评分行保留。",
+                  f"  Fix: the success condition of {', '.join(fix)} was written the wrong way round; version 2 "
+                  "corrects it. Version 2 regrades all stored trials, and no trial is redone; the grade rows of "
+                  "version 1 are kept."))
     print()
     rows = []
     for tk in dataset.task_names(ds):
@@ -490,8 +562,8 @@ def regrade(ds: dataset.Dataset, fix: tuple[str, ...], level: float) -> dict:
         up, down = int(((v1 == 0) & (v2 == 1) & m).sum()), int(((v1 == 1) & (v2 == 0) & m).sum())
         if up or down:
             rows.append([tk, int(m.sum()), up, down])
-    print("逐任务的变化（只列有变化的任务）：")
-    dataset.print_table(["任务", "试验数", "失败变成功", "成功变失败"], rows)
+    print(by_lang("逐任务的变化（只列有变化的任务）：", "Changes per task (only tasks that change):"))
+    dataset.print_table([by_lang("任务", "Task"), by_lang("试验数", "Trials"), by_lang("失败变成功", "Failure to success"), by_lang("成功变失败", "Success to failure")], rows)
     print()
     tasks = dataset.task_names(ds)
     mat = {}
@@ -501,8 +573,8 @@ def regrade(ds: dataset.Dataset, fix: tuple[str, ...], level: float) -> dict:
     for i, s in enumerate(systems):
         a, b = mat["v1"][:, i].mean(), mat["v2"][:, i].mean()
         rows.append([s, f"{a:.3f}", f"{b:.3f}", f"{100 * (b - a):+.1f}"])
-    print("逐系统的成功率（任务平均）：")
-    dataset.print_table(["被测系统", "第 1 版", "第 2 版", "变化（百分点）"], rows)
+    print(by_lang("逐系统的成功率（任务平均）：", "Success rate per system (mean over tasks):"))
+    dataset.print_table([by_lang("被测系统", "System"), by_lang("第 1 版", "Version 1"), by_lang("第 2 版", "Version 2"), by_lang("变化（百分点）", "Change (percentage points)")], rows)
     print()
     flips, verdicts, pairs = [], [], []
     for i in range(len(systems)):
@@ -519,10 +591,13 @@ def regrade(ds: dataset.Dataset, fix: tuple[str, ...], level: float) -> dict:
             if sig1 != sig2:
                 verdicts.append(pair)
     n_pairs = len(pairs)
-    print(f"两两比较（配对，{level:.0%} t 区间，百分点）：{n_pairs} 对里，差的符号变了的 {len(flips)} 对：")
+    print(by_lang(f"两两比较（配对，{level:.0%} t 区间，百分点）：{n_pairs} 对里，差的符号变了的 {len(flips)} 对：",
+                  f"Pairwise comparisons (paired, {level:.0%} t interval, percentage points): of {n_pairs} pairs, the "
+                  f"sign of the difference changes in {len(flips)}:"))
     if flips:
-        dataset.print_table(["比较", "第 1 版", "第 2 版"], flips)
-    print(f"  区间是否含 0 的结论变了的：{len(verdicts)} 对" + (f"（{'、'.join(verdicts)}）" if verdicts else "") + "。")
+        dataset.print_table([by_lang("比较", "Comparison"), by_lang("第 1 版", "Version 1"), by_lang("第 2 版", "Version 2")], flips)
+    print(by_lang(f"  区间是否含 0 的结论变了的：{len(verdicts)} 对",
+                  f"  Pairs whose interval contains 0 in one version but not in the other: {len(verdicts)}") + (by_lang(f"（{'、'.join(verdicts)}）", f" ({', '.join(verdicts)})") if verdicts else "") + by_lang("。", "."))
     return {"v1": mat["v1"], "v2": mat["v2"], "systems": systems, "flips": flips, "verdicts": verdicts, "pairs": pairs}
 
 
@@ -557,26 +632,39 @@ def research_route(ds: dataset.Dataset, cut: float = 3.5, share: float = 0.25) -
     J = 1 - fpr - fnr
     c = (1 - p) * fpr * (1 - fpr) + p * fnr * (1 - fnr)
     mins = REPORT_MIN * DOUBLE
-    print(f"{ds.name}：评审模型交人工复核还是校正（{ds.data_label}；主设计，不计基础设施失败；{len(y)} 份报告）")
+    print(by_lang(f"{ds.name}：评审模型交人工复核还是校正（{ds.data_label}；主设计，不计基础设施失败；{len(y)} 份报告）",
+                  f"{ds.name}: route the judge model's reports to people or correct them ({ds.data_label}; main design, "
+                  f"infrastructure failures left out; {len(y)} reports)"))
     print()
-    print(f"参考：两名专家均分 3 分及以上为成功，成功率 {p:.1%}。评审模型两次评分的均值以 {cut:g} 为切分点：")
-    print(f"  假阳性率 {fpr:.1%}，假阴性率 {fnr:.1%}，两者之和 {fpr + fnr:.1%}；判错 {int(err.sum())} 份。"
-          "这个切分点是对着专家标签挑出来的，实际会更差。")
+    print(by_lang(f"参考：两名专家均分 3 分及以上为成功，成功率 {p:.1%}。评审模型两次评分的均值以 {cut:g} 为切分点：",
+                  f"Reference: a mean of 3 or more from the two experts counts as success; success rate {p:.1%}. The "
+                  f"mean of the judge model's two gradings, cut at {cut:g}:"))
+    print(by_lang(f"  假阳性率 {fpr:.1%}，假阴性率 {fnr:.1%}，两者之和 {fpr + fnr:.1%}；判错 {int(err.sum())} 份。"
+                  "这个切分点是对着专家标签挑出来的，实际会更差。",
+                  f"  False positive rate {fpr:.1%}, false negative rate {fnr:.1%}, sum {fpr + fnr:.1%}; "
+                  f"{int(err.sum())} reports misjudged. This cut was chosen by looking at the expert labels, so in "
+                  "practice the result will be worse."))
     print()
     rows = []
-    bands = {"切分点两侧的两档": [cut - 0.5, cut], "切分点两侧各两档": [cut - 1.0, cut - 0.5, cut, cut + 0.5]}
+    near_name = by_lang("切分点两侧的两档", "one level on each side of the cut")
+    bands = {near_name: [cut - 0.5, cut], by_lang("切分点两侧各两档", "two levels on each side of the cut"): [cut - 1.0, cut - 0.5, cut, cut + 0.5]}
     out = {"p": p, "fpr": fpr, "fnr": fnr, "errors": int(err.sum()), "bands": {}}
     for name, vals in bands.items():
         r = np.isin(jm, vals)
         u = ~r
         fu, nu = error_rates(jp[u], y[u])
-        rows.append([f"{name}（{'、'.join(f'{v:g}' for v in vals)}）", f"{int(r.sum())}（{r.mean():.0%}）",
+        rows.append([by_lang(f"{name}（{'、'.join(f'{v:g}' for v in vals)}）",
+                             f"{name} ({', '.join(f'{v:g}' for v in vals)})"), by_lang(f"{int(r.sum())}（{r.mean():.0%}）",
+                                                                            f"{int(r.sum())} ({r.mean():.0%})"),
                      f"{int((err & r).sum())} / {int(err.sum())}", f"{fu:.1%} / {nu:.1%}", f"{r.sum() * mins / 60:.0f}"])
         out["bands"][name] = {"routed": int(r.sum()), "caught": int((err & r).sum()), "fpr_left": fu, "fnr_left": nu,
                               "hours": float(r.sum() * mins / 60)}
-    rows.append(["全部交专家", f"{len(y)}（100%）", f"{int(err.sum())} / {int(err.sum())}", "—", f"{len(y) * mins / 60:.0f}"])
-    print(f"交专家评（每份 {REPORT_MIN:g} 分钟，两人各评一次、约三成要仲裁，合 {mins:g} 分钟）：")
-    dataset.print_table(["交专家的档", "报告数", "送走的判错", "其余部分的假阳性率 / 假阴性率", "专家小时"], rows)
+    rows.append([by_lang("全部交专家", "all to experts"), by_lang(f"{len(y)}（100%）", f"{len(y)} (100%)"), f"{int(err.sum())} / {int(err.sum())}", "—", f"{len(y) * mins / 60:.0f}"])
+    print(by_lang(f"交专家评（每份 {REPORT_MIN:g} 分钟，两人各评一次、约三成要仲裁，合 {mins:g} 分钟）：",
+                  f"Expert grading ({REPORT_MIN:g} minutes per report; two experts grade each one, about three in ten "
+                  f"need adjudication, {mins:g} minutes in all):"))
+    dataset.print_table([by_lang("交专家的档", "Levels routed to experts"), by_lang("报告数", "Reports"), by_lang("送走的判错", "Misjudgments routed"), by_lang("其余部分的假阳性率 / 假阴性率",
+                                                          "False positive rate / false negative rate of the rest"), by_lang("专家小时", "Expert hours")], rows)
     vt = []
     for s in dataset.system_names(ds):
         m = sysv == s
@@ -589,27 +677,44 @@ def research_route(ds: dataset.Dataset, cut: float = 3.5, share: float = 0.25) -
     c11 = (1 - p11) * f11 * (1 - f11) + p11 * n11 * (1 - n11)
     k11 = c11 / (share * (1 - f11 - n11) ** 2 * VT)
     print()
-    print(f"校正要多少标注：任务抽样的半宽（专家标签，各系统的中位数）{1.96 * np.sqrt(VT):.3f}。"
-          f"要让校准样本加进来的方差不超过它的 {share:.0%}，")
-    print(f"  这个评审模型 c/J² = {c / J ** 2:.3f}，要 {k_need:.0f} 个双人标注，多于交专家的 "
-          f"{out['bands']['切分点两侧的两档']['routed']} 份，也多于全部 {len(y)} 份：交专家评更省，区间也更窄。")
-    print(f"  第 11 章那样的评审模型（假阳性率 10%、假阴性率 7%）c/J² = {c11 / (1 - f11 - n11) ** 2:.3f}，"
-          f"只要 {k11:.0f} 个：评审模型加校准样本更省，这是第 12 章给研究项目的方案。")
-    near = np.isin(jm, bands["切分点两侧的两档"])
+    print(by_lang(f"校正要多少标注：任务抽样的半宽（专家标签，各系统的中位数）{1.96 * np.sqrt(VT):.3f}。"
+                  f"要让校准样本加进来的方差不超过它的 {share:.0%}，",
+                  "How many annotations the correction needs: the half-width from task sampling (expert labels, median "
+                  f"over systems) is {1.96 * np.sqrt(VT):.3f}. For the calibration sample to add no more than "
+                  f"{share:.0%} of its variance,"))
+    print(by_lang(f"  这个评审模型 c/J² = {c / J ** 2:.3f}，要 {k_need:.0f} 个双人标注，多于交专家的 "
+                  f"{out['bands'][near_name]['routed']} 份，也多于全部 {len(y)} 份：交专家评更省，区间也更窄。",
+                  f"  this judge model, with c/J² = {c / J ** 2:.3f}, needs {k_need:.0f} doubly graded annotations. "
+                  f"That is more than the {out['bands'][near_name]['routed']} reports routed to experts, and more than "
+                  f"all {len(y)} reports: routing to experts costs less and gives a narrower interval."))
+    print(by_lang(f"  第 11 章那样的评审模型（假阳性率 10%、假阴性率 7%）c/J² = {c11 / (1 - f11 - n11) ** 2:.3f}，"
+                  f"只要 {k11:.0f} 个：评审模型加校准样本更省，这是第 12 章给研究项目的方案。",
+                  "  A judge model like the one in Chapter 11 (false positive rate 10%, false negative rate 7%) has "
+                  f"c/J² = {c11 / (1 - f11 - n11) ** 2:.3f} and needs only {k11:.0f}: judge model plus calibration "
+                  "sample costs less. This is Chapter 12's plan for the research project."))
+    near = np.isin(jm, bands[near_name])
     u, b_share = ~near, float((~near).mean())
     pu = float(y[u].mean())
     fu, nu = error_rates(jp[u], y[u])
     cu = (1 - pu) * fu * (1 - fu) + pu * nu * (1 - nu)
     k_left = b_share ** 2 * cu / (share * (1 - fu - nu) ** 2 * VT)
-    print(f"  切分点两侧的两档交专家以后，其余 {int(u.sum())} 份上评审模型的假阳性率 {fu:.1%}、假阴性率 {nu:.1%}，"
-          f"校正这部分只要约 {k_left:.0f} 个双人标注；两项合计约 {(int(near.sum()) + k_left) * mins / 60:.0f} 专家小时。")
+    print(by_lang(f"  切分点两侧的两档交专家以后，其余 {int(u.sum())} 份上评审模型的假阳性率 {fu:.1%}、假阴性率 {nu:.1%}，"
+                  f"校正这部分只要约 {k_left:.0f} 个双人标注；两项合计约 {(int(near.sum()) + k_left) * mins / 60:.0f} 专家小时。",
+                  "  After one level on each side of the cut goes to experts, the judge model's false positive rate on "
+                  f"the other {int(u.sum())} reports is {fu:.1%} and its false negative rate {nu:.1%}. Correcting this "
+                  f"part takes only about {k_left:.0f} doubly graded annotations; the two together take about "
+                  f"{(int(near.sum()) + k_left) * mins / 60:.0f} expert hours."))
     known = []
     for s in dataset.system_names(ds):
         m = sysv == s
         cm = np.array([(jp[m & (task == k)].mean() - fpr) / J for k in np.unique(task[m])])
         known.append(1.96 * cm.std(ddof=1) / np.sqrt(len(cm)))
-    print(f"  即使两个错误率已知，校正也把评审模型自身的噪声放大 1/J 倍：各系统校正后只含任务抽样的半宽 "
-          f"{min(known):.3f} 到 {max(known):.3f}，专家标签是 {1.96 * np.sqrt(min(vt)):.3f} 到 {1.96 * np.sqrt(max(vt)):.3f}。")
+    print(by_lang(f"  即使两个错误率已知，校正也把评审模型自身的噪声放大 1/J 倍：各系统校正后只含任务抽样的半宽 "
+                  f"{min(known):.3f} 到 {max(known):.3f}，专家标签是 {1.96 * np.sqrt(min(vt)):.3f} 到 {1.96 * np.sqrt(max(vt)):.3f}。",
+                  "  Even with both error rates known, the correction magnifies the judge model's own noise by a "
+                  f"factor of 1/J: after correction, the half-width from task sampling alone is {min(known):.3f} to "
+                  f"{max(known):.3f} across systems, against {1.96 * np.sqrt(min(vt)):.3f} to "
+                  f"{1.96 * np.sqrt(max(vt)):.3f} for the expert labels."))
     out.update({"c_over_J2": c / J ** 2, "k_needed": k_need, "k_ch11": k11, "k_left": k_left, "VT": VT, "known_half": known})
     return out
 
@@ -621,25 +726,36 @@ def research(ds: dataset.Dataset) -> dict:
     j1, j2 = t["judge_1"][keep], t["judge_2"][keep]
     em = (e1 + e2) / 2
     sysv, task = t["system"][keep], t["task"][keep]
-    print(f"{ds.name}：专家与评审模型的一致性（{ds.data_label}；主设计，不计基础设施失败；{len(e1)} 份报告）")
+    print(by_lang(f"{ds.name}：专家与评审模型的一致性（{ds.data_label}；主设计，不计基础设施失败；{len(e1)} 份报告）",
+                  f"{ds.name}: agreement between experts and judge model ({ds.data_label}; main design, infrastructure "
+                  f"failures left out; {len(e1)} reports)"))
     print()
-    print("一致性（1–5 分）：")
-    dataset.print_table(["比较", "报告数", "完全一致", "相差不超过 1", "kappa", "加权 kappa", "alpha（有序）", "alpha（等距）"],
-                        agreement_rows([("专家 1 vs 专家 2", e1, e2), ("评审模型两次评分", j1, j2),
-                                        ("评审模型第一次 vs 专家 1", j1, e1)], True))
-    print(f"  专家 2 比专家 1 平均{'低' if (e2 - e1).mean() < 0 else '高'} {abs((e2 - e1).mean()):.2f} 分。"
-          "加权 kappa 和 alpha 把相差 1 分与相差 3 分区别对待。")
+    print(by_lang("一致性（1–5 分）：", "Agreement (scores 1–5):"))
+    dataset.print_table([by_lang("比较", "Comparison"), by_lang("报告数", "Reports"), by_lang("完全一致", "Identical"), by_lang("相差不超过 1", "Within 1"), "kappa", by_lang("加权 kappa", "Weighted kappa"), by_lang("alpha（有序）", "alpha (ordinal)"), by_lang("alpha（等距）",
+                                                                                                   "alpha (interval)")],
+                        agreement_rows([(by_lang("专家 1 vs 专家 2", "expert 1 vs expert 2"), e1, e2), (by_lang("评审模型两次评分",
+                                                                           "judge model, first vs second grading"), j1, j2),
+                                        (by_lang("评审模型第一次 vs 专家 1", "judge model, first grading vs expert 1"), j1, e1)], True))
+    print(by_lang(f"  专家 2 比专家 1 平均{'低' if (e2 - e1).mean() < 0 else '高'} {abs((e2 - e1).mean()):.2f} 分。"
+                  "加权 kappa 和 alpha 把相差 1 分与相差 3 分区别对待。",
+                  f"  Expert 2 scores {'lower' if (e2 - e1).mean() < 0 else 'higher'} than expert 1, by "
+                  f"{abs((e2 - e1).mean()):.2f} points on average. Weighted kappa and alpha treat a difference of 1 "
+                  "point and one of 3 points differently."))
     jm = (j1 + j2) / 2
     slope = float(np.polyfit(em, jm, 1)[0])
     print()
-    print(f"评审模型（两次评分的均值）对照专家均值：平均高 {(jm - em).mean():.2f} 分，相关 {np.corrcoef(em, jm)[0, 1]:.2f}，"
-          f"回归斜率 {slope:.2f}。")
-    print("  斜率小于 1 说明评审模型把好报告与差报告之间的差距压缩了：它给差报告的分数偏高。")
+    print(by_lang(f"评审模型（两次评分的均值）对照专家均值：平均高 {(jm - em).mean():.2f} 分，相关 {np.corrcoef(em, jm)[0, 1]:.2f}，"
+                  f"回归斜率 {slope:.2f}。",
+                  f"Judge model (mean of two gradings) against the expert mean: {(jm - em).mean():.2f} points higher on "
+                  f"average, correlation {np.corrcoef(em, jm)[0, 1]:.2f}, regression slope {slope:.2f}."))
+    print(by_lang("  斜率小于 1 说明评审模型把好报告与差报告之间的差距压缩了：它给差报告的分数偏高。",
+                  "  A slope below 1 says that the judge model compresses the difference between good and poor "
+                  "reports: its scores for poor reports are too high."))
     rows = []
     for s in dataset.system_names(ds):
         m = sysv == s
         rows.append([s, f"{em[m].mean():.2f}", f"{jm[m].mean():.2f}"])
-    dataset.print_table(["被测系统", "专家均值", "评审模型均值"], rows)
+    dataset.print_table([by_lang("被测系统", "System"), by_lang("专家均值", "Expert mean"), by_lang("评审模型均值", "Judge model mean")], rows)
     dis = {}
     for tk in dataset.task_names(ds):
         m = task == tk
@@ -647,9 +763,13 @@ def research(ds: dataset.Dataset) -> dict:
             dis[tk] = float((abs(e1[m] - e2[m]) >= 2).mean())
     top = sorted(dis, key=lambda k: -dis[k])[:5]
     print()
-    print(f"两名专家相差 2 分及以上的比例最高的任务：{'、'.join(f'{k}（{dis[k]:.0%}）' for k in top)}；"
-          f"中位数 {np.median(list(dis.values())):.0%}。")
-    print("  分歧集中在一个任务上时，常见的原因是题目或评分标准有两种读法。")
+    print(by_lang(f"两名专家相差 2 分及以上的比例最高的任务：{'、'.join(f'{k}（{dis[k]:.0%}）' for k in top)}；"
+                  f"中位数 {np.median(list(dis.values())):.0%}。",
+                  "Tasks with the highest share of reports on which the two experts differ by 2 points or more: "
+                  f"{', '.join(f'{k} ({dis[k]:.0%})' for k in top)}; median {np.median(list(dis.values())):.0%}."))
+    print(by_lang("  分歧集中在一个任务上时，常见的原因是题目或评分标准有两种读法。",
+                  "  When the disagreement concentrates on one task, the usual cause is a question or a rubric that "
+                  "can be read in two ways."))
     return {"expert_kappa_w": cohen_kappa(e1, e2, "quadratic"), "slope": slope, "disagreement": dis}
 
 
@@ -698,7 +818,16 @@ def newcombe_diff(a: dict, b: dict, level: float = 0.95) -> tuple[float, float, 
 
 
 # 评审模型的列在输出里的名字；其他列照原名列出。
-JUDGE_LABELS = {"judge_1": "评审模型", "judge_2": "评审模型第二次", "judge_b_1": "较弱的评审模型", "judge_b_2": "较弱的第二次"}
+JUDGE_LABELS = {"judge_1": by_lang("评审模型", "judge model"), "judge_2": by_lang("评审模型第二次", "judge model, second"), "judge_b_1": by_lang("较弱的评审模型", "weaker judge model"), "judge_b_2": by_lang("较弱的第二次",
+                                                                                                      "weaker, second")}
+
+
+TOTAL = by_lang("合计", "all")
+EXPERTS = (by_lang("专家 1", "expert 1"), by_lang("专家 2", "expert 2"))
+# 每个格子的随机数流由评分者的中文名字决定，两种语言的区间才相同：英文名字先换回中文。
+SEED_NAMES = by_lang({}, {
+    "expert 1": "专家 1", "expert 2": "专家 2", "judge model": "评审模型", "judge model, second": "评审模型第二次",
+    "weaker judge model": "较弱的评审模型", "weaker, second": "较弱的第二次"})
 
 
 def research_cut(ds: dataset.Dataset, cut: float = 3.0, level: float = 0.95, seed: int = 0, reps: int = 2000,
@@ -710,11 +839,13 @@ def research_cut(ds: dataset.Dataset, cut: float = 3.0, level: float = 0.95, see
     对应前一个系统减后一个系统的假阳性率之差。"""
     t = ds.trials
     if not judges:
-        dataset.fail("--judge 至少要给一列。")
+        dataset.fail(by_lang("--judge 至少要给一列。", "--judge needs at least one column."))
     for c in judges:
         if c not in t or c in ("expert_1", "expert_2"):
-            dataset.fail(f"{ds.path} 的 trials.csv 里没有评审模型的列 {c}；可用的有 "
-                         f"{'、'.join(k for k in t if k.startswith('judge'))}。")
+            dataset.fail(by_lang(f"{ds.path} 的 trials.csv 里没有评审模型的列 {c}；可用的有 "
+                                 f"{'、'.join(k for k in t if k.startswith('judge'))}。",
+                                 f"trials.csv in {ds.path} has no judge model column {c}; available: "
+                                 f"{', '.join(k for k in t if k.startswith('judge'))}."))
     keep = dataset.main_block(ds) & ~dataset.infra(ds) & ~np.isnan(t["expert_1"]) & ~np.isnan(t["expert_2"])
     for c in judges:
         keep &= ~np.isnan(t[c])
@@ -722,29 +853,37 @@ def research_cut(ds: dataset.Dataset, cut: float = 3.0, level: float = 0.95, see
     js = [(JUDGE_LABELS.get(c, c), t[c][keep] >= cut) for c in judges]
     sysv, task = t["system"][keep], t["task"][keep]
     # 每个格子用自己的随机数流，增减 --judge 的列不改变其他行的区间。
-    cell_rng = lambda *key: np.random.default_rng([seed, zlib.crc32("|".join(key).encode())])
-    print(f"{ds.name}：以一名专家为参考的错误率（{ds.data_label}；主设计，不计基础设施失败；{len(e1)} 份报告；"
-          f"{cut:g} 分及以上为成功；评审模型的列：{'、'.join(judges)}）")
-    print(f"  合计一行：比例按全部报告合并计算，区间对任务做自助法（{reps} 次）。逐系统：Wilson 区间，它把同一任务的")
-    print("  几份报告当作彼此独立，偏窄。命中数或未命中数不超过 2 时都改用精确区间，标 *。")
-    fmt = lambda r: (f"{r['rate']:.1%}（{r['k']}/{r['n']}）  {r['lo']:.1%} 到 {r['hi']:.1%}{' *' if r['exact'] else ''}"
+    cell_rng = lambda *key: np.random.default_rng([seed, zlib.crc32("|".join(SEED_NAMES.get(k, k) for k in key).encode())])
+    print(by_lang(f"{ds.name}：以一名专家为参考的错误率（{ds.data_label}；主设计，不计基础设施失败；{len(e1)} 份报告；"
+                  f"{cut:g} 分及以上为成功；评审模型的列：{'、'.join(judges)}）",
+                  f"{ds.name}: error rates with one expert as the reference ({ds.data_label}; main design, "
+                  f"infrastructure failures left out; {len(e1)} reports; {cut:g} points or more count as success; judge "
+                  f"model columns: {', '.join(judges)})"))
+    print(by_lang(f"  合计一行：比例按全部报告合并计算，区间对任务做自助法（{reps} 次）。逐系统：Wilson 区间，它把同一任务的",
+                  f'  Row "all": rates pooled over all reports, interval from a bootstrap over tasks ({reps} '
+                  "resamples). Per system: Wilson interval, which treats"))
+    print(by_lang("  几份报告当作彼此独立，偏窄。命中数或未命中数不超过 2 时都改用精确区间，标 *。",
+                  "  several reports on one task as independent and is therefore too narrow. When hits or misses are 2 "
+                  "or fewer, the exact interval is used, marked *."))
+    fmt = lambda r: (by_lang(f"{r['rate']:.1%}（{r['k']}/{r['n']}）  {r['lo']:.1%} 到 {r['hi']:.1%}{' *' if r['exact'] else ''}",
+                             f"{r['rate']:.1%} ({r['k']}/{r['n']})  {r['lo']:.1%} to {r['hi']:.1%}{' *' if r['exact'] else ''}")
                      if r["n"] else "—")
     out: dict = {}
-    for ref_name, ref, peer_name, peer in [("专家 1", e1, "专家 2", e2), ("专家 2", e2, "专家 1", e1)]:
+    for ref_name, ref, peer_name, peer in [(EXPERTS[0], e1, EXPERTS[1], e2), (EXPERTS[1], e2, EXPERTS[0], e1)]:
         print()
-        print(f"参考：{ref_name}。")
+        print(by_lang(f"参考：{ref_name}。", f"Reference: {ref_name}."))
         rows = []
-        for s in ["合计"] + dataset.system_names(ds):
-            m = np.ones(len(ref), bool) if s == "合计" else sysv == s
+        for s in [TOTAL] + dataset.system_names(ds):
+            m = np.ones(len(ref), bool) if s == TOTAL else sysv == s
             for gname, gv in js + [(peer_name, peer)]:
-                if s == "合计":
+                if s == TOTAL:
                     fp = pooled_rate(gv, ~ref, task, reps, cell_rng(ref_name, gname, "fp"), level)
                     fn = pooled_rate(~gv, ref, task, reps, cell_rng(ref_name, gname, "fn"), level)
                 else:
                     fp, fn = simple_rate(gv[m], ~ref[m], level), simple_rate(~gv[m], ref[m], level)
                 rows.append([s, gname, f"{int(m.sum())}", f"{int(ref[m].sum())}", fmt(fp), fmt(fn)])
                 out[(ref_name, s, gname)] = {"fpr": fp, "fnr": fn}
-        dataset.print_table(["被测系统", "评分者", "报告数", "参考判为成功", "假阳性率", "假阴性率"], rows)
+        dataset.print_table([by_lang("被测系统", "System"), by_lang("评分者", "Rater"), by_lang("报告数", "Reports"), by_lang("参考判为成功", "Success by reference"), by_lang("假阳性率", "False positive rate"), by_lang("假阴性率", "False negative rate")], rows)
         # 系统之间假阳性率之差：系统按参考判为成功的比例从低到高排，差为后者减前者。
         names = sorted(dataset.system_names(ds), key=lambda x: ref[sysv == x].mean())
         graders = [g for g, _ in js] + [peer_name]
@@ -757,44 +896,67 @@ def research_cut(ds: dataset.Dataset, cut: float = 3.0, level: float = 0.95, see
                     a, b = out[(ref_name, hi_s, g)]["fpr"], out[(ref_name, lo_s, g)]["fpr"]
                     if a["n"] and b["n"]:
                         d, lo, hi = newcombe_diff(a, b, level)
-                        cells.append(f"{d * 100:+.1f}（{lo * 100:+.1f} 到 {hi * 100:+.1f}）")
+                        cells.append(by_lang(f"{d * 100:+.1f}（{lo * 100:+.1f} 到 {hi * 100:+.1f}）",
+                                             f"{d * 100:+.1f} ({lo * 100:+.1f} to {hi * 100:+.1f})"))
                         out[(ref_name, hi_s, lo_s, g)] = {"diff": d, "lo": lo, "hi": hi}
                     else:
                         cells.append("—")
                 drows.append([f"{hi_s} − {lo_s}"] + cells)
-        print("  假阳性率之差（百分点）：系统按参考判为成功的比例从低到高排列，差为后者减前者；Newcombe 区间，两端各用")
-        print("  Wilson 区间（第 10、17 章），同样把同一任务的几份报告当作彼此独立。")
-        dataset.print_table(["两个系统"] + graders, drows)
+        print(by_lang("  假阳性率之差（百分点）：系统按参考判为成功的比例从低到高排列，差为后者减前者；Newcombe 区间，两端各用",
+                      "  Difference in false positive rate (percentage points): systems are ordered by the reference's "
+                      "success share from low to high, and the difference is the later minus the earlier; Newcombe "
+                      "interval, with a"))
+        print(by_lang("  Wilson 区间（第 10、17 章），同样把同一任务的几份报告当作彼此独立。",
+                      "  Wilson interval at both ends (Chapters 10 and 17), which again treats several reports on one "
+                      "task as independent."))
+        dataset.print_table([by_lang("两个系统", "Two systems")] + graders, drows)
     print()
-    print("  另一名专家的错误随两人的宽严差别而定。每个系统只有几十份报告，逐系统的区间宽几十个百分点：")
-    print("  错误率随被测系统强弱的变化，只有相差几十个百分点时才看得出来。差值表一次比较很多对系统，即使每个区间")
-    print("  都准，也会有个别区间碰巧不含真实的差。")
+    print(by_lang("  另一名专家的错误随两人的宽严差别而定。每个系统只有几十份报告，逐系统的区间宽几十个百分点：",
+                  "  The other expert's errors depend on how the severity of the two experts differs. Each system has "
+                  "only a few dozen reports, so the per-system intervals are tens of percentage points wide:"))
+    print(by_lang("  错误率随被测系统强弱的变化，只有相差几十个百分点时才看得出来。差值表一次比较很多对系统，即使每个区间",
+                  "  a change of the error rates with the strength of the system shows only when it is tens of "
+                  "percentage points. The table of differences compares many pairs of systems at once, so even if "
+                  "every interval"))
+    print(by_lang("  都准，也会有个别区间碰巧不含真实的差。",
+                  "  is accurate, a few may by chance not contain the true difference."))
     if ds.companion and any(c.startswith("judge_b") for c in judges):
-        print("  较弱的评审模型（judge_b）在被测系统的能力超过它的水平以后变得宽松；评审模型（judge_1）对每个系统")
-        print("  宽松的程度相同（生成方式见 data/README.md）。")
+        print(by_lang("  较弱的评审模型（judge_b）在被测系统的能力超过它的水平以后变得宽松；评审模型（judge_1）对每个系统",
+                      "  The weaker judge model (judge_b) becomes lenient once a system's ability exceeds its own "
+                      "level; the judge model (judge_1) is"))
+        print(by_lang("  宽松的程度相同（生成方式见 data/README.md）。",
+                      "  equally lenient toward every system (data/README.md says how the data are generated)."))
     return out
 
 
 # 每种用法用到哪些选项（argparse 的 dest）。给了用不上的选项时，脚本说明它们用在哪里并退出，不默默忽略。
 MODES = {
-    ("travel", "regrade"): ("travel 的 --regrade-fix（修正评分器后重评）", {"regrade_fix", "level"}),
-    ("travel", "route"): ("travel 的 --route（两次评分不一致的交人工复核）", {"route", "calibration", "level", "seed", "exclude"}),
-    ("travel", "calibrate"): ("travel 的校正（用校准样本估计错误率，再校正成功率）",
+    ("travel", "regrade"): (by_lang("travel 的 --regrade-fix（修正评分器后重评）",
+                                    "travel --regrade-fix (regrading after a grader fix)"), {"regrade_fix", "level"}),
+    ("travel", "route"): (by_lang("travel 的 --route（两次评分不一致的交人工复核）",
+                                  "travel --route (trials with a split vote go to human review)"), {"route", "calibration", "level", "seed", "exclude"}),
+    ("travel", "calibrate"): (by_lang("travel 的校正（用校准样本估计错误率，再校正成功率）",
+                                      "the travel correction (error rates estimated from a calibration sample, then "
+                                      "the success rate corrected)"),
                               {"calibration", "level", "seed", "by_system", "exclude"}),
-    ("research", "cut"): ("research 的 --cut（以一名专家为参考的错误率）", {"cut", "level", "seed", "judge"}),
-    ("research", "route"): ("research 的 --route（交专家还是校正）", {"route"}),
-    ("research", "agreement"): ("research 的一致性（不带选项）", set()),
+    ("research", "cut"): (by_lang("research 的 --cut（以一名专家为参考的错误率）",
+                                  "research --cut (error rates with one expert as the reference)"), {"cut", "level", "seed", "judge"}),
+    ("research", "route"): (by_lang("research 的 --route（交专家还是校正）", "research --route (route to experts or correct)"), {"route"}),
+    ("research", "agreement"): (by_lang("research 的一致性（不带选项）", "research agreement (no options)"), set()),
 }
 OPTIONS = {  # dest: (选项, 用在哪里)
-    "calibration": ("--calibration", "travel 的校正与 --route"),
-    "by_system": ("--by-system", "travel 的校正（不带 --route）"),
-    "exclude": ("--exclude", "travel 的校正与 --route"),
-    "route": ("--route", "travel 与 research，不与 --regrade-fix、--cut 同用"),
+    "calibration": ("--calibration", by_lang("travel 的校正与 --route", "the travel correction and --route")),
+    "by_system": ("--by-system", by_lang("travel 的校正（不带 --route）", "the travel correction (without --route)")),
+    "exclude": ("--exclude", by_lang("travel 的校正与 --route", "the travel correction and --route")),
+    "route": ("--route", by_lang("travel 与 research，不与 --regrade-fix、--cut 同用",
+                                 "travel and research, not together with --regrade-fix or --cut")),
     "regrade_fix": ("--regrade-fix", "travel"),
     "cut": ("--cut", "research"),
-    "judge": ("--judge", "research 的 --cut"),
-    "level": ("--level", "travel 的校正、--route、--regrade-fix 与 research 的 --cut"),
-    "seed": ("--seed", "travel 的校正、--route 与 research 的 --cut"),
+    "judge": ("--judge", by_lang("research 的 --cut", "research --cut")),
+    "level": ("--level", by_lang("travel 的校正、--route、--regrade-fix 与 research 的 --cut",
+                                 "the travel correction, --route, --regrade-fix, and research --cut")),
+    "seed": ("--seed", by_lang("travel 的校正、--route 与 research 的 --cut",
+                               "the travel correction, --route, and research --cut")),
 }
 COLUMNS = {
     ("travel", "regrade"): ("success",),
@@ -812,9 +974,13 @@ def mode_of(ds: dataset.Dataset, a: argparse.Namespace) -> tuple[str, str]:
         return ("travel", "regrade" if a.regrade_fix is not None else "route" if a.route else "calibrate")
     if ds.project == "research":
         return ("research", "cut" if a.cut is not None else "route" if a.route else "agreement")
-    dataset.fail(f"这个项目（{ds.name}）的结果由程序或仿真器判定，数据里没有评审模型或专家的评分列"
-                 "（judge_1、expert_1 这样的列），judges.py 没有可以比较的评分。它适用于 data/travel"
-                 "（评审模型对照程序判定）与 data/research（两名专家与评审模型的 1 到 5 分）。")
+    dataset.fail(by_lang(f"这个项目（{ds.name}）的结果由程序或仿真器判定，数据里没有评审模型或专家的评分列"
+                         "（judge_1、expert_1 这样的列），judges.py 没有可以比较的评分。它适用于 data/travel"
+                         "（评审模型对照程序判定）与 data/research（两名专家与评审模型的 1 到 5 分）。",
+                         f"the results of this project ({ds.name}) come from a program or a simulator, and its data "
+                         "have no score columns from a judge model or experts (columns such as judge_1 and expert_1), "
+                         "so judges.py has no grades to compare. It works on data/travel (judge model against program "
+                         "verdict) and data/research (two experts and a judge model, scores from 1 to 5)."))
     raise AssertionError  # dataset.fail 已经退出
 
 
@@ -824,33 +990,66 @@ def check_options(ds: dataset.Dataset, a: argparse.Namespace, mode: tuple[str, s
     # An option counts as given unless it is None or an unset flag; 0 is a value (--seed 0).
     extra = [d for d in OPTIONS if d not in used and getattr(a, d) is not None and getattr(a, d) is not False]
     if extra:
-        msg = (f"{'、'.join(OPTIONS[d][0] for d in extra)} 在这次运行里用不上：这次是 {desc}。"
-               + "；".join(f"{OPTIONS[d][0]} 只用于 {OPTIONS[d][1]}" for d in extra) + "。")
+        msg = (by_lang(f"{'、'.join(OPTIONS[d][0] for d in extra)} 在这次运行里用不上：这次是 {desc}。",
+                       f"{', '.join(OPTIONS[d][0] for d in extra)}: not used in this run, which is {desc}. ")
+               + by_lang("；", "; ").join(by_lang(f"{OPTIONS[d][0]} 只用于 {OPTIONS[d][1]}", f"{OPTIONS[d][0]} is only for {OPTIONS[d][1]}") for d in extra) + by_lang("。", "."))
         if mode[0] == "research" and {"calibration", "by_system", "exclude"} & set(extra):
-            msg += ("开放式研究的评分是 1 到 5 分：按第 11 章用校准样本估计两个错误率、再校正成功率，先要把评审模型的分数"
-                    "切成成败；这样做要花多少标注，--route 已经算出（第 23 章）。以一名专家为参考的错误率见 --cut 3"
-                    "（第 41 章），一致性看不带选项的输出。")
+            msg += (by_lang("开放式研究的评分是 1 到 5 分：按第 11 章用校准样本估计两个错误率、再校正成功率，先要把评审模型的分数"
+                            "切成成败；这样做要花多少标注，--route 已经算出（第 23 章）。以一名专家为参考的错误率见 --cut 3"
+                            "（第 41 章），一致性看不带选项的输出。",
+                            " The scores of open-ended research run from 1 to 5: to estimate the two error rates with "
+                            "a calibration sample and correct the success rate as in Chapter 11, the judge model's "
+                            "scores must first be cut into success and failure; --route already computes how many "
+                            "annotations this takes (Chapter 23). For error rates with one expert as the reference, "
+                            "see --cut 3 (Chapter 41); for agreement, see the output without options."))
         dataset.fail(msg)
     missing = [c for c in COLUMNS[mode] if c not in ds.trials]
     if missing:
-        dataset.fail(f"{ds.path} 的 trials.csv 缺少 {'、'.join(missing)} 这几列，{desc}要用到。")
+        dataset.fail(by_lang(f"{ds.path} 的 trials.csv 缺少 {'、'.join(missing)} 这几列，{desc}要用到。",
+                             f"trials.csv in {ds.path} lacks the columns {', '.join(missing)}, which {desc} needs."))
 
 
 def parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(description="评分器的一致性、误差与校正（第 11、12 章）；交人工复核与重评（第 23 章）。")
-    ap.add_argument("project", help="项目目录：data/travel 或 data/research")
-    ap.add_argument("--calibration", type=int, default=None, help="校准样本的试验数，由人标注（travel，默认 100）")
-    ap.add_argument("--level", type=float, default=None, help="区间的置信水平（默认 0.95）")
-    ap.add_argument("--seed", type=int, default=None, help="抽校准样本与自助法的随机种子（默认 0）")
-    ap.add_argument("--by-system", action="store_true", help="每个被测系统各抽一份校准样本、各自校正（travel）")
-    ap.add_argument("--exclude", default=None, help="不计入的任务，逗号分隔，例如已确认有缺陷的任务（travel）")
-    ap.add_argument("--route", action="store_true", help="travel：两次评分不一致的试验交人工复核，其余校正后合并；"
-                    "research：评审分数在切分点附近的报告交专家，与校正比较要多少标注（第 23 章）")
-    ap.add_argument("--regrade-fix", default=None, help="这些任务的成功条件写反了：修正后重评并比较前后（travel，第 23 章）")
-    ap.add_argument("--cut", type=float, default=None, help="research：在这个分数切成成功与失败，以一名专家为参考，"
-                    "列出评审模型与另一名专家的假阳性率、假阴性率（第 41 章）")
-    ap.add_argument("--judge", default=None, help="research 的 --cut：评审模型的列，逗号分隔，"
-                    "例如 judge_1,judge_b_1（默认 judge_1）")
+    ap = argparse.ArgumentParser(description=by_lang("评分器的一致性、误差与校正（第 11、12 章）；交人工复核与重评（第 23 章）。",
+                                                     "Agreement, error, and correction of graders (Chapters 11 and "
+                                                     "12); routing to human review and regrading (Chapter 23)."))
+    ap.add_argument("project", help=by_lang("项目目录：data/travel 或 data/research",
+                                            "project directory: data/travel or data/research"))
+    ap.add_argument("--calibration", type=int, default=None, help=by_lang("校准样本的试验数，由人标注（travel，默认 100）",
+                                                                          "trials in the calibration sample, annotated by people "
+                                                                          "(travel, 100 by default)"))
+    ap.add_argument("--level", type=float, default=None, help=by_lang("区间的置信水平（默认 0.95）",
+                                                                      "confidence level of the intervals (0.95 by default)"))
+    ap.add_argument("--seed", type=int, default=None, help=by_lang("抽校准样本与自助法的随机种子（默认 0）",
+                                                                   "random seed for drawing the calibration sample and for the "
+                                                                   "bootstrap (0 by default)"))
+    ap.add_argument("--by-system", action="store_true", help=by_lang("每个被测系统各抽一份校准样本、各自校正（travel）",
+                                                                     "draw a calibration sample for each system and correct each "
+                                                                     "one separately (travel)"))
+    ap.add_argument("--exclude", default=None, help=by_lang("不计入的任务，逗号分隔，例如已确认有缺陷的任务（travel）",
+                                                            "tasks to leave out, separated by commas, for example tasks "
+                                                            "confirmed defective (travel)"))
+    ap.add_argument("--route", action="store_true", help=by_lang("travel：两次评分不一致的试验交人工复核，其余校正后合并；"
+                            "research：评审分数在切分点附近的报告交专家，与校正比较要多少标注（第 23 章）",
+                                                                 "travel: trials with a split vote go to human review, the "
+                                                                 "rest are corrected, and the two parts are combined; "
+                                                                 "research: reports whose judge scores lie near the cut go to "
+                                                                 "experts, compared with how many annotations a correction "
+                                                                 "needs (Chapter 23)"))
+    ap.add_argument("--regrade-fix", default=None, help=by_lang("这些任务的成功条件写反了：修正后重评并比较前后（travel，第 23 章）",
+                                                                "the success condition of these tasks was written the wrong "
+                                                                "way round: regrade after the fix and compare before and "
+                                                                "after (travel, Chapter 23)"))
+    ap.add_argument("--cut", type=float, default=None, help=by_lang("research：在这个分数切成成功与失败，以一名专家为参考，"
+                            "列出评审模型与另一名专家的假阳性率、假阴性率（第 41 章）",
+                                                                    "research: cut the scores into success and failure at this "
+                                                                    "value and, with one expert as the reference, list the false "
+                                                                    "positive and false negative rates of the judge model and of "
+                                                                    "the other expert (Chapter 41)"))
+    ap.add_argument("--judge", default=None, help=by_lang("research 的 --cut：评审模型的列，逗号分隔，"
+                            "例如 judge_1,judge_b_1（默认 judge_1）",
+                                                          "research --cut: judge model columns, separated by commas, "
+                                                          "for example judge_1,judge_b_1 (judge_1 by default)"))
     return ap
 
 
@@ -866,7 +1065,8 @@ def main(argv: list[str]) -> None:
     if mode == ("travel", "regrade"):
         fix = tuple(x.strip() for x in a.regrade_fix.split(",") if x.strip())
         if not fix:
-            dataset.fail("--regrade-fix 要给至少一个任务，例如 T60。")
+            dataset.fail(by_lang("--regrade-fix 要给至少一个任务，例如 T60。",
+                                 "--regrade-fix needs at least one task, for example T60."))
         regrade(ds, fix, level)
     elif mode == ("travel", "route"):
         route(ds, n_cal, level, seed, exclude=exclude)
