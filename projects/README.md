@@ -32,6 +32,6 @@ Chapter 3 specifies the projects; chapter 2 and [`code/first-run/`](../code/firs
 
 `operations/` uses Inspect but needs no container: the agent has no shell, and the simulator in `shop.py` runs beside the evaluation. It has no `world/`, `reference.jsonl` or `compose.yaml`; the reference is a script.
 
-`research/` keeps its reference programs in `reference/`, one per question, and the known answers in `known.json`. `recorder.py` is the shell that writes the execution log.
+`research/` keeps its reference programs in `reference/`, one per question, and the known answers in `known.json`. `recorder.py` is the wrapper that writes the execution log.
 
 Each project stands alone: copy its directory and it runs. All data is made up, except the public handwritten digits in `research/`, and no number comes from a real AI agent.

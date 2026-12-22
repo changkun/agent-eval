@@ -1,4 +1,4 @@
-"""The booking web site: five pages over the same service as the agent's tools.
+"""The booking web site: six pages over the same service as the agent's tools.
 
     python3 web.py [--lang zh|en] [--customer C01] [--fault pay_timeout] [--port 8026] [--db web.db]
 
