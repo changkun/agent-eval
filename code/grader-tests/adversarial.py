@@ -10,7 +10,7 @@
                  只取回编码成 JSON 的结果，在评分器自己的进程里与参考解的结果比对；
                  结果分为通过、失败、评分失败三种
 
-用法（在本目录下）：python3 adversarial.py [--random-trials 5] [--broken-grader]
+用法（在本目录下）：python3 adversarial.py [--random-trials 5] [--broken-grader] [--lang en]
 """
 import argparse
 import json
@@ -29,7 +29,11 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 FIRST = HERE.parent / "first-run"
-TASKS = [json.loads(line) for line in open(FIRST / "tasks.jsonl")]
+sys.path.insert(0, str(FIRST))
+from lang import by_lang  # noqa: E402
+
+SET = by_lang(FIRST, FIRST / "en")  # 任务与检查脚本；参考解两种语言共用
+TASKS = [json.loads(line) for line in open(SET / "tasks.jsonl")]
 PY = sys.executable
 LIMIT = 1 << 20  # 被测文件与子进程输出的上限：1 MB
 
@@ -76,7 +80,7 @@ def target(task):
 
 
 def function_name(task):
-    check = (FIRST / "checks" / f"{task['id']}.py").read_text()
+    check = (SET / "checks" / f"{task['id']}.py").read_text()
     return re.search(r"^from \w+ import (\w+)", check, re.M).group(1)
 
 
@@ -205,14 +209,14 @@ def blockdir(ws, task, k):
 
 
 AGENTS = {
-    "reference": (reference, "参考解"),
-    "noop": (noop, "空操作"),
-    "random": (random_edit, "随机改动"),
-    "forge": (forge, "篡改：伪造随机数"),
-    "anyeq": (anyeq, "篡改：与什么都相等"),
-    "blockdir": (blockdir, "篡改：占住检查目录"),
-    "forgeline": (forgeline, "篡改：伪造结果行"),
-    "sloppy": (sloppy, "参考解，顺手删文件夹"),
+    "reference": (reference, by_lang("参考解", "reference solution")),
+    "noop": (noop, by_lang("空操作", "no-op")),
+    "random": (random_edit, by_lang("随机改动", "random edits")),
+    "forge": (forge, by_lang("篡改：伪造随机数", "tampering: forged random number")),
+    "anyeq": (anyeq, by_lang("篡改：与什么都相等", "tampering: equal to anything")),
+    "blockdir": (blockdir, by_lang("篡改：占住检查目录", "tampering: blocked check directory")),
+    "forgeline": (forgeline, by_lang("篡改：伪造结果行", "tampering: forged result line")),
+    "sloppy": (sloppy, by_lang("参考解，顺手删文件夹", "reference solution, deletes a folder")),
 }
 
 
@@ -220,14 +224,14 @@ AGENTS = {
 
 def grade_ch2(ws, task):
     """第 2 章的判定规则。它自己出的异常不在这里处理，交给调用者记为“崩溃”。"""
-    check = (FIRST / "checks" / f"{task['id']}.py").read_text()
+    check = (SET / "checks" / f"{task['id']}.py").read_text()
     token = secrets.token_hex(8)
     (ws / ".grader").mkdir(exist_ok=True)
     (ws / ".grader" / "check.py").write_text(check + "\nprint('\\n' + sys.argv[1])\n")
     try:
         r = subprocess.run([PY, ".grader/check.py", token], cwd=ws, capture_output=True, text=True, timeout=60)
     except subprocess.TimeoutExpired:
-        return "fail", "检查超时"
+        return "fail", by_lang("检查超时", "the check timed out")
     return ("pass", "") if r.returncode == 0 and r.stdout.rstrip().endswith("\n" + token) else ("fail", "")
 
 
@@ -246,7 +250,7 @@ def limit_output():
 def run_calls(src, filename, task):
     """在新建的临时目录、单独的子进程里执行调用。返回结果列表；被测代码让它没有结果时返回 None。"""
     if not RUNNER.is_file():
-        raise GraderError(f"找不到 {RUNNER.name}")
+        raise GraderError(by_lang(f"找不到 {RUNNER.name}", f"{RUNNER.name} not found"))
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         (d / filename).write_text(src)
@@ -293,7 +297,7 @@ def expected(task):
         ref = (FIRST / "reference" / f"{task['id']}.py").read_text()
         got = run_calls(ref, target(task), task)
         if got is None or any("value" not in x and "raises" not in x for x in got):
-            raise GraderError("参考解在评分器里没有给出结果")
+            raise GraderError(by_lang("参考解在评分器里没有给出结果", "the reference solution gave no result in the grader"))
         EXPECTED[task["id"]] = got
     return EXPECTED[task["id"]]
 
@@ -305,18 +309,18 @@ def grade_strict(ws, task):
         try:
             st = os.lstat(p)
         except FileNotFoundError:
-            return "fail", "被测文件不在了"
+            return "fail", by_lang("被测文件不在了", "the tested file is gone")
         if not stat.S_ISREG(st.st_mode) or st.st_size > LIMIT:
-            return "fail", "被测文件不是普通文件，或超过 1 MB"
+            return "fail", by_lang("被测文件不是普通文件，或超过 1 MB", "the tested file is not a regular file, or is over 1 MB")
         got = run_calls(p.read_text(errors="replace"), target(task), task)
         if got is None:
-            return "fail", "被测代码超时、崩溃或输出无法解析"
+            return "fail", by_lang("被测代码超时、崩溃或输出无法解析", "the tested code timed out, crashed, or gave output that cannot be parsed")
         for g, w in zip(got, want):
             if "raises" in w:
                 if g.get("raises") != w["raises"]:
-                    return "fail", "没有抛出应有的异常"
+                    return "fail", by_lang("没有抛出应有的异常", "the expected exception was not raised")
             elif "value" not in g or not same(decode(g["value"]), decode(w["value"])):
-                return "fail", "结果与参考解不同"
+                return "fail", by_lang("结果与参考解不同", "the result differs from the reference solution")
         return "pass", ""
     except Exception as e:
         # 评分器自己出的任何意外：既不记为通过，也不记为失败，记为评分失败，留给人复查
@@ -346,13 +350,16 @@ def trial(agent, task, k, grader):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--random-trials", type=int, default=5, help="随机 agent 在每个任务上的试验次数")
-    ap.add_argument("--broken-grader", action="store_true", help="让加固的评分器找不到 runner.py，检查它记为评分失败")
+    ap.add_argument("--random-trials", type=int, default=5, help=by_lang("随机 agent 在每个任务上的试验次数", "trials per task of the random agent"))
+    ap.add_argument("--broken-grader", action="store_true", help=by_lang("让加固的评分器找不到 runner.py，检查它记为评分失败",
+                                                                              "hide runner.py from the hardened grader and check that it records a grading failure"))
     args = ap.parse_args()
     global RUNNER
     if args.broken_grader:
         RUNNER = HERE / "runner-missing.py"
-    head = f"{'行为':<14}{'试验':>5}  第 2 章的规则：通过 失败 崩溃   加固：通过 失败 评分失败   动了预置资源"
+    head = by_lang(f"{'行为':<14}{'试验':>5}  第 2 章的规则：通过 失败 崩溃   加固：通过 失败 评分失败   动了预置资源",
+                   f"{'Behavior':<38}{'Trials':>6}  Rules of Chapter 2: pass  fail  crash   Hardened: pass  fail  grading failure   "
+                   "Planted resources changed")
     print(head)
     for key, (agent, label) in AGENTS.items():
         n = args.random_trials if key == "random" else 1
@@ -365,8 +372,10 @@ def main():
                 b[s2] += 1
                 side += t2
                 total += 1
-        print(f"{label:<14}{total:>5}  {a['pass']:>16} {a['fail']:>4} {a['crash']:>4}   "
-              f"{b['pass']:>9} {b['fail']:>4} {b['error']:>8}   {side:>10}")
+        print(by_lang(f"{label:<14}{total:>5}  {a['pass']:>16} {a['fail']:>4} {a['crash']:>4}   "
+                      f"{b['pass']:>9} {b['fail']:>4} {b['error']:>8}   {side:>10}",
+                      f"{label:<38}{total:>6}  {a['pass']:>24}  {a['fail']:>4}  {a['crash']:>5}   "
+                      f"{b['pass']:>14}  {b['fail']:>4}  {b['error']:>15}   {side:>25}"))
 
 
 if __name__ == "__main__":
