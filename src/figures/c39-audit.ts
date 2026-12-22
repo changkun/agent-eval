@@ -60,9 +60,9 @@ const labels = {
     xRatio: "Impact ratio", xRate: "Selection rate",
     refRatio: "four fifths (0.8)", refRate: "four fifths of the reference rate",
     refNote: "ref.",
-    readRatio: "{set}, the reference is {ref} (selection rate {refRate}, {refN} applications). The lowest impact ratio is {min}'s: {ir}, 95% interval {lo} to {hi}. The intervals are this narrow because each category has thousands to tens of thousands of applications; the reference category's rate is an estimate too, and the interval includes its error.",
+    readRatio: "{set}, the reference is {ref} (selection rate {refRate}, {refN} applications). The lowest impact ratio is {ir} ({min}), 95% interval {lo} to {hi}. The intervals are this narrow because each category has thousands to tens of thousands of applications; the reference category's rate is an estimate too, and the interval includes its error.",
     readRate: "{set}: selection rates run from {min}'s {minRate} ({lo} to {hi}) to {max}'s {maxRate}. The dashed line is four fifths of the reference rate, {cut}; a dot left of it means an impact ratio below 0.8.",
-    describe: "PwC's bias audit under New York City Local Law 144 (completed May 21, 2026, accessed December 16, 2026), {set}, {view}. The lowest impact ratio is {min}'s, {ir}, 95% interval {lo} to {hi}.",
+    describe: "PwC's bias audit under New York City Local Law 144 (completed May 21, 2026, accessed December 16, 2026), {set}, {view}. The lowest impact ratio is {ir} ({min}), 95% interval {lo} to {hi}.",
     vRatio: "impact ratios with Katz intervals", vRate: "selection rates with Wilson intervals",
   },
 };
@@ -150,7 +150,7 @@ function render(st: State<P>, lang: Lang): string {
   const refAt = ratio ? 0.8 : 0.8 * ref.rate;
   // forest() puts the dashed line's label above the rows, in the room left above `top`.
   const top = head.end + 34;
-  const gutter = lang === "zh" ? 222 : 200, noteGutter = 58;
+  const gutter = lang === "zh" ? 222 : 212, noteGutter = 58;
   const fo = forest(items, {
     w: W, top, domain, xTitle: ratio ? L.xRatio : L.xRate,
     format: ratio ? (x) => x.toFixed(2) : (x) => `${Math.round(x * 100)}%`,

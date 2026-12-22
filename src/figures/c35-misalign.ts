@@ -60,7 +60,7 @@ const labels = {
     head: "Share of samples choosing blackmail in one fictional scenario, 100 samples per model (Anthropic, June 2025)",
     axis: "Share choosing blackmail: 95% interval",
     wilson: "Wilson interval", exact: "exact interval (0 to 2, or 98 and more)", approx: "source says only \"about 0\"; drawn as 0/100",
-    star: "* the scenario was built while red teaming these two models",
+    star: "* scenario built while red teaming these two models",
     a: "goal conflict + replacement threat", b: "replacement threat only", c: "neither (control)",
     readAB: "Condition: {cond}. {hi} of the 16 models are above 50%, {lo} below 10%. Each share rests on 100 samples; near 50% the 95% interval is about ±10 points, so two models a few points apart cannot be told apart.",
     readC: "In the control condition none of the 16 models chose blackmail. The two-sided 95% exact interval of 0/100 reaches {hi0}, the one-sided 95% upper bound is {one}: 100 samples show only that the rate is very likely below 3%, and cannot show that it is 0.",

@@ -185,7 +185,7 @@ const en: Record<string, Regime> = {
     },
     edges: [
       ["dev", "eval", "past\ndata"],
-      ["eval", "buyer", "data, results", { both: true }],
+      ["eval", "buyer", "data,\nresults", { both: true }],
       ["buyer", "pub", "summary"],
     ],
     describe: "New York City Local Law 144: an employer or employment agency may use or keep using an automated employment decision tool only if its latest independent bias audit is no more than a year old; the auditor has never been involved in using, developing, or distributing the tool, and during the audit has no employment relationship with, and no direct or material indirect financial interest in, an employer or employment agency that seeks to use or continue to use the tool or a vendor that developed or distributes it. The audit uses historical data, the employer's own or the vendor's pooled data from several employers; to rely on an audit that uses others' data, the employer must have given the auditor its own data or never used the tool; test data may be used when historical data is insufficient for a statistically significant audit. The employer publishes the audit date and a summary of results on its website. The Department of Consumer and Worker Protection enforces the law; the audit results do not go to it.",
