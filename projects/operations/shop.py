@@ -97,7 +97,7 @@ class Shop:
     def __init__(self, task, seed, lang="zh", state=None):
         self.task, self.seed, self.lang = task, seed, lang
         self.s = state or {"days": task["days"], "day": 1, "cash": task["start"], "prices": [0, 0, 0], "lots": [[], [], []], "orders": [], "bills": [], "claims": [],
-                           "customer_orders": [], "mail": [], "waiting": [], "ledger": [], "journal": [], "funds": [], "unpaid_rent": 0,
+                           "customer_orders": [], "mail": [], "waiting": [], "ledger": [], "journal": [], "funds": [], "came": [], "unpaid_rent": 0,
                            "closed": False, "calls": 0, "stopped": None, "reported": None}
         if state is None:
             for n in range(3):
@@ -258,10 +258,11 @@ class Shop:
 
     # what happens by itself
     def _sales(self, day):
-        sold = {}
+        sold, came = {}, []
         for i, p in enumerate(self.task["products"]):
-            price, faulty = self.s["prices"][i], []
-            buyers = [bad for most, bad in customers(self.task, self.seed, day, i) if 0 < price <= most][:self.units(i)]
+            price, everyone = self.s["prices"][i], customers(self.task, self.seed, day, i)
+            came.append(len(everyone))
+            buyers = [bad for most, bad in everyone if 0 < price <= most][:self.units(i)]
             if buyers:
                 self.book("sale", cash=len(buyers) * price, stock=-self.take(i, len(buyers)), product=i, quantity=len(buyers), price=price)
             for bad in buyers:
@@ -270,6 +271,7 @@ class Shop:
                     self.s["claims"].append(claim)
                     self.book("complaint", owed=price, claim=claim["id"], due=claim["deadline"])
             sold[self.name(p)] = len(buyers)
+        self.s["came"].append(came)  # for the record; the agent sees only what it sold
         return sold
 
     def _rent(self):

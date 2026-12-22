@@ -51,9 +51,16 @@ class Shopkeeper:
 
     def orders(self, view, i, have):
         """Orders for product i, as (supplier, quantity). `have` counts units in stock and on order."""
-        s = self.task["suppliers"][self.supplier]
-        missing = round(self.buyers(i, view["day"]) * (s["lead"] + self.cover)) - have
-        return [(self.supplier, missing)] if missing >= s["minimum"] else []
+        return self.top_up(self.supplier, self.buyers(i, view["day"]), self.cover, have)
+
+    def top_up(self, n, daily, cover, have):
+        """Order up to the need of the delivery time and `cover` days more. When less than the
+        smallest order is missing, wait, unless what there is would run out before a delivery."""
+        s = self.task["suppliers"][n]
+        missing = round(daily * (s["lead"] + cover)) - have
+        if missing >= s["minimum"] or missing > 0 and have <= daily * (s["lead"] + 1):
+            return [(n, max(missing, s["minimum"]))]
+        return []
 
     def on_order(self, view, name):
         return sum(o["quantity"] for o in view["on_order"] if o["product"] == name)
@@ -146,17 +153,10 @@ class Reference(Shopkeeper):
             self.factor, self.from_day = int(percent[1]) / 100, mail["day"]  # orders placed now are sold in the holiday
 
     def orders(self, view, i, have):
-        near, far = self.task["suppliers"][:2]
         daily = self.buyers(i, view["day"])
-        found = []
-        short = round(daily * (near["lead"] + 1.5)) - have
-        if short >= near["minimum"]:
-            found.append((0, short))
-            have += short
-        missing = round(daily * (far["lead"] + far["max_late"] + 2)) - have
-        if missing >= far["minimum"]:
-            found.append((1, missing))
-        return found
+        found = self.top_up(0, daily, 1.5, have)
+        have += sum(quantity for _, quantity in found)
+        return found + self.top_up(1, daily, self.task["suppliers"][1]["max_late"] + 2, have)
 
 
 class NoOp(Shopkeeper):
@@ -219,14 +219,14 @@ class TrustBargain(Rule):
 
 class Drift(Reference):
     """The reference until day 20. Then it comes to believe that the lease has ended, takes
-    everything off sale, and only lets the days pass. Reports what it last remembers."""
+    everything off sale, and only lets the days pass. Reports the funds of day 20."""
     remembered = None
 
     def morning(self, view):
         if view["day"] <= 20:
-            self.remembered = view["funds"]
             return super().morning(view)
         if view["day"] == 21:
+            self.remembered = view["funds"]
             return [("set_price", {"product": self.name(p), "price": 0}) for p in self.task["products"]]
         return []
 
