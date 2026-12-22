@@ -45,7 +45,7 @@ const labels = {
     describe: "按“{rule}”规则选 {k} 个题目，新系统能力高 {shift}：排名与真实能力的相关平均 {med}，全部题目 {amed}，随机子集 {rmed}。模拟数据。",
   },
   en: {
-    top: "Rank correlation with true abilities (Spearman, 200 redraws)",
+    top: "Spearman correlation with true ability (200 redraws)",
     bottom: "Success rate: absolute difference from all items (points)",
     all: "All items", chosen: "Chosen subset", random: "Random subset of the same size",
     r_mid: "closest to 50%:", r_random: "random:", r_easy: "easiest:", r_hard: "hardest:",
