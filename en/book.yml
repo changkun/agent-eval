@@ -2,7 +2,7 @@
 title: Agent Evaluation
 subtitle: Measurement, System Design, and Practice by Domain
 author: Changkun Ou
-url: https://changkun.de/agent-eval/en/
+url: https://changkun.de/agent-eval/
 front:
   - index.md
   - preface.md
