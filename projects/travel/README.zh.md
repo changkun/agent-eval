@@ -96,15 +96,15 @@ export PATH="$PWD/../../code/first-run/podman:$PATH"
 python3 fake_agents.py all --sandbox docker
 ```
 
-`--parallel` 设定同时进行几次试验，也就是同时开几个容器，默认 4 个。
+同时最多开 4 个容器，每个限 128 MB 内存、半个 CPU，笔记本电脑也承受得住；`--parallel` 可以改这个数。Inspect 自己的默认值更大，所以用 `inspect eval` 时要像下面那样加上 `--max-sandboxes 4`。我们早先有一次没有加限制，运行期间 Podman 的虚拟机停止了响应，原因没有查明。
 
 ## 用真实的模型运行
 
 我们没有这样运行过：这里没有任何一个数字来自 AI agent，扮演用户的提示和评审模型也没有在真实的模型上试过。先跑一次试验看花费；供应商的 API 密钥按 Inspect 文档设置。
 
 ```bash
-inspect eval travel.py --model <供应商>/<模型名> --limit 1 --epochs 1 --log-dir logs/probe
-inspect eval travel.py --model <供应商>/<模型名> -T user=model --model-role user=<供应商>/<模型名> --log-dir logs/run-1
+inspect eval travel.py --model <供应商>/<模型名> --max-sandboxes 4 --limit 1 --epochs 1 --log-dir logs/probe
+inspect eval travel.py --model <供应商>/<模型名> -T user=model --model-role user=<供应商>/<模型名> --max-sandboxes 4 --log-dir logs/run-1
 ```
 
 脚本用户靠关键词认出问题，应付上面的脚本够用，应付不了真实 agent 的各种说法，所以正式运行要加 `-T user=model`。运行之后，先读评分元数据里 `simulated_user_errors` 不为空的试验：偏好说得太早，同意了不符合偏好的航班，或者拒绝了完全符合要求的航班。

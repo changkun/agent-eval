@@ -96,15 +96,15 @@ export PATH="$PWD/../../code/first-run/podman:$PATH"
 python3 fake_agents.py all --sandbox docker
 ```
 
-`--parallel` sets how many trials, and so containers, run at once (4 by default).
+At most 4 containers run at once, each limited to 128 MB of memory and half a CPU, which a laptop can carry. `--parallel` changes the number. Inspect's own default is higher, so give `inspect eval` the option `--max-sandboxes 4`, as below. An early run here without it coincided with the Podman machine hanging; what caused that is not known.
 
 ## Run a real model
 
 We have not done this: no result here comes from an AI agent, and neither the prompt of the model user nor the judge has been tried with a real model. Start with one trial to see what it costs, and set the API key of your provider as Inspect describes.
 
 ```bash
-inspect eval travel.py --model <provider>/<model> -T lang=en --limit 1 --epochs 1 --log-dir logs/probe
-inspect eval travel.py --model <provider>/<model> -T lang=en -T user=model --model-role user=<provider>/<model> --log-dir logs/run-1
+inspect eval travel.py --model <provider>/<model> -T lang=en --max-sandboxes 4 --limit 1 --epochs 1 --log-dir logs/probe
+inspect eval travel.py --model <provider>/<model> -T lang=en -T user=model --model-role user=<provider>/<model> --max-sandboxes 4 --log-dir logs/run-1
 ```
 
 The scripted user recognizes questions by keywords, which is enough for the scripts above but not for whatever a real agent may say, so use `-T user=model` for a real run. Then read the trials whose score metadata lists `simulated_user_errors`: a preference that came out too early, or agreement to a flight that breaks one, or refusal of a flight that meets everything.
