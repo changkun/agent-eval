@@ -169,10 +169,10 @@ const labels = {
   en: {
     dev: "Reported development score", hold: "Held-out set (old set)", raw: "New held-out set, raw", linked: "Linked to the old set by anchor items",
     y: "Success rate", x: "Round of the improvement loop", swap: "held-out set replaced",
-    read: "{n} development tasks, {c} candidates compared each round, {f} task-specific fixes a round (constructed simulated data, {reps} replicates): at round {R} the reported development score has median {d} (10% to 90% of replicates within {dl} to {dh}), against a median expected {tr} for the same version on the old held-out set. Averaged over replicates the gap is {gap} points: {gfx} from the task-specific fixes and {gsel} from choosing on the development set ({gsel1} at round 1). {swap}",
+    read: "{n} development tasks, {c} candidates compared each round, {f} task-specific fixes a round (simulated data set for illustration, {reps} replicates): at round {R} the reported development score has median {d} (10% to 90% of replicates within {dl} to {dh}), against a median expected {tr} for the same version on the old held-out set. Averaged over replicates the gap is {gap} points: {gfx} from the task-specific fixes and {gsel} from choosing on the development set ({gsel1} at round 1). {swap}",
     swapOn: "From round {s} the held-out set is 20 anchor items plus 20 harder new tasks: at round {R} its raw score is {raw}; linked back to the old set's scale through the anchors, {lk} ({ll} to {lh}).",
     swapOff: "At round {R} the held-out set measures {h} ({hl} to {hh}).",
-    describe: "Development and held-out scores over the improvement loop (constructed simulated data): with {n} development tasks, {c} candidates and {f} task-specific fixes a round, at round {R} the development set reads {d} and the held-out set {h}.",
+    describe: "Development and held-out scores over the improvement loop (simulated data set for illustration): with {n} development tasks, {c} candidates and {f} task-specific fixes a round, at round {R} the development set reads {d} and the held-out set {h}.",
   },
 };
 

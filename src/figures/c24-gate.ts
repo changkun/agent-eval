@@ -58,13 +58,13 @@ const labels = {
     describe: "回归门禁的三种结论随真实变化的概率：{n} 个任务、每个 {k} 次试验、界值 {m} 个百分点、σ_ε = {s} 时，真实变化为 {d} 个百分点，通过 {pp}，待定 {pu}，拦下 {pb}。",
   },
   en: {
-    pass: "Pass", undecided: "Undecided", block: "Block",
+    pass: "Pass", undecided: "Inconclusive", block: "Block",
     prob: "Probability of each verdict", x: "True change: new minus anchor version (points)", margin: "−margin", here: "true change",
     nights: "Thirty nights at this true change (simulated)", y2: "95% interval of the difference (points)", night: "Night",
-    read: "{who} ({n} tasks, {k} trials each, σ_ε = {s}): standard error {se} points, half-width {hw}. At a true change of {d} points: pass {pp}, undecided {pu}, block {pb}; {err}. Of the thirty nights below, {np} pass, {nu} are undecided and {nb} block. With the anchor version rerun each night, the two versions run {trials} trials: at 100k to 1M tokens a trial, about {tlo} to {thi} tokens; at the coding project's simulated 10.5 minutes a trial on average, about {hrs} machine-hours.",
+    read: "{who} ({n} tasks, {k} trials each, σ_ε = {s}): standard error {se} points, half-width {hw}. At a true change of {d} points: pass {pp}, inconclusive {pu}, block {pb}; {err}. Of the thirty nights below, {np} pass, {nu} are inconclusive and {nb} block. With the anchor version rerun each night, the two versions run {trials} trials: at 100k to 1M tokens a trial, about {tlo} to {thi} tokens; at an average of 10.5 minutes a trial in the simulated data of the coding project, about {hrs} machine-hours.",
     coding: "The coding project", other: "The chosen setting",
     errFb: "false block rate {v}", errFp: "false pass rate {v}", errNone: "the drop is within the margin, so neither verdict is an error",
-    describe: "Probability of the gate's three verdicts against the true change: with {n} tasks, {k} trials each, a margin of {m} points and σ_ε = {s}, at a true change of {d} points the gate passes {pp}, is undecided {pu} and blocks {pb}.",
+    describe: "Probability of the gate's three verdicts against the true change: with {n} tasks, {k} trials each, a margin of {m} points and σ_ε = {s}, at a true change of {d} points the gate passes {pp}, is inconclusive {pu} and blocks {pb}.",
   },
 };
 

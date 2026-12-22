@@ -31,7 +31,7 @@ const labels = {
   },
   en: {
     change: "Change", changeNote: "prompt, tools, harness, model snapshot",
-    smoke: "Smoke set", smokeNote: "every commit, minutes: a dozen graduated tasks, one trial each, plus the evaluation's self-tests",
+    smoke: "Smoke test set", smokeNote: "every commit, ten-odd minutes: a dozen or so graduated tasks, one trial each, plus the evaluation's self-tests",
     nightly: "Regression set", nightlyNote: "nightly: fixed tasks, a non-inferiority gate against the anchor version",
     release: "Full and held-out sets", releaseNote: "before a release: intervals reported; the held-out score is published only when it beats the last by a step",
     loop: "Improvement loop", loopNote: "read transcripts, code failures; change the agent or the evaluation, one log row a round",
@@ -43,7 +43,7 @@ const labels = {
     tiers: "Three tiers",
     eCommit: "every commit", eMerge: "after merge", eCand: "release candidate", eRows: "trial rows", eDrift: "drift",
     eNotice: "rerun", eRead: "read transcripts", eAgent: "change agent", eEval: "change evaluation", eTask: "make a task",
-    describe: "How evaluation enters the development process. Every commit runs the smoke set: a dozen graduated tasks, one trial each, plus the evaluation's own checks. After merging, the regression set runs nightly behind a non-inferiority gate against the anchor version; the anchor set runs beside it to catch drift, and is rerun inside a hosted model's retirement notice to re-baseline. Before a release the full set and the held-out set run; the held-out score is published only when it beats the last published one by a step. Every tier's trial rows enter the result store, each carrying the versions of task, image, both harnesses, grader and model snapshot. The improvement loop reads transcripts, codes failures, and changes the agent or the evaluation. A production failure becomes a new task in the task store after its transcript is saved, personal data stripped, inputs and environment restored and a success condition written; every task there has an owner, new ones are reviewed and retirements recorded.",
+    describe: "How evaluation enters the development process. Every commit runs the smoke test set: a dozen or so graduated tasks, one trial each, plus the evaluation's own checks. After merging, the regression set runs nightly behind a non-inferiority gate against the anchor version; the anchor set runs beside it to catch drift, and is rerun inside a hosted model's retirement notice to re-baseline. Before a release the full set and the held-out set run; the held-out score is published only when it beats the last published one by a step. Every tier's trial rows enter the result store, each carrying the versions of task, image, both harnesses, grader and model snapshot. The improvement loop reads transcripts, codes failures, and changes the agent or the evaluation. A production failure becomes a new task in the task store after its transcript is saved, personal data stripped, inputs and environment restored and a success condition written; every task there has an owner, new ones are reviewed and retirements recorded.",
   },
 };
 
