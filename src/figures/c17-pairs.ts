@@ -141,13 +141,13 @@ const labels = {
     name_coding: "编码与运维项目", name_travel: "旅行预订与客服项目",
   },
   en: {
-    ci: "95% interval", bonf: "Bonferroni interval", yes: "called different by the chosen rule", no: "not called", truth: "True difference (generative model)",
-    x: "Difference (points)", note: "p {p}", noteAdj: "adj. {p}",
+    ci: "95% interval", bonf: "Bonferroni interval", yes: "called different by the chosen rule", no: "not called different", truth: "True difference (generative model)",
+    x: "Difference (percentage points)", note: "p {p}", noteAdj: "corr. {p}",
     m_none: "no correction", m_bonferroni: "Bonferroni", m_holm: "Holm", m_bh: "BH",
-    nullTitle: "Six truly equal systems: share of families with a pair called different ({r} simulations)",
-    read: "{name} (simulated data): 15 pairwise comparisons on {n} common tasks. Without correction {k0} pairs are called different; Bonferroni {k1}, Holm {k2}, BH {k3}. Of the 15 95% intervals, {miss} miss the generative model's true difference; of the Bonferroni intervals, {missB}. On six truly equal systems, {f0} of the simulations call at least one pair different without correction, Bonferroni {f1}, Holm {f2}, BH {f3}.",
+    nullTitle: "6 truly equal systems: share calling at least one pair 'different' ({r} simulations)",
+    read: "The {name} (simulated data): 15 pairwise comparisons on {n} common tasks. Without correction {k0} pairs are called different; Bonferroni {k1}, Holm {k2}, BH {k3}. Of the 15 95% intervals, {miss} did not cover the true difference of the generative model; of the Bonferroni intervals, {missB}. On six truly equal systems, {f0} of the simulations call at least one pair different without correction, Bonferroni {f1}, Holm {f2}, BH {f3}.",
     describe: "In the {name}'s simulated data, of the 15 pairwise comparisons {k} are called different under \"{method}\"; on six truly equal systems, {f0} of the simulations call at least one pair different without correction.",
-    name_coding: "coding project", name_travel: "travel booking project",
+    name_coding: "coding project", name_travel: "travel booking and customer service project",
   },
 };
 

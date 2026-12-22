@@ -45,23 +45,23 @@ const labels = {
   en: {
     models: "Model", harnesses: "Harness",
     fixK: "Fixed", varK: "Changed", unitK: "Pairing unit", conK: "Conclusion",
-    fix_system: "tasks, environment, grader", var_system: "both model and harness (M2-H2 → M1-H1)", unit_system: "task", con_system: "about these two combinations only; no telling whether the model or the harness did it",
-    fix_harness: "model M1, tasks, environment, grader", var_harness: "harness (H2 → H1)", unit_harness: "task", con_harness: "the effect of the harness for M1; with another model it may reverse",
-    fix_model: "tasks, environment, grader", var_model: "model (M2 → M1), once inside each harness", unit_model: "task, inside each harness", con_model: "about the models, if the harnesses are many and drawn from the kind one generalises to; two harnesses give 1 degree of freedom",
-    fix_block: "cannot be fixed: object placement, light, motor heat", var_block: "policy (P2 → P1)", unit_block: "block: one session, one set of objects, one operator", con_block: "pairs inside blocks cancel drift between sessions; the number of blocks sets the degrees of freedom",
-    strip: "Same tasks: subtract each task's two results and take the interval over the differences", stripModel: "Pair this way inside every harness, then average over harnesses",
-    stripBlock: "Real robot: the two policies alternate inside a block, in random order, and pair within it",
-    task: "task {i}", block: "session {i}", d: "diff.",
-    describe_system: "Comparing two systems that differ in both model and harness: the conclusion is about these two combinations only. Below, pairing by task.",
-    describe_harness: "Holding model M1 and changing the harness: the conclusion is the harness's effect for M1. Below, pairing by task.",
-    describe_model: "Comparing two models: pair inside each harness, then average over harnesses; only with enough harnesses is the conclusion about the models.",
-    describe_block: "Comparing two policies on a real robot: one session, one set of objects and one operator form a block, the policies alternate ABBA inside it, and pairs are formed within blocks.",
+    fix_system: "tasks, environment, grader", var_system: "both model and harness (M2-H2 → M1-H1)", unit_system: "task", con_system: "only about these two combinations; it cannot tell whether the credit is the model's or the harness's",
+    fix_harness: "model M1, tasks, environment, grader", var_harness: "harness (H2 → H1)", unit_harness: "task", con_harness: "the effect of changing the harness for M1; with another model it may be reversed",
+    fix_model: "tasks, environment, grader", var_model: "model (M2 → M1), compared once within each harness", unit_model: "task, within each harness", con_model: "about the models themselves, provided there are enough harnesses, from the kind it is to be extended to; two harnesses give only 1 degree of freedom",
+    fix_block: "cannot be fixed: object placement, lighting, motor temperature", var_block: "policy (P2 → P1)", unit_block: "block: same period, same set of objects, same operator", con_block: "pairing within blocks cancels the drift between periods; the number of blocks sets the degrees of freedom",
+    strip: "Same tasks: subtract each task's two results and take the interval over the differences", stripModel: "Pair this way within each harness, then average over the harnesses",
+    stripBlock: "Real robot: the two policies alternate within a block, in random order, and are paired within it",
+    task: "task {i}", block: "period {i}", d: "diff.",
+    describe_system: "Comparing two systems that differ in both model and harness: the conclusion is only about these two combinations. Below, pairing by task.",
+    describe_harness: "With model M1 fixed and only the harness changed, the conclusion is the effect of changing the harness for M1. Below, pairing by task.",
+    describe_model: "Comparing two models: pair within each harness, then average over the harnesses; only with enough harnesses is the conclusion about the models themselves.",
+    describe_block: "Comparing two policies on a real robot: the same period, set of objects, and operator form a block, the policies alternate by ABBA within it, and pairs are formed within blocks.",
   },
 };
 
 const params = {
   mode: {
-    kind: "choice", label: { en: "Comparison", zh: "比较的对象" }, default: "model", control: "buttons",
+    kind: "choice", label: { en: "What is compared", zh: "比较的对象" }, default: "model", control: "buttons",
     options: [
       { value: "system", label: { en: "Two systems", zh: "两个系统" } },
       { value: "harness", label: { en: "Two harnesses", zh: "两个 harness" } },
@@ -186,7 +186,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c17-objects",
-  title: { en: "What a comparison is about", zh: "比较的对象" },
+  title: { en: "What is being compared", zh: "比较的对象" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

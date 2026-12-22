@@ -121,12 +121,12 @@ const labels = {
     more: "超过 {n}",
   },
   en: {
-    pairedK: "Paired, {k} trials per task", others: "Paired, other trial counts", unpaired: "Unpaired, {k} trials", band: "Bootstrap 95% range",
-    power: "Power to detect the difference", tasks: "Tasks (log scale)", here: "at hand {n}", need: "80%: {n}", needOut: "80%: {n}, off the axis",
-    tok_rate: ", about {lo} to {hi} tokens at 100k to 1M tokens a trial", tok_robot: "; a learned policy takes a few minutes of simulation a trial",
-    read: "{name} (simulated data): to detect a true difference of {d} points with 80% power, paired, {k} trials per task, about {n} tasks are needed (bootstrap 95% range {lo} to {hi}), {trials} trials for the two versions{tok}. Unpaired: about {nu} tasks. With the {n0} tasks at hand, {k0} trials each, power is about {p0}.",
-    describe: "In the {name}'s simulated data, detecting a difference of {d} points with {k} trials per task takes about {n} tasks for 80% power paired (range {lo} to {hi}), about {nu} unpaired.",
-    name_coding: "coding project", name_travel: "travel booking project", name_robot: "robot project",
+    pairedK: "Paired, {k} trials per task", others: "Paired, other numbers of trials", unpaired: "Unpaired, {k} trials", band: "Bootstrap 95% range",
+    power: "Power to detect the difference", tasks: "Tasks (log scale)", here: "at hand {n}", need: "80%: {n}", needOut: "80%: {n}, beyond the axis",
+    tok_rate: ", about {lo} to {hi} tokens at 100,000 to 1 million tokens per trial", tok_robot: "; a learned policy takes a few minutes of simulation per trial",
+    read: "In the {name} (simulated data), detecting a true difference of {d} percentage points with 80% power, paired and with {k} trials per task, takes about {n} tasks (bootstrap 95% range {lo} to {hi}), {trials} trials for the two versions together{tok}. Without pairing it takes about {nu} tasks. With the {n0} tasks at hand and {k0} trials each, the power is about {p0}.",
+    describe: "In the {name}'s simulated data, detecting a difference of {d} percentage points with {k} trials per task takes about {n} tasks for 80% power with pairing (range {lo} to {hi}) and about {nu} without.",
+    name_coding: "coding project", name_travel: "travel booking and customer service project", name_robot: "robot project",
     more: "over {n}",
   },
 };

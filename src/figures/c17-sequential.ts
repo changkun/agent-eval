@@ -99,14 +99,14 @@ const labels = {
     pair_null: "P3 对 P3", pair_small: "P3+ 对 P3", pair_mid: "P1 对 P2", pair_large: "P3+ 对 P2",
   },
   en: {
-    cs: "Confidence sequence: share stopped so far", naive: "Ordinary interval after every pair from pair 10: share wrongly stopped so far", fixed: "Fixed sample: run n pairs, look once", band: "10 to 60 pairs",
-    y: "Simulated evaluations stopped", x: "Pairs run (log scale)", nFixed: "n = {n}",
-    readNull: "The two policies are truly equal (simulated data, P3 against P3): the confidence sequence wrongly stops within {N} pairs in {cs} of the simulations, no more than 5%. Looking at an ordinary 95% interval after every pair from pair 10 on and stopping when it excludes 0 has wrongly stopped {n30} of the simulations by 30 pairs, {n100} by 100, {nN} by {N}. A fixed sample of {nf} pairs, planned for an assumed {plan} points and looked at once, errs with probability 5%.",
-    read: "{pair}, true difference {d} points (simulated data). A fixed sample planned for an assumed {plan} points at 80% power runs {nf} pairs; its power at the true difference is {pf}. Confidence sequence: {csf} have stopped by pair {nf}; {csN} stop within {N} pairs, with a median of {med} pairs when they stop; {less} of the simulations use fewer pairs than the fixed sample.",
-    readLong: "{pair}, true difference {d} points (simulated data). A fixed sample planned for an assumed {plan} points at 80% power needs {nf} pairs, beyond the chart; its power at the true difference is {pf}. Confidence sequence: the simulation runs to {N} pairs, by which {csN} have stopped, with a median of {med} pairs; all of these use fewer pairs than the fixed sample{rest}.",
-    rest_more: ", and where the rest would stop lies beyond the simulation",
+    cs: "Confidence sequence: share stopped so far", naive: "Ordinary interval from pair 10 on: share wrongly stopped", fixed: "Fixed sample: run n pairs, look once", band: "10 to 60 pairs",
+    y: "Share of simulated evaluations stopped", x: "Pairs done (log scale)", nFixed: "n = {n}",
+    readNull: "The two policies are truly equal (simulated data, P3 against P3): the confidence sequence wrongly stops within {N} pairs in {cs} of the simulations, no more than 5%. Looking at an ordinary 95% interval after every pair from pair 10 on and stopping when it excludes 0 has wrongly stopped {n30} of the simulations by 30 pairs, {n100} by 100, {nN} by {N}. A fixed sample of {nf} pairs, planned for an assumed {plan} percentage points and looked at only once, makes a wrong call with probability 5%.",
+    read: "{pair}, true difference {d} percentage points (simulated data). A fixed sample planned for an assumed {plan} points at 80% power takes {nf} pairs; its power at the true difference is {pf}. Confidence sequence: {csf} have stopped by pair {nf}; {csN} stop within {N} pairs, with a median of {med} pairs when they stop; {less} of the simulations use fewer pairs than the fixed sample.",
+    readLong: "{pair}, true difference {d} percentage points (simulated data). A fixed sample planned for an assumed {plan} points at 80% power takes {nf} pairs, beyond the range of the figure; its power at the true difference is {pf}. Confidence sequence: the simulation runs to {N} pairs, by which {csN} have stopped, with a median of {med} pairs when they stop; all that stopped use fewer pairs than the fixed sample{rest}.",
+    rest_more: "; where the rest would stop, the simulation did not reach",
     medMore: "over {N}",
-    describe: "{pair}, true difference {d} points: a fixed sample planned for {plan} points runs {nf} pairs with power {pf}; the confidence sequence stops at a median of {med} pairs.",
+    describe: "{pair}, true difference {d} percentage points: a fixed sample planned for an assumed {plan} points takes {nf} pairs with power {pf}; the confidence sequence stops at a median of {med} pairs.",
     pair_null: "P3 against P3", pair_small: "P3+ against P3", pair_mid: "P1 against P2", pair_large: "P3+ against P2",
   },
 };
@@ -239,7 +239,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c17-sequential",
-  title: { en: "Stopping a comparison early", zh: "边做边看的比较" },
+  title: { en: "Looking as you go", zh: "边做边看的比较" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

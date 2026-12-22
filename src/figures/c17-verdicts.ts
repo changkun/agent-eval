@@ -50,19 +50,19 @@ const labels = {
     describe: "为说明而设的五个比较，界值 {m} 个百分点：A {a}；B {b}；C {c}；D {d}；E {e}。",
   },
   en: {
-    ci: "95% interval of the difference", margin: "margin ±{m}", x: "Difference: new minus old (points)",
-    v_big: "significant, and a gain of at least {m} points", v_small: "significant, but a gain under {m} points", v_sigUnclear: "significant; whether the gain reaches {m} points is unclear",
-    v_negligible: "within ±{m}: negligible", v_unclear: "not significant; may be zero or above {m} points", v_dropNs: "not significant, and a drop of more than {m} points not ruled out",
-    v_smallDrop: "a drop, but under {m} points", v_drop: "a drop, possibly more than {m} points", v_worse: "a drop of more than {m} points",
-    tasks: "about {n} tasks",
-    read: "With a margin of {m} points (illustrative intervals): A {a}; B {b}; C {c}; D {d}; E {e}. By significance alone A and B fall in one class and C, D, E in another; read against the margin they fall into {k} conclusions{kNote}.",
-    k3: "three", k4: "four", k5: "five", kNote: ", some intervals sharing one",
-    describe: "Five illustrative comparisons with a margin of {m} points: A {a}; B {b}; C {c}; D {d}; E {e}.",
+    ci: "95% interval of the difference", margin: "margin ±{m}", x: "Difference: new minus old (percentage points)",
+    v_big: "significant, gain of at least {m} points", v_small: "significant, but gain below {m} points", v_sigUnclear: "significant; gain may or may not reach {m} points",
+    v_negligible: "difference within ±{m}, can be ignored", v_unclear: "not significant; may be 0 or above {m} points", v_dropNs: "not significant; may regress by over {m} points",
+    v_smallDrop: "regression, but below {m} points", v_drop: "regression, possibly above {m} points", v_worse: "regression above {m} points",
+    tasks: "≈ {n} tasks",
+    read: "With a margin of {m} percentage points (intervals set for illustration): A {a}; B {b}; C {c}; D {d}; E {e}. Judged only by whether they are significant, A and B are one class and C, D, and E another; read against the margin, they fall into {k} conclusions{kNote}.",
+    k3: "three", k4: "four", k5: "five", kNote: ", with some intervals sharing the same one",
+    describe: "Five comparisons set for illustration, with a margin of {m} percentage points: A {a}; B {b}; C {c}; D {d}; E {e}.",
   },
 };
 
 const params = {
-  margin: { kind: "range", label: { en: "Margin set by the decision", zh: "由决策定的界值" }, min: 1, max: 6, default: 3, step: 0.5, unit: { en: "points", zh: "个百分点" } },
+  margin: { kind: "range", label: { en: "Margin set by the decision", zh: "由决策定的界值" }, min: 1, max: 6, default: 3, step: 0.5, unit: { en: "percentage points", zh: "个百分点" } },
 } as const;
 
 type P = { margin: number };
@@ -123,7 +123,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c17-verdicts",
-  title: { en: "Significant is not the same as important", zh: "显著不等于重要" },
+  title: { en: "Significant does not mean important", zh: "显著不等于重要" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
