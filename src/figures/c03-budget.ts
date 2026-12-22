@@ -23,7 +23,7 @@ const KEYS: Key[] = ["coding", "travel", "operations", "research", "robot"];
 const COLOR: Record<Key, string> = { coding: R.s1, travel: R.s2, operations: R.s3, research: R.s4, robot: C.c1 };
 // Tokens per trial of the starter version, low and high end of the estimate.
 const PER: Record<Key, [number, number]> = {
-  coding: [1e5, 1e6], travel: [1e5, 1e6], operations: [1e6, 1e7], research: [1e6, 1e7], robot: [1e4, 1e5],
+  coding: [1e5, 1e6], travel: [1e5, 1e6], operations: [1e6, 1e7], research: [1e6, 1e7], robot: [1e4, 5e5],
 };
 const FULL_OPS: [number, number] = [1e7, 1e8];
 const VENDING = 2.5e7; // "Most runs consume around 25 million tokens" (Vending-Bench)
@@ -35,7 +35,7 @@ const EXERCISES: Record<string, Record<Key, Need>> = {
   c02: { coding: 60, travel: 60, operations: 10, research: 10, robot: 60 },
   c09: { coding: 240, travel: 240, operations: [240, "data"], research: [240, "data"], robot: 240 },
   c15: { coding: 150, travel: 150, operations: [150, "data"], research: [150, "data"], robot: 150 },
-  c17: { coding: 180, travel: 180, operations: [180, "data"], research: [180, "data"], robot: [180, "data"] },
+  c17: { coding: 180, travel: 180, operations: [180, "data"], research: [180, "data"], robot: 180 },
 };
 
 const words = {
