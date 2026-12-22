@@ -109,7 +109,7 @@ The rates should be; the last digits of positions and forces may not be. Startin
 | other objects pushed away | 2 cm | 0.02 cm | 13 cm |
 | other objects leaning | 15° | 0° | 92° |
 
-The table has been measured on macOS 26 with Apple silicon and Python 3.15, in both languages, and there also with 10 trials per task and with physics steps of 1 and 2.5 ms instead of 2 ms, which changes the results far more than a different processor should. All rates stayed the same. **It has not been run on Linux.** PyPI has builds of the pinned packages for Linux on x86-64 and ARM.
+The table has been measured on macOS 26 with Apple silicon and Python 3.15, in both languages, and there also with 10 trials per task and with physics steps of 1 and 2.5 ms instead of 2 ms, which changes the results far more than a different processor should. All rates stayed the same. On Linux it has been measured once, in a container with Debian on ARM and Python 3.13 (`--lang zh`), with the same rates. It has not been run on Linux with an x86-64 processor, for which PyPI has builds too.
 
 ## Evaluate your own policy
 

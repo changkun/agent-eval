@@ -8,7 +8,7 @@ The book [*Agent Evaluation*](https://changkun.de/agent-eval/) uses five running
 | `coding/` | fixes defects and does operations work without approval | planned |
 | `operations/` | runs a small business for 30 simulated days | planned |
 | `research/` | reproduces results in machine learning and reports them | planned |
-| `robot/` | a household robot that picks up and places objects | planned |
+| `robot/` | a household robot that picks up and places objects in a simulated kitchen | ready |
 
 Chapter 3 specifies the projects; chapter 2 and [`code/first-run/`](../code/first-run/) explain the parts of an evaluation on a smaller example.
 
@@ -25,5 +25,7 @@ Chapter 3 specifies the projects; chapter 2 and [`code/first-run/`](../code/firs
 | `scripts.py`, `fake_agents.py` | agents of known behaviour, including some a careless grader would pass |
 | `test_*.py` | unit tests, including damaged outcomes the grader must refuse |
 | `requirements.txt`, `compose.yaml` | pinned dependencies and the container |
+
+`robot/` differs: it uses a plain loop instead of Inspect and needs no container, so it has no `world/`, `reference.jsonl` or `compose.yaml`. The scene is in `kitchen.py`, and the reference is a script.
 
 Each project stands alone: copy its directory and it runs. All data is made up, and no number comes from a real AI agent.

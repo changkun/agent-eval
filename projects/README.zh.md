@@ -8,7 +8,7 @@
 | `coding/` | 无人审批地修复缺陷、做运维 | 计划中 |
 | `operations/` | 经营一家小生意 30 个模拟日 | 计划中 |
 | `research/` | 复现机器学习的结果并写成报告 | 计划中 |
-| `robot/` | 取放物体的家用机器人 | 计划中 |
+| `robot/` | 在仿真厨房里取放物体的家用机器人 | 可以运行 |
 
 项目的规格在第 3 章；一次评估由哪些部件组成，第 2 章和 [`code/first-run/`](../code/first-run/) 用一个更小的例子说明。
 
@@ -25,5 +25,7 @@
 | `scripts.py`、`fake_agents.py` | 行为已知的 agent，其中几种会骗过粗心的评分器 |
 | `test_*.py` | 单元测试，包括评分器必须拒绝的损坏结果 |
 | `requirements.txt`、`compose.yaml` | 固定了版本的依赖和容器配置 |
+
+`robot/` 有所不同：它用一个普通的循环，没有用 Inspect，也不需要容器，所以没有 `world/`、`reference.jsonl` 和 `compose.yaml`。场景在 `kitchen.py` 里，参考解是一个脚本。
 
 每个项目各自独立，把目录复制走就能运行。所有数据都是虚构的，没有一个数字来自真实的 AI agent。
