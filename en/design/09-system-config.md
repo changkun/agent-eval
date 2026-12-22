@@ -42,7 +42,7 @@ The checklist of [@sec-agent-vs-model] divides the system under test into model,
 
 ## Testing the product or testing the ceiling {#sec-system-config-purpose}
 
-The two purposes treat the six items in exactly opposite ways. Switch the purpose of the evaluation in @fig-c09-config to see how each item changes.
+The two purposes treat most of the six items in opposite ways; the model and the inference provider are usually fixed in both. Switch the purpose of the evaluation in @fig-c09-config to see how each item changes.
 
 **Testing the product.** All six items are frozen at the configuration that is released, including prompts that are badly written and limits that are on the tight side. The evaluation then answers "does this product work?" A badly written prompt is a problem of the product and should not be repaired for it during the evaluation. A common error is that halfway through the evaluation someone changes the prompt or the tool permissions, and the score improves, but the result no longer belongs to the system that is about to be released; either leave the change for the next version, or raise the version and test again.
 
