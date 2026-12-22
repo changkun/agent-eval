@@ -107,7 +107,7 @@ const labels = {
     old: "Per-task mean of the old version {a}", new: "New version {b}",
     task: "One task", paired: "Paired interval", unpaired: "Unpaired interval", rowPaired: "Paired", rowUnpaired: "Unpaired", truth: "True gain (generative model)",
     above: "new version better", below: "old version better",
-    diff: "Difference: new minus old ({u})", ratioY: "Paired / unpaired standard error", ratioX: "Per-task correlation r of the two versions",
+    diff: "New minus old ({u})", ratioY: "Paired / unpaired standard error", ratioX: "Per-task correlation r of the two versions",
     curve: "Curve: √(1 − r) when the spreads are equal",
     u_rate: "percentage points", u_funds: "final funds", u_score: "expert score",
     short_coding: "coding", short_travel: "travel", short_robot: "robot", short_operations: "business", short_research: "research",

@@ -91,7 +91,7 @@ const labels = {
     "model:harness:task": "Model × harness × task", "system:expert": "System × expert", "task:expert": "Task × expert", "system:task:expert": "System × task × expert",
     "task:seed": "Seed (shared by systems)", "system:task:seed": "Trial (on the same seed)", "system:task:trial": "Trial", "model:harness:task:trial": "Trial",
     "system:task:trial:rep": "Judge model regrading", "system:task:expert:trial": "Expert × trial (residual)",
-    xBin: "Standard deviation (percentage points of success rate)", xScore: "Standard deviation (points on the 1-to-5 scale)",
+    xBin: "Standard deviation (success rate, points)", xScore: "Standard deviation (points on the 1-to-5 scale)",
     obj: "Differences between the objects", rel: "Interactions with the object: relative error", abs: "Without the object: absolute error only", truth: "Value the data were generated with",
     read: "{design}, {infra}: generalizability coefficient Eρ² {G} (95% interval {Glo} to {Ghi}), index of dependability Φ {P} ({Plo} to {Phi}). {extra}",
     agent: "all interrupted trials left out", fail: "timeouts and out-of-memory counted as failures", same: "These data hold only graded trials, so both ways of counting give the same result.",

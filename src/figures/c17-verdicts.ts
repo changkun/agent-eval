@@ -51,13 +51,13 @@ const labels = {
   },
   en: {
     ci: "95% interval of the difference", margin: "margin ±{m}", x: "Difference: new minus old (percentage points)",
-    v_big: "significant, gain of at least {m} points", v_small: "significant, but gain below {m} points", v_sigUnclear: "significant; gain may or may not reach {m} points",
-    v_negligible: "difference within ±{m}, can be ignored", v_unclear: "not significant; may be 0 or above {m} points", v_dropNs: "not significant; may regress by over {m} points",
-    v_smallDrop: "regression, but below {m} points", v_drop: "regression, possibly above {m} points", v_worse: "regression above {m} points",
+    v_big: "significant, gain at least the margin", v_small: "significant, but gain below the margin", v_sigUnclear: "significant; gain may be below margin",
+    v_negligible: "difference within ±{m}, can be ignored", v_unclear: "not significant; may be 0 or above margin", v_dropNs: "not significant; may regress past margin",
+    v_smallDrop: "regression, but below the margin", v_drop: "regression, possibly above the margin", v_worse: "regression above the margin",
     tasks: "≈ {n} tasks",
-    read: "With a margin of {m} percentage points (intervals set for illustration): A {a}; B {b}; C {c}; D {d}; E {e}. Judged only by whether they are significant, A and B are one class and C, D, and E another; read against the margin, they fall into {k} conclusions{kNote}.",
+    read: "With a ±{m}-point margin (intervals set for illustration): A {a}; B {b}; C {c}; D {d}; E {e}. Judged only by whether they are significant, A and B are one class and C, D, and E another; read against the margin, they fall into {k} conclusions{kNote}.",
     k3: "three", k4: "four", k5: "five", kNote: ", with some intervals sharing the same one",
-    describe: "Five comparisons set for illustration, with a margin of {m} percentage points: A {a}; B {b}; C {c}; D {d}; E {e}.",
+    describe: "Five comparisons set for illustration, with a ±{m}-point margin: A {a}; B {b}; C {c}; D {d}; E {e}.",
   },
 };
 
