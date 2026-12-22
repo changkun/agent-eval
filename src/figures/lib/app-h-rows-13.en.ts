@@ -372,7 +372,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
       }],
       robot: [
         {
-          how: "For a language model with a skill library, change the way the skills are called; for a learned policy, change the observation configuration or the smoothing of the actions, which spends no tokens. The two versions use the same set of seeds for the placement of the objects. With 3 trials per task, the standard deviation of the per-task difference is about 0.322 (simulated data), and 30 tasks can detect only about 16 percentage points",
+          how: "For a language model with a skill library, change the way the skills are called; for a learned policy, change the observation configuration or the smoothing of the actions, which spends no tokens. The two versions use the same set of seeds for the placement of the objects. With 3 trials per task, the standard deviation of the per-task difference is about 0.322 (simulated data), and 30 tasks can detect only about 16.5 percentage points",
           scale: "2 versions × 30 × 3",
           refs: [
             { expect: ["Minimum detectable difference with 30 tasks  16.5 percentage points"], says: "at s_d = 0.322, the minimum detectable difference with 30 tasks is 16.5 percentage points" },
