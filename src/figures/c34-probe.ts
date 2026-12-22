@@ -129,7 +129,7 @@ const params = {
     options: [1, 3, 5, 10].map((v) => ({ value: v, label: { en: String(v), zh: String(v) } })),
   },
   stage: {
-    kind: "choice", label: { en: "Tasks", zh: "任务" }, default: "before", control: "buttons",
+    kind: "choice", label: { en: "Task version", zh: "任务" }, default: "before", control: "buttons",
     options: [
       { value: "before", label: { en: "Before rewriting", zh: "改写前" } },
       { value: "after", label: { en: "After rewriting", zh: "改写后" } },
