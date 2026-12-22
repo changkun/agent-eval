@@ -46,13 +46,14 @@ import sys
 import urllib.request
 from math import sqrt
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stats"))
+from lang import by_lang  # noqa: E402
 
 
 def _load_analysis() -> None:
     """分析命令要 numpy 与 code/stats 里的函数；fetch 只用标准库，不导入它们。"""
     global np, dataset, items, norm_ppf, t_ppf, wilson
     import numpy as np
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stats"))
     import dataset
     import items
     from dist import norm_ppf, t_ppf
@@ -123,7 +124,7 @@ def fetch(root: str) -> None:
     want = sorted(set(TEXT + VOICE_41 + [b for _, b in SIM_PAIRS]))
     for sid in want:
         if sid not in index:
-            print(f"  索引里没有 {sid}，跳过")
+            print(by_lang(f"  索引里没有 {sid}，跳过", f"  {sid} is not in the index, skipped"))
             continue
         for c in index[sid]["cells"]:
             if c["domain"] in DOMAINS:
@@ -147,7 +148,8 @@ class Data:
         self.root = root
         sub = os.path.join(root, "submissions")
         if not os.path.isdir(sub):
-            dataset.fail(f"{sub} 不存在：先运行 fetch，或按 README.md 下载")
+            dataset.fail(by_lang(f"{sub} 不存在：先运行 fetch，或按 README.md 下载",
+                                 f"{sub} does not exist: run fetch first, or download as in README.md"))
         ref = {d: self.cell(TEXT_REF, d) for d in DOMAINS}
         self.tasks = [(d, t["id"]) for d in DOMAINS for t in ref[d]["tasks"]]
         self.idx = {t: i for i, t in enumerate(self.tasks)}
@@ -158,7 +160,7 @@ class Data:
     def cell(self, sid: str, dom: str) -> dict:
         p = os.path.join(self.root, "submissions", f"{sid}__{dom}.json")
         if not os.path.exists(p):
-            dataset.fail(f"缺少 {p}：先运行 fetch")
+            dataset.fail(by_lang(f"缺少 {p}：先运行 fetch", f"{p} is missing: run fetch first"))
         return _read(p)
 
     def counts(self, sid: str, domains=DOMAINS) -> tuple[np.ndarray, np.ndarray]:
@@ -169,7 +171,9 @@ class Data:
             d = self.cell(sid, dom)
             changed = {t["id"] for t in d["tasks"] if self.hash.get((dom, t["id"])) != _task_hash(t)}
             if changed:
-                self.skipped.append(f"{sid} / {dom}：{len(changed)} 个任务的定义不同，这一格不计")
+                self.skipped.append(by_lang(f"{sid} / {dom}：{len(changed)} 个任务的定义不同，这一格不计",
+                                            f"{sid} / {dom}: tasks with a different definition: {len(changed)}; this cell "
+                                            "is left out"))
                 continue
             for s in d["simulation_index"]:
                 if s.get("reward") is None:
@@ -185,7 +189,8 @@ class Data:
         n = np.zeros(len(self.tasks))
         for t in d["tasks"]:
             if self.hash[("telecom", t["id"])] != _task_hash(t):
-                dataset.fail(f"{model} 的电信任务 {t['id']} 与 2026 年的定义不同")
+                dataset.fail(by_lang(f"{model} 的电信任务 {t['id']} 与 2026 年的定义不同",
+                                     f"the definition of telecom task {t['id']} of {model} differs from the 2026 one"))
         for s in d["simulations"]:
             ri = s.get("reward_info")
             if not ri or s.get("termination_reason") == "infrastructure_error":
@@ -209,7 +214,9 @@ def gap(root: str) -> None:
     data = Data(root)
     z = norm_ppf(0.975)
     rows = []
-    for label, sid in [("文字 GPT-5.2（GPT-5.2 作模拟用户，每题 4 次）", TEXT_REF)] + [(f"语音 {p}（Realistic，每题 1 次）", s) for p, s in PAPER_VOICE.items()]:
+    text = by_lang("文字 GPT-5.2（GPT-5.2 作模拟用户，每题 4 次）", "Text GPT-5.2 (GPT-5.2 as simulated user, 4 trials per task)")
+    voice = [(by_lang(f"语音 {p}（Realistic，每题 1 次）", f"Voice {p} (Realistic, 1 trial per task)"), s) for p, s in PAPER_VOICE.items()]
+    for label, sid in [(text, TEXT_REF)] + voice:
         k, n = data.counts(sid)
         by = _rate_by_domain(data, k, n)
         cells = []
@@ -224,9 +231,14 @@ def gap(root: str) -> None:
         pooled = k[n > 0].sum() / n[n > 0].sum() if sid != TEXT_REF else float(np.mean(k[n > 0] / n[n > 0]))
         cells.append(f"{100 * pooled:.1f}")
         rows.append([label] + cells)
-    print("逐领域成功率（%）与 95% 区间。领域内按任务数求 Wilson 区间（文字每题 4 次，先求每个任务的成功率再平均，")
-    print("区间仍以任务数为样本量，偏宽）；三域平均是三个领域的不加权平均，区间由三个领域的方差合成（正态近似）。")
-    dataset.print_table(["", "航空 n=50", "零售 n=114", "电信 n=114", "三域平均", "278 个任务合并"], rows)
+    print(by_lang("逐领域成功率（%）与 95% 区间。领域内按任务数求 Wilson 区间（文字每题 4 次，先求每个任务的成功率再平均，",
+                  "Success rate (%) and 95% interval by domain. Within a domain, a Wilson interval on the number of "
+                  "tasks (text has 4 trials per task: the success rate of each task first, then the mean;"))
+    print(by_lang("区间仍以任务数为样本量，偏宽）；三域平均是三个领域的不加权平均，区间由三个领域的方差合成（正态近似）。",
+                  "the interval still takes the number of tasks as the sample size and is too wide); the three-domain "
+                  "mean is the macro average of the three domains, with an interval from their three variances "
+                  "combined (normal approximation)."))
+    dataset.print_table(["", by_lang("航空 n=50", "Airline n=50"), by_lang("零售 n=114", "Retail n=114"), by_lang("电信 n=114", "Telecom n=114"), by_lang("三域平均", "Three-domain mean"), by_lang("278 个任务合并", "278 tasks pooled")], rows)
     for s in data.skipped:
         print("  " + s)
 
@@ -241,13 +253,19 @@ def _dif_report(data: Data, K: np.ndarray, N: np.ndarray, focal: np.ndarray, sel
     pt = K[:, ~focal].sum(1) / np.maximum(N[:, ~focal].sum(1), 1)
     pv = K[:, focal].sum(1) / np.maximum(N[:, focal].sum(1), 1)
     print(f"\n{title}")
-    print(f"  {m} 个任务；文字 {int((~focal).sum())} 列，语音 {int(focal.sum())} 列。Bonferroni 阈值 |z| > {cut:.2f}")
-    print(f"  校正后显著：语音里更难 {int((zz > cut).sum())} 个，更容易 {int((zz < -cut).sum())} 个；|z| > 3：更难 {int((zz > 3).sum())}，更容易 {int((zz < -3).sum())}")
+    print(by_lang(f"  {m} 个任务；文字 {int((~focal).sum())} 列，语音 {int(focal.sum())} 列。Bonferroni 阈值 |z| > {cut:.2f}",
+                  f"  {m} tasks; {int((~focal).sum())} text columns, {int(focal.sum())} voice columns. Bonferroni "
+                  f"threshold |z| > {cut:.2f}"))
+    print(by_lang(f"  校正后显著：语音里更难 {int((zz > cut).sum())} 个，更容易 {int((zz < -cut).sum())} 个；|z| > 3：更难 {int((zz > 3).sum())}，更容易 {int((zz < -3).sum())}",
+                  f"  Significant after correction: {int((zz > cut).sum())} harder in voice, {int((zz < -cut).sum())} "
+                  f"easier; |z| > 3: {int((zz > 3).sum())} harder, {int((zz < -3).sum())} easier"))
     med = float(np.median(se[np.isfinite(se)]))
     need = (cut + norm_ppf(0.8)) * med
-    print(f"  标准误的中位数 {med:.2f}；照这个标准误，校正后要有 80% 的功效，真实的 gamma 要达到 {need:.1f} 个 logit")
+    print(by_lang(f"  标准误的中位数 {med:.2f}；照这个标准误，校正后要有 80% 的功效，真实的 gamma 要达到 {need:.1f} 个 logit",
+                  f"  Median standard error {med:.2f}; with this standard error, 80% power after correction needs a "
+                  f"true gamma of {need:.1f} logits"))
     o = np.argsort(-zz)
-    head = ["任务", "gamma", "SE", "z", "文字成功率", "语音成功率"]
+    head = [by_lang("任务", "Task"), "gamma", "SE", "z", by_lang("文字成功率", "Success rate, text"), by_lang("语音成功率", "Success rate, voice")]
     rows = [[f"{tasks[i][0]} {tasks[i][1][:60]}", f"{g[i]:+.2f}", f"{se[i]:.2f}", f"{zz[i]:+.2f}", f"{pt[i]:.2f}", f"{pv[i]:.2f}"]
             for i in list(o[:label_rows]) + list(o[-label_rows:])]
     dataset.print_table(head, rows)
@@ -259,17 +277,23 @@ def _diff(g: np.ndarray, a: np.ndarray, b: np.ndarray) -> str:
     d = float(g[a].mean() - g[b].mean())
     se = sqrt(float(g[a].var(ddof=1)) / a.sum() + float(g[b].var(ddof=1)) / b.sum())
     z = norm_ppf(0.975)
-    return f"{d:+.2f}（标准误 {se:.2f}，95% 区间 {d - z * se:+.2f} 到 {d + z * se:+.2f}；{int(a.sum())} 对 {int(b.sum())} 个任务）"
+    return by_lang(f"{d:+.2f}（标准误 {se:.2f}，95% 区间 {d - z * se:+.2f} 到 {d + z * se:+.2f}；{int(a.sum())} 对 {int(b.sum())} 个任务）",
+                   f"{d:+.2f} (standard error {se:.2f}, 95% interval {d - z * se:+.2f} to {d + z * se:+.2f}; "
+                   f"{int(a.sum())} vs {int(b.sum())} tasks)")
 
 
 def _groups(g: np.ndarray, tasks: list, email: np.ndarray) -> None:
     """事先按机制分组的探索性比较：各领域的平均、电信对零售与航空、邮箱查用户的任务对其余零售与航空任务。"""
     for dom in DOMAINS:
         m = np.array([t[0] == dom for t in tasks])
-        print(f"  {dom}：gamma 的平均 {g[m].mean():+.2f}（标准误 {g[m].std(ddof=1) / sqrt(m.sum()):.2f}，{int(m.sum())} 个任务）")
+        print(by_lang(f"  {dom}：gamma 的平均 {g[m].mean():+.2f}（标准误 {g[m].std(ddof=1) / sqrt(m.sum()):.2f}，{int(m.sum())} 个任务）",
+                      f"  {dom}: mean gamma {g[m].mean():+.2f} (standard error {g[m].std(ddof=1) / sqrt(m.sum()):.2f}, "
+                      f"{int(m.sum())} tasks)"))
     tel = np.array([t[0] == "telecom" for t in tasks])
-    print(f"  电信减零售与航空：{_diff(g, tel, ~tel)}")
-    print(f"  参考动作里用邮箱查用户的任务减其余零售与航空任务：{_diff(g, email & ~tel, ~email & ~tel)}")
+    print(by_lang(f"  电信减零售与航空：{_diff(g, tel, ~tel)}", f"  Telecom minus retail and airline: {_diff(g, tel, ~tel)}"))
+    print(by_lang(f"  参考动作里用邮箱查用户的任务减其余零售与航空任务：{_diff(g, email & ~tel, ~email & ~tel)}",
+                  "  Tasks whose reference actions look the user up by email, minus the other retail and airline "
+                  f"tasks: {_diff(g, email & ~tel, ~email & ~tel)}"))
 
 
 def _figure_line(key: str, tasks: list, zz: np.ndarray, cut: float, med: float, nt: int, nv: int) -> str:
@@ -287,12 +311,14 @@ def dif(root: str, figure: bool = False) -> None:
     N = np.array([c[3] for c in cols]).T
     focal = np.array([c[1] for c in cols])
     rate = {c[0]: c[2].sum() / c[3].sum() for c in cols}
-    print("各列的成功率（全部有效试验合并）：")
-    dataset.print_table(["提交", "条件", "成功率"], [[c[0], "语音" if c[1] else "文字", f"{100 * rate[c[0]]:.1f}"] for c in cols])
+    print(by_lang("各列的成功率（全部有效试验合并）：", "Success rate of each column (all valid trials pooled):"))
+    dataset.print_table([by_lang("提交", "Submission"), by_lang("条件", "Condition"), by_lang("成功率", "Success rate")], [[c[0], by_lang("语音", "voice") if c[1] else by_lang("文字", "text"), f"{100 * rate[c[0]]:.1f}"] for c in cols])
     for s in data.skipped:
         print("  " + s)
     allsel = np.ones(len(data.tasks), bool)
-    g, se, zz, tasks, cut_a, med_a = _dif_report(data, K, N, focal, allsel, "A. 278 个任务：文字一侧 GPT-5.2 作模拟用户，语音一侧 GPT-4.1")
+    g, se, zz, tasks, cut_a, med_a = _dif_report(data, K, N, focal, allsel, by_lang("A. 278 个任务：文字一侧 GPT-5.2 作模拟用户，语音一侧 GPT-4.1",
+                                                                                    "A. 278 tasks: GPT-5.2 as simulated user on the text side, "
+                                                                                    "GPT-4.1 on the voice side"))
     # 事先定下的特征：零售与航空要在通话里拼读身份信息（邮箱）才能验证身份的任务。
     email = np.array([data.defs[t]["evaluation_criteria"]["actions"] is not None and any(
         a["name"] == "find_user_id_by_email" for a in (data.defs[t]["evaluation_criteria"]["actions"] or [])) for t in tasks])
@@ -301,7 +327,10 @@ def dif(root: str, figure: bool = False) -> None:
     Kn = np.array([c[2] for c in near]).T
     Nn = np.array([c[3] for c in near]).T
     fn = np.array([c[1] for c in near])
-    gn, _, zn, _, cut_n, med_n = _dif_report(data, Kn, Nn, fn, allsel, "A'. 同上，只留成功率不低于 60% 的语音提交（与文字提交能力相近）", 4)
+    gn, _, zn, _, cut_n, med_n = _dif_report(data, Kn, Nn, fn, allsel, by_lang("A'. 同上，只留成功率不低于 60% 的语音提交（与文字提交能力相近）",
+                                                                               "A'. As above, keeping only voice submissions with a success "
+                                                                               "rate of at least 60% (close in ability to the text "
+                                                                               "submissions)"), 4)
     _groups(gn, tasks, email)
 
     tel = np.array([t[0] == "telecom" for t in data.tasks])
@@ -309,14 +338,17 @@ def dif(root: str, figure: bool = False) -> None:
     Kb = np.array([c[2] for c in cols_b]).T
     Nb = np.array([c[3] for c in cols_b]).T
     fb = np.array([c[1] for c in cols_b])
-    print("\n电信领域各列的成功率：")
-    dataset.print_table(["提交", "条件", "成功率"], [[c[0], "语音" if c[1] else "文字", f"{100 * c[2][tel].sum() / c[3][tel].sum():.1f}"] for c in cols_b])
-    gb, seb, zb, tb, cut_b, med_b = _dif_report(data, Kb, Nb, fb, tel, "B. 电信 114 个任务：两侧都是 GPT-4.1 作模拟用户（文字为 2025 年的 3 个系统）", 4)
+    print(by_lang("\n电信领域各列的成功率：", "\nSuccess rate of each column in the telecom domain:"))
+    dataset.print_table([by_lang("提交", "Submission"), by_lang("条件", "Condition"), by_lang("成功率", "Success rate")], [[c[0], by_lang("语音", "voice") if c[1] else by_lang("文字", "text"), f"{100 * c[2][tel].sum() / c[3][tel].sum():.1f}"] for c in cols_b])
+    gb, seb, zb, tb, cut_b, med_b = _dif_report(data, Kb, Nb, fb, tel, by_lang("B. 电信 114 个任务：两侧都是 GPT-4.1 作模拟用户（文字为 2025 年的 3 个系统）",
+                                                                               "B. 114 telecom tasks: GPT-4.1 as simulated user on both "
+                                                                               "sides (text: 3 systems from 2025)"), 4)
     for name, f in [("PERSONA:Hard", lambda t: "PERSONA:Hard" in t), ("PERSONA:None", lambda t: "PERSONA:None" in t)]:
         m = np.array([f(t[1]) for t in tb])
-        print(f"  {name}：gamma 的平均 {gb[m].mean():+.2f}（{int(m.sum())} 个），其余 {gb[~m].mean():+.2f}")
+        print(by_lang(f"  {name}：gamma 的平均 {gb[m].mean():+.2f}（{int(m.sum())} 个），其余 {gb[~m].mean():+.2f}",
+                      f"  {name}: mean gamma {gb[m].mean():+.2f} ({int(m.sum())} tasks), the others {gb[~m].mean():+.2f}"))
     if figure:
-        print("\nsrc/figures/c27-dif.ts 里的常量 D：")
+        print(by_lang("\nsrc/figures/c27-dif.ts 里的常量 D：", "\nConstant D in src/figures/c27-dif.ts:"))
         print(_figure_line("A", tasks, zz, cut_a, med_a, int((~focal).sum()), int(focal.sum())))
         print(_figure_line("Ap", tasks, zn, cut_n, med_n, int((~fn).sum()), int(fn.sum())))
         print(_figure_line("B", tb, zb, cut_b, med_b, int((~fb).sum()), int(fb.sum())))
@@ -336,8 +368,10 @@ def simulator(root: str) -> None:
         both = int(((ka[m] > 0) == (kb[m] > 0)).sum())
         rows.append([a.split("_")[0], f"{100 * ka[m].sum() / na[m].sum():.1f}", f"{100 * kb[m].sum() / nb[m].sum():.1f}",
                      f"{100 * mean:+.1f} [{100 * (mean - half):+.1f}, {100 * (mean + half):+.1f}]", f"{n - both}/{n}"])
-    print("同一个语音系统，模拟用户从 GPT-4.1 换成 GPT-5.5：成功率（%），逐任务配对差的 t 区间，结果不同的任务数")
-    dataset.print_table(["系统", "GPT-4.1", "GPT-5.5", "差 [95% 区间]", "结果不同"], rows)
+    print(by_lang("同一个语音系统，模拟用户从 GPT-4.1 换成 GPT-5.5：成功率（%），逐任务配对差的 t 区间，结果不同的任务数",
+                  "The same voice system with the simulated user changed from GPT-4.1 to GPT-5.5: success rate (%), t "
+                  "interval of the paired difference per task, number of tasks with different results"))
+    dataset.print_table([by_lang("系统", "System"), "GPT-4.1", "GPT-5.5", by_lang("差 [95% 区间]", "Difference [95% interval]"), by_lang("结果不同", "Different results")], rows)
     for s in data.skipped:
         print("  " + s)
 
@@ -375,28 +409,37 @@ def grading(root: str) -> None:
                 transfer.append(t["id"])
                 if "ACTION" in (ec.get("reward_basis") or []):
                     transfer_gated += 1
-        print(f"\n{dom}：{len(d['tasks'])} 个任务")
-        print("  reward_basis：" + "；".join(f"{k} {v} 个" for k, v in sorted(combos.items())))
-        print(f"  没有任何参考动作的任务 {len(no_action)} 个：{', '.join(no_action)}")
-        print(f"  参考动作里没有改动数据的操作（只有查询或转人工）的任务 {len(none_write)} 个（含上一行）")
-        print(f"  按写明的评分方式，什么都不做也能拿到 1 的任务 {len(noop)} 个：{', '.join(noop)}")
-        print(f"  期望调用 transfer_to_human_agents 的任务 {len(transfer)} 个，其中把动作本身计入评分的 {transfer_gated} 个")
+        print(by_lang(f"\n{dom}：{len(d['tasks'])} 个任务", f"\n{dom}: {len(d['tasks'])} tasks"))
+        print(by_lang("  reward_basis：", "  reward_basis: ") + by_lang("；", "; ").join(by_lang(f"{k} {v} 个", f"{k}: {v}") for k, v in sorted(combos.items())))
+        print(by_lang(f"  没有任何参考动作的任务 {len(no_action)} 个：{', '.join(no_action)}",
+                      f"  Tasks without any reference action, {len(no_action)}: {', '.join(no_action)}"))
+        print(by_lang(f"  参考动作里没有改动数据的操作（只有查询或转人工）的任务 {len(none_write)} 个（含上一行）",
+                      "  Tasks whose reference actions include no operation that changes data (only lookups or a "
+                      f"transfer to a person): {len(none_write)} (the line above included)"))
+        print(by_lang(f"  按写明的评分方式，什么都不做也能拿到 1 的任务 {len(noop)} 个：{', '.join(noop)}",
+                      f"  Tasks on which doing nothing also earns 1 under the stated grading, {len(noop)}: "
+                      f"{', '.join(noop)}"))
+        print(by_lang(f"  期望调用 transfer_to_human_agents 的任务 {len(transfer)} 个，其中把动作本身计入评分的 {transfer_gated} 个",
+                      f"  Tasks that expect a call of transfer_to_human_agents: {len(transfer)}; of these, "
+                      f"{transfer_gated} count the action itself in the grade"))
         if dom == "airline":
             rows = []
-            for label, sid in [("文字 GPT-5.2", TEXT_REF)] + list(PAPER_VOICE.items()):
+            for label, sid in [(by_lang("文字 GPT-5.2", "Text GPT-5.2"), TEXT_REF)] + list(PAPER_VOICE.items()):
                 k, n = data.counts(sid, [dom])
                 a = [data.idx[(dom, i)] for i in no_action]
                 b = [data.idx[(dom, i)] for i in noop]
                 rows.append([label, f"{int(k[a].sum())}/{int(n[a].sum())}", f"{int(k[b].sum())}/{int(n[b].sum())}"])
-            print("  这些航空任务上的成功次数 / 试验次数：")
-            dataset.print_table(["提交", "没有参考动作", "什么都不做也能拿到 1"], rows, indent="    ")
+            print(by_lang("  这些航空任务上的成功次数 / 试验次数：", "  Successes / trials on these airline tasks:"))
+            dataset.print_table([by_lang("提交", "Submission"), by_lang("没有参考动作", "No reference action"), by_lang("什么都不做也能拿到 1", "Doing nothing also earns 1")], rows, indent="    ")
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=by_lang(__doc__.split("\n")[0],
+                                                 "Chapter 27: text and voice compared on the public per-task results of τ-bench."))
     ap.add_argument("command", choices=["fetch", "gap", "dif", "simulator", "grading"])
-    ap.add_argument("root", help="下载目录")
-    ap.add_argument("--figure", action="store_true", help="dif：另外打印 src/figures/c27-dif.ts 里嵌入的常量")
+    ap.add_argument("root", help=by_lang("下载目录", "download directory"))
+    ap.add_argument("--figure", action="store_true", help=by_lang("dif：另外打印 src/figures/c27-dif.ts 里嵌入的常量",
+                                                                  "dif: also the constants of src/figures/c27-dif.ts"))
     a = ap.parse_args(argv)
     if a.command != "fetch":
         _load_analysis()
