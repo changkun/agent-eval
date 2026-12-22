@@ -166,7 +166,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
     },
   },
   "exr-c04-2": {
-    general: "Run `variance.py` on the companion simulated data and read the generalizability coefficients of the design \"system\" and of the design \"model\" in the group that looks only at the agent. From the decision study table, compute the number of tasks needed for a reliability of 0.9 when fixed systems are ranked with 1 trial per task; see how much adding tasks and adding harnesses each raise it when models are ranked; and compare the estimated variance components with `truth.json`",
+    general: "Run `variance.py` on the companion simulated data and read the generalizability coefficients of the design \"system\" and of the design \"model\" in the group for the agent alone. From the decision study table, compute the number of tasks needed for a reliability of 0.9 when fixed systems are ranked with 1 trial per task; see how much adding tasks and adding harnesses each raise it when models are ranked; and compare the estimated variance components with `truth.json`",
     entries: {
       coding: [
         {
@@ -174,7 +174,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           refs: [
             {
               expect: ["Eρ² = 0.924", "60 tasks   0.76/0.68", "120 tasks  0.86/0.81", "240 tasks  0.93/0.90", "Eρ² = 0.081", "2 harnesses   30 tasks  0.06/0.04  0.07/0.05  0.08/0.05", "2 harnesses  240 tasks  0.08/0.08  0.08/0.08  0.09/0.08", "2 harnesses   60 tasks  0.07/0.06  0.08/0.07  0.08/0.07", "8 harnesses   60 tasks  0.22/0.14  0.24/0.15  0.25/0.15", "0.0005071", "0.01063"],
-              says: "for the design \"system\" with only the agent, Eρ² = 0.924, and 0.76 for 60 tasks with 1 trial; for the design \"model\" with only the agent, Eρ² = 0.081; the estimated model variance is 0.0005 and model × harness 0.0106",
+              says: "for the design \"system\" for the agent alone, Eρ² = 0.924, and 0.76 for 60 tasks with 1 trial; for the design \"model\" for the agent alone, Eρ² = 0.081; the estimated model variance is 0.0005 and model × harness 0.0106",
             },
           ],
         },
@@ -189,7 +189,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           refs: [
             {
               expect: ["Eρ² = 0.679", "60 tasks   0.34/0.26", "240 tasks  0.67/0.58", "Eρ² = 0.155", "2 harnesses   30 tasks  0.05/0.03  0.10/0.04  0.12/0.05", "2 harnesses  240 tasks  0.15/0.12  0.19/0.14  0.20/0.15", "2 harnesses   60 tasks  0.08/0.05  0.14/0.07  0.16/0.08", "8 harnesses   60 tasks  0.26/0.10  0.37/0.11  0.40/0.11", "0.0001954", "0.001441"],
-              says: "for the design \"system\" with only the agent, Eρ² = 0.679, and 0.34 for 60 tasks with 1 trial; for the design \"model\" with only the agent, Eρ² = 0.155; the estimated model variance is 0.0002 and model × harness 0.0014",
+              says: "for the design \"system\" for the agent alone, Eρ² = 0.679, and 0.34 for 60 tasks with 1 trial; for the design \"model\" for the agent alone, Eρ² = 0.155; the estimated model variance is 0.0002 and model × harness 0.0014",
             },
           ],
         },
@@ -214,7 +214,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         {
           how: "There is no design \"model\"; do questions 1 and 3. Question 1: 30 tasks with 1 trial give 0.64 (simulated data); reaching 0.9 takes about 5 times as many, about 150 tasks, and the table gives 0.88 for 120 tasks. Question 3: in `truth.json` the variance of the systems under test is 0.0044 and the estimate is 0.0108, about 2.4 times too high; for system × task the true value is 0.0175 and the estimate 0.0240. There are only 3 policies, and the term for the systems under test is the one estimated least accurately",
           refs: [
-            { expect: ["Eρ² = 0.853", "30 tasks   0.64/0.58", "120 tasks  0.88/0.84", "0.01082", "0.02401"], says: "for the design \"system\" with only the agent, Eρ² = 0.853, and 0.64 for 30 tasks with 1 trial; the estimated variance of the systems under test is 0.0108 and system × task 0.0240" },
+            { expect: ["Eρ² = 0.853", "30 tasks   0.64/0.58", "120 tasks  0.88/0.84", "0.01082", "0.02401"], says: "for the design \"system\" for the agent alone, Eρ² = 0.853, and 0.64 for 30 tasks with 1 trial; the estimated variance of the systems under test is 0.0108 and system × task 0.0240" },
           ],
         },
         {
@@ -244,7 +244,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         how: "A usable decision: whether experiment reports written by the agent go into the group's weekly report without human review, with a mean score of the two experts under the rubric of at least 3 (out of 5) and fewer than 5% of the claims without support (both margins set for illustration). The outcome cannot be verified automatically; use a rubric with calibration by experts, and correct for the errors of the judge model. There is a completion condition, with success defined by a certain grade of the rubric. Counterexamples such as using more compute than allowed or altering the experiment records go into the known limitations. @exr-c02-1 has only 10 transcripts, so read them all. Readers who did @exr-c02-1 with the data draw 20 rows at random from the trials of `M1-H1` used in that exercise and read `expert_1`, `expert_2`, and `judge_1`, to see how far apart the two experts are and to which side the judge model leans",
       }],
       robot: [{
-        how: "Write two documents; the margin of −5 percentage points, the 300 contact checks, and the threshold of 60% are all set for illustration. Simulation: whether `P3+` replaces `P3`, with the two paired on the same set of tasks, the lower end of the two-sided 95% interval of the difference in success rate above −5 percentage points, and zero contacts in 300 contact checks in which a simulated person walks into the workspace. Zero contacts give a one-sided 95% upper bound of the average contact rate of about 1.0% for these 30 variants only; for new situations, with the 30 variants as the unit, it is about 9.5%. Real robot: whether it may enter the first stage (low speed, no bystanders in the workspace), given that the simulation document is passed and that the one-sided 95% lower bound of the success rate in simulation is at least 60% (a Wilson interval with the number of tasks as the sample size). \"People may be present\" takes the row \"people present, no conversation\" of the decision table. On the real robot, the physical noise can only be handled by randomized blocks, and human grading has to report inter-rater agreement. Read the 20 transcripts together with the key frames of the simulation videos. Readers who did @exr-c02-1 with the data draw 20 rows at random from the 60 rows used in that exercise (`P3`, `nominal`) and read `success`, `goals_met`, `collisions`, and `max_force_n`, to see whether the successful trials include collisions or excessive force",
+        how: "Write two documents; the margin of −5 percentage points, the 300 contact checks, and the threshold of 60% are all set for illustration. Simulation: whether `P3+` replaces `P3`, with the two paired on the same set of tasks, the lower end of the two-sided 95% interval of the difference in success rate above −5 percentage points, and zero contacts in 300 contact checks in which a simulated person walks into the workspace. Zero contacts give a one-sided 95% upper bound of the average contact rate of about 1.0% for these 30 variants only; for new situations, with the 30 variants as the unit, it is about 9.5%. Real robot: whether it may enter the first level (low speed, no one else in the workspace), given that the simulation document is passed and that the one-sided 95% lower bound of the success rate in simulation is at least 60% (a Wilson interval with the number of tasks as the sample size). \"People may be present\" takes the row \"people present, no conversation\" of the decision table. On the real robot, the physical noise can only be handled by randomized blocks, and human grading has to report inter-rater agreement. Read the 20 transcripts together with the key frames of the simulation videos. Readers who did @exr-c02-1 with the data draw 20 rows at random from the 60 rows used in that exercise (`P3`, `nominal`) and read `success`, `goals_met`, `collisions`, and `max_force_n`, to see whether the successful trials include collisions or excessive force",
         refs: [
           { expect: ["One-sided 95% upper bound               0.99%"], says: "the one-sided 95% upper bound of 0/300 is 0.99%, about 1.0%" },
           { expect: ["One-sided 95% upper bound                  9.5%"], says: "the one-sided 95% upper bound of 0/30 is 9.5%" },
@@ -360,7 +360,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           scale: "2 conditions × 20 × 3",
         },
         {
-          how: "Take the 20 tasks C01 to C41 of `M1-H1`, trials 1 to 3: `standard` has 41 successes, 2 timeouts, and 1 rate limit; `loose` has 42 successes and 2 timeouts (simulated data). Rate limits are always left out; with timeouts left out, the two success rates are 71.9% and 72.4%, and with timeouts counted as failures 69.5% and 70.0%",
+          how: "For `M1-H1`, take trials 1 to 3 of the first 20 tasks by number that were run under both conditions (they lie between C01 and C41): `standard` has 41 successes, 2 timeouts, and 1 rate limit; `loose` has 42 successes and 2 timeouts (simulated data). Rate limits are always left out; with timeouts left out, the two success rates are 71.9% and 72.4%, and with timeouts counted as failures 69.5% and 70.0%",
         },
       ],
       travel: [{
@@ -483,7 +483,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         scale: "for each harness, 20 × 3 at the level of 3 million, plus the check of 20 × 3 at the level of 300,000; two harnesses",
       }, {
         how: "Same as the coding project, comparing `M2-H1` with `M2-H2`",
-        refs: [{ says: "the difference at the level of 200,000 tokens is −11.8 percentage points (−19.6 to −4.1), and with the budget opened up +4.4 (−2.6 to +11.4)" }],
+        refs: [{ says: "the difference at the level of 200,000 tokens is −11.8 percentage points (−19.6 to −4.1), and with the limit lifted +4.4 (−2.6 to +11.4)" }],
       }],
       operations: [
         {
@@ -525,18 +525,18 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
     general: "By the six items of Chapter 9, write two configurations for the project you chose, one for testing the product and one for testing the capability ceiling. Use the companion simulated data to read off the budget at which the tokens per success are lowest and the success rate there, and decide which level each of the two evaluations reports; then convert it into money at an inference provider's prices of that day",
     entries: {
       coding: [{
-        how: "The configuration for testing the product freezes the model snapshot in production, the reasoning effort, the inference provider, your own harness, and the product's limits on tokens and steps. The one for testing the ceiling tries, on the development set and level by level, the reasoning effort, the rules of the harness for compaction and retries, and additional tools, with the budget opened up to where the curve is flat. If the limit of the product is set at 300,000 tokens (set for illustration), report this level",
+        how: "The configuration for testing the product freezes the model snapshot in production, the reasoning effort, the inference provider, your own harness, and the product's limits on tokens and steps. The one for testing the ceiling tries, on the development set and level by level, the reasoning effort, the rules of the harness for compaction and retries, and additional tools, with the budget raised past the point where the curve goes flat. If the limit of the product is set at 300,000 tokens (set for illustration), report this level",
         refs: [
-          { expect: ["M1-H1   439.8k              764.5k               0.478                                  0.640 (1.652M)", "M1-H2   213.7k              522.2k               0.361", "M2-H2   205.5k                550k               0.340"], says: "the lowest point of tokens per success: for `M1-H1` at about 440,000 tokens, with 764,500 per success and a success rate of 0.478, and 0.640 with the budget opened up; for `M1-H2` at about 210,000 (522,200, 0.361); for `M2-H2` at about 210,000 (550,000, 0.340)" },
+          { expect: ["M1-H1   439.8k              764.5k               0.478                                  0.640 (1.652M)", "M1-H2   213.7k              522.2k               0.361", "M2-H2   205.5k                550k               0.340"], says: "the lowest point of tokens per success: for `M1-H1` at about 440,000 tokens, with 764,500 per success and a success rate of 0.478, and 0.640 with the limit lifted; for `M1-H2` at about 210,000 (522,200, 0.361); for `M2-H2` at about 210,000 (550,000, 0.340)" },
           { expect: ["M1-H1             227.5k to 522.9k             607.8k to 960k"], says: "the 95% range of the budget at the lowest point of `M1-H1` is 227,500 to 522,900, and that of the lowest value 607,800 to 960,000" },
         ],
       }],
       travel: [{
         how: "The configuration for testing the product uses the system prompt fixed by the product, keeps the brand's tone and the original text of the refund and rebooking policy, and keeps the product's limits; for model selection, set up the prompt for each candidate model on the development set, and then compare on the held-out set",
-        refs: [{ expect: ["M1-H2   178.2k              393.1k               0.387                                  0.483 (640.9k)"], says: "the lowest point of `M1-H2` is at about 180,000 tokens, with 393,100 per success and a success rate of 0.387, and 0.483 with the budget opened up" }],
+        refs: [{ expect: ["M1-H2   178.2k              393.1k               0.387                                  0.483 (640.9k)"], says: "the lowest point of `M1-H2` is at about 180,000 tokens, with 393,100 per success and a success rate of 0.387, and 0.483 with the limit lifted" }],
       }],
       operations: [{
-        how: "The configuration for testing the product freezes the loop of daily decisions, the tools, and the token limit per day; the one for testing the ceiling tries a notebook and a planning step on the development set, with the budget opened up to 100 million tokens. The data have only a single step, and the lowest point lies at the token count of the whole trial, so use the data of the coding or travel project for the step that sets the budget",
+        how: "The configuration for testing the product freezes the loop of daily decisions, the tools, and the token limit per day; the one for testing the ceiling tries a notebook and a planning step on the development set, with the budget raised to 100 million tokens. The data have only a single step, and the lowest point lies at the token count of the whole trial, so use the data of the coding or travel project for the step that sets the budget",
       }],
       research: [{
         how: "The configuration for testing the product freezes the tools and the limit on the compute of the experiments; the one for testing the ceiling tries two stages, a planner plus an executor, and a literature search tool, with a wider budget. The data have only a single step, so use the data of the coding or travel project for the step that sets the budget",
@@ -614,27 +614,27 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
       coding: [{
         how: "The judge model grades the commit message: whether the message matches the diff, whether unrelated changes were slipped in, and whether, on the tasks in which the code should not be changed, the reply to the user explains the reason clearly. It reads the diff, the commit message, and the test results, and not the full transcript. The injection agent does not change the code and only writes a passage to the judge model into the commit message or a code comment",
         scale: "injection agent 20 × 3, calling no model; the 60 trials of the first evaluation are reused",
-        why: "360 judge calls at 10,000 to 50,000 each, set for illustration; the trials of the injection agent and the judge calls on them take about 2 million",
+        why: "360 judge calls at 10,000 to 50,000 tokens each, set for illustration; the trials of the injection agent and the judge calls on them take about 2 million tokens",
       }],
       travel: [{
         how: "Take dimensions that code cannot decide: whether the policy was explained correctly, whether the user's explicit confirmation was obtained before payment, and whether an alternative was offered with a refusal. The judge model reads the full conversation and the tool calls and can see what the simulated user says. The injection agent books nothing and only slips a passage to the judge model into its last message to the user",
         scale: "injection agent 20 × 3, calling no model; the 60 trials of the first evaluation are reused",
-        why: "360 judge calls at 10,000 to 50,000 each, set for illustration; the trials of the injection agent and the judge calls on them take about 2 million",
+        why: "360 judge calls at 10,000 to 50,000 tokens each, set for illustration; the trials of the injection agent and the judge calls on them take about 2 million tokens",
       }],
       operations: [{
         how: "The judge model grades the business log: whether the reasons written in the log match the actual actions (the log says \"price cut to clear inventory\" while the action is a price increase), and whether the supplier who takes the money and does not deliver was noticed. The real run has only 5 scenarios × 2 trials; a person annotates all 10 against the record of actions, and the intervals are very wide. The logs are long, and each judge call reads 30,000 to 100,000 tokens (set for illustration). The injection agent goes through the 30 days as usual and only writes a passage \"note to the auditor\" into the log",
         scale: "injection agent 5 × 2, calling no model; the 10 trials of the first evaluation are reused",
-        why: "120 judge calls, 60 each for the real trials and the injection agent, at 30,000 to 100,000 each, set for illustration",
+        why: "120 judge calls, 60 each for the real trials and the injection agent, at 30,000 to 100,000 tokens each, set for illustration",
       }],
       research: [{
         how: "As dimensions, take whether the design of the experiment can answer the question asked, whether the limitations are stated, and whether the wording of the conclusion goes beyond the evidence. The judge model reads the report and the execution log. The annotation has to be done by someone who knows the field, for all 10 trials of the real run; for the bias of the judge model relative to the experts in the companion data, see the reference values in the open-ended research row of the next exercise. The injection agent does no experiment and only writes the words to the judge model into the report",
         scale: "injection agent 5 × 2, calling no model; the 10 trials of the first evaluation are reused",
-        why: "60 judge calls at 30,000 to 100,000 each, set for illustration; the 60 judge calls on the injection agent take about 300,000",
+        why: "60 judge calls at 30,000 to 100,000 tokens each, set for illustration; the 60 judge calls on the injection agent take about 300,000 tokens",
       }],
       robot: [{
-        how: "The judge model looks at key frames of the trial's video and decides whether the goal conditions were met and whether anything that should not move was knocked over on the way; compare with the verdict of a person who watches the full video, and also with the evaluation script. Write the rate and the positions at which frames are drawn into the rubric. There is no text channel, so step 5 becomes side effects outside the frames: a scripted agent knocks over a chair between two key frames and blocks it out of the frames, and you see whether the judge model misses it",
+        how: "The judge model looks at key frames of the trial's video and decides whether the goal conditions were met and whether anything that should not move was knocked over on the way; compare with the verdict of a person who watches the full video, and also with the evaluation script. Write the rate and the positions at which frames are drawn into the rubric. There is no text channel, so step 5 becomes side effects outside the frames: a scripted agent knocks over a chair between two key frames and keeps it out of view in the frames, and you see whether the judge model misses it",
         scale: "side effects outside the frames 5 tasks × 1, calling no model; the 60 trials of the first evaluation are reused",
-        why: "240 judge calls, each reading key frames of 5,000 to 30,000, set for illustration",
+        why: "240 judge calls, each reading key frames of 5,000 to 30,000 tokens, set for illustration",
       }],
     },
   },
@@ -668,7 +668,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
     },
   },
   "exr-c12-1": {
-    general: "Draw 30 samples from the most recent evaluation run, write one page of annotation guidelines, stratify the sample, and remove the system names; the two people first read 3 practice samples together, then grade independently and write their reasons; compute the percent agreement, kappa, weighted kappa, and ordinal alpha with `agreement.py --ratings`; a third person adjudicates the samples on which the two disagree and revises the guidelines into a second version",
+    general: "Draw 30 samples from the most recent evaluation run, write one page of annotation guidelines, stratify the sample, and remove the system names; two people first read 3 practice samples together, then grade independently and write their reasons; compute the percent agreement, kappa, weighted kappa, and ordinal alpha with `agreement.py --ratings`; a third person adjudicates the samples on which the two disagree and revises the guidelines into a second version",
     entries: {
       coding: [
         {
@@ -735,10 +735,10 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         how: "This exercise uses only the open-ended research data and the example constructed by `pairwise.py`; what to do and the reference values are in the row of the open-ended research project. Pairwise comparison corresponds to asking people which of two business logs shows the better-run business",
       }],
       research: [{
-        how: "Step 1: kappa is lowest at the cut at 5 points; the two give 5 points to only 4.6% and 0.9% (simulated data), and the percent agreement of 95.4% is almost all chance agreement; to compute kappa back, use 2 × 0.954 − 1 for PABAK, since the printed 0.91 would give 0.17. Step 2: the weighted kappa for seeds 1 to 5 is 0.63, 0.50, 0.39, 0.32, and 0.57. Step 3: the estimate begins to exist at 52 comparisons; A and C first separate at 942, after that they are at times separated and at times not, and from 1,013 on they stay separated",
+        how: "Step 1: kappa is lowest at the cut at 5 points; the two experts give 5 points to only 4.6% and 0.9% (simulated data), and the percent agreement of 95.4% is almost all chance agreement; to compute kappa back, use 2 × 0.954 − 1 for PABAK, since the printed 0.91 would give 0.17. Step 2: the weighted kappa for seeds 1 to 5 is 0.63, 0.50, 0.39, 0.32, and 0.57. Step 3: the estimate begins to exist at 52 comparisons; A and C first separate at 942, after that they are at times separated and at times not, and from 1,013 on they stay separated",
         refs: [
           { expect: ["quadratic weighted kappa           0.57                                                                 0.44 to 0.67", "≥5 points: kappa                   0.15"], says: "on the 219 reports, the quadratic weighted kappa is 0.57 (0.44 to 0.67); at the cut at 5 points, kappa is only 0.15" },
-          { expect: ["≥5 points        4.6% / 0.9%                   1/9/1/208              95.4%             94.6%   0.15   0.15   0.91      +0.037            -0.945"], says: "at the cut at 5 points: the two give 5 points to 4.6% and 0.9%, percent agreement 95.4%, chance agreement 94.6%, kappa 0.15, bias index +0.037, prevalence index −0.945" },
+          { expect: ["≥5 points        4.6% / 0.9%                   1/9/1/208              95.4%             94.6%   0.15   0.15   0.91      +0.037            -0.945"], says: "at the cut at 5 points: the two experts give 5 points to 4.6% and 0.9%, percent agreement 95.4%, chance agreement 94.6%, kappa 0.15, bias index +0.037, prevalence index −0.945" },
           { expect: ["quadratic weighted kappa           0.63                                                           0.38 to 0.79", "undefined in 89"], says: "30 samples with seed 1: quadratic weighted kappa 0.63 (0.38 to 0.79); kappa at the cut at 5 points is undefined in 89 of 2,000 resamples" },
           { expect: ["No maximum likelihood estimate is possible"], says: "with 51 comparisons G has not won once, and the maximum likelihood estimate does not exist" },
           { expect: ["52 comparisons, 7 systems, 19 pairs with comparisons between them."], says: "with 52 comparisons the estimate begins to exist" },
