@@ -35,6 +35,7 @@ import math
 import numpy as np
 
 import dataset
+from lang import by_lang
 
 RESIDUAL = math.pi ** 2 / 3  # 逻辑斯谛分布的方差：潜变量尺度上试验一层的“方差”
 
@@ -238,22 +239,26 @@ def report(ds: dataset.Dataset, d, infra_as_fail: bool = False) -> dict:
         fac = {"model": t["model"][keep], "harness": t["harness"][keep], "task": t["task"][keep]}
     terms = TERMS[which]
     r = fit(y, fac, terms)
-    how = "超时与内存不足记为失败" if infra_as_fail else "中断的试验全部不计"
-    print(f"  对数几率尺度上的逻辑斯谛混合效应模型（Laplace 近似，{how}）：")
+    how = by_lang("超时与内存不足记为失败", "timeouts and out-of-memory counted as failures") if infra_as_fail else by_lang("中断的试验全部不计", "all interrupted trials left out")
+    print(by_lang(f"  对数几率尺度上的逻辑斯谛混合效应模型（Laplace 近似，{how}）：",
+                  f"  Logistic mixed effects model on the log-odds scale (Laplace approximation, {how}):"))
     total = sum(r["var"].values()) + RESIDUAL
     rows = []
-    names = {"system": "被测系统", "task": "任务", "model": "模型", "harness": "harness", "trial": "种子"}
+    names = {"system": by_lang("被测系统", "system"), "task": by_lang("任务", "task"), "model": by_lang("模型", "model"), "harness": "harness", "trial": by_lang("种子", "seed")}
     for k, v in sorted(r["var"].items(), key=lambda kv: -kv[1]):
         lab = "×".join(names.get(p, p) for p in k.split(":"))
         se = r["se"][k]
         rows.append([lab, f"{v:.3g}", "" if math.isnan(se) else f"{se:.2g}", f"{v / total:.1%}"])
-    rows.append(["试验（逻辑斯谛误差，固定为 π²/3）", f"{RESIDUAL:.3g}", "", f"{RESIDUAL / total:.1%}"])
-    dataset.print_table(["方差分量", "估计", "标准误", "占比"], rows, indent="    ")
+    rows.append([by_lang("试验（逻辑斯谛误差，固定为 π²/3）", "trial (logistic error, fixed at π²/3)"), f"{RESIDUAL:.3g}", "", f"{RESIDUAL / total:.1%}"])
+    dataset.print_table([by_lang("方差分量", "Variance component"), by_lang("估计", "Estimate"), by_lang("标准误", "Standard error"), by_lang("占比", "Share")], rows, indent="    ")
     obj = "model" if which == "model" else "system"
     n = {"task": d.Y.shape[d.names.index("task")], "trial": d.Y.shape[-1]}
     if which == "model":
         n["harness"] = d.Y.shape[d.names.index("harness")]
     G = latent_coefficient(r["var"], obj, n)
-    print(f"    潜变量尺度上的概化系数约 {G:.3f}。它把潜在的连续倾向当作观测到的量，是倾向平均值的信度，"
-          "不是观测成功率的信度；后者看成功率尺度上的 Eρ²。")
+    print(by_lang(f"    潜变量尺度上的概化系数约 {G:.3f}。它把潜在的连续倾向当作观测到的量，是倾向平均值的信度，"
+                  "不是观测成功率的信度；后者看成功率尺度上的 Eρ²。",
+                  f"    The generalizability coefficient on the latent scale is about {G:.3f}. It treats the latent "
+                  "continuous propensity as an observed quantity and is the reliability of the mean propensity, not of "
+                  "the observed success rate; for the latter, see Eρ² on the success rate scale."))
     return r
