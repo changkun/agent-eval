@@ -37,14 +37,14 @@ const labels = {
     claim: "Conclusion", claimNote: "the sentence the decision needs, one evidence could refute",
     evidence: "Evidence", evidenceNote: "what to observe, and how much is enough",
     tasks: "Tasks", tasksNote: "which situations draw out those observations",
-    vDecision: "Report audience", vDecisionNote: "the purpose sets the system configuration",
+    vDecision: "Audience of the report", vDecisionNote: "the purpose sets the system configuration",
     vClaim: "Construct", vClaimNote: "ECD: student model",
     vEvidence: "Grading, metric, trials, statistics", vEvidenceNote: "ECD: evidence model, the assembly model's precision targets",
     vTasks: "Task distribution, environment", vTasksNote: "ECD: task model, assembly and presentation models",
     order: "design order", fixes: "fixes",
     validity: "The validity argument (chapter 4) checks it starting from scoring: scoring checks the evidence, generalization the tasks and counts, extrapolation the conclusion against the task population, decision the decision",
     vars: "Nine design variables",
-    describe: "An evaluation is designed in the order decision, conclusion, evidence, tasks, and each step fixes some design variables: the decision fixes the report audience, the conclusion the construct, the evidence the grading, metric, trials and statistics, the tasks the task distribution and environment; the purpose of the evaluation fixes the configuration of the system under test. The validity argument checks the chain from the bottom: scoring checks the evidence's scoring rules, generalization the sampling of tasks and the counts the evidence sets, extrapolation whether the conclusion fits the task population, and decision the decision.",
+    describe: "An evaluation is designed in the order decision, conclusion, evidence, tasks, and each step fixes some design variables: the decision fixes the audience of the report, the conclusion the construct, the evidence the grading, metric, trials and statistics, the tasks the task distribution and environment; the purpose of the evaluation fixes the configuration of the system under test. The validity argument checks the chain from the bottom: scoring checks the evidence's scoring rules, generalization the sampling of tasks and the counts the evidence sets, extrapolation whether the conclusion fits the task population, and decision the decision.",
   },
 };
 

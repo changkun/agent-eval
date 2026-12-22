@@ -62,7 +62,7 @@ const W_ZH = {
 };
 
 const W_EN: typeof W_ZH = {
-  vars: ["Construct", "Task distribution", "Environment", "System configuration", "Grading", "Metric", "Trials per task", "Statistics", "Report audience"],
+  vars: ["Construct", "Task distribution", "Environment", "System configuration", "Grading", "Metric", "Trials per task", "Statistics", "Audience of the report"],
   counter: "Counterexample: ",
   none: "(these values do not fix this variable further)",
   read: "{project}: {k} design choices across the nine design variables. Turn on counterexamples to see when each one fails.",
