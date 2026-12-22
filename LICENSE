@@ -3,7 +3,7 @@ Copyright (c) 2026 Changkun Ou, https://changkun.de
 
 This repository holds two kinds of material under two licenses:
 
-- The text of the book (zh/): Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+- The text of the book (en/ and zh/): Creative Commons Attribution-NonCommercial-ShareAlike 4.0
   International (CC BY-NC-SA 4.0). See LICENSE-TEXT.
 - Everything else, including the build pipeline, the figure
   modules, the companion code and data (code/, data/), the starter projects (projects/), the tools, and the tests:

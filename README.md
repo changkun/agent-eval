@@ -9,7 +9,7 @@ evaluating an AI agent as a measurement problem: start from the decision the eva
 to support, decide what to measure, then design the tasks, the environment, the grading,
 the number of trials and the statistics that can carry that decision.
 
-Read it at **https://changkun.de/agent-eval/**. It is written in Chinese.
+Read it at **https://changkun.de/agent-eval/en/**, or in Chinese at https://changkun.de/agent-eval/.
 
 ## Contents
 
@@ -74,7 +74,7 @@ make check    # also loads every page in a headless Chromium
 
 | Path | Content |
 |---|---|
-| `zh/` | The text, one Markdown file per chapter, ordered by `zh/book.yml` |
+| `en/`, `zh/` | The text in English and in Chinese, one Markdown file per chapter, ordered by the `book.yml` beside it |
 | `refs/` | The bibliography |
 | `src/figures/` | The figures, one TypeScript module each; `lib/` holds the data of the catalogues and the exercises appendix |
 | `tools/` | Checks on the text, and the generators of appendices 4, 5, 7, 8 and 9: change their data, then run the generator, never the generated tables |
@@ -86,5 +86,5 @@ Reports of errors, in the text, the exercises or the code, are welcome as
 
 ## License
 
-The text (`zh/`) is under CC BY-NC-SA 4.0 (`LICENSE-TEXT`); the code and data are under the
+The text (`en/`, `zh/`) is under CC BY-NC-SA 4.0 (`LICENSE-TEXT`); the code and data are under the
 MIT License (`LICENSE`), except the digit images in `projects/research/`, which are under CC BY 4.0.
