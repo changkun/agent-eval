@@ -181,11 +181,11 @@ These numbers have to be read together with their source. The results in the rep
 How many of the 48 items that none resolves are bad items is something the matrix cannot answer. 26 items are resolved by none of the 173 submissions. By the review cited in [@sec-validity], more than half of the items that the strongest models repeatedly fail to do have substantive defects. For a benchmark close to saturation, the item-level analysis gives three things to do: move the items that all leading systems complete to a regression eval, where, as [@sec-first-run] said, they can still guard against regressions; examine one by one the items that none completes, and fix or retire them; and add new hard items with evidence that they can be solved, so that the number of items that separate the leading systems grows again. All three change the item set, so all of them have to be done under a new version number, with the anchor items kept.
 
 ::: {.principle}
-**Question**: which items in a success rate are doing the work, and which are working against it?
+**Question**: Which items in a success rate are doing the work, and which are working against it?
 
-**Principle**: regularly lay the results out as a matrix of items × systems and check it item by item. Bad items bias the estimate toward some systems, and the bias does not disappear with more trials, nor with more items as long as the share of bad items stays the same; having few items only makes the interval wider. So repair the items first, then add items. The statistics only pick out the items to read; the judgment comes from reading transcripts. Every change of the item set gets a new version number, and unchanged anchor items connect the versions.
+**Principle**: Regularly lay the results out as a matrix of items × systems and check it item by item. Bad items bias the estimate toward some systems, and the bias does not disappear with more trials, nor with more items as long as the share of bad items stays the same; having few items only makes the interval wider. So repair the items first, then add items. The statistics only pick out the items to read; the judgment comes from reading transcripts. Every change of the item set gets a new version number, and unchanged anchor items connect the versions.
 
-**Simplest option**: sort the items by success rate, take a few from each end, have a person read their transcripts, and write down the reason for fixing, retiring, or keeping each.
+**Simplest option**: Sort the items by success rate, take a few from each end, have a person read their transcripts, and write down the reason for fixing, retiring, or keeping each.
 :::
 
 ::: {.advanced title="Item response theory, fit, information, differential item functioning, and linking"}

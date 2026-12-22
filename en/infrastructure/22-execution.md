@@ -173,11 +173,11 @@ A practical starting point is to get a small design running first with the frame
 :::
 
 ::: {.principle}
-**Question**: how can thousands of trials be isolated from one another and still stay within the budget?
+**Question**: How can thousands of trials be isolated from one another and still stay within the budget?
 
-**Principle**: separate infrastructure errors from the agent's failures. The former are fixed and rerun; the latter count as usual, and a trial ended by a limit that also exists in deployment counts as a failure. Reruns are capped, and every attempt is recorded. Every trial has a budget cap whose value is set by the deployment; the whole run has a separate spending guard, and trials are handed out interleaved, so that a comparison is possible wherever the run stops. Concurrency is set by the model provider's limits. Real rate limits are left to the gateway, which retries with backoff under a cap on total waiting time; refusals by the spend limit are not retried; and the time limit does not count waiting.
+**Principle**: Separate infrastructure errors from the agent's failures. The former are fixed and rerun; the latter count as usual, and a trial ended by a limit that also exists in deployment counts as a failure. Reruns are capped, and every attempt is recorded. Every trial has a budget cap whose value is set by the deployment; the whole run has a separate spending guard, and trials are handed out interleaved, so that a comparison is possible wherever the run stops. Concurrency is set by the model provider's limits. Real rate limits are left to the gateway, which retries with backoff under a cap on total waiting time; refusals by the spend limit are not retried; and the time limit does not count waiting.
 
-**Simplest option**: use the framework's own executor, with one container per task and no network. Set a token cap and a time limit that counts only working time for every trial. Check the framework's default error classification item by item against the rule of this book and change what disagrees; retry rate limits with backoff under a cap on total waiting time, and rerun other infrastructure errors at most 2 times.
+**Simplest option**: Use the framework's own executor, with one container per task and no network. Set a token cap and a time limit that counts only working time for every trial. Check the framework's default error classification item by item against the rule of this book and change what disagrees; retry rate limits with backoff under a cap on total waiting time, and rerun other infrastructure errors at most 2 times.
 :::
 
 ## Design exercises {#sec-execution-exercises .unnumbered}

@@ -219,11 +219,11 @@ Several rules follow from these two kinds of error. Seeing no difference is not 
 How to pair two systems task by task, how to control misjudgments when many systems are compared in pairs, and how many tasks give enough power are the subject of [@sec-comparison].
 
 ::: {.principle}
-**Question**: how much can a success rate tell?
+**Question**: How much can a success rate tell?
 
-**Principle**: every reported number carries an interval, and the interval takes the task as the unit of analysis: first combine the trials of each task into one number, then compute the interval over tasks. The trials of one task are not independent samples; when there are people or groups of tasks above the tasks, the topmost independent unit is the one that counts. The width of the interval says what this evaluation can tell apart, not whether the system is good.
+**Principle**: Every reported number carries an interval, and the interval takes the task as the unit of analysis: first combine the trials of each task into one number, then compute the interval over tasks. The trials of one task are not independent samples; when there are people or groups of tasks above the tasks, the topmost independent unit is the one that counts. The width of the interval says what this evaluation can tell apart, not whether the system is good.
 
-**Simplest option**: one number per task (its success rate), and a Wilson interval with the number of tasks as the sample size.
+**Simplest option**: One number per task (its success rate), and a Wilson interval with the number of tasks as the sample size.
 :::
 
 ::: {.advanced title="Sampling distributions, coverage of intervals, beta intervals, and the bootstrap"}

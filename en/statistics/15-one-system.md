@@ -178,11 +178,11 @@ The independent unit is then no longer the trial, nor the task, but a complete s
 Conversely, if the product does come with memory and the evaluation clears the memory between trials, what is measured is another system. The problem then lies in the configuration of the system under test ([@sec-system-config]), and statistical independence has been bought with a bias in validity. How to evaluate long-horizon and continually learning agents is the subject of [@sec-long-horizon] in Volume 2.
 
 ::: {.principle}
-**Question**: how certain is the success rate at hand, and should the next budget go to tasks or to trials?
+**Question**: How certain is the success rate at hand, and should the next budget go to tasks or to trials?
 
-**Principle**: first state whom the conclusion holds for. For this batch of tasks only, count just the variation between trials; when it extends to tasks of the same kind, the differences between tasks have to be counted too, and treating hand-picked tasks as a random sample is an assumption that has to be stated. Then tell whether the variation comes from between tasks or between trials: when the differences between tasks dominate, more trials help little, and halving the width takes four times the tasks. When tasks come in groups, or an agent keeps state between trials, the independent units are the groups and the sequences, and the interval is computed with their number.
+**Principle**: First state whom the conclusion holds for. For this batch of tasks only, count just the variation between trials; when it extends to tasks of the same kind, the differences between tasks have to be counted too, and treating hand-picked tasks as a random sample is an assumption that has to be stated. Then tell whether the variation comes from between tasks or between trials: when the differences between tasks dominate, more trials help little, and halving the width takes four times the tasks. When tasks come in groups, or an agent keeps state between trials, the independent units are the groups and the sequences, and the interval is computed with their number.
 
-**Simplest option**: run 3 to 5 trials per task; estimate the two variances with `code/stats/allocation.py`, plot how the width of the interval changes with the number of tasks and trials, and read off what it takes to halve it; in the report, state what the conclusion is about, the independent unit, and how the interval was computed.
+**Simplest option**: Run 3 to 5 trials per task; estimate the two variances with `code/stats/allocation.py`, plot how the width of the interval changes with the number of tasks and trials, and read off what it takes to halve it; in the report, state what the conclusion is about, the independent unit, and how the interval was computed.
 :::
 
 ::: {.advanced title="The variance of two-level sampling, the allocation of a budget, and the design effect"}

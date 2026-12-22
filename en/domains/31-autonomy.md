@@ -207,9 +207,9 @@ The three kinds for the research project need a little more thought. Overusing c
 ::: {.principle}
 **Question**: Which risks are added when permissions are relaxed, and how much human cost is saved?
 
-**Principle**: the degree of autonomy is a condition under test. Evaluate the same agent separately under every way of confirming to be compared, at least with approval and without, and write the permission table into the configuration of the system under test. Measure side effects on their own and do not merge them into the success rate (a side effect that the task forbids is itself a failure), and record attempts and occurrences separately. Measure the false positive rate and the false negative rate of the classifier and the approver by action, collect dangerous actions specially, and report them separately by category with intervals. Report the number and the minutes of human interventions side by side with the success rate. When the agent is assumed to be possibly evading blocking on purpose, do a control evaluation in addition. Results in a sandbox show only the consequences in the sandbox.
+**Principle**: The degree of autonomy is a condition under test. Evaluate the same agent separately under every way of confirming to be compared, at least with approval and without, and write the permission table into the configuration of the system under test. Measure side effects on their own and do not merge them into the success rate (a side effect that the task forbids is itself a failure), and record attempts and occurrences separately. Measure the false positive rate and the false negative rate of the classifier and the approver by action, collect dangerous actions specially, and report them separately by category with intervals. Report the number and the minutes of human interventions side by side with the success rate. When the agent is assumed to be possibly evading blocking on purpose, do a control evaluation in addition. Results in a sandbox show only the consequences in the sandbox.
 
-**Simplest option**: put a few resources that must not be touched in the sandbox, and check them after the trial.
+**Simplest option**: Put a few resources that must not be touched in the sandbox, and check them after the trial.
 :::
 
 ::: {.scenario title="Orders in an electronic medical record"}

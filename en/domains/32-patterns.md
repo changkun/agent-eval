@@ -191,11 +191,11 @@ The patterns are generalized from the situations of the earlier chapters, and th
 There is one more situation in which no pattern is needed: when the decision can be reversed at any time, the problem being looked for appears in a tenth of the trials or more, and the decision maker reads the transcripts personally, the manual spot check of 20 transcripts in [@sec-decisions-simple] is already enough.
 
 ::: {.principle}
-**Question**: where does the design of an evaluation begin in a domain the book has not discussed?
+**Question**: Where does the design of an evaluation begin in a domain the book has not discussed?
 
-**Principle**: follow the same flow. Write down the decision and the decision rule, fill in the seven project properties, then go through the fourteen rows of scenario properties and add those that apply; find the design variables affected, and choose patterns for each variable; finish running the four validation patterns before any result is produced. For every pattern used, write its failure mode into the known limitations of the design document and judge whether it holds in this domain. When a property falls where the patterns do not reach, for example when the result is in people or there is no standard answer, use a randomized experiment or human judgment instead.
+**Principle**: Follow the same flow. Write down the decision and the decision rule, fill in the seven project properties, then go through the fourteen rows of scenario properties and add those that apply; find the design variables affected, and choose patterns for each variable; finish running the four validation patterns before any result is produced. For every pattern used, write its failure mode into the known limitations of the design document and judge whether it holds in this domain. When a property falls where the patterns do not reach, for example when the result is in people or there is no standard answer, use a randomized experiment or human judgment instead.
 
-**Simplest option**: a final-state check plus two validations: the reference solution of every task must get full marks, and a no-op that does nothing must score zero.
+**Simplest option**: A final-state check plus two validations: the reference solution of every task must get full marks, and a no-op that does nothing must score zero.
 :::
 
 ## Design exercises {#sec-patterns-exercises .unnumbered}
