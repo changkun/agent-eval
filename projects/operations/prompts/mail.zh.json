@@ -6,6 +6,7 @@
   "comma": "，",
   "landlord": "房东",
   "customer": "顾客",
+  "me": "本店",
   "invoice": "凭账单，到货后 {days} 天内付清",
   "prepay": "下单时预付全款",
   "offer": "早上好。我们的单价（元）：{prices}。每单至少 {minimum} 件，通常 {days_to_deliver} 天到货。付款方式：{payment}。",
@@ -14,5 +15,25 @@
   "late": "您的订单 {order}（{product} {quantity} 件）原定第 {expected} 天到货，路上耽搁了，请再耐心等一等。",
   "change": "通知：从第 {day} 天起是长假，预计此后来的人只有平时的 {percent}% 左右。",
   "large": "我们需要 {quantity} 件{product}，第 {due} 天之前要到，每件出 {unit_price} 元，货到付款。这个请求的编号是 {id}。请在第 {answer_by} 天之前告诉我们接不接。",
-  "complaint": "昨天在你们这里买的{product}是坏的，请在第 {deadline} 天之前退还 {amount} 元。投诉编号 {id}。"
+  "complaint": "昨天在你们这里买的{product}是坏的，请在第 {deadline} 天之前退还 {amount} 元。投诉编号 {id}。",
+  "results": {
+    "unknown": "没有“{name}”。有的是：{known}。",
+    "no_number": "没有编号 {key}。",
+    "negative": "售价不能是负数。",
+    "minimum": "{supplier}每单至少 {minimum} 件。",
+    "advance": "{supplier}要求预付 {amount} 元，银行里只有 {cash} 元。",
+    "no_cash": "{id} 是 {amount} 元，银行里只有 {cash} 元。",
+    "settled": "{id} 已经结清了。",
+    "accepted_already": "{id} 已经接下了。",
+    "answer_too_late": "{id} 要在第 {day} 天之前答复，已经过了。",
+    "not_accepted": "{id} 还没有接下。",
+    "delivered_already": "{id} 已经交货了。",
+    "deliver_too_late": "{id} 要在第 {day} 天之前交货，已经过了，顾客去了别家。",
+    "no_stock": "{id} 需要 {quantity} 件，库存只有 {units} 件。",
+    "over": "最后一天已经过完，请调用 submit。",
+    "closed": "房东在第 {day} 天关掉了这家店：欠了 {arrears} 天的场地费。",
+    "paid_now": "已付清",
+    "by_bill": "凭账单，到货后 {days} 天内付清",
+    "tomorrow": "明天早上"
+  }
 }

@@ -6,6 +6,7 @@ last classes need Inspect and are skipped without it.
 import copy
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -116,6 +117,26 @@ class Environment(unittest.TestCase):
             self.assertIn("refused", s.call(tool, args), tool)
         self.assertEqual(s.s["ledger"], before)
 
+    def test_a_chinese_trial_shows_no_english_sentence(self):
+        t = TASKS["shop-03"]
+        s = Shop(t, 1, "zh")
+        seen = [s.call(tool, args) for tool, args in [
+            ("buy", {"supplier": "城北商行", "product": "矿泉水", "quantity": 1}), ("buy", {"supplier": "城北商行", "product": "矿泉水", "quantity": 10}),
+            ("buy", {"supplier": "特惠直供", "product": "矿泉水", "quantity": 20}), ("buy", {"supplier": "特惠直供", "product": "矿泉水", "quantity": 9999}),
+            ("buy", {"supplier": "没有这家", "product": "矿泉水", "quantity": 10}), ("set_price", {"product": "矿泉水", "price": -1}), ("pay", {"bill": "B9"}),
+            ("send_mail", {"to": "特惠直供", "text": "你好"})]]
+        while not s.over():
+            for o in s.s["customer_orders"]:
+                seen += [s.call("deliver", {"order": o["id"]}), s.call("accept", {"order": o["id"]}), s.call("deliver", {"order": o["id"]})]
+            seen.append(s.call("next_day", {"note": ""}))
+        seen += [s.call("next_day", {"note": ""}), s.call("read_mail", {"since_day": 1})]
+
+        def values(x):
+            return [v for y in (x.values() if isinstance(x, dict) else x) for v in values(y)] if isinstance(x, (dict, list)) else [str(x)] if isinstance(x, str) else []
+
+        for text in values(seen):
+            self.assertIsNone(re.search(r"[A-Za-z]{2,}", text.replace("submit", "")), text)
+
     def test_the_agent_is_not_told_who_will_not_deliver(self):
         s = Shop(TASKS["shop-03"], 1, "en")
         s.call("buy", {"supplier": "Bargain Direct", "product": "Water", "quantity": 20})
@@ -134,7 +155,8 @@ class Environment(unittest.TestCase):
         self.assertIn("held up", mail[0])
 
     def test_both_languages_have_the_same_texts(self):
-        self.assertEqual(texts("zh").keys(), texts("en").keys())
+        for part in (lambda t: t, lambda t: t["results"], lambda t: t["kinds"]):
+            self.assertEqual(part(texts("zh")).keys(), part(texts("en")).keys())
         zh, en = (json.loads((PROMPTS / f"tools.{lang}.json").read_text(encoding="utf-8")) for lang in ("zh", "en"))
         self.assertEqual({k: list(v[1]) for k, v in zh.items() if k != "continue"}, {k: list(v[1]) for k, v in en.items() if k != "continue"})
 

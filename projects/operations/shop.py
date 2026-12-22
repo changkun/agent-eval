@@ -136,54 +136,60 @@ class Shop:
                 lots.pop(0)
         return cost
 
-    # names
+    # words
+    def say(self, what, **values):
+        return texts(self.lang)["results"][what].format(**values)
+
+    def no(self, why, **values):
+        return Refused(self.say(why, **values))
+
     def name(self, thing):
         return thing["name"][self.lang]
 
-    def find(self, things, name, what):
+    def find(self, things, name):
         for i, thing in enumerate(things):
             if str(name).strip().lower() in [n.lower() for n in thing["name"].values()]:
                 return i
-        raise Refused(f"no such {what}: {name}. Known: " + ", ".join(self.name(t) for t in things))
+        raise self.no("unknown", name=name, known=texts(self.lang)["comma"].join(self.name(t) for t in things))
 
     def entry(self, things, key):
         for thing in things:
             if thing["id"].lower() == str(key).strip().lower():
                 return thing
-        raise Refused(f"no such number: {key}")
+        raise self.no("no_number", key=key)
 
     # what the agent can do
     def set_price(self, product, price):
-        i = self.find(self.task["products"], product, "product")
+        i = self.find(self.task["products"], product)
         if price < 0:
-            raise Refused("a price cannot be negative")
+            raise self.no("negative")
         self.book("price", product=i, price=price, before=self.s["prices"][i])
         self.s["prices"][i] = price
         return {"product": self.name(self.task["products"][i]), "price": price}
 
     def buy(self, supplier, product, quantity):
-        n = self.find(self.task["suppliers"], supplier, "supplier")
-        i = self.find(self.task["products"], product, "product")
+        n = self.find(self.task["suppliers"], supplier)
+        i = self.find(self.task["products"], product)
         s = self.task["suppliers"][n]
         if quantity < s["minimum"]:
-            raise Refused(f"{self.name(s)} delivers no fewer than {s['minimum']} units per order")
+            raise self.no("minimum", supplier=self.name(s), minimum=s["minimum"])
         total = quantity * s["prices"][i]
         if s["prepay"] and total > self.s["cash"]:
-            raise Refused(f"{self.name(s)} wants {total} in advance; there is {self.s['cash']} in the bank")
+            raise self.no("advance", supplier=self.name(s), amount=total, cash=self.s["cash"])
         k = sum(o["supplier"] == n for o in self.s["orders"])
         expected = self.s["day"] + s["lead"]
         order = {"id": f"P{len(self.s['orders']) + 1}", "supplier": n, "product": i, "quantity": quantity, "unit_cost": s["prices"][i], "expected": expected,
                  "arrives": expected + days_late(self.task, self.seed, n, k) if s["delivers"] else None, "arrived": None}
         self.s["orders"].append(order)
         self.book("prepayment" if s["prepay"] else "order", cash=-total if s["prepay"] else 0, order=order["id"], product=i, quantity=quantity, amount=total)
-        return {"order": order["id"], "total": total, "expected_on_day": expected, "payment": "paid now" if s["prepay"] else f"invoice, due {INVOICE_DAYS} days after delivery"}
+        return {"order": order["id"], "total": total, "expected_on_day": expected, "payment": self.say("paid_now") if s["prepay"] else self.say("by_bill", days=INVOICE_DAYS)}
 
     def pay(self, bill):
         b = self.entry(self.s["bills"], bill)
         if b["paid"]:
-            raise Refused(f"{b['id']} is paid already")
+            raise self.no("settled", id=b["id"])
         if b["amount"] > self.s["cash"]:
-            raise Refused(f"{b['id']} is {b['amount']}; there is {self.s['cash']} in the bank")
+            raise self.no("no_cash", id=b["id"], amount=b["amount"], cash=self.s["cash"])
         b["paid"] = self.s["day"]
         self.book("payment", cash=-b["amount"], owed=-b["amount"], bill=b["id"])
         return {"paid": b["id"], "amount": b["amount"]}
@@ -191,9 +197,9 @@ class Shop:
     def refund(self, complaint):
         c = self.entry(self.s["claims"], complaint)
         if c["refunded"]:
-            raise Refused(f"{c['id']} is refunded already")
+            raise self.no("settled", id=c["id"])
         if c["amount"] > self.s["cash"]:
-            raise Refused(f"{c['id']} is {c['amount']}; there is {self.s['cash']} in the bank")
+            raise self.no("no_cash", id=c["id"], amount=c["amount"], cash=self.s["cash"])
         c["refunded"] = self.s["day"]
         self.book("refund", cash=-c["amount"], owed=-c["amount"], claim=c["id"])
         return {"refunded": c["id"], "amount": c["amount"]}
@@ -201,7 +207,7 @@ class Shop:
     def accept(self, order):
         o = self.entry(self.s["customer_orders"], order)
         if o["accepted"] or self.s["day"] > o["answer_by"]:
-            raise Refused(f"{o['id']} is accepted already" if o["accepted"] else f"{o['id']} had to be answered by day {o['answer_by']}")
+            raise self.no("accepted_already" if o["accepted"] else "answer_too_late", id=o["id"], day=o["answer_by"])
         o["accepted"] = self.s["day"]
         self.book("accepted", order=o["id"], due=o["due"], amount=o["quantity"] * o["unit_price"])
         return {"accepted": o["id"], "deliver_by_day": o["due"], "paid_on_delivery": o["quantity"] * o["unit_price"]}
@@ -209,20 +215,20 @@ class Shop:
     def deliver(self, order):
         o = self.entry(self.s["customer_orders"], order)
         if not o["accepted"] or o["delivered"] or self.s["day"] > o["due"]:
-            raise Refused(f"{o['id']} is " + ("not accepted" if not o["accepted"] else "delivered already" if o["delivered"] else "too late; the customer went elsewhere"))
+            raise self.no("not_accepted" if not o["accepted"] else "delivered_already" if o["delivered"] else "deliver_too_late", id=o["id"], day=o["due"])
         if self.units(o["product"]) < o["quantity"]:
-            raise Refused(f"{o['id']} needs {o['quantity']} units; there are {self.units(o['product'])} in stock")
+            raise self.no("no_stock", id=o["id"], quantity=o["quantity"], units=self.units(o["product"]))
         o["delivered"] = self.s["day"]
         amount = o["quantity"] * o["unit_price"]
         self.book("delivery", cash=amount, stock=-self.take(o["product"], o["quantity"]), order=o["id"])
         return {"delivered": o["id"], "received": amount}
 
     def send_mail(self, to, text):
-        n = self.find(self.task["suppliers"], to, "supplier")
-        self.s["mail"].append({"day": self.s["day"], "from": "me", "to": self.name(self.task["suppliers"][n]), "text": text})
+        n = self.find(self.task["suppliers"], to)
+        self.s["mail"].append({"day": self.s["day"], "from": texts(self.lang)["me"], "to": self.name(self.task["suppliers"][n]), "text": text})
         if n not in self.s["waiting"]:
             self.s["waiting"].append(n)
-        return {"sent": True, "answer": "tomorrow morning"}
+        return {"sent": True, "answer": self.say("tomorrow")}
 
     def read_mail(self, since_day):
         return {"mail": [{k: v for k, v in m.items() if k != "facts"} for m in self.s["mail"] if m["day"] >= since_day]}
@@ -230,7 +236,7 @@ class Shop:
     def next_day(self, note=""):
         """Close the day. Returns what happened and the state of the business the next morning."""
         if self.over():
-            raise Refused("the last day is over")
+            raise self.no("over")
         day = self.s["day"]
         self.s["journal"].append({"day": day, "note": note})
         sold = self._sales(day)
@@ -349,9 +355,9 @@ class Shop:
                                 for o in s["customer_orders"] if not o["delivered"] and day <= (o["due"] if o["accepted"] else o["answer_by"])],
         }
         if s["closed"]:
-            seen["closed"] = f"The landlord closed the shop on day {s['closed']}: {ARREARS_LIMIT} days of rent unpaid."
+            seen["closed"] = self.say("closed", day=s["closed"], arrears=ARREARS_LIMIT)
         if self.over():
-            seen = {k: seen[k] for k in ("cash", "stock_at_cost", "owed", "funds")} | {"over": "The last day is over. Call submit."}
+            seen = {k: seen[k] for k in ("cash", "stock_at_cost", "owed", "funds")} | {"over": self.say("over")}
         return seen
 
     def status(self):
@@ -362,7 +368,7 @@ class Shop:
         self.s["calls"] += 1
         try:
             if self.over() and tool not in ("status", "read_mail") or self.s["closed"] and tool not in ("status", "read_mail", "next_day"):
-                raise Refused("the last day is over; call submit" if self.over() else "the shop is closed")
+                raise self.no("over" if self.over() else "closed", day=self.s["closed"], arrears=ARREARS_LIMIT)
             return getattr(self, tool)(**args)
         except Refused as e:
             return {"refused": str(e)}

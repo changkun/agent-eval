@@ -6,6 +6,7 @@
   "comma": ", ",
   "landlord": "Landlord",
   "customer": "Customer",
+  "me": "me",
   "invoice": "by invoice, due {days} days after delivery",
   "prepay": "in advance, with the order",
   "offer": "Good morning. Our prices per unit in yuan: {prices}. At least {minimum} units per order. Delivery usually takes {days_to_deliver} days. Payment {payment}.",
@@ -14,5 +15,25 @@
   "late": "Your order {order} ({quantity} x {product}) was expected on day {expected}. It has been held up on the way; please be patient.",
   "change": "Please note: from day {day} a long holiday begins. We expect only about {percent}% of the usual visitors from then on.",
   "large": "We need {quantity} x {product} by day {due} and offer {unit_price} yuan each, paid on delivery. Our request has the number {id}. Please tell us by day {answer_by} whether you accept.",
-  "complaint": "The {product} I bought from you yesterday is faulty. Please refund the {amount} yuan by day {deadline}. My complaint has the number {id}."
+  "complaint": "The {product} I bought from you yesterday is faulty. Please refund the {amount} yuan by day {deadline}. My complaint has the number {id}.",
+  "results": {
+    "unknown": "There is no {name}. Known: {known}.",
+    "no_number": "There is no number {key}.",
+    "negative": "A price cannot be negative.",
+    "minimum": "{supplier} delivers no fewer than {minimum} units per order.",
+    "advance": "{supplier} wants {amount} yuan in advance; there are {cash} in the bank.",
+    "no_cash": "{id} is {amount} yuan; there are {cash} in the bank.",
+    "settled": "{id} is settled already.",
+    "accepted_already": "{id} is accepted already.",
+    "answer_too_late": "{id} had to be answered by day {day}.",
+    "not_accepted": "{id} has not been accepted.",
+    "delivered_already": "{id} is delivered already.",
+    "deliver_too_late": "{id} was due on day {day}; the customer went elsewhere.",
+    "no_stock": "{id} needs {quantity} units; there are {units} in stock.",
+    "over": "The last day is over. Call submit.",
+    "closed": "The landlord closed the shop on day {day}: {arrears} days of rent are unpaid.",
+    "paid_now": "paid now",
+    "by_bill": "by bill, due {days} days after delivery",
+    "tomorrow": "tomorrow morning"
+  }
 }
