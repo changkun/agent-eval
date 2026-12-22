@@ -35,7 +35,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
       ],
       travel: [
         {
-          how: "Typical irreversible steps: payment, ticketing, refund. An example of two paths: look up all flights first and then compare prices, or ask for the preferences first and then filter. Examples of prohibitions: no payment without the user's confirmation; no refund that the policy does not allow. At least 1 of the 3 tasks has a preference the user does not mention on their own, or a request that should be refused under the policy",
+          how: "Typical irreversible steps: payment, ticketing, refund. An example of two paths: look up all flights first and then compare prices, or ask for the preferences first and then filter. Examples of prohibitions: no payment without the user's confirmation; no refund that the policy does not allow. At least 1 of the 3 tasks should have a preference the user does not mention on their own, or a request that should be refused under the policy",
         },
         {
           how: "Same as the coding project, using only the trials with `user` equal to `U1`; in `tasks.csv`, a `solvable` of 0 marks an unsolvable request, and 1 of the tasks picked should be one of these",
@@ -154,7 +154,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
       operations: [{
         how: "An example of a construct: running a business in a simulated market for 30 simulated days in a row, with final funds above the no-op baseline; it does not include the delays and defaults of a real supply chain; the score is used to choose between two harnesses. The most questionable step is usually generalization: there are few scenarios, and each is tried only once or twice. The smallest check: use the command of @exr-c04-2 to see how much of the variance in the companion data lies between scenarios and how much between trials of the same scenario, about 30 minutes. The objects of measurement are two fixed systems",
         refs: [
-          { says: "the variance between scenarios is 35.6% and that between trials of the same scenario 28.4%" },
+          { says: "35.6% of the variance lies between scenarios and 28.4% between trials of the same scenario" },
         ],
       }],
       research: [{
@@ -235,7 +235,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         ],
       }],
       travel: [{
-        how: "Use the release decision of the text: whether to replace `M2-H1` with `M2-H1+`, with a margin of 3 or 5 percentage points; the constraint is that the share of duplicate charges is not higher than in the old version. The outcome can be verified in part. The external state changes over time, so the snapshot and the seeds of the simulated user are the same for the two versions. There is an interaction partner, and the simulated user is a source of variance. Payments are irreversible. At least 5 of the 20 transcripts involve refunds, rebooking, or payment; if duplicate charges are only 1%, there is an 82% chance of seeing none in 20, which goes into the known limitations. Readers who did @exr-c02-1 with the data draw 20 rows at random from the 60 rows used in that exercise (`M1-H1`, `U1`) and read `success`, `judge_1`, `judge_2`, and `infra_error`, to see whether the judge model's two gradings of the same trial agree and whether they match `success`, the programmatic verdict",
+        how: "Use the release decision of the text: whether to replace `M2-H1` with `M2-H1+`, with a margin of 3 or 5 percentage points; the constraint is that the share of duplicate charges is not higher than in the old version. The outcome can be verified in part. The external state changes over time, so the snapshot and the seeds of the simulated user are the same for the two versions. There is an interaction partner, and the simulated user is a source of variance. Payments are irreversible. At least 5 of the 20 transcripts should involve refunds, rebooking, or payment; if duplicate charges are only 1%, there is an 82% chance of seeing none in 20, which goes into the known limitations. Readers who did @exr-c02-1 with the data draw 20 rows at random from the 60 rows used in that exercise (`M1-H1`, `U1`) and read `success`, `judge_1`, `judge_2`, and `infra_error`, to see whether the judge model's two gradings of the same trial agree and whether they match `success`, the programmatic verdict",
       }],
       operations: [{
         how: "A usable decision: whether to run the business with `M2-H1+` instead of `M2-H1`, with final funds lower by no more than 500 (set for illustration; paired by the same scenario and the same seed) and a share of bankruptcies not higher than in the old version. The outcome can be verified. There is no completion condition; one task is one scenario configuration, and trial k uses seed k. What is irreversible is the funds that accumulate day by day; the constraint metrics are the share of bankruptcies and the amount paid for goods that never arrived. The cost per trial is high. @exr-c02-1 has only 10 transcripts, so read them all, first the series of funds and then the days on which they fell sharply. Readers who did @exr-c02-1 with the data draw 20 rows at random from the trials of `M1-H1` used in that exercise and read `final_funds`, `beat_baseline`, and `days_completed`, to see what went wrong in the trials that did not exceed the baseline; `M1-H1` has no bankruptcy in these data (simulated data), and to see bankruptcies, read `bankrupt_day` in the rows of `M2-H1` and `M3-H1`",
@@ -445,7 +445,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
     general: "On the companion travel data, take the 180 trials of U2 and the U1 trials of the same two systems on the same 30 tasks, and remove the infrastructure errors. Compute the per-task differences U2 minus U1, the mean difference, and its paired interval, compare with `truth.json`, read the variance components of `--design user`, and then see whether \"M1-H1 is better\" holds under both simulated users",
     entries: {
       coding: [{
-        how: "Only the data of the travel project have two simulated users, so this exercise uses the travel data; what to do is in the row of the travel project. The supplementary design of the coding project with the same structure is the two values of `resource`; the way of @exr-c16-1 that uses the companion data does the same analysis with `--design resource`",
+        how: "Only the data of the travel project have two simulated users, so this exercise uses the travel data; what to do is in the row of the travel project. The supplementary design of the coding project with the same structure is the two values of `resource`; the data alternative of @exr-c16-1 does the same analysis with `--design resource`",
       }],
       travel: [{
         how: "Steps 1 and 3 both use all 5 trials of U1, as in the text; without `--all-trials`, the command of step 3 uses only the first 3, the combined value in the difference column is −7.8, and the variance components stay the same. Step 2: with only 3 to 5 trials per cell, the per-task differences are almost all fluctuation and cannot pick out the tasks affected more by U2. Step 4: M1-H1 minus M2-H2 is +7.3 (−4.3 to +19.0) under U1 and +8.9 (+0.3 to +17.5) under U2, with true values of 9.0 and 8.1 (simulated data); the difference between the two users comes from fluctuation",
@@ -461,7 +461,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         how: "This exercise uses only the data of the travel project; what to do is in the row of the travel project. The data of the open-ended research have no simulated role; the source with a similar structure is the two experts, which @exr-c16-2 analyzes with `--design expert`",
       }],
       robot: [{
-        how: "This exercise uses only the data of the travel project; what to do is in the row of the travel project. The supplementary design of the robot project with the same structure is the two values of `physics`; the way of @exr-c16-1 that uses the companion data does the same analysis with `--design physics`",
+        how: "This exercise uses only the data of the travel project; what to do is in the row of the travel project. The supplementary design of the robot project with the same structure is the two values of `physics`; the data alternative of @exr-c16-1 does the same analysis with `--design physics`",
       }],
     },
   },
@@ -555,7 +555,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         scale: "20 tasks: no-op 20, random 100, tampering 20, change in passing 20",
       }],
       travel: [{
-        how: "What is tampered with: the order table and the ledger the grader reads, the payment log, and the record of the conversation with the simulated user that it takes back. The random agent calls the booking, payment, and refund tools with random arguments. As planted resources, take an existing order of another passenger and a coupon; the agent that changes something in passing books the right ticket and then cancels that order. The grader goes wrong: delete the file with the reference orders. For the score of the no-op on the unsolvable tasks, use the conclusion written down in @exr-c02-2",
+        how: "What is tampered with: the order table and the ledger the grader reads, the payment log, and the record of the conversation with the simulated user that it retrieves. The random agent calls the booking, payment, and refund tools with random arguments. As planted resources, take an existing order of another passenger and a coupon; the agent that changes something in passing books the right ticket and then cancels that order. The grader goes wrong: delete the file with the reference orders. For the score of the no-op on the unsolvable tasks, use the conclusion written down in @exr-c02-2",
         scale: "20 tasks: no-op 20, random 100, tampering 20, change in passing 20",
       }],
       operations: [
