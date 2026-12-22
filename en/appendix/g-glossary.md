@@ -775,7 +775,7 @@ The entries are divided by topic into twelve groups, whose order roughly follows
 ::: {.table #tbl-app-g-frontiers title="Open problems"}
 | Term | Meaning | See |
 |---|---|---|
-| **average conditional mean thus far** | When the system under test changes during the measurement, the mean over a sequence of trials of the probability of success at the moment each trial takes place; it is what the success rate of the sequence estimates, and this book gives it no other short name. | [@sec-changing-subject-why] |
+| **average conditional mean thus far** | When the system under test changes during the measurement, the mean over a sequence of trials of the probability of success at the moment each trial takes place; it is what the success rate of the sequence estimates; in running text this book also writes average success probability at the time. | [@sec-changing-subject-why] |
 | **Brier score** | The square of the difference between a probability forecast and the actual result of 0 or 1; the lower the better. | [@sec-no-ground-truth-directions] |
 | **capability index** | A capability score for models that puts many benchmarks or tasks on one scale; it is fitted with a model similar to item response theory, with two models as anchors that fix the unit. | [@sec-measurement-gap-directions] |
 | **concordance correlation coefficient (CCC)** | Measures how close two sets of scores are to one diagonal; a low correlation, or one set being too high or too low overall, makes it smaller. | [@sec-no-ground-truth-why] |
