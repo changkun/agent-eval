@@ -8,7 +8,7 @@ The book [*Agent Evaluation*](https://changkun.de/agent-eval/) uses five running
 | [`coding/`](coding/) | fixes defects and does operations work without approval | ready |
 | `operations/` | runs a small business for 30 simulated days | planned |
 | `research/` | reproduces results in machine learning and reports them | planned |
-| `robot/` | a household robot that picks up and places objects in a simulated kitchen | ready |
+| [`robot/`](robot/) | a household robot that picks up and places objects in a simulated kitchen | ready |
 
 Chapter 3 specifies the projects; chapter 2 and [`code/first-run/`](../code/first-run/) explain the parts of an evaluation on a smaller example.
 
