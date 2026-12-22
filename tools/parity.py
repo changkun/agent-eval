@@ -180,7 +180,7 @@ def code_form(s):
 
 def split_text(s):
     """The parts of a paragraph compared as they stand, and the prose left without them."""
-    codes = [code_form(c) for c in CODE.findall(s)]
+    codes = [c for c in map(code_form, CODE.findall(s)) if c]
     s = CODE.sub(' ', s)
     maths = [math_form(m) for m in MATH.findall(s)]
     s = MATH.sub(' ', s)

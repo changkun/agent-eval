@@ -44,6 +44,9 @@ check: site
 	node tools/app-i.ts --check
 	cd $(SNAPSHOT) && node tools/catalogue.ts --check
 	node tools/app-h.ts --check
+	node tools/refs-en.ts --check
+	python3 tools/headings.py
+	python3 tools/parity.py --quiet
 
 deploy: check
 	rsync -az --delete _site/ $(HOST):$(DEST)

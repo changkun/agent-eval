@@ -60,14 +60,14 @@ def main():
         p, level, hid, z, en = line.split('\t')
         if p == page:
             print(f'{level} {en}' + (f'  {{#{hid}}}' if hid else '') + f'\t{z}')
-    figs = re.findall(r'^:{3,}\s*\{\.figure #fig-([\w-]+)', zh, re.M)
+    figs = re.findall(r'^//\| figure: *([\w-]+)', zh, re.M)
     if figs:
         print('\n== the words in the figures (key, Chinese, English)')
         sys.stdout.flush()
         subprocess.run(['node', 'tools/figure-text.ts', *figs], cwd=ROOT, check=True)
-    cmds = sorted(set(re.findall(r'(?:uv run |python3? )[^`\n]*\.py[^`\n]*', zh)))
+    cmds = sorted(set(re.findall(r'(?:uv run |python3? )?code/[\w/-]+\.py [^`\n]*', zh)))
     if cmds:
-        print('\n== commands on the page (add --lang en where docs/en/STYLE.md lists the script)')
+        print('\n== commands on the page (with --lang en on the English page)')
         print('\n'.join(cmds))
     return 0
 

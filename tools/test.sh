@@ -24,6 +24,10 @@ for t in code/stats/test_*.py code/swebench/test_*.py; do
 done
 run data node code/generate.ts --check
 for g in catalogue app-e app-g app-i app-h; do run "$g" node "tools/$g.ts" --check; done
+run refs-en node tools/refs-en.ts --check
+run headings python3 tools/headings.py
+run terms python3 tools/brief.py --check
+run parity python3 tools/parity.py --quiet
 wait
 bad=0
 for e in "$out"/*.exit; do

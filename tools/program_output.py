@@ -5,6 +5,7 @@
   python3 tools/program_output.py code/stats/items.py     the commands of one script
   python3 tools/program_output.py --base <checkout>       also: the Chinese output and --help are
                                                           byte for byte those of another checkout
+  python3 tools/program_output.py --quiet …               only the commands that differ
   python3 tools/program_output.py --run "python3 code/stats/intervals.py data/coding"
                                                           one command, both outputs, no check
 
@@ -98,12 +99,16 @@ def main():
                 todo[s] = len(left)
             else:
                 done.append(s)
-    cmds = [c for c in commands() if c.split()[0] in (named or done)]
+    for s in named:
+        if s in todo:
+            print(f'{s}: no English yet, {todo[s]} lines with Chinese strings (docs/en/STYLE.md, Scripts)')
+    cmds = [c for c in commands() if c.split()[0] in done and (not named or c.split()[0] in named)]
     fail = 0
     with ThreadPoolExecutor(4) as pool:
         for cmd, bad in pool.map(lambda c: compare(c, base), cmds):
             fail += bool(bad)
-            print(('ok    ' if not bad else 'FAIL  ') + cmd)
+            if bad or '--quiet' not in args:
+                print(('ok    ' if not bad else 'FAIL  ') + cmd)
             for b in bad:
                 print('    ' + b)
     print(f'{len(cmds)} commands, {fail} with a difference')
