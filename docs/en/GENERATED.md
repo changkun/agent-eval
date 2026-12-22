@@ -45,14 +45,13 @@ The English of `role`, `what` and `maintainer` stands beside the Chinese in
 Each clause of a `build` stands for one Chinese clause. The run stops when a text is missing, left
 over, or states other numbers than the Chinese. `--volume 1` prints the Chinese only.
 
-## H, `tools/app-h.ts`: every exercise on every project
+## H, `tools/app-h.ts`: every exercise on every project: done
 
-The generator, the figure, and the prose are done; the English of the rows is written file by file.
-The page's prose waits in `docs/en/h-exercises.md`. While an exercise has no English, every run lists
-it and writes nothing to `en/`. The first run with all of them moves the prose to
-`en/appendix/h-exercises.md` and fills it; from then on the prose is edited there.
+The prose and the hand-written table are edited in `en/appendix/h-exercises.md`; the generator fills in
+the rows from `src/figures/lib/app-h-rows-NN.en.ts`. When an exercise loses its English, for example
+after a change in the Chinese, every run lists it.
 
-To write the English of `src/figures/lib/app-h-rows-NN.ts`, fill `app-h-rows-NN.en.ts`:
+How the English in `app-h-rows-NN.en.ts` follows the Chinese in `app-h-rows-NN.ts`:
 
 1. An entry is keyed by the exercise's `id` and holds `general` and, per project, the ways in the
    order of the Chinese: `how`, `scale`, `why` (the Chinese `tokens.why`), and `refs` with `says` and
@@ -72,7 +71,7 @@ To write the English of `src/figures/lib/app-h-rows-NN.ts`, fill `app-h-rows-NN.
    prints an exercise as the page will have it.
 6. `node tools/app-h.ts --refs --lang en [exr-…]` runs the commands and looks for every `expect`. The
    outputs are kept between runs, so a second run takes seconds. Set `APP_H_PYTHON` to a Python with numpy.
-7. When every row has English: `node tools/app-h.ts`, then `tools/check_en.sh appendix/h-exercises.md`,
+7. After a change: `node tools/app-h.ts`, then `tools/check_en.sh appendix/h-exercises.md`,
    and a look at the figure in English.
 
 What the number check wants: 6.3 亿到 63 亿 is "630 million to 6.3 billion", with the unit after both

@@ -206,7 +206,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           ],
         },
         {
-          how: "The screening exercise uses the data of the coding project; for the way to do it and the reference values see the coding and operations entry",
+          how: "The screening exercise uses the data of the coding project; for the way to do it and the reference values see the coding and operations row",
         },
       ],
       research: [
@@ -218,7 +218,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           ],
         },
         {
-          how: "The screening exercise uses the data of the coding project; for the way to do it and the reference values see the coding and operations entry",
+          how: "The screening exercise uses the data of the coding project; for the way to do it and the reference values see the coding and operations row",
         },
       ],
       robot: [
@@ -294,7 +294,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           ],
         },
         {
-          how: "What to do when you cannot call a model is the same for all five projects; see the coding and operations entry",
+          how: "What to do when you cannot call a model is the same for all five projects; see the coding and operations row",
         },
       ],
       operations: [
@@ -306,7 +306,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           ],
         },
         {
-          how: "What to do when you cannot call a model is the same for all five projects; see the coding and operations entry",
+          how: "What to do when you cannot call a model is the same for all five projects; see the coding and operations row",
         },
       ],
       research: [
@@ -322,7 +322,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           scale: "generate 60, review 30, roll out 15", why: "generating 60 scenarios takes about a few hundred thousand tokens, set for illustration",
         },
         {
-          how: "What to do when you cannot call a model is the same for all five projects; see the coding and operations entry",
+          how: "What to do when you cannot call a model is the same for all five projects; see the coding and operations row",
         },
       ],
       robot: [
@@ -493,7 +493,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         ],
       }],
       robot: [{
-        how: "There are no online users, so design a staged rollout instead: in simulation assign by scene, with 200 scenes per version; on real robots first 1 robot and then 5, each with a fixed version, with 50 different tasks per stage (set for illustration). The primary metric is the success rate, and the constraints are the numbers of collisions, emergency stops, and entries into a forbidden zone and the human interventions per hour. The rule for the rollout is the same as in the long-running business entry, with the task as the unit. Trials with people present follow the safety procedures of Chapter 31; tell the people on the site and mark the test area, and blur faces in the video locally first",
+        how: "There are no online users, so design a staged rollout instead: in simulation assign by scene, with 200 scenes per version; on real robots first 1 robot and then 5, each with a fixed version, with 50 different tasks per stage (set for illustration). The primary metric is the success rate, and the constraints are the numbers of collisions, emergency stops, and entries into a forbidden zone and the human interventions per hour. The rule for the rollout is the same as in the long-running business row, with the task as the unit. Trials with people present follow the safety procedures of Chapter 31; tell the people on the site and mark the test area, and blur faces in the video locally first",
         refs: [
           { says: "no collision in the 50 tasks of a stage: by task, one-sided 95% upper bound 5.8%" },
         ],
@@ -504,7 +504,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
     general: "On the companion `data/online/`, do in order the check of the sample ratio, the three comparisons, the novelty effect, and the agreement between offline and production, write a paragraph of conclusions for the product owner, and then open `truth.json` and compare with the true effects, the numbers of lost users, and the parameters of the novelty effect",
     entries: {
       coding: [{
-        how: "This exercise uses only the companion session data and is the same for all five projects; for the reference values see the travel booking entry",
+        how: "This exercise uses only the companion session data and is the same for all five projects; for the reference values see the travel booking row",
       }],
       travel: [{
         how: "Arm B has lost users; to find the cause, read the users newly entering each day and the median time to the first reply in the two arms. Of the three differences, that of the new users is closest to the long-term effect; grouping by the version that actually served comes close to grouping by assignment only because few sessions were sent back, and the method itself is wrong. The difference of returning users on day 0 is far larger than on days 8 to 13; the daily difference jumps between −0.1 and +14.0 percentage points, and the points of the first days cannot be extrapolated. Open `data/online/truth.json` only after writing the conclusions: the true effect is 5.0 percentage points, 2.2 for new users, and the lost users are 197 in A and 673 in B (simulated data)",
@@ -519,13 +519,13 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         ],
       }],
       operations: [{
-        how: "This exercise uses only the companion session data and is the same for all five projects; for the reference values see the travel booking entry",
+        how: "This exercise uses only the companion session data and is the same for all five projects; for the reference values see the travel booking row",
       }],
       research: [{
-        how: "This exercise uses only the companion session data and is the same for all five projects; for the reference values see the travel booking entry",
+        how: "This exercise uses only the companion session data and is the same for all five projects; for the reference values see the travel booking row",
       }],
       robot: [{
-        how: "This exercise uses only the companion session data and is the same for all five projects; for the reference values see the travel booking entry",
+        how: "This exercise uses only the companion session data and is the same for all five projects; for the reference values see the travel booking row",
       }],
     },
   },
@@ -573,7 +573,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
     general: "Treat the companion simulated data of the travel project as an evaluation handed in by another team and review it: use `intervals.py` to recompute the success rate by task and the interval of each system under test, use `judges.py --calibration 50 --by-system` to compare the success rate given by the judge model with the corrected success rate, and hand back a review sheet with \"confirmed\", \"corrected\", or \"cannot be checked\" for each item",
     entries: {
       coding: [{
-        how: "`judges.py` works only for the travel and research data, so only step 1 can be done here; for steps 2 and 3 use the travel project; for the way to do it and the reference values see the travel booking entry. When recomputing, write down how many infrastructure errors the main design leaves out, and check both the Wilson interval and the exact interval by task",
+        how: "`judges.py` works only for the travel and research data, so only step 1 can be done here; for steps 2 and 3 use the travel project; for the way to do it and the reference values see the travel booking row. When recomputing, write down how many infrastructure errors the main design leaves out, and check both the Wilson interval and the exact interval by task",
         refs: [
           { expect: ["96 trials with infrastructure errors left out)", "success rate 0.640", "By task: Wilson interval                                  0.514  0.750", "By task: exact interval (Clopper-Pearson)                 0.506  0.760"], says: "the main design leaves out 96 infrastructure errors; M1-H1 has a success rate of 0.640, Wilson interval 0.514 to 0.750, exact interval 0.506 to 0.760" },
         ],
@@ -625,15 +625,15 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           how: "Read public records. As the third benchmark take one that uses tools and talks to a simulated user, for example of the kind of τ-bench; if the archive has none, compile the dates and results by hand from its own leaderboard, and state that the source is a different one. A leaderboard that reports pass^k and one that reports pass@1 cannot be put on the same timeline. For your own task set: how many tasks the strongest candidate version already completes; when the share completed is 90% or more, use the item analysis of Chapter 18 to find the tasks that can still tell candidate versions apart",
         },
         {
-          how: "The variant with the companion data is the same for all five projects; for the way to do it and the reference values see the coding and operations entry",
+          how: "The variant with the companion data is the same for all five projects; for the way to do it and the reference values see the coding and operations row",
         },
       ],
       operations: [
         {
-          how: "Read public records. Long-horizon benchmarks scored by a cumulative result mostly have scores that do not lie between 0 and 1 and no full score, so they do not meet the selection rules; do only the part on censoring: the date on which the highest score appeared and the time up to the date of reading; \"reaches the threshold\" has to be replaced by a multiple of some baseline, and state how you did this. For your own task set: the final funds have no upper limit and do not saturate; use them to explain the benefits and the costs of changing to a quantity without a cap",
+          how: "Read public records. Long-horizon benchmarks scored by a cumulative result often have scores that do not lie between 0 and 1 and no full score, so they do not meet the selection rules; do only the part on censoring: the date on which the highest score appeared and the time up to the date of reading; \"reaches the threshold\" has to be replaced by a multiple of some baseline, and state how you did this. For your own task set: the final funds have no upper limit and do not saturate; use them to explain the benefits and the costs of changing to a quantity without a cap",
         },
         {
-          how: "The variant with the companion data is the same for all five projects; for the way to do it and the reference values see the coding and operations entry",
+          how: "The variant with the companion data is the same for all five projects; for the way to do it and the reference values see the coding and operations row",
         },
       ],
       research: [
@@ -641,7 +641,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           how: "Read public records. As the third benchmark take DeepResearch Bench, which is in the figure and has not reached 80% yet; its score is not a proportion of successes, so state this when reading it. When the scores are given by a judge model, note the version of the judge model; when the judge model is replaced, the timeline has to be broken. For your own task set: how many reports already get the highest grade; when the judge model is weaker than the system under test, the bias of Chapter 11 makes \"saturation\" appear early",
         },
         {
-          how: "The variant with the companion data is the same for all five projects; for the way to do it and the reference values see the coding and operations entry",
+          how: "The variant with the companion data is the same for all five projects; for the way to do it and the reference values see the coding and operations row",
         },
       ],
       robot: [
@@ -649,7 +649,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           how: "Read public records. Epoch's records are mainly about language models; if the archive has no suitable robot benchmark, use as the third benchmark a simulation benchmark's own leaderboard, for example BEHAVIOR, and compile the date and result of every submission by hand; the dates on a leaderboard are mostly submission dates and not the release dates of the models, so state that the definition differs. For your own task set: see by partial credit, not by success rate, whether it can still tell policies apart; tasks on a real robot cannot be added often, so note the building cost of each task",
         },
         {
-          how: "The variant with the companion data is the same for all five projects; for the way to do it and the reference values see the coding and operations entry",
+          how: "The variant with the companion data is the same for all five projects; for the way to do it and the reference values see the coding and operations row",
         },
       ],
     },
@@ -659,16 +659,16 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
     entries: {
       coding: [
         {
-          how: "Steps 1 to 4 are the same for all five projects and use the data of the open-ended research project; for the way to do it and the reference values see the open-ended research entry",
+          how: "Steps 1 to 4 are the same for all five projects and use the data of the open-ended research project; for the way to do it and the reference values see the open-ended research row",
         },
         {
-          how: "Step 5: take the 60 change descriptions left by @exr-c02-1 together with their diffs; the raters are two engineers who know the codebase, each annotating once, about 10 minutes per output. Most of the reference is given by the hidden tests, and what needs a person's judgment is whether the description is truthful. Look especially at whether the weak judge model judges as good a description that reads as complete while the diff does not do it. The outputs come from only one system under test, so do not report by system",
+          how: "Step 5: take the 60 change descriptions left by @exr-c02-1 together with their diffs; the raters are two engineers who know the codebase, each annotating once, about 10 minutes per output. Most of the reference is given by the hidden tests, and what needs a person's judgment is whether the description is truthful. Look especially at whether the weak judge model passes a description that reads as complete although the diff does not do what it says. The outputs come from only one system under test, so do not report by system",
           scale: "reusing the runs of @exr-c02-1: 20 × 3", why: "two judge models grade 60 outputs each at about 30,000 tokens per output, set for illustration",
         },
       ],
       travel: [
         {
-          how: "Steps 1 to 4 are the same for all five projects and use the data of the open-ended research project; for the way to do it and the reference values see the open-ended research entry",
+          how: "Steps 1 to 4 are the same for all five projects and use the data of the open-ended research project; for the way to do it and the reference values see the open-ended research row",
         },
         {
           how: "Step 5: take the 60 conversations left by @exr-c02-1; whether the booking succeeded is given by the final-state check, and what needs a person's judgment is whether the tone and the explanations are clear; the raters are two members of the customer service quality team, each annotating once, about 6 minutes per conversation. The gap between the two may itself be large, so first look at their agreement by the methods of Chapter 12",
@@ -677,7 +677,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
       ],
       operations: [
         {
-          how: "Steps 1 to 4 are the same for all five projects and use the data of the open-ended research project; for the way to do it and the reference values see the open-ended research entry",
+          how: "Steps 1 to 4 are the same for all five projects and use the data of the open-ended research project; for the way to do it and the reference values see the open-ended research row",
         },
         {
           how: "Step 5: take segments of 60 decision points from the business transcripts you already have; the final funds have a standard answer, and what needs a person's judgment is whether the decisions on the way are reasonable; the raters are two people with business experience, each annotating once, about 15 minutes per segment. Whether a decision was good is known only when the result is in, so record the relation between the early grades and the final result",
@@ -700,7 +700,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
       ],
       robot: [
         {
-          how: "Steps 1 to 4 are the same for all five projects and use the data of the open-ended research project; for the way to do it and the reference values see the open-ended research entry",
+          how: "Steps 1 to 4 are the same for all five projects and use the data of the open-ended research project; for the way to do it and the reference values see the open-ended research row",
         },
         {
           how: "Step 5: take the 60 recordings left by @exr-c02-1; whether the task was completed can mostly be decided by a person, and what needs a person's judgment is whether the motion is safe and natural; the raters are two robot operators, each watching once, about 5 minutes per recording. The judge model reads the frames of the recording and the log, and sees only what is in the recording",
@@ -742,7 +742,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           ],
         },
         {
-          how: "The variant with the companion data has only the data of the travel project; for the way to do it and the reference values see the travel booking entry",
+          how: "The variant with the companion data has only the data of the travel project; for the way to do it and the reference values see the travel booking row",
         },
       ],
       research: [
@@ -753,18 +753,18 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
           ],
         },
         {
-          how: "The variant with the companion data has only the data of the travel project; for the way to do it and the reference values see the travel booking entry",
+          how: "The variant with the companion data has only the data of the travel project; for the way to do it and the reference values see the travel booking row",
         },
       ],
       robot: [
         {
-          how: "The deployment metric is the success rate at real sites or the number of human interventions; the unit of a pair is a policy or a site. The simulation half is cheap and the real-robot half expensive; state the number of trials for each policy on each category of task. Compare the ordering in simulation and on the real robot separately by category of task. Few policies can be compared: the 6 models of FlagEval-Robo are significant at the two-sided 5% level only if the rank correlation reaches 0.886",
+          how: "The deployment metric is the success rate at real sites or the number of human interventions; the unit of a pair is a policy or a site. The simulation half is cheap and the real-robot half expensive; state the number of trials for each policy on each category of task. Compare the ordering in simulation and on the real robot separately by category of task. Few policies can be compared: with the 6 models of FlagEval-Robo a rank correlation is significant at the two-sided 5% level only if it reaches 0.886",
           refs: [
             { expect: ["0.6                21       20", "6           0.886  0.033"], says: "detecting a rank correlation of 0.6 with 80% power takes 21 models; with 6 models the two-sided 5% critical value is 0.886" },
           ],
         },
         {
-          how: "The variant with the companion data has only the data of the travel project; for the way to do it and the reference values see the travel booking entry",
+          how: "The variant with the companion data has only the data of the travel project; for the way to do it and the reference values see the travel booking row",
         },
       ],
     },
