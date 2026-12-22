@@ -24,6 +24,19 @@ HAN = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]')
 NUM = re.compile(r'\d+(?:[.,]\d+)*')
 
 
+MONTHS = {m: i for i, m in enumerate(('January February March April May June July August September '
+                                      'October November December').split(), 1)}
+
+
+def numbers(line):
+    """The written numbers of a line, in order of size. A month's name counts as its number
+    (11 月 13 日, November 13), and 64.3 万 and 643k as the number they stand for."""
+    line = re.sub(r'(\d+(?:\.\d+)?) 万', lambda m: f'{round(float(m[1]) * 10000)}', line)
+    line = re.sub(r'\b(\d+(?:\.\d+)?)k\b', lambda m: f'{round(float(m[1]) * 1000)}', line)
+    line = re.sub(r'\b(' + '|'.join(MONTHS) + r')(?= \d)', lambda m: str(MONTHS[m[1]]), line)
+    return sorted(NUM.findall(line))
+
+
 def commands():
     """The complete commands in the pages and the exercise rows (appendix H's data included)."""
     out = set()
@@ -75,7 +88,7 @@ def compare(cmd, base):
         bad.append(f'{len(a)} lines in Chinese, {len(b)} in English')
     for i, (x, y) in enumerate(zip(a, b), 1):
         # 一 and the like are words, not digits: only written digits are compared
-        if sorted(NUM.findall(x)) != sorted(NUM.findall(y)):
+        if numbers(x) != numbers(y):
             bad.append(f'line {i}: other numbers\n      {x}\n      {y}')
         if HAN.search(y):
             bad.append(f'line {i}: Chinese in the English\n      {y}')
