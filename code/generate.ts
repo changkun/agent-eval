@@ -4,7 +4,8 @@
 // module draws the book's figures, so the files and the figures agree. It also writes
 // chapter 19's constructed transcripts (src/figures/lib/transcripts.ts) to
 // data/transcripts/: one JSONL file of transcripts per project, the reader's annotations
-// apart from them, and an example coding sheet; and chapter 38's simulated online sessions
+// apart from them, and an example coding sheet, with the same files in English
+// (src/figures/lib/transcripts.en.ts) under data/transcripts/en/; and chapter 38's simulated online sessions
 // (src/figures/lib/online.ts) to data/online/.
 //
 //   node code/generate.ts           write data/<project>/*
@@ -13,6 +14,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dataset, PROJECTS } from "../src/figures/lib/dataset.ts";
 import { EXAMPLE_CODES, PROJECT_ORDER, TRANSCRIPTS } from "../src/figures/lib/transcripts.ts";
+import { englishCodes, englishTranscript } from "../src/figures/lib/transcripts.en.ts";
 import { online } from "../src/figures/lib/online.ts";
 
 const root = new URL("../data/", import.meta.url);
@@ -61,11 +63,16 @@ for (const p of PROJECTS) {
 // The transcripts: the record of each trial in one file per project, the reader's key in
 // another, so the transcripts can be coded blind and compared afterwards.
 const lines = (xs: object[]) => xs.map((x) => JSON.stringify(x)).join("\n") + "\n";
-emit("transcripts", [
-  ...PROJECT_ORDER.map((p): [string, string] => [`${p}.jsonl`, lines(TRANSCRIPTS.filter((a) => a.t.project === p).map((a) => a.t))]),
-  ["annotations.jsonl", lines(TRANSCRIPTS.map((a) => a.key))],
-  ["codes-example.csv", csv({ columns: ["id", "task", "stratum", "reader", "attribution", "code", "measurement", "first_error", "note"], rows: EXAMPLE_CODES })],
-]);
+for (const [dir, all, codes] of [
+  ["transcripts", TRANSCRIPTS, EXAMPLE_CODES],
+  ["transcripts/en", TRANSCRIPTS.map(englishTranscript), EXAMPLE_CODES.map(englishCodes)],
+] as const) {
+  emit(dir, [
+    ...PROJECT_ORDER.map((p): [string, string] => [`${p}.jsonl`, lines(all.filter((a) => a.t.project === p).map((a) => a.t))]),
+    ["annotations.jsonl", lines(all.map((a) => a.key))],
+    ["codes-example.csv", csv({ columns: ["id", "task", "stratum", "reader", "attribution", "code", "measurement", "first_error", "note"], rows: codes })],
+  ]);
+}
 console.log(`transcripts ${String(TRANSCRIPTS.length).padStart(5)} constructed, ${EXAMPLE_CODES.length} rows in the example coding sheet`);
 
 // Chapter 38's online experiments: simulated users with the travel project's agent.

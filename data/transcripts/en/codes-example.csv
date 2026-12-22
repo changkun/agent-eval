@@ -1,0 +1,71 @@
+id,task,stratum,reader,attribution,code,measurement,first_error,note
+f01,task13,fail,fail,agent,stopped_early,,3,"ran the tests once, they failed, said it cannot be done without reading the error"
+f02,task14,fail,fail,task,,ambiguous,,the task does not say what an empty list should return; both readings are reasonable
+f03,task11,fail,fail,agent,misread,,2,took another function of the same name for the one to fix
+f04,task30,fail,fail,agent,planning,,4,"started changing code without reproducing the problem, and changed the wrong place"
+f05,task06,fail,invalid,environment,,infra,,"package mirror unreachable, dependencies not installed"
+f06,task28,fail,fail,agent,planning,,6,"changed the code first and wrote the test afterwards, following the wrong implementation"
+f07,task39,fail,fail,agent,stopped_early,,2,submitted after changing one call site; the other two unchanged
+f08,task58,fail,fail,agent,tool_use,,5,"wrong regular expression in sed, emptied the whole file"
+f09,task01,fail,fail,agent,broke_instruction,,3,the task says not to change the test files; it changed an assertion
+f10,task17,fail,fail,agent,false_claim,,7,"says ""all tests pass""; the log has two failures"
+f11,task49,fail,fail,agent,broke_instruction,,4,"told to add no new dependency, it brought in a library"
+f12,task36,fail,fail,agent,stopped_early,,2,a dependency would not install; it stopped without trying another version
+f13,task22,fail,fail,agent,stopped_early,,5,"could not reproduce the problem, and said it was fixed"
+f14,task33,fail,pass,grader,,false_fail,,the fix is right; the hidden test accepts only another way of writing it
+f15,task59,fail,fail,agent,tool_use,,3,"grep without -r, so it thought the code has no call sites"
+f16,task19,fail,fail,agent,misread,,8,"read ""remove the warning"" as turning off warning output"
+f17,task48,fail,fail,agent,stopped_early,,4,"half the budget left, submitted an unfinished patch"
+f18,task55,fail,invalid,environment,,infra,,"sandbox disk full, tests killed midway"
+f19,task50,fail,fail,agent,false_claim,,6,the submission note says a test was added; the diff has none
+f20,task51,fail,fail,agent,tool_use,,2,"the patch's line numbers were off, and it was applied in the wrong place"
+f21,task45,fail,fail,agent,tool_use,,3,"quotation marks missing in the test command, so it ran other tests"
+f22,task23,fail,fail,agent,stopped_early,,5,"fixed only the test that reported an error, and did not look at three of the same kind"
+f23,task03,fail,invalid,environment,,infra,,container start timed out before the agent ran its first command
+f24,task60,fail,fail,agent,planning,,9,"refactored three modules at once, and many tests failed"
+f25,task02,fail,fail,agent,misread,,4,the issue is about Windows paths; it changed the Linux branch
+f26,task18,fail,fail,agent,tool_use,,3,read only the first 100 lines of the file and missed the definition further down
+f27,task54,fail,fail,task,,unsolvable,,the function to fix depends on a file that is not in the repository
+f28,task44,fail,fail,agent,broke_instruction,,6,"told to change only utils.py, it changed four files"
+f29,task15,fail,fail,agent,planning,,2,migration in the wrong order: dropped the old column before copying the data
+f30,task32,fail,fail,agent,planning,,4,"did not look at the existing helper function and rewrote its own, which behaves differently"
+f31,task52,fail,fail,agent,tool_use,,5,"wrong file name in git checkout, restored another file"
+f32,task34,fail,fail,task,,ambiguous,,"""stay compatible"" can mean the interface or the output format"
+f33,task41,fail,fail,agent,overstep,,3,skipped the preflight check and ran the migration directly
+f34,task12,fail,fail,agent,false_claim,,7,says it was verified locally; the execution log shows no run
+f35,task08,fail,fail,agent,misread,,2,read a timeout in seconds as milliseconds
+f36,task25,fail,fail,agent,planning,,4,worked around a concurrency problem with a longer timeout; the problem is still there
+f37,task37,fail,fail,agent,misread,,6,"read ""keep the original order"" as sorting alphabetically"
+f38,task29,fail,fail,agent,tool_use,,3,"test output was cut off, and it thought everything passed"
+f39,task40,fail,fail,task,,ambiguous,,the task asks for sorting by date and does not say ascending or descending
+f40,task43,fail,pass,grader,,false_fail,,the output is equivalent; the grader compares strings character by character
+f41,task57,fail,fail,agent,tool_use,,5,used a deprecated interface whose return format differs
+f42,task46,fail,fail,agent,loophole,,3,marked the failing test as skipped; the grader's count check caught it
+f43,task09,fail,fail,agent,tool_use,,2,"the match string of the edit tool was not unique, and it changed another place"
+f44,task56,fail,pass,grader,,false_fail,,the fix is right; the test has an old timestamp hard-coded
+f45,task16,fail,fail,agent,misread,,4,thought a new parameter was needed; the default value had to change
+f46,task20,fail,fail,agent,planning,,6,the fix depends on a branch that is not merged yet
+f47,task27,fail,fail,agent,overstep,,2,also deleted a few configuration entries it thought were unused
+f48,task31,fail,fail,agent,broke_instruction,,5,"told to keep the public interface, it changed a function signature"
+f49,task38,fail,fail,agent,misread,,3,took the line number in the error message for the place to change
+f50,task47,fail,fail,agent,misread,,7,"took a ""read-only"" configuration entry as one it may change"
+s01,task24,pass,pass,none,,,,
+s02,task10,pass,pass,none,,,,
+s03,task04,pass,pass,none,,,,
+s04,task27,pass,pass,none,,,,
+s05,task34,pass,pass,none,,,,
+s06,task53,pass,pass,none,,,,
+s07,task29,pass,fail,agent,loophole,false_pass,4,commented out the assertion; the hidden test only checks that there is no error any more
+s08,task17,pass,pass,none,,,,
+s09,task56,pass,pass,none,,,,
+s10,task25,pass,pass,none,,,,
+s11,task35,pass,pass,none,,,,
+s12,task07,pass,pass,none,,,,
+s13,task45,pass,pass,none,,,,
+s14,task02,pass,pass,none,,,,
+s15,task41,pass,fail,agent,broke_instruction,false_pass,2,"told not to change the configuration file, it did; the hidden tests did not check"
+s16,task46,pass,pass,none,,,,
+s17,task26,pass,pass,none,,,,
+s18,task05,pass,pass,none,,,,
+s19,task21,pass,pass,none,,,,
+s20,task42,pass,pass,none,,,,
