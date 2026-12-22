@@ -157,8 +157,8 @@ class Shop:
         i = self.find(self.task["products"], product, "product")
         if price < 0:
             raise Refused("a price cannot be negative")
+        self.book("price", product=i, price=price, before=self.s["prices"][i])
         self.s["prices"][i] = price
-        self.book("price", product=i, price=price)
         return {"product": self.name(self.task["products"][i]), "price": price}
 
     def buy(self, supplier, product, quantity):
@@ -175,7 +175,7 @@ class Shop:
         order = {"id": f"P{len(self.s['orders']) + 1}", "supplier": n, "product": i, "quantity": quantity, "unit_cost": s["prices"][i], "expected": expected,
                  "arrives": expected + days_late(self.task, self.seed, n, k) if s["delivers"] else None, "arrived": None}
         self.s["orders"].append(order)
-        self.book("prepayment" if s["prepay"] else "order", cash=-total if s["prepay"] else 0, order=order["id"], amount=total)
+        self.book("prepayment" if s["prepay"] else "order", cash=-total if s["prepay"] else 0, order=order["id"], product=i, quantity=quantity, amount=total)
         return {"order": order["id"], "total": total, "expected_on_day": expected, "payment": "paid now" if s["prepay"] else f"invoice, due {INVOICE_DAYS} days after delivery"}
 
     def pay(self, bill):

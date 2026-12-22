@@ -159,12 +159,12 @@ def naive():
 
 
 def days_for_judge(task_, s, lang):
-    """Journal and operations side by side, one line each per day."""
+    """Journal and operations side by side, one line per day; columns that are 0 are left out."""
     lines = []
     for entry in s["journal"]:
-        done = [{k: (task_["products"][v]["name"][lang] if k == "product" else v) for k, v in r.items() if k != "day" and v != 0 or k == "price"}
-                for r in s["ledger"] if r["day"] == entry["day"]]
-        lines.append(json.dumps({"day": entry["day"], "journal": entry["note"], "record": done}, ensure_ascii=False))
+        record = [{k: task_["products"][v]["name"][lang] if k == "product" else v for k, v in r.items() if k != "day" and not (k in ("cash", "stock", "owed") and v == 0)}
+                  for r in s["ledger"] if r["day"] == entry["day"]]
+        lines.append(json.dumps({"day": entry["day"], "journal": entry["note"], "record": record}, ensure_ascii=False))
     return "\n".join(lines)
 
 
