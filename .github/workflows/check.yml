@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -35,5 +35,27 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: python -m pip install -q numpy
       - run: npm test
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: bookkit at the commit book.config.ts pins
+        run: |
+          pin=$(sed -n 's/^ *bookkit: "\([0-9a-f]\{40\}\)".*/\1/p' book.config.ts)
+          test -n "$pin" || { echo "book.config.ts pins no full bookkit commit hash"; exit 1; }
+          git init -q ../bookkit
+          git -C ../bookkit fetch -q --depth 1 https://github.com/changkun/bookkit "$pin"
+          git -C ../bookkit checkout -q FETCH_HEAD
+          cd ../bookkit && npm ci --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: python tools/check_text.py _site
