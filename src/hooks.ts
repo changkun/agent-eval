@@ -43,6 +43,10 @@ export function englishRefs(file = "refs/en.bib"): Hooks {
     source(src, _page, lang) {
       return lang !== "en" ? src : src.replace(/(?<![\w@])@([A-Za-z0-9_][\w:.+-]*\w)/g, (m, k: string) => (keys.has(k) ? `@${k}-en` : m));
     },
+    // The engine writes "Li, X., and Chen, W., et al."; a list that goes on has no "and" yet.
+    html(html, _page, ed) {
+      return ed.lang !== "en" ? html : html.replace(/, and ([^<>,]+, (?:[^<>,\s]{1,3}\.[\s\u00a0-]*)+), et al\./g, ", $1, et al.");
+    },
   };
 }
 
