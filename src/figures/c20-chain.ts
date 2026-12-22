@@ -38,7 +38,7 @@ const labels = {
     rec: "Trial records", recN: "one row per trial: task, trial number, score, tokens, time, reason for interruption",
     script: "Analysis scripts", scriptN: "exclusion rules, interval and comparison methods, the decision rule written in advance",
     report: "Report", reportN: "conclusions, intervals, configuration list, known defects",
-    rerun: "Rerun: does it reproduce", regrade: "Regrade: are the scores right", recompute: "Recompute: are the tables right",
+    rerun: "Rerun: same results?", regrade: "Regrade: scores right?", recompute: "Recompute: tables right?",
     rerunN: "needs a model that can still be called; impossible once it is retired or changed",
     regradeN: "no new trials; a judge model used for grading must still be callable",
     recomputeN: "only the trial records and scripts; the cheapest, any reader can do it",
