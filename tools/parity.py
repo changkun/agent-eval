@@ -255,6 +255,9 @@ def compare(name, quiet):
     p = Page(name, quiet)
     zh_src = open(os.path.join(ROOT, 'zh', name), encoding='utf8').read()
     en_src = open(os.path.join(ROOT, 'en', name), encoding='utf8').read()
+    # the first evaluation has an English task set beside the Chinese one: compare the names without it
+    for ours, theirs in (('first_run_en.py', 'first_run.py'), ('"en" / "checks"', '"checks"'), ('en/checks/', 'checks/'), ('en/tasks.jsonl', 'tasks.jsonl')):
+        en_src = en_src.replace(ours, theirs)
     for i, line in enumerate(en_src.split('\n'), 1):
         for what, re_ in [('Chinese characters or punctuation', HAN), ('em dash', re.compile('\u2014')), ('curly quotation marks', re.compile('[\u2018\u2019\u201c\u201d]')), ('British spelling', BRITISH)]:
             # a figure's name, a key, a link, a path or a quotation keeps its own spelling
@@ -313,7 +316,7 @@ def compare(name, quiet):
                     # columns of a printed table are padded to the width of their longest text
                     if re.sub(r'\s+', ' ', x).strip() != re.sub(r'\s+', ' ', y).strip():
                         p.error(at + i, f'code: {y.strip()[:60]!r} where the Chinese has {x.strip()[:60]!r}')
-                elif sorted(re.findall(r'\d+(?:\.\d+)?', x)) != sorted(re.findall(r'\d+(?:\.\d+)?', y)):
+                elif sorted(re.findall(r'\d+(?:\.\d+)?', x)) != sorted(re.findall(r'\d+(?:\.\d+)?', MONTH.sub(lambda m: str(MONTHS.index(m[1]) + 1), y))):
                     p.error(at + i, f'code: other numbers: {y.strip()[:70]!r}')
         elif kind == 'formula':
             if math_form(z) != math_form(e):

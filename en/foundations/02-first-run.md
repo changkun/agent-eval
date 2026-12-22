@@ -377,7 +377,7 @@ A fake agent can itself be written wrongly. If the parameter of the bash tool is
 
 ### The real run
 
-Replace `--model` with the model you want to test, set the API key environment variable of its provider, and the real run can start. The real run uses the Docker sandbox and needs Docker Engine to be installed; Inspect requires version 24.0.6 or later [@aisi2026inspectai]. A machine that has only Podman can use the wrapper script in `code/first-run/podman/` instead, as described in the README of the example.
+Replace `--model` with the model you want to test, set the API key environment variable of its provider, and the real run can start. The real run uses the Docker sandbox and needs Docker Engine to be installed; Inspect requires version 24.0.6 or later [@aisi2026inspectai]. A machine that has only Podman can use the wrapper script in `code/first-run/podman/` instead, as described in the README of `code/first-run/`.
 
 ```bash
 inspect eval first_run_en.py --model <provider>/<model> --log-dir logs/run-1
