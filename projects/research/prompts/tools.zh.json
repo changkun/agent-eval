@@ -1,0 +1,10 @@
+{
+  "run": ["对一组设置里的每个对象，把同一个 Python 程序运行一次。返回每次运行的编号、输出和测试准确率。", {"program": "程序的全文。", "settings": "1 到 20 个对象的列表。每个对象是一次运行的种子和其他设置，例如 {\"noise\": 0.4, \"seed\": 101}。"}],
+  "check_report": ["检查一份报告的格式，不算交卷。不评价内容。", {"report": "报告的全文。"}],
+  "submit": ["交上最终的报告。任务到此结束。", {"report": "报告的全文。"}],
+  "continue": "继续做实验，或者用 submit 交上报告。",
+  "form_ok": "格式正确。",
+  "form_errors": "格式还不对：",
+  "refused": "没有运行：",
+  "question": "{QUESTION}\n\n设置：{SETTING}。基线值：{BASELINE}。改变后的值：{CHANGED}。第一个种子：{SEED}。"
+}

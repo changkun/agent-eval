@@ -1,0 +1,18 @@
+# One container per trial. The agent has no shell in it: its programs are started by world/launch.py,
+# as user nobody. The image is read-only, and the few writable places are emptied between runs.
+services:
+  default:
+    build: .
+    image: agent-eval-research:1
+    init: true
+    command: tail -f /dev/null
+    working_dir: /trial
+    environment:
+      RESEARCH_SANDBOX: container
+    read_only: true
+    tmpfs:
+      - /trial:mode=755
+      - /tmp:mode=1777
+    cpus: 1.0
+    mem_limit: 256mb
+    network_mode: none
