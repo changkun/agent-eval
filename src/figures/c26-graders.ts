@@ -56,17 +56,17 @@ const labels = {
     describe: "构造的 60 个网页任务，每个运行一次：后端记录为完成的 {bk} 个；没有完成但最后页面显示成功文字的 {a} 个；完成了但最后页面的文字不同的 {b} 个。按后端状态评分的成功率是 {br}，95% 区间 {blo} 到 {bhi}；按页面文字评分是 {tr}，95% 区间 {tlo} 到 {thi}；页面文字评分器逐个任务判错 {w} 个。",
   },
   en: {
-    grid: "60 tasks, one cell each (constructed for illustration)",
-    filled: "completed in the backend", hollow: "not completed", ring: "text grader's verdict is wrong",
+    grid: "60 tasks, one cell each (set for illustration)",
+    filled: "completed in the backend", hollow: "not completed", ring: "page-text grader is wrong",
     backend: "Graded by backend state", text: "Graded by page text",
     x: "Success rate (dot: measured; line: 95% interval over 60 tasks)",
-    truth: "rate the backend records {t}",
-    read: "Grading by page text gives {tr} ({tk}/60) and grading by backend state gives {br} ({bk}/60), {gap} points apart; task by task the text grader is wrong on {w} ({wp}): {a} failures passed as successes and {b} successes failed.",
-    cancel: "The two errors roughly cancel, so the overall rate looks fine while many verdicts are wrong: use it to pick failed tasks whose transcripts to read, or to compare two systems that fail in different ways, and the conclusion is wrong.",
+    truth: "success rate the backend records: {t}",
+    read: "Grading by page text gives {tr} ({tk}/60) and grading by backend state gives {br} ({bk}/60), {gap} percentage points apart; task by task, the page-text grader is wrong on {w} ({wp}): it passes {a} that were not completed and fails {b} that were.",
+    cancel: "The two kinds of error roughly cancel, so the overall success rate shows no problem although many tasks are misjudged. Whoever uses this grader to pick the failed tasks whose transcripts to read, or to compare two systems on which it errs in different ways, reaches wrong conclusions.",
     clean: "The two graders agree on every task.",
-    clamped: "A slider is past what is possible: {what}, so {v} are counted. ",
+    clamped: "A slider is beyond the possible range: {what}, so {v} are counted. ",
     clampA: "only {n} tasks were not completed", clampB: "only {n} tasks were completed",
-    describe: "A constructed set of 60 web tasks, one trial each: {bk} completed in the backend; {a} not completed although the final page shows a success message; {b} completed although the final page shows different text. Graded by backend state the success rate is {br}, 95% interval {blo} to {bhi}; graded by page text it is {tr}, 95% interval {tlo} to {thi}; the text grader is wrong on {w} tasks.",
+    describe: "A constructed set of 60 web tasks, one trial each: {bk} completed in the backend; {a} not completed although the last page shows a success message; {b} completed although the last page shows different text. Graded by backend state the success rate is {br}, 95% interval {blo} to {bhi}; graded by page text it is {tr}, 95% interval {tlo} to {thi}; the page-text grader is wrong on {w} tasks.",
   },
 };
 
@@ -123,6 +123,7 @@ function render(st: State<P>, lang: Lang): string {
   const L = labels[lang], W = st.w, o = model(st.p);
   const out: string[] = [];
   const narrow = W < 480;
+  const short = narrow && lang === "en"; // two English labels are wider than a phone
   // The grid: completed tasks first (those whose page text agrees, then those whose text
   // differs), then the failed tasks (those whose page shows success, then the rest).
   const cols = narrow ? 15 : 30;
@@ -151,9 +152,9 @@ function render(st: State<P>, lang: Lang): string {
     { label: L.backend, est: o.done / N, lo: o.blo, hi: o.bhi, color: R.grader, note: `${o.done}/60` },
     { label: L.text, est: o.textPass / N, lo: o.tlo, hi: o.thi, color: R.grader, note: `${o.textPass}/60`, strong: true, hollow: true },
   ];
-  const f = forest(items, { w: W, top, domain: [0, 1], xTitle: L.x, format: (v) => pct(v), gutter: lang === "zh" ? 120 : 160, noteGutter: 54, ref: { at: o.done / N } });
+  const f = forest(items, { w: W, top, domain: [0, 1], xTitle: short ? "Success rate (line: 95% interval, 60 tasks)" : L.x, format: (v) => pct(v), gutter: lang === "zh" ? 120 : 160, noteGutter: 54, ref: { at: o.done / N } });
   out.push(f.svg);
-  const truthLabel = tpl(L.truth, { t: pct(o.done / N, 1) });
+  const truthLabel = tpl(short ? "backend records {t}" : L.truth, { t: pct(o.done / N, 1) });
   const left = narrow ? 14 : (lang === "zh" ? 120 : 160), right = W - (narrow ? 18 : 54);
   const px = left + (o.done / N) * (right - left);
   const tw = measure(truthLabel, TYPE.small);
@@ -170,7 +171,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c26-graders",
-  title: { en: "Grading by page text versus backend state", zh: "按页面文字评分与按后端状态评分" },
+  title: { en: "Grading by page text and by backend state", zh: "按页面文字评分与按后端状态评分" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
