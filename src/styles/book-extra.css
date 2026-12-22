@@ -142,3 +142,9 @@ html[lang="zh"] .article blockquote { font-style: normal; }
   html[lang="en"] [id^="tbl-app-g-"]:not(#tbl-app-g-groups) td:nth-child(3)::before { content: "See "; }
   html[lang="en"] [id^="tbl-app-g-"]:not(#tbl-app-g-groups) th:nth-child(3) { display: none; }
 }
+
+/* A list whose longest entry is wider than a phone (the chapter titles of appendix H in
+   English) shrinks with the figure instead of widening the page. */
+.fig-controls { min-width: 0; }
+.fig-select .fig-ctl-name { flex-shrink: 0; }
+.fig-select select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
