@@ -51,6 +51,7 @@ import dataset
 from budget import mulberry32
 from dist import t_ppf
 from intervals import rule_interval, wilson
+from lang import by_lang
 
 
 def t_interval(x: np.ndarray, level: float = 0.95) -> tuple[float, float, float, int]:
@@ -108,41 +109,53 @@ def pass_at(c: np.ndarray, n: np.ndarray, k: int) -> np.ndarray:
 
 def run_passk(ds: dataset.Dataset, a: argparse.Namespace) -> None:
     if "success" not in ds.trials:
-        dataset.fail("pass@k 与 pass^k 只适用于有 success 列的项目（coding、travel、robot）。")
+        dataset.fail(by_lang("pass@k 与 pass^k 只适用于有 success 列的项目（coding、travel、robot）。",
+                             "pass@k and pass^k apply only to projects with a success column (coding, travel, robot)."))
     mask = dataset.main_block(ds) & ~dataset.infra(ds)
     systems, tasks, tot, cnt = per_task_counts(ds, mask)
     kmax = a.kmax or int(cnt.max())
     chosen = a.systems.split(",") if a.systems else systems
-    print(f"{ds.name}：pass@k 与 pass^k（{ds.data_label}；主设计，不计基础设施失败的试验）")
-    print(f"每个任务先算，再对任务平均；只用有效试验不少于 {kmax} 次的任务，所有 k 用同一组任务。")
+    print(by_lang(f"{ds.name}：pass@k 与 pass^k（{ds.data_label}；主设计，不计基础设施失败的试验）",
+                  f"{ds.name}: pass@k and pass^k ({ds.data_label}; main design, infrastructure failures left out)"))
+    print(by_lang(f"每个任务先算，再对任务平均；只用有效试验不少于 {kmax} 次的任务，所有 k 用同一组任务。",
+                  f"Computed for each task first, then averaged over tasks; only tasks with at least {kmax} valid "
+                  "trials are used, the same set of tasks for every k."))
     for s in chosen:
         if s not in systems:
-            dataset.fail(f"项目 {ds.project} 没有被测系统 {s}；可选：{', '.join(systems)}。")
+            dataset.fail(by_lang(f"项目 {ds.project} 没有被测系统 {s}；可选：{', '.join(systems)}。",
+                                 f"project {ds.project} has no system {s}; choose from {', '.join(systems)}."))
         i = systems.index(s)
         keep = cnt[i] >= kmax
         c, n = tot[i, keep], cnt[i, keep]
         p = float((c / n).mean())
         print()
-        print(f"{s}：{int(keep.sum())} 个任务（共 {len(tasks)} 个），按任务平均的成功率 p = {p:.3f}")
+        print(by_lang(f"{s}：{int(keep.sum())} 个任务（共 {len(tasks)} 个），按任务平均的成功率 p = {p:.3f}",
+                      f"{s}: {int(keep.sum())} tasks (of {len(tasks)}), mean success rate by task p = {p:.3f}"))
         cis = [(k, task_interval(pass_hat(c, n, k)), task_interval(pass_at(c, n, k))) for k in range(1, kmax + 1)]
         starred = any(hat[3] or at[3] for _, hat, at in cis)
         mark = lambda r: "*" if r[3] else ""
         rows = [[k, fmt_ci(*hat[:3]) + mark(hat), f"{p ** k:.3f}", fmt_ci(*at[:3]) + mark(at), f"{1 - (1 - p) ** k:.3f}"]
                 for k, hat, at in cis]
-        dataset.print_table(["k", "pass^k [95% 区间]", "p^k", "pass@k [95% 区间]", "1−(1−p)^k"], rows)
+        dataset.print_table(["k", by_lang("pass^k [95% 区间]", "pass^k [95% interval]"), "p^k", by_lang("pass@k [95% 区间]", "pass@k [95% interval]"), "1−(1−p)^k"], rows)
         if starred:
-            print("  * 精确区间：平均值 × 任务数折算的成功或失败只有 0 到 2 次，按全书的规则不用 Wilson 区间（第 14 章）。")
+            print(by_lang("  * 精确区间：平均值 × 任务数折算的成功或失败只有 0 到 2 次，按全书的规则不用 Wilson 区间（第 14 章）。",
+                          "  * Exact interval: the mean times the number of tasks gives only 0 to 2 successes or "
+                          "failures, so by the rule of the book the Wilson interval is not used (Chapter 14)."))
     if a.a and a.b:
         ia, ib = systems.index(a.a), systems.index(a.b)
         keep = (cnt[ia] >= kmax) & (cnt[ib] >= kmax)
         print()
-        print(f"{a.a} 减 {a.b}：逐任务的配对差，{int(keep.sum())} 个任务（两个系统的有效试验都不少于 {kmax} 次）")
+        print(by_lang(f"{a.a} 减 {a.b}：逐任务的配对差，{int(keep.sum())} 个任务（两个系统的有效试验都不少于 {kmax} 次）",
+                      f"{a.a} minus {a.b}: paired difference per task, {int(keep.sum())} tasks (both systems have at "
+                      f"least {kmax} valid trials)"))
         rows = []
         for k in range(1, kmax + 1):
             d = pass_hat(tot[ia, keep], cnt[ia, keep], k) - pass_hat(tot[ib, keep], cnt[ib, keep], k)
             m, lo, hi, _ = t_interval(d)
-            rows.append([k, fmt_ci(m, lo, hi, 100, 1, True), "区间不含 0" if lo > 0 or hi < 0 else "区间含 0"])
-        dataset.print_table(["k", "pass^k 的差（百分点）[95% 区间]", ""], rows)
+            rows.append([k, fmt_ci(m, lo, hi, 100, 1, True), by_lang("区间不含 0", "interval without 0") if lo > 0 or hi < 0 else by_lang("区间含 0",
+                                                                                                       "interval contains 0")])
+        dataset.print_table(["k", by_lang("pass^k 的差（百分点）[95% 区间]",
+                                          "Difference in pass^k (percentage points) [95% interval]"), ""], rows)
 
 
 # ---------------------------------------------------------------- 帕累托前沿
@@ -213,27 +226,37 @@ def pareto_boot(rate: np.ndarray, vtot: np.ndarray, cnt: np.ndarray, reps: int, 
 
 def fmt_cost(v: float, cost: str) -> str:
     if cost == "tokens":
-        return f"{v / 1e4:.1f} 万"
+        return by_lang(f"{v / 1e4:.1f} 万", f"{v / 1e3:.0f}k")
     if cost == "seconds":
-        return f"{v:.0f} 秒"
-    return f"{v:.1f} 步"
+        return by_lang(f"{v:.0f} 秒", f"{v:.0f} s")
+    return by_lang(f"{v:.1f} 步", f"{v:.1f} steps")
 
 
 def run_pareto(ds: dataset.Dataset, a: argparse.Namespace) -> None:
     if "success" not in ds.trials:
-        dataset.fail("帕累托前沿这里只用于有 success 列的项目（coding、travel、robot）。")
+        dataset.fail(by_lang("帕累托前沿这里只用于有 success 列的项目（coding、travel、robot）。",
+                             "the Pareto frontier is used here only for projects with a success column (coding, "
+                             "travel, robot)."))
     systems, rate, vtot, cnt = pareto_data(ds, a.cost)
     S = np.nanmean(rate, axis=1)
     C = vtot.sum(1) / cnt.sum(1)
     dom = dominated(S, C)
     hl = hull(S, C)
     Sb, Cb, on = pareto_boot(rate, vtot, cnt, a.boot, a.boot_seed)
-    word = {"tokens": " token ", "seconds": "时间", "steps": "步数"}[a.cost]
-    print(f"{ds.name}：成功率与每次试验的{word.rstrip()}（{ds.data_label}；主设计，不计基础设施失败的试验）")
-    print(f"成功率先按任务合成再平均；每次试验的{word}是全部有效试验的平均。")
-    print(f"95% 范围与“在前沿上的比例”来自任务自助法（{a.boot} 次，种子 {a.boot_seed}）。")
+    word = {"tokens": by_lang(" token ", "tokens"), "seconds": by_lang("时间", "time"), "steps": by_lang("步数", "steps")}[a.cost]
+    print(by_lang(f"{ds.name}：成功率与每次试验的{word.rstrip()}（{ds.data_label}；主设计，不计基础设施失败的试验）",
+                  f"{ds.name}: success rate and {word.rstrip()} per trial ({ds.data_label}; main design, infrastructure "
+                  "failures left out)"))
+    print(by_lang(f"成功率先按任务合成再平均；每次试验的{word}是全部有效试验的平均。",
+                  f"The success rate is combined by task first and then averaged; {word} per trial is the mean over all "
+                  "valid trials."))
+    print(by_lang(f"95% 范围与“在前沿上的比例”来自任务自助法（{a.boot} 次，种子 {a.boot_seed}）。",
+                  f'The 95% ranges and "Share on the frontier" come from the task bootstrap ({a.boot} resamples, seed '
+                  f"{a.boot_seed})."))
     if a.cost == "tokens":
-        print("注意：不同模型的 token 不是同一个单位（第 9 章），跨模型比较应换成同一天价格表下的金额。")
+        print(by_lang("注意：不同模型的 token 不是同一个单位（第 9 章），跨模型比较应换成同一天价格表下的金额。",
+                      "Note: tokens of different models are not the same unit (Chapter 9); to compare across models, "
+                      "convert to money with one price list of the same day."))
     print()
     order = np.argsort(C)
     rows = []
@@ -242,8 +265,10 @@ def run_pareto(ds: dataset.Dataset, a: argparse.Namespace) -> None:
         clo, chi = np.quantile(Cb[:, i], [0.025, 0.975])
         rows.append([systems[i], f"{S[i]:.3f} [{slo:.3f}, {shi:.3f}]",
                      f"{fmt_cost(C[i], a.cost)} [{fmt_cost(clo, a.cost)}, {fmt_cost(chi, a.cost)}]",
-                     "是" if not dom[i] else "否", "是" if i in hl else "否", f"{on[i] / a.boot:.2f}"])
-    dataset.print_table(["被测系统", "成功率 [95% 范围]", f"每次试验的{word.rstrip()} [95% 范围]", "前沿", "凸包前沿", "在前沿上的比例"], rows)
+                     by_lang("是", "yes") if not dom[i] else by_lang("否", "no"), by_lang("是", "yes") if i in hl else by_lang("否", "no"), f"{on[i] / a.boot:.2f}"])
+    dataset.print_table([by_lang("被测系统", "System"), by_lang("成功率 [95% 范围]", "Success rate [95% range]"), by_lang(f"每次试验的{word.rstrip()} [95% 范围]",
+                                                         f"{word.rstrip()} per trial [95% range]"), by_lang("前沿", "Frontier"), by_lang("凸包前沿", "Convex hull"), by_lang("在前沿上的比例",
+                                                                                                         "Share on the frontier")], rows)
 
 
 # ---------------------------------------------------------------- 长期经营：期末资金
@@ -273,10 +298,14 @@ def half_width(between: float, within: float, S: int, K: int, level: float = 0.9
 
 def run_cumulative(ds: dataset.Dataset, a: argparse.Namespace) -> None:
     if "final_funds" not in ds.trials:
-        dataset.fail("cumulative 只适用于长期经营项目（data/operations）。")
+        dataset.fail(by_lang("cumulative 只适用于长期经营项目（data/operations）。",
+                             "cumulative applies only to the long-running business project (data/operations)."))
     systems = a.systems.split(",") if a.systems else dataset.system_names(ds)
-    print(f"{ds.name}：期末资金（{ds.data_label}；不计被基础设施失败提前结束的试验）")
-    print("情景间方差与种子间方差用单因素随机效应方差分析估计（与 allocation.py 相同）；区间以情景为单位。")
+    print(by_lang(f"{ds.name}：期末资金（{ds.data_label}；不计被基础设施失败提前结束的试验）",
+                  f"{ds.name}: final funds ({ds.data_label}; trials ended early by an infrastructure failure left out)"))
+    print(by_lang("情景间方差与种子间方差用单因素随机效应方差分析估计（与 allocation.py 相同）；区间以情景为单位。",
+                  "The between-scenario and between-seed variances are estimated by one-way random effects analysis of "
+                  "variance (as in allocation.py); intervals take the scenario as the unit."))
     print()
     rows = []
     for s in systems:
@@ -287,11 +316,16 @@ def run_cumulative(ds: dataset.Dataset, a: argparse.Namespace) -> None:
         valid = int(np.sum(~np.isnan(M)))
         upper = 1 - 0.05 ** (1 / valid) if bank == 0 else float("nan")
         rows.append([s, f"{m:.0f} [{lo:.0f}, {hi:.0f}]", f"{math.sqrt(b):.0f}", f"{math.sqrt(w):.0f}",
-                     f"{b / (b + w):.2f}", f"{bank} / {valid}" + (f"（上限 {upper:.1%}）" if bank == 0 else "")])
-    dataset.print_table(["被测系统", "期末资金 [95% 区间]", "情景间标准差", "种子间标准差", "情景所占比例", "破产"], rows)
-    print("破产为 0 时括号里是破产率的单侧 95% 上限 1 − 0.05^(1/n)，约等于 3/n。")
+                     f"{b / (b + w):.2f}", f"{bank} / {valid}" + (by_lang(f"（上限 {upper:.1%}）",
+                                                                          f" (upper limit {upper:.1%})") if bank == 0 else "")])
+    dataset.print_table([by_lang("被测系统", "System"), by_lang("期末资金 [95% 区间]", "Final funds [95% interval]"), by_lang("情景间标准差", "SD between scenarios"), by_lang("种子间标准差", "SD between seeds"), by_lang("情景所占比例", "Scenario share"), by_lang("破产", "Bankrupt")], rows)
+    print(by_lang("破产为 0 时括号里是破产率的单侧 95% 上限 1 − 0.05^(1/n)，约等于 3/n。",
+                  "If the number of bankruptcies is 0, the parentheses give the one-sided 95% upper limit of the bankruptcy "
+                  "rate, 1 − 0.05^(1/n), about 3/n."))
     print()
-    print("一个系统的期末资金：区间半宽随情景数 S 与每个情景的种子数 K 的变化（按上面的方差预测）")
+    print(by_lang("一个系统的期末资金：区间半宽随情景数 S 与每个情景的种子数 K 的变化（按上面的方差预测）",
+                  "Final funds of one system: half-width of the interval by number of scenarios S and seeds per "
+                  "scenario K (predicted from the variances above)"))
     Ss = [10, 20, 40, 80]
     for s in systems:
         _, M = funds_grid(ds, s)
@@ -303,29 +337,40 @@ def run_cumulative(ds: dataset.Dataset, a: argparse.Namespace) -> None:
         _, B = funds_grid(ds, a.b)
         K = A.shape[1]
         print()
-        print(f"{a.a} 减 {a.b}：先在每个情景内对各自的有效试验求平均，再逐情景求差（与第 5 章相同）")
+        print(by_lang(f"{a.a} 减 {a.b}：先在每个情景内对各自的有效试验求平均，再逐情景求差（与第 5 章相同）",
+                      f"{a.a} minus {a.b}: the mean over the valid trials of each system within a scenario first, then "
+                      "the difference per scenario (as in Chapter 5)"))
         rows = []
         for k in range(1, K + 1):
             for pick in itertools.combinations(range(K), k):
                 d = scenario_diff(A, B, list(pick))
                 m, lo, hi, n = t_interval(d)
                 rows.append([k, ",".join(str(p + 1) for p in pick), n, f"{m:+.0f} [{lo:+.0f}, {hi:+.0f}]",
-                             "区间不含 0" if lo > 0 or hi < 0 else "区间含 0"])
-        dataset.print_table(["种子数", "用哪几个种子", "情景数", "差 [95% 区间]", ""], rows)
+                             by_lang("区间不含 0", "interval without 0") if lo > 0 or hi < 0 else by_lang("区间含 0", "interval contains 0")])
+        dataset.print_table([by_lang("种子数", "Seeds"), by_lang("用哪几个种子", "Which seeds"), by_lang("情景数", "Scenarios"), by_lang("差 [95% 区间]", "Difference [95% interval]"), ""], rows)
         D = A - B
         b, w = components(D)
         both = ~np.isnan(D)
         print()
-        print("同一情景、同一种子上的配对差（两个系统面对同一串需求冲击；两边都有效的配对）")
-        print(f"  {int(both.sum())} 对，差恰好为 0 的 {int((D[both] == 0).sum())} 对；"
-              f"情景间标准差 {math.sqrt(b):.0f}，种子间标准差 {math.sqrt(w):.0f}，情景所占比例 {b / (b + w):.2f}")
+        print(by_lang("同一情景、同一种子上的配对差（两个系统面对同一串需求冲击；两边都有效的配对）",
+                      "Paired difference on the same scenario and the same seed (both systems face the same sequence "
+                      "of demand shocks; pairs valid on both sides)"))
+        print(by_lang(f"  {int(both.sum())} 对，差恰好为 0 的 {int((D[both] == 0).sum())} 对；"
+                      f"情景间标准差 {math.sqrt(b):.0f}，种子间标准差 {math.sqrt(w):.0f}，情景所占比例 {b / (b + w):.2f}",
+                      f"  {int(both.sum())} pairs, {int((D[both] == 0).sum())} of them with a difference of exactly 0; "
+                      f"SD between scenarios {math.sqrt(b):.0f}, SD between seeds {math.sqrt(w):.0f}, scenario share "
+                      f"{b / (b + w):.2f}"))
         BA, BB = bankrupt_grid(ds, a.a), bankrupt_grid(ds, a.b)
         only_b = both & (BB == 1) & (BA == 0)
         only_a = both & (BA == 1) & (BB == 0)
-        per_seed = "、".join(f"种子 {j + 1}：{int(only_b[:, j].sum())}" for j in range(K))
-        print(f"  只有 {a.b} 破产的配对 {int(only_b.sum())} 对（{per_seed}），只有 {a.a} 破产的 {int(only_a.sum())} 对")
+        per_seed = by_lang("、", ", ").join(by_lang(f"种子 {j + 1}：{int(only_b[:, j].sum())}", f"seed {j + 1}: {int(only_b[:, j].sum())}") for j in range(K))
+        print(by_lang(f"  只有 {a.b} 破产的配对 {int(only_b.sum())} 对（{per_seed}），只有 {a.a} 破产的 {int(only_a.sum())} 对",
+                      f"  Pairs in which only {a.b} went bankrupt: {int(only_b.sum())} ({per_seed}); only {a.a}: "
+                      f"{int(only_a.sum())}"))
         print()
-        print("配对差：区间半宽随情景数 S 与种子数 K 的变化（按上面的方差预测）")
+        print(by_lang("配对差：区间半宽随情景数 S 与种子数 K 的变化（按上面的方差预测）",
+                      "Paired difference: half-width of the interval by number of scenarios S and seeds K (predicted "
+                      "from the variances above)"))
         dataset.print_table(["", *[f"S={x}" for x in Ss]],
                             [[f"K={k}"] + [f"{half_width(b, w, x, k):.0f}" for x in Ss] for k in (1, 2, 3, 5, 10)])
 
@@ -370,16 +415,21 @@ def goal_weighted(mtot: np.ndarray, gtot: np.ndarray, cnt: np.ndarray) -> np.nda
 
 def run_partial(ds: dataset.Dataset, a: argparse.Namespace) -> None:
     if "goals_met" not in ds.trials:
-        dataset.fail("partial 只适用于机器人项目（data/robot）。")
+        dataset.fail(by_lang("partial 只适用于机器人项目（data/robot）。",
+                             "partial applies only to the robot project (data/robot)."))
     mask = dataset.main_block(ds) & ~dataset.infra(ds)
     goals = dict(zip(ds.tasks["task"], ds.tasks["goals"]))
     kinds = dict(zip(ds.tasks["task"], ds.tasks["kind"]))
     part = np.array([g / goals[t] for g, t in zip(ds.trials["goals_met"], ds.trials["task"])])
     succ = dataset.outcome(ds, "success").astype(float)
     systems = dataset.system_names(ds)
-    print(f"{ds.name}：部分得分与成功率（{ds.data_label}；主设计，不计基础设施失败的试验）")
-    print("一次试验的部分得分 = 达成的目标数 ÷ 目标总数；每个任务先对试验平均，再对任务平均。")
-    groups = [("全部任务", None)] + [(k, k) for k in sorted(set(kinds.values()))]
+    print(by_lang(f"{ds.name}：部分得分与成功率（{ds.data_label}；主设计，不计基础设施失败的试验）",
+                  f"{ds.name}: partial credit and success rate ({ds.data_label}; main design, infrastructure failures "
+                  "left out)"))
+    print(by_lang("一次试验的部分得分 = 达成的目标数 ÷ 目标总数；每个任务先对试验平均，再对任务平均。",
+                  "Partial credit of a trial = goals reached ÷ all goals; for each task the mean over trials first, "
+                  "then the mean over tasks."))
+    groups = [(by_lang("全部任务", "all tasks"), None)] + [(k, k) for k in sorted(set(kinds.values()))]
     for label, kind in groups:
         sel = mask & np.array([kind is None or kinds[t] == kind for t in ds.trials["task"]])
         _, tasks, ptot, cnt = dataset.cells(ds, part, sel)
@@ -388,18 +438,20 @@ def run_partial(ds: dataset.Dataset, a: argparse.Namespace) -> None:
         P = np.where(cnt > 0, ptot / np.maximum(cnt, 1), np.nan)[:, keep]
         Q = np.where(cnt > 0, stot / np.maximum(cnt, 1), np.nan)[:, keep]
         print()
-        print(f"{label}（{int(keep.sum())} 个任务）")
+        print(by_lang(f"{label}（{int(keep.sum())} 个任务）", f"{label} ({int(keep.sum())} tasks)"))
         rows = []
         for i, s in enumerate(systems):
             p = t_interval(P[i])
             q = t_interval(Q[i])
             rows.append([s, fmt_ci(*p[:3]), f"{(p[2] - p[1]) / 2:.3f}", fmt_ci(*q[:3]), f"{(q[2] - q[1]) / 2:.3f}"])
-        dataset.print_table(["被测系统", "部分得分 [95% 区间]", "半宽", "成功率 [95% 区间]", "半宽"], rows)
+        dataset.print_table([by_lang("被测系统", "System"), by_lang("部分得分 [95% 区间]", "Partial credit [95% interval]"), by_lang("半宽", "Half-width"), by_lang("成功率 [95% 区间]", "Success rate [95% interval]"), by_lang("半宽", "Half-width")], rows)
         if a.a and a.b:
             ia, ib = systems.index(a.a), systems.index(a.b)
             dp = t_interval(P[ia] - P[ib])
             dq = t_interval(Q[ia] - Q[ib])
-            print(f"  {a.a} 减 {a.b}：部分得分 {fmt_ci(*dp[:3], sign=True)}；成功率 {fmt_ci(*dq[:3], sign=True)}")
+            print(by_lang(f"  {a.a} 减 {a.b}：部分得分 {fmt_ci(*dp[:3], sign=True)}；成功率 {fmt_ci(*dq[:3], sign=True)}",
+                          f"  {a.a} minus {a.b}: partial credit {fmt_ci(*dp[:3], sign=True)}; success rate "
+                          f"{fmt_ci(*dq[:3], sign=True)}"))
     # 按目标等权：全部达成的目标数 ÷ 全部目标数，长任务目标多、分量大。区间用任务自助法。
     met = ds.trials["goals_met"].astype(float)
     tot_goals = np.array([goals[t] for t in ds.trials["task"]], dtype=float)
@@ -414,39 +466,55 @@ def run_partial(ds: dataset.Dataset, a: argparse.Namespace) -> None:
     tw = task_weighted(ptot_all, cnt)
     boots = np.array([goal_weighted(mtot[:, i], gtot[:, i], cnt[:, i]) for i in picks])
     print()
-    print(f"按目标等权的部分得分（达成的目标之和 ÷ 目标之和；95% 范围来自任务自助法，{a.boot} 次，种子 {a.boot_seed}）")
-    dataset.print_table(["被测系统", "按任务等权", "按目标等权", "95% 范围"], [
+    print(by_lang(f"按目标等权的部分得分（达成的目标之和 ÷ 目标之和；95% 范围来自任务自助法，{a.boot} 次，种子 {a.boot_seed}）",
+                  "Partial credit with equal weight per goal (sum of goals reached ÷ sum of goals; 95% range from the "
+                  f"task bootstrap, {a.boot} resamples, seed {a.boot_seed})"))
+    dataset.print_table([by_lang("被测系统", "System"), by_lang("按任务等权", "Equal weight per task"), by_lang("按目标等权", "Equal weight per goal"), by_lang("95% 范围", "95% range")], [
         [s, f"{tw[i]:.3f}", f"{gw[i]:.3f}", f"[{np.quantile(boots[:, i], 0.025):.3f}, {np.quantile(boots[:, i], 0.975):.3f}]"]
         for i, s in enumerate(systems)])
     if a.a and a.b:
         ia, ib = systems.index(a.a), systems.index(a.b)
         d = boots[:, ia] - boots[:, ib]
-        print(f"  {a.a} 减 {a.b}：{gw[ia] - gw[ib]:+.3f} [{np.quantile(d, 0.025):+.3f}, {np.quantile(d, 0.975):+.3f}]")
+        print(by_lang(f"  {a.a} 减 {a.b}：{gw[ia] - gw[ib]:+.3f} [{np.quantile(d, 0.025):+.3f}, {np.quantile(d, 0.975):+.3f}]",
+                      f"  {a.a} minus {a.b}: {gw[ia] - gw[ib]:+.3f} [{np.quantile(d, 0.025):+.3f}, "
+                      f"{np.quantile(d, 0.975):+.3f}]"))
     sel = mask
     near = sel & (part >= 0.5) & (succ == 0)
     print()
-    print("没有成功、但达成了一半以上目标的试验所占比例：")
-    dataset.print_table(["被测系统", "比例"], [
+    print(by_lang("没有成功、但达成了一半以上目标的试验所占比例：",
+                  "Share of trials without success that reached at least half of the goals:"))
+    dataset.print_table([by_lang("被测系统", "System"), by_lang("比例", "Share")], [
         [s, f"{near[ds.trials['system'] == s].sum() / (sel & (ds.trials['system'] == s)).sum():.3f}"] for s in systems])
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="指标怎样汇总（第 13 章）：pass@k 与 pass^k、帕累托前沿、期末资金、部分得分。")
-    ap.add_argument("project", help="项目目录，例如 data/coding")
+    ap = argparse.ArgumentParser(description=by_lang("指标怎样汇总（第 13 章）：pass@k 与 pass^k、帕累托前沿、期末资金、部分得分。",
+                                                     "How metrics are combined (Chapter 13): pass@k and pass^k, Pareto "
+                                                     "frontier, final funds, partial credit."))
+    ap.add_argument("project", help=by_lang("项目目录，例如 data/coding", "project directory, for example data/coding"))
     ap.add_argument("what", choices=["passk", "pareto", "cumulative", "partial"])
-    ap.add_argument("--systems", help="只看这些系统，逗号分隔")
-    ap.add_argument("--a", help="配对比较的第一个系统")
-    ap.add_argument("--b", help="配对比较的第二个系统")
-    ap.add_argument("--kmax", type=int, help="pass@k 与 pass^k 的最大 k（默认取每个任务试验次数的最大值）")
+    ap.add_argument("--systems", help=by_lang("只看这些系统，逗号分隔", "only these systems, separated by commas"))
+    ap.add_argument("--a", help=by_lang("配对比较的第一个系统", "first system of the paired comparison"))
+    ap.add_argument("--b", help=by_lang("配对比较的第二个系统", "second system of the paired comparison"))
+    ap.add_argument("--kmax", type=int, help=by_lang("pass@k 与 pass^k 的最大 k（默认取每个任务试验次数的最大值）",
+                                                     "largest k of pass@k and pass^k (by default the largest number of "
+                                                     "trials per task)"))
     ap.add_argument("--cost", choices=["seconds", "tokens", "steps"], default="seconds",
-                    help="帕累托前沿的花费：每次试验的时间（默认）、token 或步数")
-    ap.add_argument("--boot", type=int, default=1000, help="帕累托前沿的自助法次数（默认 1000）")
-    ap.add_argument("--boot-seed", type=int, default=13, help="自助法的随机种子（默认与第 13 章的图相同）")
+                    help=by_lang("帕累托前沿的花费：每次试验的时间（默认）、token 或步数",
+                                 "cost axis of the Pareto frontier: time per trial (default), tokens, or steps"))
+    ap.add_argument("--boot", type=int, default=1000, help=by_lang("帕累托前沿的自助法次数（默认 1000）",
+                                                                   "number of bootstrap resamples of the Pareto frontier (1000 "
+                                                                   "by default)"))
+    ap.add_argument("--boot-seed", type=int, default=13, help=by_lang("自助法的随机种子（默认与第 13 章的图相同）",
+                                                                      "seed of the bootstrap (by default as in the figures of "
+                                                                      "Chapter 13)"))
     a = ap.parse_args(argv)
     ds = dataset.load(a.project)
     for s in [x for x in (a.a, a.b) if x]:
         if s not in dataset.system_names(ds):
-            dataset.fail(f"项目 {ds.project} 没有被测系统 {s}；可选：{', '.join(dataset.system_names(ds))}。")
+            dataset.fail(by_lang(f"项目 {ds.project} 没有被测系统 {s}；可选：{', '.join(dataset.system_names(ds))}。",
+                                 f"project {ds.project} has no system {s}; choose from "
+                                 f"{', '.join(dataset.system_names(ds))}."))
     {"passk": run_passk, "pareto": run_pareto, "cumulative": run_cumulative, "partial": run_partial}[a.what](ds, a)
 
 
