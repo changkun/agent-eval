@@ -46,14 +46,14 @@ const words = {
   en: {
     short: ["Code", "Travel", "Biz", "Rsrch", "Robot"],
     long: ["Coding and ops", "Travel booking", "Business", "Research", "Robot"],
-    names: ["Coding and operations agent without approvals", "Travel booking and customer service agent", "Long-running business agent", "Open-ended research agent", "Mobile manipulation robot"],
+    names: ["The unattended coding and operations agent", "The travel booking and customer service agent", "The long-running business agent", "The open-ended research agent", "The mobile manipulation robot"],
     props: [
-      ["Final state verifiable automatically", "yes", "in part", "no"],
-      ["Completion condition", "yes", "none, ends at a fixed horizon"],
-      ["Irreversible actions within a task", "yes", "no"],
-      ["Real risk during evaluation", "no", "yes"],
+      ["Outcome verifiable automatically", "yes", "in part", "no"],
+      ["Completion condition", "yes", "none, ends at a fixed time limit"],
+      ["Irreversible actions within a task", "yes", "none"],
+      ["Real risk during evaluation", "none", "yes"],
       ["External state changes over time", "yes", "no"],
-      ["Who the agent interacts with", "no one", "simulated users, customers, suppliers", "a person may be present"],
+      ["Interaction partners", "none", "users, customers, suppliers", "a person may be present"],
       ["Cost of one trial", "low", "medium", "high"],
     ],
   },
@@ -63,10 +63,10 @@ const flatLabels = (lang: Lang) => ({
   focus: lang === "zh" ? "突出显示" : "Highlight",
   all: lang === "zh" ? "全部" : "All",
   take: lang === "zh" ? "取这个值" : "takes this value",
-  ring: lang === "zh" ? "只有真机部分取这个值，只做方案设计" : "only the real-robot part, designed on paper",
+  ring: lang === "zh" ? "只有真机部分取这个值，只做方案设计" : "only the real-robot part, which is designed on paper",
   overview: lang === "zh"
     ? "每一行至少有一个项目取到这个值：五个项目合起来覆盖七个项目属性的全部取值，但取值的组合远多于五个，这不是正交设计。"
-    : "Every row has at least one project: together the five projects cover every value of the seven project properties, but the combinations of values far outnumber five, so this is not an orthogonal design.",
+    : "Every row has at least one project that takes this value: together the five projects cover all the values of the seven project properties, but the combinations of values far outnumber five, so this is not an orthogonal design.",
   one: lang === "zh" ? "{name}：{values}。" : "{name}: {values}.",
 });
 const labels = {

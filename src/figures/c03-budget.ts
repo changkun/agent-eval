@@ -51,11 +51,11 @@ const words = {
   },
   en: {
     letters: ["C", "T", "B", "R", "M"],
-    names: ["Coding and operations", "Travel booking", "Long-running business", "Open-ended research", "Robot (LLM with skills)"],
+    names: ["Coding and operations", "Travel booking", "Long-running business", "Open-ended research", "Robot (LLM with a skill library)"],
     ex: {
-      c02: "Chapter 2, a first evaluation: 20 tasks × 3 trials; business and research reduced to 5 × 2",
-      c09: "Chapter 9, system configuration: 4 budgets × 20 tasks × 3 trials",
-      c15: "Chapter 15, one system's result: 30 tasks × 5 trials",
+      c02: "Chapter 2, first evaluation: 20 tasks × 3 trials; long-running business and open-ended research reduced to 5 × 2",
+      c09: "Chapter 9, configuration of the system under test: 4 budget levels × 20 tasks × 3 trials",
+      c15: "Chapter 15, one system: 30 tasks × 5 trials",
       c17: "Chapter 17, comparing two systems: 2 versions × 30 tasks × 3 trials",
     } as Record<string, string>,
   },
@@ -71,10 +71,10 @@ const labels = {
   },
   en: {
     x: "Trials to run (log scale)", y: "Tokens per trial (log scale)",
-    total: "total {v}", data: "simulated data", full: "business, full version", vending: "an original Vending-Bench run, about 25M tokens",
+    total: "total {v}", data: "simulated data", full: "business, full version", vending: "one trial of the original Vending-Bench, about 25M tokens",
     run: "{name}: {n} trials, about {lo} to {hi} tokens", useData: "{name}: simulated data; running it at the general scale would take {n} trials",
-    read: "{ex}. {items}. A learned robot policy uses no tokens; its cost is simulation time.",
-    describe: "Estimated tokens per trial times the number of trials gives an exercise's total. {ex}. {items}.",
+    read: "{ex}. {items}. A learned robot policy uses no tokens and is counted by simulation time.",
+    describe: "The estimated range of tokens per trial times the number of trials gives the total of an exercise. {ex}. {items}.",
   },
 };
 
