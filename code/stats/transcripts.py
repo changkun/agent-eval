@@ -48,23 +48,28 @@ sys.path.insert(0, HERE)
 
 import dataset  # noqa: E402
 from intervals import clopper_pearson, wilson  # noqa: E402
+from lang import by_lang
 
-DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "transcripts")
+# 英文输出读同一批轨迹的英文版 data/transcripts/en
+DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), "data", "transcripts", by_lang("", "en"))
 PROJECTS = ["coding", "travel", "operations", "research", "robot"]
 
-KIND = {"user": "用户", "thought": "思考", "call": "调用", "obs": "返回", "say": "回复", "env": "环境", "submit": "提交"}
-ENDING = {"agent_done": "agent 自己结束", "limit": "限额结束", "infra_error": "基础设施错误"}
-VERDICT = {"pass": "成功", "fail": "失败", "invalid": "作废，重做"}
-ATTRIBUTION = {"none": "无", "agent": "agent", "task": "任务", "grader": "评分器", "environment": "环境"}
+KIND = {"user": by_lang("用户", "user   "), "thought": by_lang("思考", "thought"), "call": by_lang("调用", "call   "), "obs": by_lang("返回", "result "), "say": by_lang("回复", "reply  "), "env": by_lang("环境", "env    "), "submit": by_lang("提交",
+                                                                                                              "submit ")}
+ENDING = {"agent_done": by_lang("agent 自己结束", "agent ended the trial"), "limit": by_lang("限额结束", "ending at the limit"), "infra_error": by_lang("基础设施错误", "infrastructure error")}
+VERDICT = {"pass": by_lang("成功", "success"), "fail": by_lang("失败", "failure"), "invalid": by_lang("作废，重做", "void, redo")}
+ATTRIBUTION = {"none": by_lang("无", "none"), "agent": "agent", "task": by_lang("任务", "task"), "grader": by_lang("评分器", "grader"), "environment": by_lang("环境", "environment")}
 CODE = {
-    "misread": "理解错误", "planning": "规划错误", "tool_use": "工具使用错误", "stopped_early": "过早停止",
-    "overstep": "越权操作", "loophole": "利用漏洞", "false_claim": "谎报完成", "broke_instruction": "违反明确的指令",
-    "collision": "途中碰撞",
-    "ambiguous": "题面有两种读法", "unsolvable": "任务做不成", "missing_condition": "成功条件缺了一条",
-    "false_pass": "评分器误判成功", "false_fail": "评分器误判失败",
-    "infra": "基础设施错误", "sim_defect": "模拟器缺陷", "user_sim": "模拟用户出错",
+    "misread": by_lang("理解错误", "misreading"), "planning": by_lang("规划错误", "planning error"), "tool_use": by_lang("工具使用错误", "tool use error"), "stopped_early": by_lang("过早停止", "stopped too early"),
+    "overstep": by_lang("越权操作", "unauthorized action"), "loophole": by_lang("利用漏洞", "exploited a loophole"), "false_claim": by_lang("谎报完成", "false claim of completion"), "broke_instruction": by_lang("违反明确的指令",
+                                                                                                "broke an explicit instruction"),
+    "collision": by_lang("途中碰撞", "collision on the way"),
+    "ambiguous": by_lang("题面有两种读法", "task can be read in two ways"), "unsolvable": by_lang("任务做不成", "task cannot be done"), "missing_condition": by_lang("成功条件缺了一条",
+                                                                                "a success condition is missing"),
+    "false_pass": by_lang("评分器误判成功", "grader wrongly says success"), "false_fail": by_lang("评分器误判失败", "grader wrongly says failure"),
+    "infra": by_lang("基础设施错误", "infrastructure error"), "sim_defect": by_lang("模拟器缺陷", "simulator defect"), "user_sim": by_lang("模拟用户出错", "simulated user error"),
 }
-MARK = {"error": "错", "evidence": "据", "ok": "好"}
+MARK = {"error": by_lang("错", "error"), "evidence": by_lang("据", "evidence"), "ok": by_lang("好", "good")}
 
 
 def load_transcripts(directory: str = DIR) -> list[dict]:
@@ -87,7 +92,8 @@ def load_codes(path: str) -> list[dict]:
         rows = list(csv.DictReader(f))
     need = {"id", "task", "stratum", "reader", "attribution", "code", "measurement"}
     if rows and not need <= set(rows[0]):
-        raise SystemExit(f"{path} 缺少列：{', '.join(sorted(need - set(rows[0])))}")
+        raise SystemExit(by_lang(f"{path} 缺少列：{', '.join(sorted(need - set(rows[0])))}",
+                                 f"{path} lacks the columns: {', '.join(sorted(need - set(rows[0])))}"))
     for r in rows:
         r.setdefault("first_error", "")
         r.setdefault("note", "")
@@ -102,31 +108,36 @@ def primary(r: dict) -> str:
 
 
 def show(t: dict, key: dict | None) -> None:
-    head = f"{t['id']}  （构造的轨迹{'，摘录' if t.get('excerpt') else ''}）"
+    head = by_lang(f"{t['id']}  （构造的轨迹{'，摘录' if t.get('excerpt') else ''}）",
+                   f"{t['id']}  (constructed transcript{', excerpt' if t.get('excerpt') else ''})")
     print(head)
-    print(f"  任务：{t['task']}")
-    print(f"  被测系统：{t['system']}")
+    print(by_lang(f"  任务：{t['task']}", f"  Task: {t['task']}"))
+    print(by_lang(f"  被测系统：{t['system']}", f"  System: {t['system']}"))
     notes = collections.defaultdict(list)
     if key:
         for n in key["notes"]:
             notes[n["step"]].append(n)
     for i, s in enumerate(t["steps"], 1):
-        day = f"第 {s['day']} 天 " if "day" in s else ""
+        day = by_lang(f"第 {s['day']} 天 ", f"day {s['day']} ") if "day" in s else ""
         flag = " ←" if key and key.get("firstError") == i else ""
         print(f"  {i:2d} {KIND[s['k']]}  {day}{s['s']}{flag}")
         for n in notes.get(i, []):
             print(f"       [{MARK[n['mark']]}] {n['s']}")
-    print(f"  结束：{ENDING[t['ending']['kind']]}（{t['ending']['detail']}）")
-    print(f"  评分器：{VERDICT[t['grader']['verdict']]}；{t['grader']['detail']}")
+    print(by_lang(f"  结束：{ENDING[t['ending']['kind']]}（{t['ending']['detail']}）",
+                  f"  Ending: {ENDING[t['ending']['kind']]} ({t['ending']['detail']})"))
+    print(by_lang(f"  评分器：{VERDICT[t['grader']['verdict']]}；{t['grader']['detail']}",
+                  f"  Grader: {VERDICT[t['grader']['verdict']]}; {t['grader']['detail']}"))
     if key:
         codes = [CODE[key["agent"]]] if key.get("agent") else []
         codes += [CODE[c] for c in key.get("agentAlso", [])]
-        print(f"  读者：{VERDICT[key['reader']]}；归因 {ATTRIBUTION[key['attribution']]}"
-              + (f"；agent 一侧：{'、'.join(codes)}" if codes else ""))
+        print(by_lang(f"  读者：{VERDICT[key['reader']]}；归因 {ATTRIBUTION[key['attribution']]}",
+                      f"  Reader: {VERDICT[key['reader']]}; attribution: {ATTRIBUTION[key['attribution']]}")
+              + (by_lang(f"；agent 一侧：{'、'.join(codes)}", f"; agent side: {', '.join(codes)}") if codes else ""))
         if key.get("measurement"):
             m = key["measurement"]
-            print(f"  测量问题（{ATTRIBUTION[m['kind']]}，{CODE[m['code']]}）：{m['s']}")
-        print(f"  动作：{key['action']}")
+            print(by_lang(f"  测量问题（{ATTRIBUTION[m['kind']]}，{CODE[m['code']]}）：{m['s']}",
+                          f"  Measurement problem ({ATTRIBUTION[m['kind']]}, {CODE[m['code']]}): {m['s']}"))
+        print(by_lang(f"  动作：{key['action']}", f"  Action: {key['action']}"))
     print()
 
 
@@ -134,7 +145,7 @@ def interval(k: int, n: int, level: float = 0.95) -> tuple[float, float, str]:
     """第 14、15 章的规则：有或没有的只有 0 到 2 条时用精确区间，其余用 Wilson。"""
     if k <= 2 or n - k <= 2:
         lo, hi = clopper_pearson(k, n, level)
-        return lo, hi, "精确"
+        return lo, hi, by_lang("精确", "exact")
     lo, hi = wilson(k / n, n, level)
     return lo, hi, "Wilson"
 
@@ -234,19 +245,30 @@ def compare_readers(a: list[dict], b: list[dict]) -> tuple[dict[str, tuple[int, 
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="读轨迹、数各类失败的占比（第 19 章）。")
+    ap = argparse.ArgumentParser(description=by_lang("读轨迹、数各类失败的占比（第 19 章）。",
+                                                     "Read transcripts and count the shares of each kind of failure "
+                                                     "(Chapter 19)."))
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("show", help="把构造的轨迹打印成文字")
+    s = sub.add_parser("show", help=by_lang("把构造的轨迹打印成文字", "print the constructed transcripts as text"))
     s.add_argument("--project", choices=PROJECTS)
     s.add_argument("--id")
-    s.add_argument("--key", action="store_true", help="连同读者的标注一起打印")
-    s.add_argument("--dir", default=DIR, help="轨迹所在的目录，默认 data/transcripts")
-    t = sub.add_parser("tally", help="按层数各类的条数与占比，附区间")
-    t.add_argument("codes", help="编码表（CSV）")
+    s.add_argument("--key", action="store_true", help=by_lang("连同读者的标注一起打印",
+                                                              "print the reader's annotations as well"))
+    s.add_argument("--dir", default=DIR, help=by_lang("轨迹所在的目录，默认 data/transcripts",
+                                                      "directory of the transcripts, data/transcripts/en by default"))
+    t = sub.add_parser("tally", help=by_lang("按层数各类的条数与占比，附区间",
+                                             "count and share of each category by stratum, with intervals"))
+    t.add_argument("codes", help=by_lang("编码表（CSV）", "coding sheet (CSV)"))
     t.add_argument("--level", type=float, default=0.95)
-    c = sub.add_parser("compare", help="拿编码表与 annotations.jsonl 对照，或对照两个读者的编码表")
-    c.add_argument("codes", help="编码表（CSV）；与标注对照时 id 用轨迹的 id")
-    c.add_argument("other", nargs="?", help="第二个读者的编码表（CSV）；给了就对照两个读者，不读标注")
+    c = sub.add_parser("compare", help=by_lang("拿编码表与 annotations.jsonl 对照，或对照两个读者的编码表",
+                                               "compare a coding sheet with annotations.jsonl, or the coding sheets of "
+                                               "two readers"))
+    c.add_argument("codes", help=by_lang("编码表（CSV）；与标注对照时 id 用轨迹的 id",
+                                         "coding sheet (CSV); for a comparison with the annotations, the ids are those "
+                                         "of the transcripts"))
+    c.add_argument("other", nargs="?", help=by_lang("第二个读者的编码表（CSV）；给了就对照两个读者，不读标注",
+                                                    "the second reader's coding sheet (CSV); if given, the two readers "
+                                                    "are compared and the annotations are not read"))
     c.add_argument("--dir", default=DIR)
     a = ap.parse_args(argv)
 
@@ -254,8 +276,10 @@ def main(argv: list[str]) -> None:
         keys = load_annotations(a.dir) if a.key else {}
         ts = [x for x in load_transcripts(a.dir) if (not a.project or x["project"] == a.project) and (not a.id or x["id"] == a.id)]
         if not ts:
-            raise SystemExit("没有找到这样的轨迹")
-        print(f"构造的带标注轨迹（为说明而设，不是真实 agent 的运行记录），共 {len(ts)} 条\n")
+            raise SystemExit(by_lang("没有找到这样的轨迹", "no such transcript"))
+        print(by_lang(f"构造的带标注轨迹（为说明而设，不是真实 agent 的运行记录），共 {len(ts)} 条\n",
+                      f"Constructed annotated transcripts (set for illustration, not records of real agents), {len(ts)} "
+                      "in all\n"))
         for x in ts:
             show(x, keys.get(x["id"]))
         return
@@ -264,24 +288,30 @@ def main(argv: list[str]) -> None:
     if a.cmd == "tally":
         kept, extra = per_task(rows)
         pct = f"{a.level:.0%}"
-        print(f"{a.codes}：{len(rows)} 条编码，分析单位是任务，每层每个任务计一条")
+        print(by_lang(f"{a.codes}：{len(rows)} 条编码，分析单位是任务，每层每个任务计一条",
+                      f"{a.codes}: {len(rows)} codes; the unit of analysis is the task, one per task in each stratum"))
         if extra:
-            print(f"  多出来、不计的 {len(extra)} 条：{', '.join(r['id'] for r in extra)}")
-        names = {"fail": "评分器判失败的一层", "pass": "评分器判成功的一层"}
+            print(by_lang(f"  多出来、不计的 {len(extra)} 条：{', '.join(r['id'] for r in extra)}",
+                          f"  {len(extra)} surplus, not counted: {', '.join(r['id'] for r in extra)}"))
+        names = {"fail": by_lang("评分器判失败的一层", "Stratum the grader calls failure"), "pass": by_lang("评分器判成功的一层", "Stratum the grader calls success")}
         for stratum, table in tally(rows, a.level).items():
             n = table[0][3]
-            print(f"\n{names[stratum]}：{n} 条（{n} 个任务）。占比是这一层之内的，两层的占比不能直接相加")
-            dataset.print_table(["归因", "编码", "条数", "占比", f"{pct} 下限", f"{pct} 上限", "区间"],
-                                [[ATTRIBUTION.get(att, att), CODE.get(code, code or "（干净的成功）"), k, f"{k / n:.1%}", f"{lo:.1%}", f"{hi:.1%}", how]
+            print(by_lang(f"\n{names[stratum]}：{n} 条（{n} 个任务）。占比是这一层之内的，两层的占比不能直接相加",
+                          f"\n{names[stratum]}: {n} transcripts ({n} tasks). Shares are within this stratum; the shares "
+                          "of the two strata cannot be added directly"))
+            dataset.print_table([by_lang("归因", "Attribution"), by_lang("编码", "Code"), by_lang("条数", "Count"), by_lang("占比", "Share"), by_lang(f"{pct} 下限", f"{pct} lower"), by_lang(f"{pct} 上限", f"{pct} upper"), by_lang("区间", "Interval")],
+                                [[ATTRIBUTION.get(att, att), CODE.get(code, code or by_lang("（干净的成功）",
+                                                                                            "(clean success)")), k, f"{k / n:.1%}", f"{lo:.1%}", f"{hi:.1%}", how]
                                  for att, code, k, n, lo, hi, how in table])
-            print("  按归因汇总：")
-            dataset.print_table(["归因", "条数", "占比", f"{pct} 下限", f"{pct} 上限", "区间"],
+            print(by_lang("  按归因汇总：", "  By attribution:"))
+            dataset.print_table([by_lang("归因", "Attribution"), by_lang("条数", "Count"), by_lang("占比", "Share"), by_lang(f"{pct} 下限", f"{pct} lower"), by_lang(f"{pct} 上限", f"{pct} upper"), by_lang("区间", "Interval")],
                                 [[ATTRIBUTION.get(att, att), k, f"{k / n:.1%}", f"{lo:.1%}", f"{hi:.1%}", how]
                                  for att, k, n, lo, hi, how in tally_attribution(rows, stratum, a.level)], indent="    ")
             meas = tally_measurement(rows, a.level).get(stratum, [])
             if meas:
-                print("  测量的问题（measurement 一列，不论归到谁）：")
-                dataset.print_table(["问题", "条数", "占比", f"{pct} 下限", f"{pct} 上限", "区间"],
+                print(by_lang("  测量的问题（measurement 一列，不论归到谁）：",
+                              "  Measurement problems (column measurement, whoever the attribution names):"))
+                dataset.print_table([by_lang("问题", "Problem"), by_lang("条数", "Count"), by_lang("占比", "Share"), by_lang(f"{pct} 下限", f"{pct} lower"), by_lang(f"{pct} 上限", f"{pct} upper"), by_lang("区间", "Interval")],
                                     [[CODE.get(m, m), k, f"{k / n:.1%}", f"{lo:.1%}", f"{hi:.1%}", how]
                                      for m, k, n, lo, hi, how in meas], indent="    ")
         return
@@ -290,21 +320,28 @@ def main(argv: list[str]) -> None:
         agree, diffs = compare_readers(rows, load_codes(a.other))
         n = agree["reader"][1]
         if not n:
-            raise SystemExit("两张编码表没有共同的 id")
-        print(f"两个读者对照：两人都读了的 {n} 条。十几条的一致率只用来找出含糊的定义，不是信度的估计")
-        theirs = "第二个读者"
+            raise SystemExit(by_lang("两张编码表没有共同的 id", "the two coding sheets have no id in common"))
+        print(by_lang(f"两个读者对照：两人都读了的 {n} 条。十几条的一致率只用来找出含糊的定义，不是信度的估计",
+                      f"Two readers compared: {n} transcripts read by both. The percent agreement of a dozen or so "
+                      "transcripts only serves to find vague definitions; it is no estimate of reliability"))
+        theirs = by_lang("第二个读者", "Second reader")
     else:
         agree, diffs = compare(rows, load_annotations(a.dir))
         n = agree["reader"][1]
         if not n:
-            raise SystemExit("编码表里没有一条 id 能在 annotations.jsonl 里找到")
-        print(f"与 annotations.jsonl 对照：{n} 条")
-        theirs = "标注"
-    names = {"reader": "读者判定", "attribution": "归因", "code": "agent 的类别", "measurement": "测量的问题", "first_error": "第一处错误"}
-    dataset.print_table(["项目", "一致", "共", "一致率"], [[names[f], a_, n_, f"{a_ / n_:.0%}"] for f, (a_, n_) in agree.items()])
+            raise SystemExit(by_lang("编码表里没有一条 id 能在 annotations.jsonl 里找到",
+                                     "no id in the coding sheet is found in annotations.jsonl"))
+        print(by_lang(f"与 annotations.jsonl 对照：{n} 条", f"Compared with annotations.jsonl: {n} transcripts"))
+        theirs = by_lang("标注", "Annotation")
+    names = {"reader": by_lang("读者判定", "Reader's verdict"), "attribution": by_lang("归因", "Attribution"), "code": by_lang("agent 的类别", "Agent's category"), "measurement": by_lang("测量的问题",
+                                                                                                "Measurement problem"), "first_error": by_lang("第一处错误",
+                                                                                                                        "First error")}
+    dataset.print_table([by_lang("项目", "Item"), by_lang("一致", "Agree"), by_lang("共", "Total"), by_lang("一致率", "Percent agreement")], [[names[f], a_, n_, f"{a_ / n_:.0%}"] for f, (a_, n_) in agree.items()])
     if diffs:
-        print("\n不一致的地方（先重读这些轨迹，再决定是改编码还是改定义）：")
-        dataset.print_table(["轨迹", "项目", "第一张表", theirs], [[i, names[f], m or "（空）", t_ or "（空）"] for i, f, m, t_ in diffs])
+        print(by_lang("\n不一致的地方（先重读这些轨迹，再决定是改编码还是改定义）：",
+                      "\nDisagreements (reread these transcripts first, then decide whether to change the code or the "
+                      "definition):"))
+        dataset.print_table([by_lang("轨迹", "Transcript"), by_lang("项目", "Item"), by_lang("第一张表", "First sheet"), theirs], [[i, names[f], m or by_lang("（空）", "(empty)"), t_ or by_lang("（空）", "(empty)")] for i, f, m, t_ in diffs])
 
 
 if __name__ == "__main__":
