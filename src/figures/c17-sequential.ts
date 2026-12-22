@@ -99,7 +99,7 @@ const labels = {
     pair_null: "P3 对 P3", pair_small: "P3+ 对 P3", pair_mid: "P1 对 P2", pair_large: "P3+ 对 P2",
   },
   en: {
-    cs: "Confidence sequence: share stopped so far", naive: "Ordinary interval from pair 10 on: share wrongly stopped", fixed: "Fixed sample: run n pairs, look once", band: "10 to 60 pairs",
+    cs: "Confidence sequence: share stopped so far", naive: "Ordinary interval from pair 10: wrongly stopped", fixed: "Fixed sample: run n pairs, look once", band: "10 to 60 pairs",
     y: "Share of simulated evaluations stopped", x: "Pairs done (log scale)", nFixed: "n = {n}",
     readNull: "The two policies are truly equal (simulated data, P3 against P3): the confidence sequence wrongly stops within {N} pairs in {cs} of the simulations, no more than 5%. Looking at an ordinary 95% interval after every pair from pair 10 on and stopping when it excludes 0 has wrongly stopped {n30} of the simulations by 30 pairs, {n100} by 100, {nN} by {N}. A fixed sample of {nf} pairs, planned for an assumed {plan} percentage points and looked at only once, makes a wrong call with probability 5%.",
     read: "{pair}, true difference {d} percentage points (simulated data). A fixed sample planned for an assumed {plan} points at 80% power takes {nf} pairs; its power at the true difference is {pf}. Confidence sequence: {csf} have stopped by pair {nf}; {csN} stop within {N} pairs, with a median of {med} pairs when they stop; {less} of the simulations use fewer pairs than the fixed sample.",
