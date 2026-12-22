@@ -53,7 +53,7 @@ function parse(s: string, ids: boolean): { id: string; z: number }[] {
 
 const labels = {
   zh: {
-    x: "z（正值：在语音里比整体下降预期的更难）",
+    x: "z（正值：在语音里比整体下降预期的更难）", xShort: "z（正值：在语音里比整体下降预期的更难）",
     airline: "航空", retail: "零售", telecom: "电信",
     ring: "论文人工分析过的“语音里变难”的零售任务", dot: "一个任务",
     sim: "278 个任务里显著更容易的 6 个：原因不在语音",
@@ -64,7 +64,7 @@ const labels = {
     describe: "τ-bench 公开逐题结果上的题目功能差异：278 个任务里没有任务在语音里显著更难，显著更容易的 {easyA} 个，原因在任务写法、模拟用户和计分方式；电信 114 个任务两侧用同一个模拟用户时，一个也不显著。",
   },
   en: {
-    x: "z (positive: harder in voice than the common drop predicts)",
+    x: "z (positive: harder in voice than the common drop predicts)", xShort: "z (positive: harder than the common drop predicts)",
     airline: "Airline", retail: "Retail", telecom: "Telecom",
     ring: "retail tasks the paper analyzed as harder in voice", dot: "one task",
     sim: "6 significantly easier (278 tasks), not due to voice",
@@ -140,7 +140,7 @@ function render(st: State<P>, lang: Lang): string {
     }
   });
   const axY = bottom + 6;
-  out.push(axis({ scale: x, orient: "bottom", at: axY, span: [axY, axY], title: L.x, count: narrow ? 5 : 10, format: (v) => String(Math.round(v)) }));
+  out.push(axis({ scale: x, orient: "bottom", at: axY, span: [axY, axY], title: W < 345 ? L.xShort : L.x, count: narrow ? 5 : 10, format: (v) => String(Math.round(v)) }));
   const ro = readoutFit(tpl(L[`read_${p.set}`], vars(p, lang)), W, axY + 46);
   out.push(ro.svg);
   return svg(W, ro.end + 4, describe(st, lang), ...out);
