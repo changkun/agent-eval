@@ -42,7 +42,7 @@ const labels = {
     y: "Success rate", yd: "Difference (points)", x: "Token budget (log scale)",
     h1: "{m}-H1 with 95% interval", h2: "{m}-H2 with 95% interval", other: "The other four systems", diff: "{m}-H1 minus {m}-H2",
     cross: "sign changes", tick: "{v}",
-    read: "{name} (simulated data, {n} tasks): {a} and {b} share a model and differ in the harness. At a budget of 200k tokens, {a} minus {b} is {d1} points (95% interval {l1} to {h1}); at the run's own limits it is {d2} ({l2} to {h2}). {cross}{verdict}",
+    read: "In the {name} (simulated data, {n} tasks), {a} and {b} share a model and differ in the harness. At a budget of 200k tokens, {a} minus {b} is {d1} points (95% interval {l1} to {h1}); at the run's own limits it is {d2} ({l2} to {h2}). {cross}{verdict}",
     crossAt: "The observed difference changes sign near {c} tokens, an estimate. ", noCross: "The observed difference keeps its sign at every budget. ",
     rev: "Both intervals exclude 0 with opposite signs: a comparison at 200k tokens alone reverses the one with the budget opened up.",
     noRev: "Not both intervals exclude 0; whether this pair's order flips with the budget is not settled on {n} tasks.",

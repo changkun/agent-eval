@@ -35,8 +35,8 @@ const labels = {
     boot: "minimum in one resample", est: "minimum on the data, 95% ranges",
     x1: "Tokens per trial (budget opened up, log scale)", x2: "Cap at the minimum (log scale)", y2: "Lowest tokens per success",
     w: "{v}",
-    read: "Coding project, {s} (simulated data, {nt} tasks, {n} trials, infrastructure failures left out): with the budget opened up a trial uses {mean} × 10⁴ tokens on average, median {med}, 90th percentile {p90}; the longest 10% of trials use {top}% of all tokens and {fs}% goes to failed trials. Tokens per success are lowest at a cap of {cap}, at {val}. Over {reps} task resamples the cap at the minimum has a 95% range of {blo} to {bhi}, and the lowest value {vlo} to {vhi} (all × 10⁴ tokens).",
-    describe: "Coding project, {s}, simulated data: {mean} × 10⁴ tokens per trial on average, median {med}; tokens per success are lowest at a cap of {cap} × 10⁴, bootstrap 95% range {blo} to {bhi}.",
+    read: "Coding project, {s} (simulated data, {nt} tasks, {n} trials, infrastructure errors left out): with the budget opened up a trial uses {mean} tokens on average, median {med}, 90th percentile {p90}; the longest 10% of trials use {top}% of all tokens and {fs}% goes to failed trials. Tokens per success are lowest at a cap of {cap}, at {val}. Over {reps} bootstrap resamples by task, the cap at the minimum has a 95% range of {blo} to {bhi}, and the lowest value {vlo} to {vhi} tokens.",
+    describe: "Coding project, {s}, simulated data: {mean} tokens per trial on average, median {med}; tokens per success are lowest at a cap of {cap}, bootstrap 95% range {blo} to {bhi}.",
   },
 };
 
@@ -49,7 +49,7 @@ const params = {
 
 type P = { system: string };
 
-const wan = (v: number) => (v / 1e4).toFixed(1);
+const wan = (v: number, lang: Lang) => lang === "zh" ? (v / 1e4).toFixed(1) : v < 1e6 ? `${Math.round(v / 1e3)}k` : `${+(v / 1e6).toFixed(3)}M`;
 
 function stats(system: string) {
   const trials = trialsOf("coding", system), totals = trials.map((x) => x.total);
@@ -60,13 +60,13 @@ function stats(system: string) {
   return { trials, n, mean: sum / n, med: quantile(totals, 0.5), p90: quantile(totals, 0.9), top, failed };
 }
 
-function vars(p: P) {
+function vars(p: P, lang: Lang) {
   const st = stats(p.system), m = cheapest("coding", p.system), b = cheapestBoot("coding", p.system, REPS, SEED);
   return {
     s: p.system, n: st.n, nt: taskCount("coding", p.system),
-    mean: wan(st.mean), med: wan(st.med), p90: wan(st.p90), top: Math.round(st.top * 100), fs: (st.failed * 100).toFixed(1),
-    cap: wan(m.budget), val: wan(m.perSuccess), reps: REPS,
-    blo: wan(b.budget[0]), bhi: wan(b.budget[1]), vlo: wan(b.perSuccess[0]), vhi: wan(b.perSuccess[1]),
+    mean: wan(st.mean, lang), med: wan(st.med, lang), p90: wan(st.p90, lang), top: Math.round(st.top * 100), fs: (st.failed * 100).toFixed(1),
+    cap: wan(m.budget, lang), val: wan(m.perSuccess, lang), reps: REPS,
+    blo: wan(b.budget[0], lang), bhi: wan(b.budget[1], lang), vlo: wan(b.perSuccess[0], lang), vhi: wan(b.perSuccess[1], lang),
   };
 }
 
@@ -84,7 +84,7 @@ function render(st: State<P>, lang: Lang): string {
   out.push(lg.svg);
 
   const s = stats(p.system), m = cheapest("coding", p.system), b = cheapestBoot("coding", p.system, REPS, SEED);
-  const fmtW = (v: number) => tpl(L.w, { v: String(Math.round(v / 1e4)) });
+  const fmtW = (v: number) => tpl(L.w, { v: lang === "zh" ? String(Math.round(v / 1e4)) : wan(v, lang) });
 
   // Upper panel: one dot per trial, spread over the height in a fixed pattern.
   const t1 = 14 + lg.height + 14, H1 = narrow ? 120 : 140;
@@ -127,13 +127,13 @@ function render(st: State<P>, lang: Lang): string {
   ]);
   out.push(lg2.svg);
 
-  const ro = readoutFit(tpl(L.read, vars(p)), W, t2 + H2 + 52 + lg2.height + 18);
+  const ro = readoutFit(tpl(L.read, vars(p, lang)), W, t2 + H2 + 52 + lg2.height + 18);
   out.push(ro.svg);
   return svg(W, ro.end + 4, describe(st, lang), ...out);
 }
 
 function describe(st: State<P>, lang: Lang): string {
-  return tpl(labels[lang].describe, vars(st.p));
+  return tpl(labels[lang].describe, vars(st.p, lang));
 }
 
 export default defineFigure({

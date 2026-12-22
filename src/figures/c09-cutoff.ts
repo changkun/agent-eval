@@ -34,11 +34,11 @@ const labels = {
     cheapOther: "每次成功用 token 最少的是 {cheap}（{cheapc}）。", cheapSame: "它也是每次成功用 token 最少的。", cheapNone: "没有系统成功。",
   },
   en: {
-    rate: "Success rate under a budget of {b} × 10⁴ tokens", cost: "Tokens per success (log scale)", x: "Token budget (log scale)",
+    rate: "Success rate under a budget of {b} tokens", cost: "Tokens per success (log scale)", x: "Token budget (log scale)",
     note: "{c}", none: "no success", h1: "H1: filled dot, solid line", h2: "H2: hollow dot, dashed line", low: "lowest", cap: "budget",
     w: "{v}",
-    read: "{name}, budget {b} × 10⁴ tokens (simulated data, {n} tasks per system): ranked by success rate, {order} (\">\" where the paired difference of two neighbours has a 95% interval that excludes 0, \"≈\" where it does not). The top system {top} spends {topc} tokens per success; {cheapNote} With the budget opened up, {inf} ranks first. The two harnesses of M1 differ by {d} points (95% interval {lo} to {hi}).",
-    describe: "{name}, simulated data, budget {b} × 10⁴ tokens: ranked {order}; the fewest tokens per success is {cheap}.",
+    read: "{name}, budget {b} tokens (simulated data, {n} tasks per system): ranked by success rate, {order} (\">\" where the paired difference of two neighboring systems, matched by task, has a 95% interval that excludes 0, \"≈\" where it does not). The top system, {top}, uses {topc} tokens per success; {cheapNote} With the budget opened up, {inf} ranks first. The two harnesses of M1 differ by {d} points (95% interval {lo} to {hi}).",
+    describe: "{name}, simulated data, budget {b} tokens: ranked {order}; the fewest tokens per success is {cheap}.",
     name_coding: "Coding project", name_travel: "Travel booking project", sep: ", ",
     cheapOther: "the fewest per success is {cheap} ({cheapc}).", cheapSame: "it is also the one with the fewest per success.", cheapNone: "no system succeeds.",
   },
@@ -57,8 +57,8 @@ const params = {
 
 type P = { project: BudgetProject; budget: number };
 
-// Tokens in units of 10^4, to the slider's three significant figures.
-const wan = (v: number) => sig(v / 1e4, 3);
+// Tokens to the slider's three significant figures: in units of 10^4 in Chinese, in k and M in English.
+const wan = (v: number, lang: Lang) => lang === "zh" ? sig(v / 1e4, 3) : v < 999500 ? `${+(v / 1e3).toPrecision(3)}k` : `${+(v / 1e6).toPrecision(3)}M`;
 const pts = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(1)}`;
 
 function ranked(project: BudgetProject, B: number): string[] {
@@ -75,12 +75,12 @@ function separable(project: BudgetProject, a: string, b: string, B: number): boo
 function vars(p: P, lang: Lang) {
   const L = labels[lang], B = p.budget * 1e4;
   const order = ranked(p.project, B);
-  const fmtCost = (s: string) => { const c = costAt(p.project, s, B).perSuccess; return Number.isNaN(c) ? L.none : tpl(L.w, { v: wan(c) }); };
+  const fmtCost = (s: string) => { const c = costAt(p.project, s, B).perSuccess; return Number.isNaN(c) ? L.none : tpl(L.w, { v: wan(c, lang) }); };
   const cheap = [...SYSTEMS].filter((s) => !Number.isNaN(costAt(p.project, s, B).perSuccess))
     .sort((a, b) => costAt(p.project, a, B).perSuccess - costAt(p.project, b, B).perSuccess)[0];
   const d = diffAt(p.project, "M1-H1", "M1-H2", B);
   return {
-    name: L[`name_${p.project}`], b: sig(p.budget, 3), n: d.n,
+    name: L[`name_${p.project}`], b: wan(B, lang), n: d.n,
     order: order.map((s, i) => (i === 0 ? s : `${separable(p.project, order[i - 1], s, B) ? " > " : " ≈ "}${s}`)).join(""),
     top: order[0], topc: fmtCost(order[0]),
     cheap: cheap ?? L.none, cheapc: cheap ? fmtCost(cheap) : "",
@@ -108,16 +108,16 @@ function render(st: State<P>, lang: Lang): string {
     const e = rateAt(p.project, s, B), c = costAt(p.project, s, B).perSuccess;
     return {
       label: s, est: e.mean, lo: e.lo, hi: e.hi, color: COLOR[s.slice(0, 2)], hollow: s.endsWith("H2"),
-      note: Number.isNaN(c) ? L.none : tpl(L.note, { c: wan(c) }), strong: s === order[0],
+      note: Number.isNaN(c) ? L.none : tpl(L.note, { c: wan(c, lang) }), strong: s === order[0],
     };
-  }), { w: W, top: 14 + lg.height + 8, domain: [0, 0.8], xTitle: tpl(L.rate, { b: sig(p.budget, 3) }), format: (v) => `${Math.round(v * 100)}%`, gutter: 70, noteGutter: 70, rowH: 26 });
+  }), { w: W, top: 14 + lg.height + 8, domain: [0, 0.8], xTitle: tpl(L.rate, { b: wan(B, lang) }), format: (v) => `${Math.round(v * 100)}%`, gutter: 70, noteGutter: 70, rowH: 26 });
   out.push(fr.svg);
 
   // Lower panel: tokens per success against the budget.
   const t2 = fr.end + 22, H2 = narrow ? 170 : 190;
   const y = log([Y0, Y1], [t2 + H2, t2]);
   const yTicks = [3e5, 1e6, 3e6, 1e7];
-  const fmtW = (v: number) => tpl(L.w, { v: String(Math.round(v / 1e4)) });
+  const fmtW = (v: number) => tpl(L.w, { v: lang === "zh" ? String(Math.round(v / 1e4)) : wan(v, lang) });
   const left = titledLeft({ scale: y, count: 4, format: fmtW, ticks: yTicks }, narrow ? 40 : 52);
   const right = W - 24;
   const x = log([X0, X1], [left, right]);
