@@ -79,12 +79,12 @@ const labels = {
     x: "Simulated day reached when interrupted", rate: "cut by a rate limit", sim: "cut by a simulator error", waits: "rate limit becomes a wait",
     kept: "kept by checkpoints", lost: "to be rerun after the interruption", ck: "checkpoint",
     row: "{s} · {t} · trial {i}", rowShort: "{ss} {t}/{i}",
-    read: "In the operations project's simulated companion data, {all} of 240 trials were cut short by an infrastructure error{gw}. Without checkpoints all {n} rerun from day 0, wasting about {tokNo} tokens and {hNo} hours. With a checkpoint every {k} simulated days {lossText}; {resumed} of them resume from a checkpoint and are marked as resumed, with the day they resumed from; those that had not reached the first checkpoint rerun from the start. A full trial writes {per} checkpoints. Tokens and hours are spread evenly over the days reached, an approximation.",
+    read: "In the companion simulated data of the long-running business project, {all} of 240 trials were cut short by an infrastructure error{gw}. Without checkpoints all {n} rerun from day 0, wasting about {tokNo} tokens and {hNo} hours. With a checkpoint every {k} simulated days {lossText}; {resumed} of them resume from a checkpoint and are marked as resumed, with the day they resumed from; those that had not reached the first checkpoint rerun from the start. A full trial writes {per} checkpoints. Tokens and hours are spread evenly over the days reached, an approximation.",
     gwOn: "; once the model gateway retries rate-limited calls with backoff, the 8 rate-limit errors no longer interrupt, leaving 4 simulator errors",
     gwOff: " (8 rate-limit errors, 4 simulator errors)",
     lossSome: "only the part after the latest checkpoint is lost: about {tokCk} tokens and {hCk} hours ({share})",
     lossNone: "a checkpoint was written on the very day of each interruption, so almost nothing is lost",
-    describe: "The interrupted trials of the operations project's simulated data with a checkpoint every {k} simulated days: rerunning without checkpoints wastes about {tokNo} tokens and {hNo} hours, with checkpoints {lossShort}.",
+    describe: "The interrupted trials of the simulated data of the long-running business project with a checkpoint every {k} simulated days: rerunning without checkpoints wastes about {tokNo} tokens and {hNo} hours, with checkpoints {lossShort}.",
   },
 };
 

@@ -1,5 +1,5 @@
 // How many trials to run at once against a model API's rate limits. A constructed
-// steady-state model, fed with the coding project's simulated companion data: the 2,004
+// steady-state model, fed with the companion simulated data of the coding project: the 2,004
 // trials of the standard resource setting that ended without an infrastructure error give
 // each trial's duration, number of model calls (steps) and tokens; the readouts scale
 // shares and means to a run of 2,280 trials. The limits are the three tiers that
@@ -138,10 +138,10 @@ const labels = {
     fit: "most workers within the limits",
     yLow: "Trials", xLow: "Wall-clock minutes per trial (last bin: {m} and more)", limit: "time limit 30 min",
     okL: "valid ending", pushedL: "pushed past the time limit", failL: "ended by a rate-limit error (expected)",
-    read: "{w} workers, cache hits {h}, Claude Opus 5.5's {tier} (13 December 2026): the {bind} limit binds first; at most {fit} workers fit within the limits. About {tph} trials start per hour, so {run} take about {wall} hours. {effect}At the same day's prices the run costs about ${base}{waste}. The model and its parameters are illustrative; the trials' durations, steps and tokens come from the coding project's simulated companion data, and M1 is not Claude.",
+    read: "{w} workers, cache hits {h}, Claude Opus 5.5's {tier} (December 13, 2026): the {bind} limit binds first; at most {fit} workers fit within the limits. About {tph} trials start per hour, so {run} take about {wall} hours. {effect}At the same day's prices the run costs about ${base}{waste}. The model and its parameters are set for illustration; the trials' durations, steps and tokens come from the companion simulated data of the coding project, and M1 is not Claude.",
     under: "Demand stays within the limits; no request is refused.",
-    backoffWait: "About {rej} of requests are refused and each trial takes {rho} times as long; about {pushed} trials ({pp}) are pushed past the 30-minute limit and would be recorded as limit endings, though they are infrastructure errors.",
-    backoffWork: "About {rej} of requests are refused and each trial takes {rho} times as long; the time limit leaves out waiting, so endings are unaffected and only wall time is lost.",
+    backoffWait: "About {rej} of requests are refused and each trial takes {rho} times as long; about {pushed} trials ({pp}) are pushed past the 30-minute limit and would be recorded as endings at the limit, though they are infrastructure errors.",
+    backoffWork: "About {rej} of requests are refused and each trial takes {rho} times as long; the time limit leaves out waiting, so endings are unaffected and only wall-clock time is lost.",
     backoffNone: "About {rej} of requests are refused and each trial takes {rho} times as long; no trial is pushed past the time limit yet.",
     capped: "About {rej} of requests are refused; about {fail} trials ({fp}) end in a rate-limit error and must be rerun{andPushed}.",
     andPushed: "; about {pushed} more are pushed past the time limit",

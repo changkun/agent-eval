@@ -4,7 +4,7 @@
 // own, and the agent harness inside the worker sends tool calls into it. Model calls go
 // out through a gateway that keeps the number of calls within the provider's rate limits
 // and retries rate-limited calls with backoff, recording every retry. A budget meter adds
-// up each trial's tokens, cost and wall time; when a trial reaches its cap the scheduler
+// up each trial's tokens, cost and wall-clock time; when a trial reaches its cap the scheduler
 // stops it. Every attempt of every trial is written to the result store with its ending,
 // so a rerun never overwrites the first attempt. A checkpoint store keeps the state of
 // long trials. The project toggle swaps what the sandbox is: a container for the coding
@@ -31,7 +31,7 @@ const words = {
     boxShort: { coding: "沙箱", operations: "模拟生意", research: "研究沙箱", robot: "仿真场景" } as Record<Project, string>,
   },
   en: {
-    pname: { coding: "coding and travel", operations: "operations", research: "research", robot: "robot" } as Record<Project, string>,
+    pname: { coding: "coding and travel", operations: "long-running business", research: "open-ended research", robot: "robot" } as Record<Project, string>,
     boxShort: { coding: "sandbox", operations: "simulated business", research: "research sandbox", robot: "simulated scene" } as Record<Project, string>,
   },
 };
@@ -63,8 +63,8 @@ const labels = {
   },
   en: {
     sched: "Scheduler", schedNote: "dispatches trials in interleaved order; separates infrastructure errors from the agent's failures and decides what is rerun",
-    meter: "Budget meter", meterNote: "each trial's tokens, cost and wall time; stops it at the cap",
-    meterResearch: "Budget meter", meterResearchNote: "each trial's tokens, GPU hours and wall time; stops it when the compute runs out",
+    meter: "Budget meter", meterNote: "each trial's tokens, cost and wall-clock time; stops it at the cap",
+    meterResearch: "Budget meter", meterResearchNote: "each trial's tokens, GPU hours and wall-clock time; stops it when the compute runs out",
     store: "Result store", storeNote: "outcomes, transcripts and execution logs; one record per attempt, a rerun overwrites nothing",
     storeRobot: "Result store", storeRobotNote: "outcomes, transcripts, execution logs and video; one record per attempt",
     workers: "Worker pool", workersNote: "W in parallel, each running one trial at a time; the agent harness runs here, outside the sandbox",
@@ -79,11 +79,11 @@ const labels = {
     real: "Real-robot queue", realNote: "emergency stop, a person on watch, scene reset; hardware wear logged",
     dispatch: "dispatch", usage: "usage and time", stop: "stop at\nthe cap", record: "one record\nper attempt",
     tool: "tool calls", call: "model calls", limit: "requests within limits", snap: "state and snapshots", pass: "policies that passed in simulation",
-    describe: "The execution layer ({p}): the scheduler hands trials to a worker pool, and each trial runs its tool calls in its own {box}; model calls go through a gateway that keeps concurrency within the provider's limits and retries rate-limited calls with backoff; a budget meter adds up each trial's tokens, cost and wall time, and the scheduler stops a trial at its cap; each attempt's ending and transcript go to the result store, and a rerun overwrites nothing. {extra}",
+    describe: "The execution layer ({p}): the scheduler hands trials to a worker pool, and each trial runs its tool calls in its own {box}; model calls go through a gateway that keeps concurrency within the provider's limits and retries rate-limited calls with backoff; a budget meter adds up each trial's tokens, cost and wall-clock time, and the scheduler stops a trial at its cap; each attempt's ending and transcript go to the result store, and a rerun overwrites nothing. {extra}",
     extraCoding: "The state of long trials is kept in a checkpoint store.",
-    extraOps: "An operations trial takes hours, so the checkpoint store keeps the simulated business and the agent's state, and an interrupted trial resumes from the latest checkpoint.",
+    extraOps: "A trial of the long-running business project takes hours, so the checkpoint store keeps the simulated business and the agent's state, and an interrupted trial resumes from the latest checkpoint.",
     extraRobot: "Policies that pass in simulation go to a queue of real robots, with an emergency stop, a person on watch and a scene reset, and hardware wear is logged.",
-    extraResearch: "The research sandbox runs code and GPU experiments behind a network that admits only the search API and data sources; the budget meter also counts GPU hours, and running out of compute is a limit ending; the experiments' intermediate results go to checkpoints.",
+    extraResearch: "The research sandbox runs code and GPU experiments behind a network that admits only the search API and data sources; the budget meter also counts GPU hours, and running out of compute is an ending at the limit; the experiments' intermediate results go to checkpoints.",
   },
 };
 
@@ -92,7 +92,7 @@ const params = {
     kind: "choice", label: { en: "Project", zh: "项目" }, default: "coding", control: "buttons",
     options: [
       { value: "coding", label: { en: "Coding and travel", zh: "编码与旅行" } },
-      { value: "operations", label: { en: "Operations", zh: "长期经营" } },
+      { value: "operations", label: { en: "Business", zh: "长期经营" } },
       { value: "research", label: { en: "Research", zh: "开放式研究" } },
       { value: "robot", label: { en: "Robot", zh: "机器人" } },
     ],

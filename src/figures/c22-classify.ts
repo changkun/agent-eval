@@ -110,16 +110,16 @@ const words = {
     inspect: {
       agent: "a sample error: by default it stops the whole evaluation; with retry_on_error it is retried, treating the agent's own failure as an infrastructure error.",
       timeDeploy: "after time_limit the sample is scored as usual, nearly always as incorrect, and counted.",
-      budget: "after token_limit the sample is scored and counted. cost_limit is not a hard cap: calls in flight still add spend.",
+      budget: "after token_limit the sample is scored and counted. cost_limit is not a hard limit: calls in flight still add spend.",
       oomDeploy: "the documentation does not say how a sample is recorded when its container is killed for memory; try it once in your own setup.",
-      timeWait: "time_limit counts wall-clock time, so this too is a limit ending. Use working_limit (which leaves out waiting for connections and rate-limit backoff) with a generous time_limit.",
+      timeWait: "time_limit counts wall-clock time, so this too is treated as an ending at the limit. Use working_limit (which leaves out waiting for connections and rate-limit backoff) with a generous time_limit.",
       oomSpike: "not documented; try it once in your own setup.",
       rate: "model calls are retried with backoff without limit: the trial does not fail, it only slows down; the time limit should be a working_limit.",
       build: "a sample error: by default it stops the whole evaluation; retry_on_error retries it and keeps the original error in error_retries.",
       sim: "a sample error: by default it stops the whole evaluation; retry_on_error retries it and keeps the original error in error_retries.",
     } as Record<Ending, string>,
     fit: { yes: "agrees with the book's rule", no: "disagrees with the book's rule", retries: "agrees once reruns are set", unknown: "not documented" } as Record<Fit, string>,
-    cls: { agent: "the agent's own ending", limit: "limit ending", infra: "infrastructure error" } as Record<Class, string>,
+    cls: { agent: "the agent's own ending", limit: "ending at the limit", infra: "infrastructure error" } as Record<Class, string>,
   },
 };
 
@@ -139,12 +139,12 @@ const labels = {
     start: "A trial has ended", q1: "Did the agent end it?", q1Note: "declared done, gave up, or the agent harness failed on its own",
     q2: "Is it a limit the deployment also has?", q2Note: "the same value as in deployment, a guarantee no lower, no time spent waiting on the evaluation's own queues",
     agent: "The agent's own ending", agentNote: "graded, counted in the success rate, not rerun",
-    limit: "Limit ending", limitNote: "a failure of the system under test, counted, not rerun",
+    limit: "Ending at the limit", limitNote: "a failure of the system under test, counted, not rerun",
     infra: "Infrastructure error", infraNote: "find the cause, fix it, rerun; not counted",
     cap: "Reruns are capped", capNote: "at most 2 reruns per trial, one record per attempt; beyond that, report it by task and check the environment",
     harbor: "Harbor's default: {fit}", inspect: "Inspect's default: {fit}",
     yes: "yes", no: "no",
-    describe: "The chosen ending: {e}. By the book's rule this is \"{c}\". Harbor's default ({hf}): {h} Inspect's default ({if}): {i}",
+    describe: "The chosen ending: {e}. By the rule of this book this is \"{c}\". Harbor's default ({hf}): {h} Inspect's default ({if}): {i}",
   },
 };
 
