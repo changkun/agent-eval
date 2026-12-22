@@ -53,7 +53,7 @@ const labels = {
   en: {
     pair: "pairwise gap and 95% interval", matched: "matched gap", raw: "conventional (raw) gap",
     x: "Human − judge model agreement (ordinal alpha)",
-    zero: "on a par", humans: "humans lead →", judge: "← judge model",
+    zero: "on a par", humans: "humans lead →", judge: "← judge model leads",
     read: "He et al., arXiv:2611.40719, Table VI and Tables III to V. The conventional comparison, the judge model's agreement with the pooled label against agreement among humans, makes the judge model look no worse than humans on two criteria (a gap of −0.05); against the matched baseline or rater by rater, humans lead on all nine, though the lead on 'why' is only 0.03 and 0.04 and the paper calls readability's matched lead not significant; only the readability interval (124 snippets) contains 0.",
     describe: "He et al.'s data: human–human agreement minus judge model–human agreement on nine criteria of three software-engineering benchmarks. The conventional comparison gives −0.05 for commit-message 'why' and for readability, so the judge model looks no worse than humans; with the matched baseline and the pairwise comparison all nine gaps are positive, 'why' by only 0.03 and 0.04, and the paper calls readability's matched gap not significant; only the readability pairwise interval contains 0.",
   },
@@ -93,14 +93,14 @@ function render(st: State<Record<string, never>>, lang: Lang): string {
   ]);
   out.push(lg.svg);
   const top = 14 + lg.height + 22;
-  const lay = rows({ w: W, top, n: DATA.length, gutter: 196, noteGutter: 44, rowH: 28, narrowRowH: 38 });
+  const lay = rows({ w: W, top, n: DATA.length, gutter: lang === "en" ? 214 : 196, noteGutter: 44, rowH: 28, narrowRowH: 38 });
   const x = linear([-0.15, 0.45], [lay.left, lay.right]);
   const ticks = [-0.1, 0, 0.1, 0.2, 0.3, 0.4];
   out.push(...rowGrid(lay, x, { ticks }, lay.bottom + 4));
   out.push(axis({ scale: x, orient: "bottom", at: lay.bottom + 4, span: [lay.top, lay.bottom + 4], grid: false, title: L.x, ticks, format: signed }));
   out.push(...rowLines(lay, [x(0)], { stroke: C.ink3, "stroke-width": 1.2, "stroke-dasharray": "4 3" }, lay.bottom + 4));
   // Direction words above the rows, on either side of the zero line.
-  out.push(text(x(0) - 6, top - 8, L.judge, { "text-anchor": "end", "font-size": TYPE.small, class: "fig-t-muted" }));
+  out.push(text(x(0) - 6, top - 8, lang === "en" && W < 480 ? "← judge model" : L.judge, { "text-anchor": "end", "font-size": TYPE.small, class: "fig-t-muted" }));
   out.push(text(x(0) + 6, top - 8, L.humans, { "text-anchor": "start", "font-size": TYPE.small, class: "fig-t-muted" }));
   DATA.forEach((d, i) => {
     const cy = lay.cy(i);
