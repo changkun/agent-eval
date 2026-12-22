@@ -291,7 +291,7 @@ stats	抽样分布	sampling distribution
 stats	错误发现率	false discovery rate (FDR)	
 stats	代入原理	plug-in principle	
 stats	上界	upper bound	in mathematics; the end of an interval is its upper limit
-stats	单侧 95% 上限	one-sided upper confidence bound	
+stats	单侧 95% 上限	one-sided 95% upper bound	"one-sided upper bound" where the level is clear; the full name is one-sided upper confidence bound
 stats	等效检验	equivalence test	
 stats	第一类错误、第二类错误	type I error, type II error	
 stats	方差、标准差	variance, standard deviation	

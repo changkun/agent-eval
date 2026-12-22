@@ -97,6 +97,9 @@ A figure draws its own English from `src/figures/<name>.ts`, in `labels.en`, `pa
   estimated width. Read the labels in the brief beside the
   Chinese as well: a lost qualifier, or another word than the chapter's, counts as a fault.
 - Where the page names a button or an option, it uses the figure's exact words.
+- Some figures draw words from data and not from their labels: transcripts, categories, names.
+  The check lists them as "Chinese … in the drawing". Give the data an `en` beside the `zh`.
+- "May run past the edge" is an estimate: the screenshot decides.
 - Look at each figure in English at 1280 and 390 px:
 
       node node_modules/bookkit/bin/bookkit.ts build --out /tmp/ae-<you>
@@ -111,7 +114,10 @@ A figure draws its own English from `src/figures/<name>.ts`, in `labels.en`, `pa
 ## Scripts
 
 A command on an English page ends in `--lang en`, and quoted output is the English output.
-`tools/check_en.sh` says when a script has no English yet. If that script is on your list:
+`tools/check_en.sh` says when a script has no English yet. Scripts are done before the chapters, one
+person to a script. If a script without English was **not** given to you, leave it: write
+`--lang en` in the command, translate the quoted output yourself, and name the script when you
+hand back. If it was given to you:
 
 1. `from lang import by_lang` (scripts in `code/stats/`; from another folder of `code/`, put a
    copy of `lang.py` beside the script), and wrap each string that is printed or shown by
