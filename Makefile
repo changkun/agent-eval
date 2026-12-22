@@ -31,7 +31,7 @@ snapshot: node_modules
 
 site: snapshot
 	cd $(SNAPSHOT) && $(BOOKKIT) build --out $(CURDIR)/_site
-	git archive --format=zip --prefix=agent-eval-companion/ -o _site/agent-eval-companion.zip HEAD code data
+	git archive --format=zip --prefix=agent-eval-companion/ -o _site/agent-eval-companion.zip HEAD code data projects
 
 check: site
 	$(BOOKKIT) shots --all
