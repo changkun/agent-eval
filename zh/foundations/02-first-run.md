@@ -377,7 +377,7 @@ python3 fake_agents.py reference
 
 ### 正式运行
 
-把 `--model` 换成要测的模型，设置好对应供应商的 API 密钥环境变量，就可以正式运行。正式运行用 Docker 沙箱，需要装好 Docker Engine，Inspect 要求 24.0.6 或更新的版本 [@aisi2026inspectai]；只有 Podman 的机器可以用 `code/first-run/podman/` 里的包装脚本代替，做法见那个目录的 README。
+把 `--model` 换成要测的模型，设置好对应供应商的 API 密钥环境变量，就可以正式运行。正式运行用 Docker 沙箱，需要装好 Docker Engine，Inspect 要求 24.0.6 或更新的版本 [@aisi2026inspectai]；只有 Podman 的机器可以用 `code/first-run/podman/` 里的包装脚本代替，做法见 `code/first-run/` 的 README。
 
 ```bash
 inspect eval first_run.py --model <供应商>/<模型名> --log-dir logs/run-1

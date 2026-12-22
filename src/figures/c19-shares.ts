@@ -68,7 +68,7 @@ const GROUP_COLOR: Record<string, string> = { agent: R.sut, task: C.ink2, grader
 const codeName = (c: Code | ""): string => (c in AGENT_CODE_ZH ? AGENT_CODE_ZH[c as keyof typeof AGENT_CODE_ZH] : MEASURE_CODE_ZH[c as keyof typeof MEASURE_CODE_ZH] ?? c);
 
 // Exact (Clopper-Pearson) interval from the beta quantiles when the cases with or without
-// the category number 0 to 2 (chapter 15's rule); Wilson otherwise.
+// the category number 0 to 2 (chapter 14's rule); Wilson otherwise.
 function exact(k: number, n: number): [number, number] {
   return [k === 0 ? 0 : betaQuantile(0.025, k, n - k + 1), k === n ? 1 : betaQuantile(0.975, k + 1, n - k)];
 }
