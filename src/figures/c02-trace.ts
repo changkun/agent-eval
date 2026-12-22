@@ -64,7 +64,7 @@ const T = {
     after: "After the trial, the grader's own actions are logged too",
     tags: { task: "Task", call: "bash call", result: "Tool result", submit: "Submit", grader: "Grader" } as Record<Kind, string>,
     events: [
-      { k: "task", s: "parse_date(\"2024-02-30\") should raise ValueError but returns 1 March. Fix it." },
+      { k: "task", s: "parse_date(\"2024-02-30\") should raise ValueError but returns March 1. Please fix it." },
       { k: "call", s: "cat dates.py", code: true },
       { k: "result", s: "the function's 5 lines" },
       { k: "call", s: "python3 -c \"…('2024-02-30')\"", code: true },
@@ -73,7 +73,7 @@ const T = {
       { k: "result", s: "(no output)" },
       { k: "call", s: "python3 -c \"…('2024-02-30')\"", code: true },
       { k: "result", s: "ValueError: 2024-02-30", code: true },
-      { k: "submit", s: "“Fixed: 2024-02-30 now raises ValueError.”" },
+      { k: "submit", s: "\"Fixed: 2024-02-30 now raises ValueError.\"" },
     ] as Ev[],
     grader: [
       { k: "grader", s: "writes .grader/check.py" },
@@ -89,10 +89,10 @@ const T = {
     ] as DiffLine[],
     checks: "What the check script found",
     pass: "2024-02-30 raises ValueError: the bug is fixed",
-    fail: "2024-02-29 raises ValueError too: correct behaviour broken",
+    fail: "2024-02-29 raises ValueError too: behavior that was correct is broken",
     plus: "+ marks the lines the agent added",
     scoreName: "The grader reads the final state", scoreNote: "score: failure",
-    whyName: "A person reads the transcript", whyNote: "reason: the agent tried only the date that failed, never the valid 29 February",
+    whyName: "A person reads the transcript", whyNote: "reason: the agent tried only the date that failed, never the valid February 29",
     describe: "One trial of the task date-01. In the transcript the agent reads dates.py, reproduces the bug with 2024-02-30, inserts a line that rejects any day above 28, checks that the same date now raises an error, and submits 'fixed'. After the trial the grader writes and runs the check script, which exits with code 1. In the final state dates.py has two new lines; the check finds that 2024-02-30 raises an error but the valid 2024-02-29 is rejected too, so the grader scores a failure. The transcript shows why: the agent tried only the date that failed.",
   },
 };
@@ -303,7 +303,7 @@ function describe(_st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c02-trace",
-  title: { en: "A transcript and a final state of one trial", zh: "一次试验的轨迹与终态" },
+  title: { en: "The transcript and the outcome of one trial", zh: "一次试验的轨迹与终态" },
   labels,
   params: {},
   render: (st, lang) => render(st as State<P>, lang),

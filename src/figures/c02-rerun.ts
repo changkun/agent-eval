@@ -46,17 +46,17 @@ const labels = {
     x: "Success rate of one run",
     cur: "run {r}: {v}",
     mid: "middle 95%",
-    truthSet: "mean chance of these tasks: {v}", truthAll: "mean chance of all tasks: {v}",
+    truthSet: "mean success probability of these tasks: {v}", truthAll: "mean success probability of all tasks: {v}",
     read: "Run {r} has a success rate of {cur}. Across {R} runs the lowest is {min} and the highest {max}; the middle 95% of runs fall between {lo} and {hi}. {mode}",
     same: "Every run uses the same {n} tasks; only the trials differ.",
     fresh: "Every run draws a new set of {n} tasks.",
-    describe: "{R} simulated runs of the same evaluation, {n} tasks, {k} trials each, mean success {m}. Run {r} has a success rate of {cur}; across runs the lowest is {min}, the highest {max}, and the middle 95% lie between {lo} and {hi}. {mode}",
+    describe: "{R} simulated runs of the same evaluation, {n} tasks, {k} trials each, mean success rate {m}. Run {r} has a success rate of {cur}; across runs the lowest is {min}, the highest {max}, and the middle 95% lie between {lo} and {hi}. {mode}",
   },
 };
 
 const params = {
-  mean: { kind: "range", label: { en: "Mean success of the tasks", zh: "任务的平均成功率" }, min: 0.1, max: 0.9, default: 0.5, step: 0.05, percent: true },
-  spread: { kind: "range", label: { en: "How much tasks differ", zh: "任务之间的难度差异" }, min: 0, max: 0.8, default: 0.4, step: 0.05 },
+  mean: { kind: "range", label: { en: "Mean success rate of the tasks", zh: "任务的平均成功率" }, min: 0.1, max: 0.9, default: 0.5, step: 0.05, percent: true },
+  spread: { kind: "range", label: { en: "Spread of task difficulty", zh: "任务之间的难度差异" }, min: 0, max: 0.8, default: 0.4, step: 0.05 },
   tasks: { kind: "range", label: { en: "Tasks", zh: "任务数" }, min: 10, max: 40, default: 20, step: 5 },
   trials: { kind: "range", label: { en: "Trials per task", zh: "每个任务的试验次数" }, min: 1, max: 10, default: 3, step: 1 },
   fresh: { kind: "toggle", label: { en: "New tasks every run", zh: "每遍换一组任务" }, default: false },

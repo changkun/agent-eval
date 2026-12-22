@@ -43,17 +43,17 @@ const labels = {
   en: {
     x: "Person-hours needed (log scale)",
     code: "Code-based", codeErr: "errs systematically: the same mistake on every rerun",
-    model: "Model-based", modelErr: "errs at random and systematically: calibrate against human labels",
-    human: "Human", humanErr: "errs through disagreement between graders and fatigue",
+    model: "Model-based", modelErr: "errs at random and systematically: calibrate against human annotation",
+    human: "Human", humanErr: "errs through disagreement between raters and through fatigue",
     tok: "plus {t} tokens",
     hours: "{h} h",
-    read: "{n} tasks × 3 trials, run {r} times, {m} minutes to read a transcript: code-based {a0} to {a1} h, all spent writing checks; model-based {b0} to {b1} h plus {t} tokens; human about {c} h.",
-    describe: "With {n} tasks of 3 trials each, run {r} times, and {m} minutes to read a transcript, a code-based grader needs {a0} to {a1} person-hours, a model-based grader {b0} to {b1} person-hours and {t} tokens, and human grading about {c} hours.",
+    read: "{n} tasks × 3 trials, evaluation runs: {r}, {m} minutes to read a transcript: code-based {a0} to {a1} h, all spent writing checks; model-based {b0} to {b1} h plus {t} tokens; human about {c} h.",
+    describe: "With {n} tasks of 3 trials each, evaluation runs: {r}, and {m} minutes to read a transcript, a code-based grader needs {a0} to {a1} person-hours, a model-based grader {b0} to {b1} person-hours and {t} tokens, and human grading about {c} hours.",
   },
 };
 
 const params = {
-  runs: { kind: "range", label: { en: "How often the evaluation runs", zh: "这套评估要运行几次" }, min: 1, max: 50, default: 1, step: 1 },
+  runs: { kind: "range", label: { en: "Number of evaluation runs", zh: "这套评估要运行几次" }, min: 1, max: 50, default: 1, step: 1 },
   tasks: { kind: "range", label: { en: "Tasks", zh: "任务数" }, min: 10, max: 100, default: 20, step: 10 },
   minutes: { kind: "range", label: { en: "Minutes to read one transcript", zh: "人读一条轨迹的分钟数" }, min: 1, max: 30, default: 5, step: 1 },
 } as const;

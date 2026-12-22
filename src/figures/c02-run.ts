@@ -30,11 +30,11 @@ const labels = {
     sut: "System under test", sutNote: "model, agent harness, tools, budget",
     env: "Environment", envNote: "a fresh sandbox for every trial",
     grader: "Grader", graderNote: "runs the check script after the trial",
-    log: "Log store", logNote: "transcript, score and usage of every trial",
-    human: "Human spot checks", humanNote: "reads transcripts, checks scores",
+    log: "Log store", logNote: "transcript, score, and usage of every trial",
+    human: "Manual spot checks", humanNote: "reads transcripts, checks scores",
     input: "task input", fresh: "fresh sandbox", act: "act, observe",
     state: "final state", transcript: "transcript", score: "score", read: "samples",
-    describe: "The evaluation harness reads the task set and runs 3 trials of each of 20 tasks. For every trial it starts a fresh sandbox as the environment and gives the task's input to the system under test, which acts in the environment. When the trial ends, a grader reads the environment's final state and the transcript the evaluation harness recorded, and gives a score. The log store keeps every trial's transcript, score and usage, and a person reads a sample of transcripts there and checks the scores.",
+    describe: "The evaluation harness reads the task set and runs 3 trials of each of 20 tasks. For every trial it starts a fresh sandbox as the environment and gives the task's input to the system under test, which acts in the environment. When the trial ends, a grader reads the environment's final state and the transcript the evaluation harness recorded, and gives a score. The log store keeps every trial's transcript, score, and usage, and a person reads a sample of transcripts there and checks the scores.",
   },
 };
 
