@@ -40,7 +40,7 @@ const labels = {
     a3: "Environment library", a3N: "one format, one set of generators and verifiers",
     b3: "Training", b3N: "reinforcement learning raises the score on these environments",
     c3: "Evaluation", c3N: "the score went up: ability, or adaptation to this kind of environment?",
-    write: "write", read: "read", gen: "generate", check: "spot check", train: "after training", forTrain: "for training", forEval: "for evaluation",
+    write: "write", read: "read", gen: "generate", check: "spot check", train: "after training", forTrain: "to train", forEval: "to evaluate",
     describe: "Three situations in which the system under test changes the evaluation. First, an agent with memory or online updates changes between trials: trial k writes what it learned into memory and trial k+1 starts from the changed state, so a conclusion must say for which state it holds. Second, agents write the evaluation: they generate tasks, write graders, and run audits far faster than people can check them, while human review reads only a small part, and the audits themselves need checking. Third, training and evaluation share a source: one library of environments serves reinforcement learning and evaluation, so a higher score may be ability or adaptation to that kind of environment.",
   },
 };

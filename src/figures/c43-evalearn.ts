@@ -44,7 +44,7 @@ const labels = {
     describe: "EvaLearn 表 2 的 11 个模型。零样本正确率最高的四个依次是 Gemini-2.5-Pro 68.5%、Doubao-1.5-Thinking-Pro 57.1%、DeepSeek-R1 55.7%、o3-mini 54.3%；带反馈顺序作答时依次是 Gemini-2.5-Pro 67.2%、o3-mini 64.8%、Doubao-1.5-Thinking-Pro 51.6%、DeepSeek-R1 46.4%。o3-mini 升 10.5 个百分点，DeepSeek-R1 降 9.3 个百分点。论文没有给出区间。",
   },
   en: {
-    zero: "zero-shot: each problem on its own", fb: "in sequence, with a judge model's feedback on earlier answers",
+    zero: "zero-shot: each problem on its own", fb: "in sequence, with feedback on earlier answers",
     x: "Overall accuracy (%)", note: "rank {a} → {b}",
     describe: "The eleven models of EvaLearn's Table 2. The four highest zero-shot are Gemini-2.5-Pro 68.5%, Doubao-1.5-Thinking-Pro 57.1%, DeepSeek-R1 55.7%, and o3-mini 54.3%; in sequence with feedback they are Gemini-2.5-Pro 67.2%, o3-mini 64.8%, Doubao-1.5-Thinking-Pro 51.6%, and DeepSeek-R1 46.4%. o3-mini gains 10.5 points, DeepSeek-R1 loses 9.3. The paper gives no intervals.",
   },
