@@ -55,14 +55,14 @@ const labels = {
     evalh: "Evaluation harness", evalhNote: "schedules trials, records transcripts and execution logs",
     agent: "Agent harness", agentNote: "runs outside the sandbox; model calls happen here, only tool calls go in",
     model: "Model API", modelNote: "the provider's API; keys stay out of the sandbox",
-    sandbox: "Sandbox", sandboxNote: "repository, data and the commands the agent runs",
+    sandbox: "Sandbox", sandboxNote: "repository, data, and the commands the agent runs",
     host: "Host kernel", hostNote: "shared by every trial on the machine",
     grader: "Grader", graderNote: "reads the final state after the trial; hidden tests go in only then",
     secret: "Reference answers and hidden tests", secretNote: "always outside the sandbox",
     net: "External network", netNote: "closed by default, package mirror only",
-    tool: "tool calls and output", task: "task", state: "final state",
-    group: "Isolation boundary",
-    describe: "In one trial the evaluation harness, the agent harness and the model calls stay outside the sandbox; only tool calls go in. Reference answers and hidden tests stay outside as well and reach the grader after the trial. The chosen isolation is {m}: {note}.",
+    tool: "calls, output", task: "task", state: "final state",
+    group: "Boundary",
+    describe: "In one trial the evaluation harness, the agent harness, and the model calls stay outside the sandbox; only tool calls go in. Reference answers and hidden tests stay outside as well and reach the grader after the trial. The chosen isolation is {m}: {note}.",
   },
 };
 

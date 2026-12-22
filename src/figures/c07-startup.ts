@@ -77,7 +77,7 @@ const labels = {
     titleB: "Starting a container through Docker (gVisor guide, one value per row)",
     xA: "VMM process start to guest init (ms)", xB: "Docker start to ready (ms)",
     memA: "+{v} MB each", memB: "{v} MB each",
-    read: "With {n} trials running at once, the VMMs' extra memory comes to about: Firecracker {fc}, Cloud Hypervisor {chv}, QEMU {qemu} (3, 13 and 131 MB each, as in the paper). An empty container under gVisor takes about 19.6 MB more than under runc, {gv} more in all. The two panels measure different things; their numbers do not compare.",
+    read: "With {n} trials running at once, the VMMs' extra memory comes to about: Firecracker {fc}, Cloud Hypervisor {chv}, QEMU {qemu} (3, 13, and 131 MB each, as in the paper). An empty container under gVisor takes about 19.6 MB more than under runc, {gv} more in all. The two panels measure different things; their numbers do not compare.",
     describe: "Firecracker paper data: pre-configured Firecracker boots in a median of 110 ms, end to end 161 ms, Cloud Hypervisor 103 ms, QEMU 214 ms. gVisor guide: starting an empty container through Docker takes about 1193 ms with runc and 1144 ms with gVisor. With {n} trials at once, QEMU's extra memory is about {qemu} in all, Firecracker's about {fc}.",
   },
 };

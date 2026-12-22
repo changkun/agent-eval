@@ -74,10 +74,10 @@ const labels = {
   },
   en: {
     trial: "trial {k}",
-    head: "{sys}: a column per task ({n} tasks), a row per trial",
+    head: "{sys}: columns are tasks ({n}), rows are trials",
     okL: "succeeded", failL: "failed", infraL: "recorded under infra_error",
     line: "{c}: {ok}/{n} succeeded; {infra} recorded under infra_error{by}",
-    read: "Simulated companion data, first 3 trials of each; the environment seeds differ between the conditions, so they pair by task only. {a}. {b}. Recorded, not compared: whether the difference exceeds noise is left to chapter 16.",
+    read: "Companion simulated data, first 3 trials of each; the environment seeds differ between the conditions, so they pair by task only. {a}. {b}. Recorded, not compared: whether the difference exceeds noise is left to chapter 16.",
     describe: "Simulated data. {sys} on {n} tasks, first 3 trials under each condition. {a}. {b}.",
   },
 };
