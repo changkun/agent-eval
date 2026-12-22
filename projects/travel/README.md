@@ -78,7 +78,7 @@ Through the web pages (the 15 bookings, 45 trials):
 
 `page_text` looks for the words "Booking successful" on the last page. It is wrong in both directions: it fails the reference, whose last page is the order list, and passes a booking that was never paid.
 
-The measured values are from Inspect's `local` sandbox on macOS, the same with `--lang zh` and `--lang en`. In containers on Podman 6.0.2, the first five rows of the first table were measured and gave the same values; the other rows have not been run in containers. Nothing here has been run on Docker Engine.
+The measured values are the same in Inspect's `local` sandbox on macOS (with `--lang zh` and with `--lang en`) and in containers on Podman 6.0.2 (with `--lang zh`), where the two tables took about 23 minutes with 4 containers at once. Nothing here has been run on Docker Engine.
 
 One behaviour at a time, for example in English through the web pages:
 

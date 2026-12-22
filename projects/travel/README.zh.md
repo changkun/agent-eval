@@ -78,7 +78,7 @@ python3 fake_agents.py all       # 下面两张表，约 5 分钟
 
 `page_text` 在最后一页里找“预订成功”四个字。它在两个方向上都会判错：参考解停在订单列表上，被判失败；从没付过款的预订，被判成功。
 
-实测值来自 macOS 上 Inspect 的 `local` 沙箱，`--lang zh` 与 `--lang en` 结果相同。在 Podman 6.0.2 的容器里跑完了第一张表的前五行，结果相同；其余各行还没有在容器里跑过。没有在 Docker Engine 上运行过。
+实测值在两种环境里相同：macOS 上 Inspect 的 `local` 沙箱（`--lang zh` 和 `--lang en` 都跑过），以及 Podman 6.0.2 的容器（只跑过 `--lang zh`；同时开 4 个容器，两张表共用约 23 分钟）。没有在 Docker Engine 上运行过。
 
 也可以一次只跑一种行为，例如用英文经由网页：
 
