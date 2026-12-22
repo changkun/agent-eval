@@ -82,10 +82,12 @@ import numpy as np
 
 import dataset
 from dist import t_ppf
+from lang import by_lang
 
 NAMES = {
-    "system": "被测系统", "model": "模型", "harness": "harness", "task": "任务", "trial": "试验", "rep": "评分重复",
-    "expert": "专家", "resource": "资源配置", "user": "模拟用户", "physics": "物理参数", "seed": "种子", "run": "运行",
+    "system": by_lang("被测系统", "system"), "model": by_lang("模型", "model"), "harness": "harness", "task": by_lang("任务", "task"), "trial": by_lang("试验", "trial"), "rep": by_lang("评分重复",
+                                                                                                       "regrading"),
+    "expert": by_lang("专家", "expert"), "resource": by_lang("资源配置", "resources"), "user": by_lang("模拟用户", "simulated user"), "physics": by_lang("物理参数", "physics"), "seed": by_lang("种子", "seed"), "run": by_lang("运行", "run"),
 }
 CONDITIONS = ("resource", "user", "physics")
 
@@ -245,7 +247,8 @@ def label(key: str, names: list[str], nested: dict) -> str:
         within = {q for i in inner for q in nested[i]}
         outer = [p for p in parts if p not in inner and p not in within]
         base = "×".join(NAMES.get(p, p) for p in inner + outer)
-        return f"{base}（嵌套在{'、'.join(NAMES.get(p, p) for p in names if p in within)}之内）"
+        return by_lang(f"{base}（嵌套在{'、'.join(NAMES.get(p, p) for p in names if p in within)}之内）",
+                       f"{base} (nested in {', '.join(NAMES.get(p, p) for p in names if p in within)})")
     return "×".join(NAMES.get(p, p) for p in parts)
 
 
@@ -296,7 +299,9 @@ def _select(ds: dataset.Dataset, a) -> tuple[list[str] | None, list[str] | None,
     if systems:
         for s in systems:
             if s not in dataset.system_names(ds):
-                dataset.fail(f"项目 {ds.project} 没有被测系统 {s}；可选：{', '.join(dataset.system_names(ds))}。")
+                dataset.fail(by_lang(f"项目 {ds.project} 没有被测系统 {s}；可选：{', '.join(dataset.system_names(ds))}。",
+                                     f"project {ds.project} has no system {s}; choose from "
+                                     f"{', '.join(dataset.system_names(ds))}."))
     first = getattr(a, "first", None) if a else None
     kmax = getattr(a, "max_trials", None) if a else None
     return systems, first, kmax
@@ -362,7 +367,9 @@ def design(ds: dataset.Dataset, which: str, infra_as_fail: bool = False, a=None)
         return finish(Y, ["system", "task", "trial"], {"trial": ("system", "task")}, "system")
     if which == "seed":
         if ds.project not in ("travel", "operations", "robot") and not systems:
-            dataset.fail(f"项目 {ds.project} 的试验在系统之间不共用环境种子，用设计 system。")
+            dataset.fail(by_lang(f"项目 {ds.project} 的试验在系统之间不共用环境种子，用设计 system。",
+                                 f"in project {ds.project} the trials do not share environment seeds across systems; "
+                                 "use the design system."))
         lv = [base, _levels(t["task"], main & in_base & keep_tasks)]
         Y, _ = dataset.array_of(ds, y, main & in_base & keep_tasks, ["system", "task"], levels=lv)
         d = finish(Y, ["system", "task", "trial"], {"trial": ("system", "task")}, "system")
@@ -372,7 +379,9 @@ def design(ds: dataset.Dataset, which: str, infra_as_fail: bool = False, a=None)
         return Design(d.Y, names, nested, d.obj, d.counts, "seed", "")
     if which == "run":
         if not systems or len(systems) != 1:
-            dataset.fail("设计 run 分析一个系统的几次评估运行，用 --systems 指定一个系统。")
+            dataset.fail(by_lang("设计 run 分析一个系统的几次评估运行，用 --systems 指定一个系统。",
+                                 "the design run analyzes several evaluation runs of one system; name the system with "
+                                 "--systems."))
         lv = [base, _levels(t["task"], main & in_base & keep_tasks)]
         Y, _ = dataset.array_of(ds, y, main & in_base & keep_tasks, ["system", "task"], levels=lv)
         Y = Y[0]  # 任务 × 运行
@@ -383,13 +392,16 @@ def design(ds: dataset.Dataset, which: str, infra_as_fail: bool = False, a=None)
         return Design(Yf, ["task", "run"], {}, None, counts, "run", "")
     if which == "model":
         if "harness" not in t or len(set(t["harness"])) < 2:
-            dataset.fail(f"项目 {ds.project} 只有一个 harness，不能把 harness 当作侧面。")
+            dataset.fail(by_lang(f"项目 {ds.project} 只有一个 harness，不能把 harness 当作侧面。",
+                                 f"project {ds.project} has only one harness, so harness cannot be a facet."))
         Y, _ = dataset.array_of(ds, y, main & in_base & keep_tasks, ["model", "harness", "task"])
         return finish(Y, ["model", "harness", "task", "trial"], {"trial": ("model", "harness", "task")}, "model")
     if which in CONDITIONS:
         f = info.get("factor")
         if f != which:
-            dataset.fail(f"项目 {ds.project} 没有 {which} 这组补充试验；它的补充因素是 {f or '无'}。")
+            dataset.fail(by_lang(f"项目 {ds.project} 没有 {which} 这组补充试验；它的补充因素是 {f or '无'}。",
+                                 f"project {ds.project} has no supplementary trials {which}; its supplementary factor "
+                                 f"is {f or 'none'}."))
         other = t[f] == info["other"]
         sys_ = systems or sorted(set(t["system"][other]), key=dataset.system_names(ds).index)
         tasks = sorted(set(t["task"][other]))
@@ -401,7 +413,8 @@ def design(ds: dataset.Dataset, which: str, infra_as_fail: bool = False, a=None)
         return finish(Y, ["system", "task", f, "trial"], {"trial": ("system", "task", f)}, "system")
     if which == "judge":
         if "judge_1" not in t:
-            dataset.fail(f"项目 {ds.project} 没有评审模型的重复评分。")
+            dataset.fail(by_lang(f"项目 {ds.project} 没有评审模型的重复评分。",
+                                 f"project {ds.project} has no repeated grading by a judge model."))
         inf = dataset.infra(ds)
         lv = [base, _levels(t["task"], main & in_base & keep_tasks)]
         j1, _ = dataset.array_of(ds, np.where(inf, np.nan, t["judge_1"]), main & in_base & keep_tasks, ["system", "task"], levels=lv)
@@ -411,13 +424,13 @@ def design(ds: dataset.Dataset, which: str, infra_as_fail: bool = False, a=None)
                       "system", within=(3,))
     if which == "expert":
         if "expert_1" not in t:
-            dataset.fail(f"项目 {ds.project} 没有专家评分。")
+            dataset.fail(by_lang(f"项目 {ds.project} 没有专家评分。", f"project {ds.project} has no expert scores."))
         lv = [base, _levels(t["task"], main & in_base & keep_tasks)]
         e1, _ = dataset.array_of(ds, t["expert_1"], main & in_base & keep_tasks, ["system", "task"], levels=lv)
         e2, _ = dataset.array_of(ds, t["expert_2"], main & in_base & keep_tasks, ["system", "task"], levels=lv)
         Y = np.stack([e1, e2], axis=-2)  # 系统 × 任务 × 专家 × 试验
         return finish(Y, ["system", "task", "expert", "trial"], {"trial": ("system", "task")}, "system", crossed=(2,))
-    dataset.fail(f"没有名为 {which} 的设计。")
+    dataset.fail(by_lang(f"没有名为 {which} 的设计。", f"there is no design named {which}."))
     raise SystemExit
 
 
@@ -466,7 +479,7 @@ def condition_diff(ds: dataset.Dataset, which: str, systems: list[str] | None, f
         per_sys.append(np.array(d))
     rows = [(s, d) for s, d in zip(sys_, per_sys)]
     if len(sys_) > 1:
-        rows.append(("合起来", np.nanmean(np.vstack(per_sys), axis=0)))
+        rows.append((by_lang("合起来", "combined"), np.nanmean(np.vstack(per_sys), axis=0)))
     for name, d in rows:
         d = d[~np.isnan(d)]
         n = len(d)
@@ -504,27 +517,41 @@ def report(ds: dataset.Dataset, d: Design, fixed: tuple[str, ...] = (), show_ci:
         lo, hi = ci.get(key, (float("nan"), float("nan")))
         rows.append([label(key, d.names, d.nested), f"{v:.4g}", f"{g['se'][key]:.2g}",
                      f"{lo:.3g} – {hi:.3g}" if show_ci else "", f"{v / total:.1%}" if total > 0 else ""])
-    dataset.print_table(["方差分量", "估计", "标准误", "95% 区间", "占比"], rows)
+    dataset.print_table([by_lang("方差分量", "Variance component"), by_lang("估计", "Estimate"), by_lang("标准误", "Standard error"), by_lang("95% 区间", "95% interval"), by_lang("占比", "Share")], rows)
     if cond:
         nm = NAMES.get(cond[0], cond[0])
-        print(f"  “{nm}”一行把两种条件之差折算成方差：只有两个水平，它的区间几乎没有信息，判断条件的影响看上面的配对差。")
-    shape = "，".join(f"{NAMES.get(k, k)} {v}" for k, v in g["n"].items())
+        print(by_lang(f"  “{nm}”一行把两种条件之差折算成方差：只有两个水平，它的区间几乎没有信息，判断条件的影响看上面的配对差。",
+                      f'  The row "{nm}" expresses the difference between the two conditions as a variance. With only '
+                      "two levels its interval carries almost no information; to judge the effect of the condition, "
+                      "look at the paired difference above."))
+    shape = by_lang("，", ", ").join(f"{NAMES.get(k, k)}{by_lang(' ', ': ')}{v}" for k, v in g["n"].items())
     if d.counts is not None:
         miss = 1 - float(np.sum(d.counts)) / (np.size(d.counts) * g["n"][d.inner])
-        shape += f"；{miss:.1%} 的试验没有结果，按未加权均值修正"
+        shape += by_lang(f"；{miss:.1%} 的试验没有结果，按未加权均值修正",
+                         f"; {miss:.1%} of the trials have no result, corrected by unweighted means")
     if d.obj is None:
-        print(f"  （{shape}）只有一个系统：没有可以排序的对象，读各分量的大小即可。")
+        print(by_lang(f"  （{shape}）只有一个系统：没有可以排序的对象，读各分量的大小即可。",
+                      f"  ({shape}) Only one system: there is no object to rank, so just read the sizes of the "
+                      "components."))
         return g
     if g["est"].get(d.obj, 0.0) <= 0:
-        print(f"  （{shape}）对象：{NAMES[d.obj]}。{NAMES[d.obj]}之间的方差估计为 0：这组数据分不出它们的高下，"
-              "概化系数与依存性指数无从谈起。")
+        print(by_lang(f"  （{shape}）对象：{NAMES[d.obj]}。{NAMES[d.obj]}之间的方差估计为 0：这组数据分不出它们的高下，"
+                      "概化系数与依存性指数无从谈起。",
+                      f"  ({shape}) Object of measurement: {NAMES[d.obj]}. The estimated variance between levels of "
+                      f"{NAMES[d.obj]} is 0: these data cannot tell which is better, so there is no generalizability "
+                      "coefficient and no index of dependability."))
         return g
     G, Phi, _, _ = coefficients(g, d.obj, fixed=fixed)
-    fx = f"，{'、'.join(NAMES.get(f, f) for f in fixed)} 为固定侧面" if fixed else ""
-    print(f"  （{shape}）对象：{NAMES[d.obj]}{fx}。按这个设计，概化系数 Eρ² = {G:.3f}，依存性指数 Φ = {Phi:.3f}")
+    fx = by_lang(f"，{'、'.join(NAMES.get(f, f) for f in fixed)} 为固定侧面",
+                 f", with {', '.join(NAMES.get(f, f) for f in fixed)} as a fixed facet") if fixed else ""
+    print(by_lang(f"  （{shape}）对象：{NAMES[d.obj]}{fx}。按这个设计，概化系数 Eρ² = {G:.3f}，依存性指数 Φ = {Phi:.3f}",
+                  f"  ({shape}) Object of measurement: {NAMES[d.obj]}{fx}. With this design, the generalizability "
+                  f"coefficient is Eρ² = {G:.3f} and the index of dependability Φ = {Phi:.3f}"))
     if show_ci:
         lo, hi = coef_interval(g, d.obj, {}, fixed)
-        print(f"  Eρ² 的 95% 区间 {lo[0]:.2f} – {hi[0]:.2f}，Φ 的 {lo[1]:.2f} – {hi[1]:.2f}（广义置信区间）")
+        print(by_lang(f"  Eρ² 的 95% 区间 {lo[0]:.2f} – {hi[0]:.2f}，Φ 的 {lo[1]:.2f} – {hi[1]:.2f}（广义置信区间）",
+                      f"  95% interval of Eρ² {lo[0]:.2f} – {hi[0]:.2f}, of Φ {lo[1]:.2f} – {hi[1]:.2f} (generalized "
+                      "confidence interval)"))
     return g
 
 
@@ -546,11 +573,11 @@ def d_study(g: dict, obj: str, which: str, fixed: tuple[str, ...]) -> None:
     nt = g["n"]["task"]
     ks = [1, 3, 5, 10]
     hs = [1, 2, 4, 8] if which == "model" and "harness" not in fixed else [None]
-    print("  决策研究：")
+    print(by_lang("  决策研究：", "  Decision study:"))
     rows = []
     for h in hs:
         for m in [max(5, nt // 2), nt, 2 * nt, 4 * nt]:
-            row = ([f"{h} 个 harness"] if h else []) + [f"{m} 个任务"]
+            row = ([by_lang(f"{h} 个 harness", f"{h} harness{'es' * (h > 1)}")] if h else []) + [by_lang(f"{m} 个任务", f"{m} tasks")]
             for kk in ks:
                 sz = {"task": m, "trial": kk}
                 if h:
@@ -560,58 +587,76 @@ def d_study(g: dict, obj: str, which: str, fixed: tuple[str, ...]) -> None:
                 G, Phi, _, _ = coefficients(g, obj, sz, fixed)
                 row.append(f"{G:.2f}/{Phi:.2f}")
             rows.append(row)
-    head = (["harness"] if hs != [None] else []) + ["任务数"] + [f"{kk} 次试验" for kk in ks]
+    head = (["harness"] if hs != [None] else []) + [by_lang("任务数", "Tasks")] + [by_lang(f"{kk} 次试验", f"{kk} trial{'s' * (kk > 1)}") for kk in ks]
     dataset.print_table(head, rows, indent="    ")
-    print("    格中是 Eρ²/Φ。")
+    print(by_lang("    格中是 Eρ²/Φ。", "    Each cell gives Eρ²/Φ."))
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="方差分量、概化系数与决策研究（第 16 章）。")
-    ap.add_argument("project", help="项目目录，例如 data/coding")
-    ap.add_argument("--design", help="只看一个设计：" + "、".join(sorted({d for v in AVAILABLE.values() for d in v} | {"run"})))
-    ap.add_argument("--systems", help="只用这些系统，逗号分隔，例如 M1-H1")
-    ap.add_argument("--first", type=int, help="只用前 N 个任务（按编号）")
-    ap.add_argument("--max-trials", type=int, help="每格只用前 K 次试验")
-    ap.add_argument("--all-trials", action="store_true", help="条件之差用第一种条件的全部试验（默认两种条件都用前 3 次）")
-    ap.add_argument("--fixed", default="", help="当作固定侧面的侧面，例如 harness（设计 model）")
-    ap.add_argument("--tasks", type=float, help="决策研究中的任务数")
-    ap.add_argument("--trials", type=float, help="决策研究中每个任务的试验数")
-    ap.add_argument("--harnesses", type=float, help="决策研究中的 harness 数（设计 model）")
-    ap.add_argument("--logit", action="store_true", help="另在对数几率尺度上拟合混合效应模型（二元结果）")
+    ap = argparse.ArgumentParser(description=by_lang("方差分量、概化系数与决策研究（第 16 章）。",
+                                                     "Variance components, generalizability coefficients, and decision "
+                                                     "studies (Chapter 16)."))
+    ap.add_argument("project", help=by_lang("项目目录，例如 data/coding", "project directory, for example data/coding"))
+    ap.add_argument("--design", help=by_lang("只看一个设计：", "only this design: ") + by_lang("、", ", ").join(sorted({d for v in AVAILABLE.values() for d in v} | {"run"})))
+    ap.add_argument("--systems", help=by_lang("只用这些系统，逗号分隔，例如 M1-H1",
+                                              "use only these systems, separated by commas, for example M1-H1"))
+    ap.add_argument("--first", type=int, help=by_lang("只用前 N 个任务（按编号）", "use only the first N tasks (by id)"))
+    ap.add_argument("--max-trials", type=int, help=by_lang("每格只用前 K 次试验", "use only the first K trials of each cell"))
+    ap.add_argument("--all-trials", action="store_true", help=by_lang("条件之差用第一种条件的全部试验（默认两种条件都用前 3 次）",
+                                                                      "for the difference between conditions, use all trials of "
+                                                                      "the first condition (by default the first 3 of both)"))
+    ap.add_argument("--fixed", default="", help=by_lang("当作固定侧面的侧面，例如 harness（设计 model）",
+                                                        "facets to treat as fixed, for example harness (design model)"))
+    ap.add_argument("--tasks", type=float, help=by_lang("决策研究中的任务数", "number of tasks in the decision study"))
+    ap.add_argument("--trials", type=float, help=by_lang("决策研究中每个任务的试验数",
+                                                         "trials per task in the decision study"))
+    ap.add_argument("--harnesses", type=float, help=by_lang("决策研究中的 harness 数（设计 model）",
+                                                            "number of harnesses in the decision study (design model)"))
+    ap.add_argument("--logit", action="store_true", help=by_lang("另在对数几率尺度上拟合混合效应模型（二元结果）",
+                                                                 "also fit a mixed effects model on the log-odds scale "
+                                                                 "(binary outcomes)"))
     a = ap.parse_args(argv)
 
     ds = dataset.load(a.project)
     designs = [a.design] if a.design else AVAILABLE[ds.project]
     fixed = tuple(x for x in a.fixed.split(",") if x)
     binary = ds.info["kind"] == "binary"
-    print(f"{ds.name}：方差分量（{ds.data_label}）")
+    print(by_lang(f"{ds.name}：方差分量（{ds.data_label}）", f"{ds.name}: variance components ({ds.data_label})"))
     for which in designs:
         print()
         fx = fixed if which == "model" else ()
         if which in CONDITIONS:
             systems, first, _ = _select(ds, a)
-            print(f"设计 {which}：两种条件之差（{ds.info['other']} 减 {ds.info['main']}，按任务配对，双侧 95% 区间）")
+            print(by_lang(f"设计 {which}：两种条件之差（{ds.info['other']} 减 {ds.info['main']}，按任务配对，双侧 95% 区间）",
+                          f"Design {which}: difference between the two conditions ({ds.info['other']} minus "
+                          f"{ds.info['main']}, paired by task, two-sided 95% interval)"))
             rows = []
             for inf_fail in ([True, False] if binary else [False]):
                 for r in condition_diff(ds, which, systems, first, inf_fail, all_trials=a.all_trials):
-                    rows.append([("超时与内存不足记为失败" if inf_fail else "全部不计") if binary else "", r["system"], str(r["n"]),
+                    rows.append([(by_lang("超时与内存不足记为失败", "timeouts and out-of-memory as failures") if inf_fail else by_lang("全部不计", "all left out")) if binary else "", r["system"], str(r["n"]),
                                  f"{r['mean']:+.3f}", f"{r['lo']:+.3f} – {r['hi']:+.3f}"])
-            dataset.print_table(["中断的试验", "被测系统", "任务数", "差", "95% 区间"], rows)
-            print("  两种条件的环境种子不同，只在任务上配对。")
+            dataset.print_table([by_lang("中断的试验", "Interrupted trials"), by_lang("被测系统", "System"), by_lang("任务数", "Tasks"), by_lang("差", "Difference"), by_lang("95% 区间", "95% interval")], rows)
+            print(by_lang("  两种条件的环境种子不同，只在任务上配对。",
+                          "  The two conditions have different environment seeds, so only the tasks are paired."))
         if binary and which in ("system", "seed", "model", "run") + CONDITIONS:
-            print(f"设计 {which}，超时与内存不足记为失败（接口限流与仿真器出错不计）：")
+            print(by_lang(f"设计 {which}，超时与内存不足记为失败（接口限流与仿真器出错不计）：",
+                          f"Design {which}, timeouts and out-of-memory counted as failures (rate limits and simulator "
+                          "errors left out):"))
             report(ds, design(ds, which, True, a), fx)
-            print(f"设计 {which}，中断的试验全部不计（只看 agent）：")
+            print(by_lang(f"设计 {which}，中断的试验全部不计（只看 agent）：",
+                          f"Design {which}, all interrupted trials left out (the agent alone):"))
         else:
-            print(f"设计 {which}：")
+            print(by_lang(f"设计 {which}：", f"Design {which}:"))
         d = design(ds, which, False, a)
         g = report(ds, d, fx)
         if which in CONDITIONS:
             one = "system" not in d.names
             nt = g["n"]["task"]
-            print("  条件之差能分辨多大（一个系统，按估出的分量，95% 区间的半宽）：")
-            rows = [[f"{m} 个任务"] + [f"±{resolvable(g, m, kk, one):.3f}" for kk in (3, 5, 10)] for m in sorted({nt, 20, 30, 60, 120})]
-            dataset.print_table(["任务数", "每种条件 3 次", "5 次", "10 次"], rows, indent="    ")
+            print(by_lang("  条件之差能分辨多大（一个系统，按估出的分量，95% 区间的半宽）：",
+                          "  How small a difference between conditions can be resolved (one system, from the estimated "
+                          "components, half-width of the 95% interval):"))
+            rows = [[by_lang(f"{m} 个任务", f"{m} tasks")] + [f"±{resolvable(g, m, kk, one):.3f}" for kk in (3, 5, 10)] for m in sorted({nt, 20, 30, 60, 120})]
+            dataset.print_table([by_lang("任务数", "Tasks"), by_lang("每种条件 3 次", "3 per condition"), by_lang("5 次", "5 trials"), by_lang("10 次", "10 trials")], rows, indent="    ")
             continue
         if which == "run":
             e = g["est"]
@@ -620,9 +665,12 @@ def main(argv: list[str]) -> None:
             # The run-level quantity in the project's own metric: a success rate, or the
             # mean over tasks of a score or of year-end funds.
             name = dataset.OUTCOME_NAMES[ds.info["outcome"]]
-            what = name if binary else f"{name}（各任务的平均）"
-            print(f"  一次评估运行的{what}在重测之间的标准差约 {sd:.3f}，两次运行之差的标准差约 {math.sqrt(2) * sd:.3f}；这只反映同一组任务上的重测，"
-                  "不含换一组任务带来的波动。")
+            what = name if binary else by_lang(f"{name}（各任务的平均）", f"{name} (mean over tasks)")
+            print(by_lang(f"  一次评估运行的{what}在重测之间的标准差约 {sd:.3f}，两次运行之差的标准差约 {math.sqrt(2) * sd:.3f}；这只反映同一组任务上的重测，"
+                          "不含换一组任务带来的波动。",
+                          f"  The {what} of one evaluation run has a retest standard deviation of about {sd:.3f}, and "
+                          f"the difference between two runs one of about {math.sqrt(2) * sd:.3f}. This covers only "
+                          "retests on the same set of tasks and leaves out the fluctuation from another set of tasks."))
             continue
         if d.obj is None or g["est"].get(d.obj, 0.0) <= 0:
             continue
@@ -632,7 +680,8 @@ def main(argv: list[str]) -> None:
             if "seed" in g["n"] and "trial" in sz:
                 sz["seed"] = sz.pop("trial")
             G, Phi, _, _ = coefficients(g, d.obj, sz, fx)
-            print(f"  指定的设计 {sz}：Eρ² = {G:.3f}，Φ = {Phi:.3f}")
+            print(by_lang(f"  指定的设计 {sz}：Eρ² = {G:.3f}，Φ = {Phi:.3f}",
+                          f"  Design asked for {sz}: Eρ² = {G:.3f}, Φ = {Phi:.3f}"))
         if a.logit and binary and which in ("system", "model", "seed"):
             import glmm
             glmm.report(ds, design(ds, which, False, a))
