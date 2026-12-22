@@ -127,8 +127,7 @@ def scene(names, physics):
 <default><geom friction="{friction} 0.005 0.0001" condim="4"/></default>
 <worldbody>
 <light pos="-0.5 -1.2 2.2" dir="0.25 0.6 -1" diffuse="0.55 0.55 0.55" specular="0 0 0"/>
-<camera name="view" pos="0 -1.45 0.92" xyaxes="1 0 0 0 0.52 0.854" fovy="42"/>
-<camera name="top" pos="0 0 1.5" xyaxes="1 0 0 0 1 0" fovy="50"/>
+<camera name="view" pos="0.14 -1.6 1.0" xyaxes="1 0 0 0 0.54 0.842" fovy="42"/>
 <geom type="plane" size="4 4 0.1" pos="0 0 -0.8" rgba="0.74 0.70 0.65 1"/>
 {furniture()}
 <body name="base" gravcomp="1"><joint name="x" type="slide" axis="1 0 0"/>
@@ -190,7 +189,7 @@ class Kitchen:
         for j in ("finger1", "finger2"):
             self.data.qpos[self.at[j]] = 0.055
         self.data.ctrl[:4] = self.goal
-        self.time = 0.0
+        self.time, self.report, self.watch = 0.0, "", None  # watch(kitchen) is called after every physics step
         self.peak_force = self.peak_loose_speed = self.peak_jump = 0.0
         self.samples = []
         mujoco.mj_forward(self.model, self.data)
@@ -230,6 +229,8 @@ class Kitchen:
             d.ctrl[:4] = self.goal
             before = {n: d.xpos[b].copy() for n, b in self.body.items()}
             mujoco.mj_step(m, d)
+            if self.watch:
+                self.watch(self)
             now = self.contacts(forces)
             touched |= now
             for n, b in self.body.items():

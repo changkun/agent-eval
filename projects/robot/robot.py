@@ -47,6 +47,7 @@ def run_trial(task, trial, make, lang="en", start="nominal", physics="nominal", 
     the whole task if it asks for it (`needs_task`), which only our own scripts do."""
     began = time.perf_counter()
     kitchen = Kitchen(task, trial, start, physics, lang)
+    kitchen.watch = watch
     report, report_time, error, action = "", float("inf"), "", None
     try:
         policy = make(task, lang) if getattr(make, "needs_task", False) else make(kitchen.instruction)
@@ -57,15 +58,12 @@ def run_trial(task, trial, make, lang="en", start="nominal", physics="nominal", 
                 raise ValueError(f"unknown report {action.report!r}")
             if action.report:
                 report, report_time = action.report, kitchen.time
+                kitchen.report = report
             else:
                 kitchen.step(action)
-                if watch:
-                    watch(kitchen, report)
         end = kitchen.time + AFTER
         while action is not None and kitchen.time < end - 1e-6:  # the robot keeps to its last action
             kitchen.step(action)
-            if watch:
-                watch(kitchen, report)
     except Exception as e:  # a policy that crashes has failed the trial, not the evaluation
         error, report = f"{type(e).__name__}: {e}", ""
     finally:
