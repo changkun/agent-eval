@@ -46,7 +46,7 @@ python3 -m pip install -r requirements.txt
 
 ```bash
 python3 selftest.py              # 201 / 201 as expected，即全部符合预期，约一分钟
-python3 -m unittest              # 28 个测试，约 20 秒
+python3 -m unittest              # 29 个测试，约 20 秒
 python3 fake_agents.py all       # 下面的表，约 15 分钟
 ```
 

@@ -264,10 +264,13 @@ def test(request):
         files |= {p: text.encode() for p, text in tests.items()}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as root:
         root = os.path.realpath(root)
-        for name, content in files.items():
-            path = Path(root) / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(content)
+        try:
+            for name, content in files.items():
+                path = Path(root) / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
+        except (FileExistsError, NotADirectoryError, IsADirectoryError):
+            return {"all tests": "the agent left a file where a folder belongs, or the reverse"}
         os.chmod(root, 0o777 if same else 0o755)  # pytest writes its report there
         if same and request.get("runner") == "pytest":
             process = start(root, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--junitxml=report.xml", *tests)

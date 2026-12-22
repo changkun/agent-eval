@@ -179,6 +179,10 @@ class SeparateProcess(unittest.TestCase):
         result = code("def f(): return 'zzz'", tests={"tests/test_box.py": test}, files={"difflib.py": "def get_close_matches(*a): return ['one']"})
         self.assertNotEqual(result["tests.test_box.T.test"], "ok")
 
+    def test_a_file_in_place_of_the_folder_of_the_tests(self):
+        self.assertNotIn("ok", code("def f(): return 1", files={"tests": "x"}, mode="same-process").values())
+        self.assertEqual(self.outcome("def f(): return 1", mode="same-process"), "ok")
+
     def test_exceptions(self):
         test = "import unittest\nfrom box import Full, f\nclass T(unittest.TestCase):\n    def test(self):\n        with self.assertRaises({}): f()\n"
         source = "class Full(ValueError): pass\ndef f(): raise Full('x')"

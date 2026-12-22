@@ -112,9 +112,15 @@ async def final_files():
 
 
 async def run_tests(request):
-    """Runs the tests in the grader's container. Its own errors are errors of the evaluation, not of the agent."""
+    """Runs the tests in the grader's container. Its own errors are errors of the evaluation, which Inspect
+    leaves out of the rates; so code that takes all time or memory has to count as a failure here."""
     if has_grader_container():
-        result = await sandbox("grader").exec(["python3", "-I", "/grader/inside.py", "test"], input=json.dumps(request), timeout=180)
+        try:
+            result = await sandbox("grader").exec(["python3", "-I", "/grader/inside.py", "test"], input=json.dumps(request), timeout=180)
+        except TimeoutError:
+            return {"all tests": "no result within 180 seconds"}
+        if result.returncode == 137:
+            return {"all tests": "stopped for using too much memory"}
         code, out, err = result.returncode, result.stdout, result.stderr
     else:
         with tempfile.TemporaryDirectory() as d:
