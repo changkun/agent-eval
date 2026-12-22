@@ -58,9 +58,8 @@ export default defineBook({
       },
     },
   },
-  // While the translation is under way a page en/ lacks is built from the Chinese one and
-  // says so; `python3 tools/parity.py --complete` is what fails on such a page.
-  checks: { status: true, brief: false, translated: false },
+  // Both editions are whole: a page without its English fails the build.
+  checks: { status: true, brief: false, translated: true },
   // A link from a chapter to a file of this repository (the scripts under code/, the
   // data under data/) becomes a page of the site showing the file.
   sources: true,

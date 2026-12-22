@@ -35,7 +35,7 @@ site: snapshot
 
 check: site
 	$(BOOKKIT) shots --all
-	$(BOOKKIT) sweep zh/index.html zh/foundations/01-agent-vs-model.html zh/statistics/14-intervals.html --base $(BASE)
+	$(BOOKKIT) sweep zh/index.html zh/foundations/01-agent-vs-model.html zh/statistics/14-intervals.html en/index.html en/statistics/14-intervals.html --base $(BASE)
 	$(BOOKKIT) bounce zh/foundations/01-agent-vs-model.html --base $(BASE)
 	node tools/lastline.ts
 	python3 tools/check_text.py _site
@@ -46,11 +46,11 @@ check: site
 	node tools/app-h.ts --check
 	node tools/refs-en.ts --check
 	python3 tools/headings.py
-	python3 tools/parity.py --quiet
+	python3 tools/parity.py --quiet --complete
 
 deploy: check
 	rsync -az --delete _site/ $(HOST):$(DEST)
-	@echo "published to https://changkun.de/agent-eval/"
+	@echo "published to https://changkun.de/agent-eval/ and /agent-eval/en/"
 
 WORKTREES ?= $(abspath $(CURDIR)/../.worktrees)
 worktree: node_modules
