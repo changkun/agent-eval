@@ -142,3 +142,15 @@ html[lang="zh"] .article blockquote { font-style: normal; }
   html[lang="en"] [id^="tbl-app-g-"]:not(#tbl-app-g-groups) td:nth-child(3)::before { content: "See "; }
   html[lang="en"] [id^="tbl-app-g-"]:not(#tbl-app-g-groups) th:nth-child(3) { display: none; }
 }
+
+/* The English edition: the characters the rules above write, and the name of a design
+   variable, which is far longer in English and wraps on a phone. */
+html[lang="en"] .callout-advanced > summary .callout-label::after { content: " · needs probability and statistics; can be skipped"; }
+@media (max-width: 600px) {
+  html[lang="en"] .stack td + td::before { content: attr(data-label) ": "; }
+  html[lang="en"] .callout-scenario .table-wrap td:first-child { white-space: normal; width: 34%; }
+}
+@media (min-width: 601px) and (max-width: 760px) {
+  html[lang="en"] .stack-wide td + td::before { content: attr(data-label) ":\00a0"; }
+  html[lang="en"] .stack-wide td + td:not(:last-child)::after { content: "; "; }
+}
