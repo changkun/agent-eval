@@ -38,7 +38,7 @@ const REPS_BAND = 300, REPS_POINT = 1000, SEED = 12;
 
 const labels = {
   zh: {
-    yes: "是", no: "否", a: "甲", b: "乙",
+    yes: "是", no: "否", a: "甲", b: "乙", cell: "{who}：{v}",
     tableTitle: "期望的两人判定表（占全部样本）",
     po: "一致率", pe: "碰巧一致", kappa: "kappa", ppos: "“是”上的一致", pneg: "“否”上的一致",
     x: "底率：真正为“是”的样本占比", y: "数值",
@@ -51,24 +51,24 @@ const labels = {
     trendZero: "有一人的判定与真实类别无关，kappa 在任何底率下都是 0。",
   },
   en: {
-    yes: "yes", no: "no", a: "A", b: "B",
-    tableTitle: "Expected table of the two graders (share of all items)",
-    po: "Agreement", pe: "Chance agreement", kappa: "kappa", ppos: "Agreement on yes", pneg: "Agreement on no",
-    x: "Base rate: share of items truly yes", y: "Value",
-    lk: "kappa (of the expected table)", lband: "95% range of kappa from 30 items (simulated)", lpo: "Agreement", lpe: "Chance agreement",
-    undef: " (in a further {u} of the simulated sets both graders put every item in one class and kappa is undefined)",
-    read: "Base rate {p}, accuracies of A and B {a1} and {a2}: the graders agree on {po} of items, of which {pe} would be expected by chance from each grader's share of yes; kappa is {k}. Agreement on yes is {ppos}, on no {pneg}. From only 30 items, 95% of kappas fall between about {lo} and {hi}{undef}.",
-    describe: "Two graders label items yes or no. A share {p} of items are truly yes; graders A and B are correct with probability {a1} and {a2}. They agree on {po} of items at every base rate; chance agreement is {pe} and kappa {k}. {trend}From 30 items, 95% of kappas fall between about {lo} and {hi}.",
-    trendMid: "At these accuracies, the closer the base rate to 0 or 1, the higher chance agreement and the closer kappa to 0. ",
-    trendOne: "Both graders are always right, so kappa is 1 at every base rate. ",
-    trendZero: "One grader's labels have nothing to do with the truth, so kappa is 0 at every base rate. ",
+    yes: "yes", no: "no", a: "A", b: "B", cell: "{who}: {v}",
+    tableTitle: "Expected verdicts (share of all samples)",
+    po: "Percent agreement", pe: "Chance agreement", kappa: "kappa", ppos: "Agreement on 'yes'", pneg: "Agreement on 'no'",
+    x: "Base rate: share of samples truly 'yes'", y: "Value",
+    lk: "kappa (from the expected table)", lband: "95% range of kappa from only 30 samples (simulated)", lpo: "Percent agreement", lpe: "Chance agreement",
+    undef: " (in a further {u} of the simulations both raters put all 30 samples in one class, and kappa is undefined)",
+    read: "Base rate {p}, accuracies of A and B {a1} and {a2}: percent agreement is {po}, of which {pe} would come by chance, given how often each rater says 'yes'; kappa is {k}. Agreement on 'yes' is {ppos}, on 'no' {pneg}. With only 30 samples, the 95% range of kappa is about {lo} to {hi}{undef}.",
+    describe: "Two raters give the verdict 'yes' or 'no'. {p} of the samples are truly 'yes'; the accuracies of raters A and B are {a1} and {a2}. Percent agreement is {po} and does not change with the base rate; chance agreement is {pe} and kappa {k}. {trend}With only 30 samples, the 95% range of kappa is about {lo} to {hi}.",
+    trendMid: "At these accuracies, the closer the base rate is to 0 or 1, the higher chance agreement is and the closer kappa is to 0. ",
+    trendOne: "Both raters are always right, so kappa is 1 at every base rate. ",
+    trendZero: "One rater's verdicts have nothing to do with the true class, so kappa is 0 at every base rate. ",
   },
 };
 
 const params = {
   p: { kind: "range", label: { en: "Base rate", zh: "底率" }, min: 0.02, max: 0.98, default: 0.1, step: 0.01, percent: true },
-  a1: { kind: "range", label: { en: "Accuracy of grader A", zh: "甲的准确率" }, min: 0.5, max: 1, default: 0.9, step: 0.01, percent: true },
-  a2: { kind: "range", label: { en: "Accuracy of grader B", zh: "乙的准确率" }, min: 0.5, max: 1, default: 0.9, step: 0.01, percent: true },
+  a1: { kind: "range", label: { en: "Accuracy of rater A", zh: "甲的准确率" }, min: 0.5, max: 1, default: 0.9, step: 0.01, percent: true },
+  a2: { kind: "range", label: { en: "Accuracy of rater B", zh: "乙的准确率" }, min: 0.5, max: 1, default: 0.9, step: 0.01, percent: true },
 } as const;
 
 type P = { p: number; a1: number; a2: number };
@@ -141,8 +141,8 @@ function table(p: P, L: typeof labels.zh, x0: number, y0: number, w: number): { 
   const head = 54, cw = Math.min(78, (w - head - 8) / 2), ch = 34;
   const tx = x0 + head, ty = y0 + 40;
   out.push(text(x0, y0 + 10, L.tableTitle, { "font-size": TYPE.small, class: "fig-t-strong" }));
-  [L.yes, L.no].forEach((s, j) => out.push(text(tx + cw * j + cw / 2, ty - 8, `${L.b}：${s}`, { "font-size": TYPE.small, "text-anchor": "middle", class: "fig-t-muted" })));
-  [L.yes, L.no].forEach((s, i) => out.push(text(tx - 8, ty + ch * i + ch / 2 + 4, `${L.a}：${s}`, { "font-size": TYPE.small, "text-anchor": "end", class: "fig-t-muted" })));
+  [L.yes, L.no].forEach((s, j) => out.push(text(tx + cw * j + cw / 2, ty - 8, tpl(L.cell, { who: L.b, v: s }), { "font-size": TYPE.small, "text-anchor": "middle", class: "fig-t-muted" })));
+  [L.yes, L.no].forEach((s, i) => out.push(text(tx - 8, ty + ch * i + ch / 2 + 4, tpl(L.cell, { who: L.a, v: s }), { "font-size": TYPE.small, "text-anchor": "end", class: "fig-t-muted" })));
   const vals = [[c.yy, c.yn], [c.ny, c.nn]];
   for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
     const x = tx + cw * j, y = ty + ch * i;

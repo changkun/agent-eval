@@ -57,9 +57,9 @@ const labels = {
     x: "Strength θ (log-odds, mean 0)", est: "Estimate and 95% interval", truth: "True strength (set for illustration)",
     rank: "rank {r}", none: "No maximum likelihood estimate",
     noneWhy: "between {who} and the other systems, one side never beat the other",
-    cx: "Comparisons", cy: "Pairs told apart", ct: "Of 21 pairs, those whose difference has a 95% interval excluding 0",
-    read: "{n} comparisons, {per} per pair on average. Of the 21 pairs, {sep} have a difference whose 95% interval excludes 0; {fixed} systems have a settled rank. A, B and C lie within 0.35 of each other in true strength (A beats C about 59% of the time); their rank ranges are {abc}.",
-    readNone: "{n} comparisons: {why}, so the likelihood grows without bound and has no maximum. No ranking is reported; more comparisons come first.",
+    cx: "Comparisons", cy: "Pairs told apart", ct: "Pairs of 21 whose 95% interval for the difference excludes 0",
+    read: "{n} comparisons, {per} per pair on average. Of the 21 pairs of systems, {sep} have a 95% interval for the difference in strength that excludes 0; {fixed} systems have a definite rank. The true strengths of A, B, and C differ by no more than 0.35, and A beats C about 59% of the time; their rank ranges are {abc}.",
+    readNone: "{n} comparisons: {why}, so the likelihood can always be increased and there is no maximum likelihood estimate. Report no ranking yet; add comparisons first.",
     describe: "A constructed example of pairwise comparisons: seven systems, {n} comparisons. {body}",
   },
 };

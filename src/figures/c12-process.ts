@@ -29,18 +29,18 @@ const labels = {
     describe: "专家评分的流程：评分指南与培训，分层抽样与盲化，每个样本分配给两名评分者在盲态下独立评分，检查两人的一致性，不一致的样本由第三人仲裁，得到最终标签。每一步都写明要记录的内容。",
   },
   en: {
-    guide: "Grading guide", guideNote: "levels defined, examples both ways, “cannot tell”; record: version",
-    sample: "Sampling", sampleNote: "stratified by system, task and outcome; record: the plan",
-    train: "Training and qualification", trainNote: "practice items against reference labels; record: scores, pass or fail",
-    blind: "Blinding", blindNote: "system names removed, order shuffled, sides randomised in pairs; key kept apart",
-    assign: "Assignment", assignNote: "each item to two graders at random; record: who graded what",
-    g1: "Grader A", g2: "Grader B", gNote: "system unknown, the other grader's score unseen; grade independently by the guide; record: score, reason, time",
+    guide: "Annotation guidelines", guideNote: "definition of each grade, positive and negative examples, 'cannot tell'; record: version number",
+    sample: "Sampling", sampleNote: "stratified by system, task, and outcome; record: sampling plan",
+    train: "Training and qualification test", trainNote: "practice samples checked against reference labels; record: score, passed or not",
+    blind: "Blinding", blindNote: "system names removed, order shuffled, left and right random in pairs; comparison table kept apart",
+    assign: "Assignment", assignNote: "each sample goes to two raters at random; record: who graded which",
+    g1: "Rater A", g2: "Rater B", gNote: "does not know which system a sample is from or see the other's scores; grades independently by the guidelines; record: score, reason, time taken",
     blindGroup: "Blind",
-    check: "Agreement check", checkNote: "agreement, kappa and intervals; below the line set in advance, revise the guide and retrain; record: coefficients, list of disagreements",
-    adj: "Adjudication", adjNote: "a third person reads both reasons and decides; record: why they differed",
-    final: "Final labels", finalNote: "used for success rates and rankings; both graders' raw scores kept",
+    check: "Agreement check", checkNote: "percent agreement, kappa, and intervals; below the line set in advance, revise the guidelines and retrain; record: coefficients, list of disagreements",
+    adj: "Adjudication", adjNote: "a third person reads both reasons and sets the label; record: cause of the disagreement",
+    final: "Final labels", finalNote: "used for success rates and rankings; both raters' raw scores are kept too",
     agree: "agree", disagree: "disagree",
-    describe: "The expert grading process: a grading guide and training, stratified sampling and blinding, each item assigned to two graders who grade it independently and blind, a check of their agreement, adjudication by a third person where they disagree, and the final labels. Each step names what is recorded.",
+    describe: "The process of expert grading: annotation guidelines and training, stratified sampling and blinding, each sample assigned to two raters who grade it independently while blinded, a check of their agreement, adjudication by a third person where they disagree, and the final labels. Each step says what is recorded.",
   },
 };
 
@@ -108,7 +108,7 @@ function describe(_st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c12-process",
-  title: { en: "The expert grading process", zh: "专家评分的流程" },
+  title: { en: "How expert grading is run", zh: "专家评分的流程" },
   labels,
   params: {},
   render: (st, lang) => diagram(st as State<P>, spec(lang), describe(st as State<P>, lang)),
