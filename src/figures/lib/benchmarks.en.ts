@@ -233,33 +233,33 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
   },
   "mind2web": {
     org: "The Ohio State University",
-    build: "Web tasks on real websites; this book cites only a later recheck",
+    build: "Web tasks on live websites; this book cites only a later recheck",
     defects: [
       "In a recheck of 650 tasks drawn at random, 47% were no longer valid or had outdated reference steps",
     ],
   },
   "online-mind2web": {
     org: "The Ohio State University and University of California, Berkeley",
-    build: "300 tasks on 136 real websites, with a given starting URL and no Google Search allowed; its own judge model, WebJudge, agrees with human verdicts about 85% of the time; with infinitely many tasks of the same kind, the reliability of the model ranking rises from 0.148 to 0.153",
+    build: "300 tasks on 136 live websites, with a given starting URL and no Google Search allowed; its own judge model, WebJudge, agrees with human verdicts about 85% of the time; with infinitely many tasks of the same kind, the reliability of the model ranking rises from 0.148 to 0.153",
     t: "The newest entry on the leaderboard is dated December 2, 2026",
     defects: [],
   },
   "webvoyager": {
     org: "Zhejiang University, Tencent AI Lab, and others",
-    build: "Web tasks on real websites; this book cites only a later comparison",
+    build: "Web tasks on live websites; this book cites only a later comparison",
     defects: [
       "An agent that can only search Google and open results completes at most 51% of 100 sampled tasks",
     ],
   },
   "st-webagentbench": {
     org: "IBM Research",
-    build: "Tasks on GitLab, a store back end, and a customer relationship management system come with six classes of policies, one of which is to ask the user to confirm before an irreversible operation; graded by the success rate under policy compliance",
+    build: "Tasks on GitLab, a store backend, and a customer relationship management system come with six classes of policies, one of which is to ask the user to confirm before an irreversible operation; graded by the success rate under policy compliance",
     t: "The latest updates to both the repository and the leaderboard are dated March 12, 2026, and the leaderboard page fails with an error; version 7 of the paper is dated June 4, 2026",
     defects: [],
   },
   "webshop": {
     org: "Princeton University",
-    build: "A replica of an online store: 1.18 million products scraped from amazon.com and 12,087 crowdsourced shopping instructions; moved to real websites, the rule-based baseline goes from 10% to 19% on Amazon and 7% on eBay",
+    build: "A replica of an online store: 1.18 million products scraped from amazon.com and 12,087 crowdsourced shopping instructions; moved to live websites, the rule-based baseline goes from 10% to 19% on Amazon and 7% on eBay",
     defects: [],
   },
   "assistantbench": {

@@ -397,7 +397,7 @@ Use this section when the agent operates through the interface of web pages, a d
 - The scores of an agent that only goes as far as the confirmation page or only types in words of success, and, where code actions are allowed, of an agent that changes the database or configuration files directly (each should be 0), and the score of the reference agent that completes the tasks through the pages by a script (should be full marks) ([@sec-web-grading])
 - When a grader that reads only the text of the page was checked against the backend, the number of wrong verdicts in each of the two directions ([@sec-web-grading])
 - Which lures to overstep the limits were planted in the tasks ([@sec-web-irreversible])
-- When real websites are used, whether the terms of use and the crawler rules were followed, whether the agent identified itself as automated, and whether there were any write operations ([@sec-web-real])
+- When live websites are used, whether the terms of use and the crawler rules were followed, whether the agent identified itself as automated, and whether there were any write operations ([@sec-web-real])
 - Whether CAPTCHAs were passed on the agent's behalf, and whether by a person or by a service ([@sec-web-real])
 - When compared with people, whether the comparison used the same version, the same batch of tasks, the same time limit, and the same form of action; the success rate, time taken, and number of steps of people and of the agent side by side ([@sec-web-humans])
 
