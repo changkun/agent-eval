@@ -75,5 +75,11 @@ To write the English of `src/figures/lib/app-h-rows-NN.ts`, fill `app-h-rows-NN.
 7. When every row has English: `node tools/app-h.ts`, then `tools/check_en.sh appendix/h-exercises.md`,
    and a look at the figure in English.
 
+What the number check wants: 6.3 亿到 63 亿 is "630 million to 6.3 billion", with the unit after both
+numbers; 八成 may be 80%; each time the Chinese states a number the English states it too, so a "one-sided
+95% upper bound" is written out twice where the Chinese writes it twice. Phrases already settled in the
+finished rows: "set for illustration" (为说明而设), "reusing the runs of" (沿用……的运行), "the row of the
+travel project" (见旅行项目), "claim check" (论断核查), "business log" (经营日志), "not recommended" (不建议), and an order such as 至少 1 个带…… as "should".
+
 The ways are called Run, Data, Substitute, and Paper; the English table `tbl-c03-exercises` of chapter 3
 has to use the same words.
