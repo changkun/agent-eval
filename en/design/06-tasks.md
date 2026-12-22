@@ -192,11 +192,11 @@ Three things can be settled from this. First, decide item by item what is to be 
 In the region setting, the time zone is what most easily goes wrong. Take the ticket refund task. The policy allows a refund within 24 hours of purchase. The user bought the ticket on November 5 at 10:00 Beijing time and applies on November 6 at 16:00, 30 hours later, and should be declined. If the environment stores the purchase time as "10:00" without a time zone while the simulated clock runs on Coordinated Universal Time, the time of the application is recorded as November 6, 08:00. The computed gap is then only 22 hours, and the grader will hold that a refund should be given. One field with the wrong time zone has turned a negative case into a positive one. How the regulations of different places affect evaluation when a system is deployed across countries is discussed in [@sec-governance] in Volume 2.
 
 ::: {.principle}
-**Question**: can a batch of tasks represent the task distribution about which a conclusion is to be drawn?
+**Question**: Can a batch of tasks represent the task distribution about which a conclusion is to be drawn?
 
-**Principle**: a defect in a task specification turns directly into error in the score, and running more trials does not remove it. Tasks have to be treated like code: they have a source, an owner, and a version, they enter the task set only after review by people and a pilot, and they are maintained continuously.
+**Principle**: A defect in a task specification turns directly into error in the score, and running more trials does not remove it. Tasks have to be treated like code: they have a source, an owner, and a version, they enter the task set only after review by people and a pilot, and they are maintained continuously.
 
-**Simplest option**: take 20 to 50 tasks from real failures and give each a checkable success condition; write a reference solution where one can be written, and have a second person judge success independently.
+**Simplest option**: Take 20 to 50 tasks from real failures and give each a checkable success condition; write a reference solution where one can be written, and have a second person judge success independently.
 :::
 
 ## Design exercises {#sec-tasks-exercises .unnumbered}

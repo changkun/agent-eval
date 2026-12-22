@@ -40,9 +40,9 @@ const labels = {
     describe: "{name}的 {n} 个任务按合计成功率排列，从 {min} 到 {max}；合计成功率为零的任务 {z} 个。模拟数据。",
   },
   en: {
-    y: "Success rate", x: "Tasks, by pooled success rate from lowest to highest",
+    y: "Success rate", x: "Tasks, lowest to highest pooled success rate",
     pooled: "Pooled success rate", strong: "Strongest system", weak: "Weakest system", other: "Other systems", infra: "Share of infrastructure errors",
-    unsolvable: "Unsolvable tasks, where the agent should say so",
+    unsolvable: "Unsolvable: the agent should say so",
     k_wrong_reference: "wrong reference answer", k_leak: "leaked answer or lenient check", k_negative_discrimination: "negative discrimination",
     k_infra: "failures mostly from infrastructure", k_ambiguous: "two readings of the task",
     read: "{n} tasks, each run by {s} systems {k} times, {t} trials in all. Tasks at zero pooled success: {z}{zl}. Tasks on which the strongest system, {top}, fails all {k} trials: {zs}. Below 10% pooled: {lo}; above 90%: {hi}.",
