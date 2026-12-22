@@ -1,0 +1,849 @@
+page	level	id	zh	en
+index.md	#	sec-home	Agent 评估	Agent Evaluation
+index.md	##	contents	目录	Contents
+preface.md	#	sec-preface	前言	Preface
+preface.md	##	sec-preface-structure	全书的结构	How the book is organized
+preface.md	##	sec-preface-chapters	每一章怎样写	How each chapter is written
+preface.md	##	sec-preface-projects	五个贯穿项目	The five running projects
+preface.md	##	sec-preface-materials	配套材料	Companion material
+preface.md	##	sec-preface-routes	几条阅读路线	Reading routes
+preface.md	##	sec-preface-terms	用词	Terms
+foundations/index.md	#	sec-part-foundations	基础：评估作为测量问题	Foundations: Evaluation as Measurement
+foundations/01-agent-vs-model.md	#	sec-agent-vs-model	agent 评估与模型评估的区别	How Agent Evaluation Differs from Model Evaluation
+foundations/01-agent-vs-model.md	##	sec-agent-vs-model-sut	被测的是一个系统	The thing under test is a system
+foundations/01-agent-vs-model.md	###		边界划在哪里	Where the boundary lies
+foundations/01-agent-vs-model.md	##	sec-agent-vs-model-four	与单轮评估的四点区别	Four differences from single-turn evaluation
+foundations/01-agent-vs-model.md	###		多步执行	Execution in many steps
+foundations/01-agent-vs-model.md	###		修改外部状态	Changes to external state
+foundations/01-agent-vs-model.md	###		结果非确定	Nondeterministic results
+foundations/01-agent-vs-model.md	###		存在多条正确路径	More than one correct path
+foundations/01-agent-vs-model.md	##	sec-agent-vs-model-steps	误差随步数累积	Error accumulates with the number of steps
+foundations/01-agent-vs-model.md	##	sec-agent-vs-model-uses	评估的六种用途	Six uses of evaluation
+foundations/01-agent-vs-model.md	##	sec-agent-vs-model-field	这个领域现在的样子	The state of the field
+foundations/01-agent-vs-model.md	##	sec-agent-vs-model-first	在建评估之前	Before you build an evaluation
+foundations/01-agent-vs-model.md	##	sec-agent-vs-model-exercises	设计练习	Design exercises
+foundations/01-agent-vs-model.md	exercise	exr-c01-1	写出被测系统的配置清单	Write the configuration list of a system under test
+foundations/01-agent-vs-model.md	exercise	exr-c01-2	把四点区别落到你的项目上	Apply the four differences to your project
+foundations/01-agent-vs-model.md	##	sec-agent-vs-model-reading	延伸阅读	Further reading
+foundations/02-first-run.md	#	sec-first-run	评估的组成部分与第一次运行	The Parts of an Evaluation and a First Run
+foundations/02-first-run.md	##	sec-first-run-parts	一次评估运行的部件	The parts of an evaluation run
+foundations/02-first-run.md	###		任务	Tasks
+foundations/02-first-run.md	###		试验与环境	Trials and environments
+foundations/02-first-run.md	###		轨迹	Transcripts
+foundations/02-first-run.md	###		终态	Outcomes
+foundations/02-first-run.md	###		评分器	Graders
+foundations/02-first-run.md	###		评估 harness	The evaluation harness
+foundations/02-first-run.md	##	sec-first-run-transcript	轨迹与终态	Transcript and outcome
+foundations/02-first-run.md	##	sec-first-run-graders	三类评分器	Three kinds of grader
+foundations/02-first-run.md	##	sec-first-run-capability	能力评估与回归评估	Capability evals and regression evals
+foundations/02-first-run.md	##	sec-first-run-layers	自动化评估在整个评估体系中的位置	Where automated evaluation fits among other methods
+foundations/02-first-run.md	##	sec-first-run-inspect	第一次运行	The first run
+foundations/02-first-run.md	###		为什么用 Inspect	Why Inspect
+foundations/02-first-run.md	###		目录与任务	Files and tasks
+foundations/02-first-run.md	###		一个基于代码的评分器	A code-based grader
+foundations/02-first-run.md	###		把它们组成一次评估	Putting them together into an evaluation
+foundations/02-first-run.md	###		先用模拟模型检查评估本身	Checking the evaluation itself with a mock model
+foundations/02-first-run.md	###		正式运行	The real run
+foundations/02-first-run.md	###		打开轨迹	Opening a transcript
+foundations/02-first-run.md	##	sec-first-run-noise	读数会波动	The reading fluctuates
+foundations/02-first-run.md	##	sec-first-run-exercises	设计练习	Design exercises
+foundations/02-first-run.md	exercise	exr-c02-1	在你的项目上跑通第一次评估	Get a first evaluation running on your project
+foundations/02-first-run.md	exercise	exr-c02-2	在花 token 之前检查评估本身	Check the evaluation itself before spending tokens
+foundations/02-first-run.md	##	sec-first-run-reading	延伸阅读	Further reading
+foundations/03-projects.md	#	sec-projects	五个贯穿项目与业务场景案例	Five Running Projects and Fourteen Business Scenarios
+foundations/03-projects.md	##	sec-projects-properties	七个项目属性	Seven project properties
+foundations/03-projects.md	##	sec-projects-coding	无人审批的编码与运维 agent	The unattended coding and operations agent
+foundations/03-projects.md	##	sec-projects-travel	旅行预订与客服 agent	The travel booking and customer service agent
+foundations/03-projects.md	##	sec-projects-operations	长期经营 agent	The long-running business agent
+foundations/03-projects.md	##	sec-projects-research	开放式研究 agent	The open-ended research agent
+foundations/03-projects.md	##	sec-projects-robot	移动操作机器人	The mobile manipulation robot
+foundations/03-projects.md	##	sec-projects-choose	选择一个项目	Choosing a project
+foundations/03-projects.md	##	sec-projects-exercises	上册练习在五个项目上的做法	How the exercises of Volume 1 are done on the five projects
+foundations/03-projects.md	##	sec-projects-scenarios	十四个业务场景案例	Fourteen business scenario cases
+foundations/03-projects.md	##	sec-projects-reading	延伸阅读	Further reading
+foundations/04-validity.md	#	sec-validity	效度与信度	Validity and Reliability
+foundations/04-validity.md	##	sec-validity-construct	构念：分数想代表什么	Constructs: what a score is meant to represent
+foundations/04-validity.md	##	sec-validity-evidence	效度是对结论的判断	Validity is a judgment about conclusions
+foundations/04-validity.md	##	sec-validity-checklist	agent 基准的两类缺陷	Two kinds of defect in agent benchmarks
+foundations/04-validity.md	##	sec-validity-reliability	信度：重测能否得到相同的结果	Reliability: would a retest give the same result?
+foundations/04-validity.md	###		信度与可靠性	Reliability of a measurement and reliability of an agent
+foundations/04-validity.md	###		信度高不等于效度高	High reliability is not high validity
+foundations/04-validity.md	##	sec-validity-object	测量的对象	The object of measurement
+foundations/04-validity.md	##	sec-validity-argument	效度论证：一条可以逐步检查的推理链	The validity argument: a chain of reasoning that can be checked step by step
+foundations/04-validity.md	##	sec-validity-map	四步与各套说法的对应	How the four steps map onto other frameworks
+foundations/04-validity.md	###		一个例子：新版本能否替换线上版本	An example: can the new version replace the one in production?
+foundations/04-validity.md	##	sec-validity-goodhart	分数成为目标之后	After a score becomes a target
+foundations/04-validity.md	####	sec-validity-ctt	经典测验理论	Classical test theory
+foundations/04-validity.md	####	sec-validity-sem	测量的标准误	The standard error of measurement
+foundations/04-validity.md	####	sec-validity-attenuation	信度是效度的上限	Reliability is an upper bound on validity
+foundations/04-validity.md	####	sec-validity-regression	回归均值：第一名的真分数	Regression to the mean: the true score of the top entry
+foundations/04-validity.md	####	sec-validity-sb	Spearman–Brown 公式	The Spearman–Brown formula
+foundations/04-validity.md	####	sec-validity-scales	尺度类型	Types of scale
+foundations/04-validity.md	####	sec-validity-iua	基于论证的效度验证	Argument-based validation
+foundations/04-validity.md	##	sec-validity-exercises	设计练习	Design exercises
+foundations/04-validity.md	exercise	exr-c04-1	为你的项目写一份效度论证	Write a validity argument for your project
+foundations/04-validity.md	exercise	exr-c04-2	测量对象怎样改变信度	How the object of measurement changes reliability
+foundations/04-validity.md	##	sec-validity-reading	延伸阅读	Further reading
+foundations/05-decisions.md	#	sec-decisions	从决策倒推评估设计	Designing an Evaluation Backward from the Decision
+foundations/05-decisions.md	##	sec-decisions-decision	从要支持的决策出发	Start from the decision to be supported
+foundations/05-decisions.md	##	sec-decisions-order	设计顺序：决策、结论、证据、任务	The order of design: decision, conclusion, evidence, tasks
+foundations/05-decisions.md	##	sec-decisions-properties	从项目属性到设计选择	From project properties to design choices
+foundations/05-decisions.md	##	sec-decisions-doc	评估设计文档	The evaluation design document
+foundations/05-decisions.md	##	sec-decisions-simple	最简单的替代方案	The simplest alternative
+foundations/05-decisions.md	##	sec-decisions-cost	成本与收益	Cost and benefit
+foundations/05-decisions.md	##	sec-decisions-table	决策表	The decision table
+foundations/05-decisions.md	##	sec-decisions-exercises	设计练习	Design exercises
+foundations/05-decisions.md	exercise	exr-c05-1	写出评估设计文档第一版	Write the first version of an evaluation design document
+foundations/05-decisions.md	exercise	exr-c05-2	从决策规则到任务数	From a decision rule to a number of tasks
+foundations/05-decisions.md	##	sec-decisions-reading	延伸阅读	Further reading
+design/index.md	#	sec-part-design	设计：任务、环境、被测系统、评分	Design: Tasks, Environments, Systems, and Grading
+design/06-tasks.md	#	sec-tasks	任务设计	Task Design
+design/06-tasks.md	##	sec-tasks-sources	任务从哪里来	Where tasks come from
+design/06-tasks.md	##	sec-tasks-spec	一个任务写成什么样	What a task looks like when written down
+design/06-tasks.md	##	sec-tasks-life	任务的一生	The life of a task
+design/06-tasks.md	##	sec-tasks-zero	成功率为零的任务	Tasks with a success rate of zero
+design/06-tasks.md	##	sec-tasks-balance	正例与反例	Positive and negative cases
+design/06-tasks.md	##	sec-tasks-difficulty	难度与区分度	Difficulty and discrimination
+design/06-tasks.md	##	sec-tasks-count	要多少个任务	How many tasks
+design/06-tasks.md	##	sec-tasks-contamination	训练污染与轮换	Training contamination and rotation
+design/06-tasks.md	##	sec-tasks-locale	语言与地区	Languages and regions
+design/06-tasks.md	##	sec-tasks-exercises	设计练习	Design exercises
+design/06-tasks.md	exercise	exr-c06-1	把任务集扩到 30 个并试测	Grow the task set to 30 and pilot it
+design/06-tasks.md	exercise	exr-c06-2	在随书数据上判定任务，并定下任务数	Judge tasks on the companion data and set the number of tasks
+design/06-tasks.md	##	sec-tasks-reading	延伸阅读	Further reading
+design/07-environments.md	#	sec-environments	环境设计	Environment Design
+design/07-environments.md	##	sec-environments-isolation	隔离的边界放在哪里	Where to place the isolation boundary
+design/07-environments.md	##	sec-environments-state	每次试验的初始状态	The initial state of each trial
+design/07-environments.md	##	sec-environments-dependencies	外部依赖：网络、时间与第三方服务	External dependencies: network, time, and third-party services
+design/07-environments.md	##	sec-environments-limits	资源与时间限额：执行与计数	Resource and time limits: enforcement and counting
+design/07-environments.md	##	sec-environments-tools	工具接口与报错	Tool interfaces and error messages
+design/07-environments.md	##	sec-environments-grader	环境与评分器之间	Between the environment and the grader
+design/07-environments.md	##	sec-environments-physical	仿真器与真机	Simulators and real robots
+design/07-environments.md	##	sec-environments-robot	机器人评估：泛化方向、复位与世界模型	Robot evaluation: directions of generalization, resets, and world models
+design/07-environments.md	##	sec-environments-tradeoff	真实与可复现之间	Between realistic and reproducible
+design/07-environments.md	##	sec-environments-spec	环境规格与改变一个条件	The environment specification, and changing one condition
+design/07-environments.md	##	sec-environments-exercises	设计练习	Design exercises
+design/07-environments.md	exercise	exr-c07-1	写下环境规格，改变一个条件	Write an environment specification and change one condition
+design/07-environments.md	exercise	exr-c07-2	检查环境与评分器之间的通道	Check the channels between the environment and the grader
+design/07-environments.md	##	sec-environments-reading	延伸阅读	Further reading
+design/08-simulated-users.md	#	sec-simulated-users	模拟用户与其他模拟角色	Simulated Users and Other Simulated Roles
+design/08-simulated-users.md	##	sec-simulated-users-when	什么时候需要模拟角色	When a simulated role is needed
+design/08-simulated-users.md	##	sec-simulated-users-brief	写一个模拟用户	Writing a simulated user
+design/08-simulated-users.md	##	sec-simulated-users-dual	双控：用户也在环境里动手	Dual control: when the user also acts in the environment
+design/08-simulated-users.md	##	sec-simulated-users-roles	供应商和顾客	Suppliers and customers
+design/08-simulated-users.md	##	sec-simulated-users-bystanders	机器人旁边的人	People around a robot
+design/08-simulated-users.md	##	sec-simulated-users-errors	模拟角色自己的错误	The simulated role's own errors
+design/08-simulated-users.md	##	sec-simulated-users-review	人工抽查模拟角色	Spot-checking simulated roles by hand
+design/08-simulated-users.md	##	sec-simulated-users-swap	换一个模拟用户	Switching to another simulated user
+design/08-simulated-users.md	##	sec-simulated-users-calibration	与真人校准	Calibrating against real people
+design/08-simulated-users.md	##	sec-simulated-users-sessions	要多少段真人对话	How many conversations with real people
+design/08-simulated-users.md	##	sec-simulated-users-language	语言与人群	Languages and populations
+design/08-simulated-users.md	##	sec-simulated-users-exercises	设计练习	Design exercises
+design/08-simulated-users.md	exercise	exr-c08-1	写一个模拟角色，标注它的 20 段交互	Write a simulated role and annotate 20 of its interactions
+design/08-simulated-users.md	exercise	exr-c08-2	在随书模拟数据上比较两种模拟用户	Compare two simulated users on the companion simulated data
+design/08-simulated-users.md	##	sec-simulated-users-reading	延伸阅读	Further reading
+design/09-system-config.md	#	sec-system-config	被测系统配置与能力激发	System Configuration and Capability Elicitation
+design/09-system-config.md	##	sec-system-config-items	配置的六项	The six items of a configuration
+design/09-system-config.md	##	sec-system-config-purpose	测产品还是测上限	Testing the product or testing the ceiling
+design/09-system-config.md	##	sec-system-config-curves	预算曲线	Budget curves
+design/09-system-config.md	##	sec-system-config-harness	一个 harness 不足以评价模型	One harness is not enough to evaluate a model
+design/09-system-config.md	##	sec-system-config-cost	成本受控的报告	Reporting with cost controlled
+design/09-system-config.md	##	sec-system-config-availability	读者能调用哪些模型	Which models a reader can call
+design/09-system-config.md	##	sec-system-config-projects	三个项目里的配置问题	Configuration questions in three projects
+design/09-system-config.md	##	sec-system-config-exercises	设计练习	Design exercises
+design/09-system-config.md	exercise	exr-c09-1	画出预算曲线，并换一个 harness 重测	Draw a budget curve, then retest with another harness
+design/09-system-config.md	exercise	exr-c09-2	为两种目的各写一份配置，并定下评估预算	Write a configuration for each of two purposes and set the evaluation budget
+design/09-system-config.md	##	sec-system-config-reading	延伸阅读	Further reading
+design/10-code-grading.md	#	sec-code-grading	基于代码的评分	Code-Based Grading
+design/10-code-grading.md	##	sec-code-grading-what	评什么：终态、产出与执行日志	What to grade: outcomes, artifacts, and execution logs
+design/10-code-grading.md	##	sec-code-grading-checks	常用的检查手段	Common ways to check
+design/10-code-grading.md	##	sec-code-grading-constraints	有多项约束时逐条检查	With several constraints, check them one by one
+design/10-code-grading.md	##	sec-code-grading-errors	两类错误：测试的松紧	Two kinds of error: tests too strict or too loose
+design/10-code-grading.md	##	sec-code-grading-rates	估计评分器的两类错误率	Estimating a grader's two error rates
+design/10-code-grading.md	##	sec-code-grading-partial	部分得分	Partial credit
+design/10-code-grading.md	##	sec-code-grading-safety	评分器自己的安全	The security of the grader itself
+design/10-code-grading.md	##	sec-code-grading-adversarial	用对抗 agent 测试评分器	Testing the grader with adversarial agents
+design/10-code-grading.md	##	sec-code-grading-side-effects	副作用：预置资源	Side effects: planted resources
+design/10-code-grading.md	##	sec-code-grading-exercises	设计练习	Design exercises
+design/10-code-grading.md	exercise	exr-c10-1	为评分器构造三种对抗 agent	Build three adversarial agents for your grader
+design/10-code-grading.md	exercise	exr-c10-2	估计评分器的两类错误率	Estimate a grader's two error rates
+design/10-code-grading.md	##	sec-code-grading-reading	延伸阅读	Further reading
+design/11-model-grading.md	#	sec-model-grading	基于模型的评分	Model-Based Grading
+design/11-model-grading.md	##	sec-model-grading-rubric	评分标准	Rubrics
+design/11-model-grading.md	##	sec-model-grading-forms	评分形式	Forms of grading
+design/11-model-grading.md	##	sec-model-grading-view	评审模型看到什么	What the judge model sees
+design/11-model-grading.md	##	sec-model-grading-agreement	一致率不是准确率	Agreement is not accuracy
+design/11-model-grading.md	##	sec-model-grading-correction	按评审模型的错误率校正成功率	Correcting the success rate for the judge model's error rates
+design/11-model-grading.md	##	sec-model-grading-systems	评审模型偏向一个系统时	When the judge model favors one system
+design/11-model-grading.md	##	sec-model-grading-bias	有记录的偏差	Documented biases
+design/11-model-grading.md	##	sec-model-grading-injection	写给评审模型看的指令	Instructions written for the judge model to read
+design/11-model-grading.md	##	sec-model-grading-recalibrate	什么时候重新校准	When to recalibrate
+design/11-model-grading.md	####	sec-model-grading-notation	记号	Notation
+design/11-model-grading.md	####		校正估计量	The corrected estimator
+design/11-model-grading.md	####		delta 法方差	Variance by the delta method
+design/11-model-grading.md	####		按评审模型的判定分层：不除以 $J$ 的形式	Stratifying by the judge model's verdict: a form that does not divide by $J$
+design/11-model-grading.md	####		两个系统的比较	Comparing two systems
+design/11-model-grading.md	####		校准样本的大小与分配	Size and allocation of the calibration sample
+design/11-model-grading.md	####		预测驱动推断（概述）	Prediction-powered inference (overview)
+design/11-model-grading.md	####	sec-model-grading-dawid-skene	Dawid-Skene 模型（概述）	The Dawid-Skene model (overview)
+design/11-model-grading.md	##	sec-model-grading-exercises	设计练习	Design exercises
+design/11-model-grading.md	exercise	exr-c11-1	为你的项目的评审模型做一次校准	Calibrate the judge model of your project once
+design/11-model-grading.md	exercise	exr-c11-2	在模拟数据上看校准样本的大小	The size of a calibration sample, on simulated data
+design/11-model-grading.md	##	sec-model-grading-reading	延伸阅读	Further reading
+design/12-human-grading.md	#	sec-human-grading	人工评分	Human Grading
+design/12-human-grading.md	##	sec-human-grading-process	专家评分的流程	How expert grading is run
+design/12-human-grading.md	##	sec-human-grading-agreement	一致到什么程度	How much agreement
+design/12-human-grading.md	##	sec-human-grading-scores	有序分数与样本量	Ordinal scores and sample size
+design/12-human-grading.md	##	sec-human-grading-review	两个人读同一批轨迹	Two people reading the same transcripts
+design/12-human-grading.md	##	sec-human-grading-pairwise	成对比较与排名	Pairwise comparison and ranking
+design/12-human-grading.md	##	sec-human-grading-baselines	人类基线	Human baselines
+design/12-human-grading.md	##	sec-human-grading-robots	机器人与物理任务	Robots and physical tasks
+design/12-human-grading.md	##	sec-human-grading-protection	保护参与者	Protecting participants
+design/12-human-grading.md	##	sec-human-grading-cost	什么时候必须由人来评	When a person has to grade
+design/12-human-grading.md	####	sec-human-grading-kappa	一致率、碰巧一致与 kappa	Percent agreement, chance agreement, and kappa
+design/12-human-grading.md	####	sec-human-grading-byrt	二乘二表：偏差、底率与 kappa	Two-by-two tables: bias, prevalence, and kappa
+design/12-human-grading.md	####	sec-human-grading-ci	条件独立的评分者	Conditionally independent raters
+design/12-human-grading.md	####	sec-human-grading-reliability	kappa 与单个评分者的信度	Kappa and the reliability of a single rater
+design/12-human-grading.md	####	sec-human-grading-alpha	Scott's pi 与 Krippendorff's alpha	Scott's pi and Krippendorff's alpha
+design/12-human-grading.md	####	sec-human-grading-weighted	有序分数：加权 kappa 与有序 alpha	Ordinal scores: weighted kappa and ordinal alpha
+design/12-human-grading.md	####	sec-human-grading-boot	区间	Intervals
+design/12-human-grading.md	####	sec-human-grading-bt	Bradley-Terry 模型与最大似然	The Bradley-Terry model and maximum likelihood
+design/12-human-grading.md	####	sec-human-grading-exist	估计何时存在	When the estimate exists
+design/12-human-grading.md	####	sec-human-grading-mm	MM 算法	The MM algorithm
+design/12-human-grading.md	####	sec-human-grading-fisher	Fisher 信息与区间	Fisher information and intervals
+design/12-human-grading.md	####	sec-human-grading-survey	只做概述的内容	Topics given only in overview
+design/12-human-grading.md	##	sec-human-grading-exercises	设计练习	Design exercises
+design/12-human-grading.md	exercise	exr-c12-1	为你的项目做一次双人独立评分	Run one round of independent double grading for your project
+design/12-human-grading.md	exercise	exr-c12-2	在随书模拟数据上看一致性与排名的不确定性	Agreement and the uncertainty of rankings on the companion simulated data
+design/12-human-grading.md	##	sec-human-grading-reading	延伸阅读	Further reading
+design/13-metrics.md	#	sec-metrics	指标设计	Metric Design
+design/13-metrics.md	##	sec-metrics-set	一个主指标和几个约束指标	One primary metric and a few constraint metrics
+design/13-metrics.md	##	sec-metrics-passk	至少一次还是每一次：`pass@k` 与 `pass^k`	At least once or every time: `pass@k` and `pass^k`
+design/13-metrics.md	##	sec-metrics-reliability	可靠性的四个维度	Four dimensions of agent reliability
+design/13-metrics.md	##	sec-metrics-cost	花费指标	Cost metrics
+design/13-metrics.md	##	sec-metrics-constraints	副作用作为约束指标	Side effects as a constraint metric
+design/13-metrics.md	##	sec-metrics-safety	罕见事件与人的安全	Rare events and human safety
+design/13-metrics.md	##	sec-metrics-partial	部分得分作为指标	Partial credit as a metric
+design/13-metrics.md	##	sec-metrics-pareto	在花费受控的条件下比较：帕累托前沿	Comparing with cost controlled: the Pareto frontier
+design/13-metrics.md	##	sec-metrics-cumulative	没有完成条件的任务：期末的累计结果	Tasks without a completion condition: cumulative results at the end
+design/13-metrics.md	##	sec-metrics-composite	合成指数藏起了什么	What a composite index hides
+design/13-metrics.md	##	sec-metrics-horizon	时间跨度	Time horizon
+design/13-metrics.md	##	sec-metrics-exercises	设计练习	Design exercises
+design/13-metrics.md	exercise	exr-c13-1	为所选项目定一组指标	Choose a set of metrics for your project
+design/13-metrics.md	##	sec-metrics-reading	延伸阅读	Further reading
+statistics/index.md	#	sec-part-statistics	统计与结果解释	Statistics and the Interpretation of Results
+statistics/14-intervals.md	#	sec-intervals	统计入门：成功率、区间与自助法	A Statistics Primer: Success Rates, Intervals, and the Bootstrap
+statistics/14-intervals.md	##	sec-intervals-estimate	成功率估计的是什么	What a success rate estimates
+statistics/14-intervals.md	##	sec-intervals-ci	置信区间说什么，不说什么	What a confidence interval says and does not say
+statistics/14-intervals.md	##	sec-intervals-unit	分析单位：先按任务合成，再求区间	The unit of analysis: combine by task first, then compute the interval
+statistics/14-intervals.md	##	sec-intervals-binomial	选哪一种区间	Which interval to choose
+statistics/14-intervals.md	##	sec-intervals-bootstrap	自助法	The bootstrap
+statistics/14-intervals.md	##	sec-intervals-small	任务少的时候	When there are few tasks
+statistics/14-intervals.md	##	sec-intervals-continuous	连续结果：资金、评分与部分得分	Continuous outcomes: funds, ratings, and partial credit
+statistics/14-intervals.md	##	sec-intervals-test	检验的逻辑	The logic of a test
+statistics/14-intervals.md	####	sec-intervals-adv-model	二项模型与估计量的抽样分布	The binomial model and the sampling distribution of the estimator
+statistics/14-intervals.md	####	sec-intervals-adv-twolevel	两层抽样下的平均成功率	The mean success rate under two-stage sampling
+statistics/14-intervals.md	####	sec-intervals-adv-binomial	三种二项区间的构造与覆盖率	Construction and coverage of three binomial intervals
+statistics/14-intervals.md	####	sec-intervals-adv-beta	Beta 先验与可信区间	Beta priors and credible intervals
+statistics/14-intervals.md	####	sec-intervals-adv-neff	有效任务数	The effective number of tasks
+statistics/14-intervals.md	####	sec-intervals-adv-bootstrap	自助法：原理与失效	The bootstrap: principle and failures
+statistics/14-intervals.md	####	sec-intervals-adv-clusters	嵌套与交叉数据的重抽样	Resampling nested and crossed data
+statistics/14-intervals.md	####	sec-intervals-adv-test	区间与检验的对应	How intervals and tests correspond
+statistics/14-intervals.md	##	sec-intervals-exercises	设计练习	Design exercises
+statistics/14-intervals.md	exercise	exr-c14-1	用两种方法给你的项目算区间	Compute intervals for your project in two ways
+statistics/14-intervals.md	exercise	exr-c14-2	在模拟数据上数一数覆盖率	Count the coverage on simulated data
+statistics/14-intervals.md	##	sec-intervals-reading	延伸阅读	Further reading
+statistics/15-one-system.md	#	sec-one-system	一个系统：结果有多确定	One System: How Certain Is the Result?
+statistics/15-one-system.md	##	sec-one-system-layers	两层随机性：结论对谁成立	Two layers of randomness: whom the conclusion holds for
+statistics/15-one-system.md	##	sec-one-system-trials	每个任务做几次试验	How many trials per task
+statistics/15-one-system.md	##	sec-one-system-budget	固定预算：任务数与试验数怎样分	A fixed budget: dividing it between tasks and trials
+statistics/15-one-system.md	##	sec-one-system-clusters	任务成组：聚类标准误	Grouped tasks: cluster-robust standard errors
+statistics/15-one-system.md	##	sec-one-system-betabinom	成功次数比二项分布更分散	Success counts spread more than the binomial distribution
+statistics/15-one-system.md	##	sec-one-system-expensive	试验很贵时：少量试验能说明什么	When trials are expensive: what a few trials can show
+statistics/15-one-system.md	##	sec-one-system-state	试验之间保留状态的 agent	Agents that keep state between trials
+statistics/15-one-system.md	####	sec-one-system-adv-object	结论的对象与方差	The object of the conclusion and its variance
+statistics/15-one-system.md	####	sec-one-system-adv-anova	方差分量的估计与标准误	Estimating variance components and their standard errors
+statistics/15-one-system.md	####	sec-one-system-adv-alloc	固定预算下的最优分配	The optimal allocation under a fixed budget
+statistics/15-one-system.md	####	sec-one-system-adv-uneven	各任务的试验次数要不要相同	Should every task get the same number of trials?
+statistics/15-one-system.md	####	sec-one-system-adv-cluster	设计效应与聚类标准误	The design effect and the cluster-robust standard error
+statistics/15-one-system.md	####	sec-one-system-adv-alloc3	三层的预算分配	Allocating a budget across three levels
+statistics/15-one-system.md	####	sec-one-system-adv-betabinom	Beta-二项模型	The beta-binomial model
+statistics/15-one-system.md	####	sec-one-system-adv-sequential	对照门槛中途查看的误差	The error of checking against a threshold midway
+statistics/15-one-system.md	##	sec-one-system-exercises	设计练习	Design exercises
+statistics/15-one-system.md	exercise	exr-c15-1	给你的项目画一张区间宽度图，决定下一笔预算	Draw the interval-width chart of your project and decide the next budget
+statistics/15-one-system.md	exercise	exr-c15-2	在模拟数据上检查分组与过度分散	Check grouping and overdispersion on simulated data
+statistics/15-one-system.md	##	sec-one-system-reading	延伸阅读	Further reading
+statistics/16-variance.md	#	sec-variance	方差的来源	Sources of Variance
+statistics/16-variance.md	##	sec-variance-kinds	三类来源	Three kinds of source
+statistics/16-variance.md	##	sec-variance-runs	最简单的检查：同一配置做三次评估运行	The simplest check: three evaluation runs of the same configuration
+statistics/16-variance.md	##	sec-variance-decompose	把总方差拆到各个来源	Splitting the total variance among its sources
+statistics/16-variance.md	##	sec-variance-infra	基础设施失败是另一种来源	Infrastructure failures are another source
+statistics/16-variance.md	##	sec-variance-conditions	资源、模拟用户与物理参数：条件之差是否超出噪声	Resources, simulated users, and physical parameters: does the difference between conditions exceed the noise?
+statistics/16-variance.md	##	sec-variance-graders	评分器带来的方差	Variance introduced by graders
+statistics/16-variance.md	##	sec-variance-physical	物理环境的方差	Variance of the physical environment
+statistics/16-variance.md	##	sec-variance-drift	随时间的漂移	Drift over time
+statistics/16-variance.md	##	sec-variance-reduce	降低方差：钱花在哪里	Reducing variance: where to spend
+statistics/16-variance.md	####	sec-variance-model	模型与侧面	Model and facets
+statistics/16-variance.md	####	sec-variance-ems	期望均方与估计	Expected mean squares and estimation
+statistics/16-variance.md	####	sec-variance-coefficients	相对误差、绝对误差与两个系数	Relative error, absolute error, and two coefficients
+statistics/16-variance.md	####	sec-variance-fixed	固定侧面	Fixed facets
+statistics/16-variance.md	####	sec-variance-nested	嵌套：共用的种子	Nesting: shared seeds
+statistics/16-variance.md	####	sec-variance-dstudy	决策研究	Decision studies
+statistics/16-variance.md	####	sec-variance-missing	缺失的试验	Missing trials
+statistics/16-variance.md	####	sec-variance-intervals	区间	Intervals
+statistics/16-variance.md	####	sec-variance-glmm	二元结果上的混合效应模型	Mixed-effects models for binary outcomes
+statistics/16-variance.md	####	sec-variance-other	其他估计方法	Other methods of estimation
+statistics/16-variance.md	##	sec-variance-exercises	设计练习	Design exercises
+statistics/16-variance.md	exercise	exr-c16-1	为你的项目设计一组重复实验	Design a set of repeated experiments for your project
+statistics/16-variance.md	exercise	exr-c16-2	在模拟数据上看测量对象与评分者	Objects of measurement and raters on simulated data
+statistics/16-variance.md	##	sec-variance-reading	延伸阅读	Further reading
+statistics/17-comparison.md	#	sec-comparison	比较两个系统	Comparing Two Systems
+statistics/17-comparison.md	##	sec-comparison-object	比较的对象：模型、harness，还是组合	What is being compared: the model, the harness, or the combination
+statistics/17-comparison.md	##	sec-comparison-paired	配对：在同一批任务上求差	Pairing: differences on the same tasks
+statistics/17-comparison.md	##	sec-comparison-power	功效：要多少任务	Power: how many tasks
+statistics/17-comparison.md	##	sec-comparison-practical	统计显著与实际重要	Statistical significance and practical significance
+statistics/17-comparison.md	##	sec-comparison-multiple	同时比较很多对	Comparing many pairs at once
+statistics/17-comparison.md	##	sec-comparison-sequential	边做边看：序贯比较	Looking as you go: sequential comparison
+statistics/17-comparison.md	##	sec-comparison-blocks	在区组内配对	Pairing within blocks
+statistics/17-comparison.md	##	sec-comparison-noninferiority	非劣效与回归门禁	Non-inferiority and regression gates
+statistics/17-comparison.md	####	sec-comparison-adv-variance	配对差的方差	The variance of a paired difference
+statistics/17-comparison.md	####	sec-comparison-adv-power	功效与样本量	Power and sample size
+statistics/17-comparison.md	####	sec-comparison-adv-multiple	多重比较	Multiple comparisons
+statistics/17-comparison.md	####	sec-comparison-adv-sequential	序贯检验：序贯概率比检验与置信序列	Sequential tests: the sequential probability ratio test and confidence sequences
+statistics/17-comparison.md	####	sec-comparison-adv-groupseq	分组序贯的界值与错误率的分配	Group-sequential boundaries and the allocation of error rates
+statistics/17-comparison.md	####	sec-comparison-adv-noninferiority	非劣效	Non-inferiority
+statistics/17-comparison.md	##	sec-comparison-exercises	设计练习	Design exercises
+statistics/17-comparison.md	exercise	exr-c17-1	比较所选项目中 agent 的两个版本	Compare two versions of the agent in your project
+statistics/17-comparison.md	exercise	exr-c17-2	回到第 9 章：换 harness 的差是否超出噪声	Back to Chapter 9: does the difference between harnesses exceed the noise?
+statistics/17-comparison.md	##	sec-comparison-reading	延伸阅读	Further reading
+statistics/18-items.md	#	sec-items	题目层面的分析	Item-Level Analysis
+statistics/18-items.md	##	sec-items-matrix	结果矩阵	The result matrix
+statistics/18-items.md	##	sec-items-difficulty	难度与区分度	Difficulty and discrimination
+statistics/18-items.md	##	sec-items-defects	有缺陷的题目	Defective items
+statistics/18-items.md	##	sec-items-loop	复查的循环	The review loop
+statistics/18-items.md	##	sec-items-subsets	题目子集	Item subsets
+statistics/18-items.md	##	sec-items-saturation	饱和	Saturation
+statistics/18-items.md	####	sec-items-adv-models	1PL 与 2PL	1PL and 2PL
+statistics/18-items.md	####	sec-items-adv-estimation	估计与标准误	Estimation and standard errors
+statistics/18-items.md	####	sec-items-adv-few	几个系统时为什么估不准区分度	Why discrimination cannot be estimated well from a few systems
+statistics/18-items.md	####	sec-items-adv-fit	拟合检验	Item fit
+statistics/18-items.md	####	sec-items-adv-information	信息函数与子集选择	The information function and the choice of a subset
+statistics/18-items.md	####	sec-items-adv-dif	题目功能差异	Differential item functioning
+statistics/18-items.md	####	sec-items-adv-linking	锚题与链接	Anchor items and linking
+statistics/18-items.md	####	sec-items-adv-survey	概览：三参数模型、自适应测验与单维性	Overview: the three-parameter model, adaptive testing, and unidimensionality
+statistics/18-items.md	##	sec-items-exercises	设计练习	Design exercises
+statistics/18-items.md	exercise	exr-c18-1	在结果矩阵里找出坏题目	Find the bad items in a result matrix
+statistics/18-items.md	exercise	exr-c18-2	子集、锚题与题目功能差异	Subsets, anchor items, and differential item functioning
+statistics/18-items.md	##	sec-items-reading	延伸阅读	Further reading
+statistics/19-transcripts.md	#	sec-transcripts	阅读轨迹与失败归因	Reading Transcripts and Attributing Failures
+statistics/19-transcripts.md	##	sec-transcripts-two	分数分不开的两类失败	Two kinds of failure that a score cannot tell apart
+statistics/19-transcripts.md	##	sec-transcripts-read	怎样读一条轨迹	How to read a transcript
+statistics/19-transcripts.md	##	sec-transcripts-coding	从现象到类别	From observations to categories
+statistics/19-transcripts.md	##	sec-transcripts-shares	数占比：以任务为单位，附区间	Counting shares: by task, with intervals
+statistics/19-transcripts.md	##	sec-transcripts-successes	成功的轨迹也要读	Successful transcripts need reading too
+statistics/19-transcripts.md	##	sec-transcripts-howmany	读多少条	How many to read
+statistics/19-transcripts.md	##	sec-transcripts-assisted	让模型帮忙读	Letting a model help with the reading
+statistics/19-transcripts.md	##	sec-transcripts-actions	从类别到动作	From categories to actions
+statistics/19-transcripts.md	##	sec-transcripts-exercises	设计练习	Design exercises
+statistics/19-transcripts.md	exercise	exr-c19-1	读 70 条轨迹，建立失败分类	Read 70 transcripts and build a failure taxonomy
+statistics/19-transcripts.md	##	sec-transcripts-reading	延伸阅读	Further reading
+statistics/20-reporting.md	#	sec-reporting	报告与复现	Reporting and Reproducibility
+statistics/20-reporting.md	##	sec-reporting-audiences	一份结果，三种读者	One result, three kinds of reader
+statistics/20-reporting.md	##	sec-reporting-checklist	报告清单	The report checklist
+statistics/20-reporting.md	##	sec-reporting-chain	轨迹、日志与复现的链条	The chain of transcripts, logs, and reproduction
+statistics/20-reporting.md	##	sec-reporting-scope	结论对谁成立：适用范围与常见误读	Whom a conclusion holds for: scope and common misreadings
+statistics/20-reporting.md	##	sec-reporting-charts	怎样画结果	How to draw results
+statistics/20-reporting.md	##	sec-reporting-leaderboards	排行榜	Leaderboards
+statistics/20-reporting.md	##	sec-reporting-review	第三方复核与基准的地位	Third-party review and the standing of a benchmark
+statistics/20-reporting.md	##	sec-reporting-exercises	设计练习	Design exercises
+statistics/20-reporting.md	exercise	exr-c20-1	为所选项目写一份评估报告和一份决策者版本	Write an evaluation report and a decision-maker's version for your project
+statistics/20-reporting.md	##	sec-reporting-reading	延伸阅读	Further reading
+infrastructure/index.md	#	sec-part-infrastructure	系统实现：评估基础设施	Evaluation Infrastructure
+infrastructure/21-architecture.md	#	sec-architecture	评估系统的参考架构与框架选型	A Reference Architecture and the Choice of Framework
+infrastructure/21-architecture.md	##	sec-architecture-components	八个组件	Eight components
+infrastructure/21-architecture.md	##	sec-architecture-separation	基准、agent harness 与环境分开	Keeping the benchmark, the agent harness, and the environment separate
+infrastructure/21-architecture.md	##	sec-architecture-data	数据模型：四种记录与它们的版本	The data model: four kinds of record and their versions
+infrastructure/21-architecture.md	##	sec-architecture-hosted	托管模型变了以后	When a hosted model changes
+infrastructure/21-architecture.md	##	sec-architecture-frameworks	现有框架	Existing frameworks
+infrastructure/21-architecture.md	##	sec-architecture-gaps	三个缺口	Three gaps
+infrastructure/21-architecture.md	##	sec-architecture-build	自建还是用现成的	Build your own or use what exists
+infrastructure/21-architecture.md	##	sec-architecture-projects	五个项目的系统	Systems for the five projects
+infrastructure/21-architecture.md	##	sec-architecture-exercises	设计练习	Design exercises
+infrastructure/21-architecture.md	exercise	exr-c21-1	画出所选项目的评估系统	Draw the evaluation system of your project
+infrastructure/21-architecture.md	##	sec-architecture-reading	延伸阅读	Further reading
+infrastructure/22-execution.md	#	sec-execution	执行层：隔离、并发与成本控制	The Execution Layer: Isolation, Concurrency, and Cost Control
+infrastructure/22-execution.md	##	sec-execution-isolation	隔离方式的选择与配置	Choosing and configuring isolation
+infrastructure/22-execution.md	##	sec-execution-resources	资源：保证分配、硬上限与资源不足的迹象	Resources: guaranteed allocations, hard limits, and signs of shortage
+infrastructure/22-execution.md	##	sec-execution-concurrency	并发与速率限制	Concurrency and rate limits
+infrastructure/22-execution.md	##	sec-execution-failures	失败的分类与重做	Classifying failures and rerunning
+infrastructure/22-execution.md	##	sec-execution-budget	预算控制	Budget control
+infrastructure/22-execution.md	##	sec-execution-long	长时程试验：检查点与续跑	Long trials: checkpoints and resuming
+infrastructure/22-execution.md	##	sec-execution-robot	仿真器与真机	Simulators and real robots
+infrastructure/22-execution.md	##	sec-execution-build	云端沙箱还是自建编排	Cloud sandboxes or your own orchestration
+infrastructure/22-execution.md	##	sec-execution-projects	五个项目的执行配置	Execution settings for the five projects
+infrastructure/22-execution.md	##	sec-execution-exercises	设计练习	Design exercises
+infrastructure/22-execution.md	exercise	exr-c22-1	配置执行器：预算上限与失败分类	Configure the executor: budget caps and failure classes
+infrastructure/22-execution.md	##	sec-execution-reading	延伸阅读	Further reading
+infrastructure/23-grading-pipeline.md	#	sec-grading-pipeline	评分与标注流水线	The Grading and Annotation Pipeline
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-stages	三段：便宜的检查在前	Three stages: cheap checks first
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-routing	哪些试验交人工复核	Which trials go to human review
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-calibration	校准样本：怎样抽、抽多少、何时更新	Calibration samples: how to draw them, how many, and when to renew them
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-review	复核界面与队列	The review screen and the queue
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-regrade	评分器的版本与重评	Grader versions and regrading
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-monitor	监控评审模型	Monitoring the judge model
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-cost	评分的花费	The cost of grading
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-projects	五个项目的流水线	Pipelines for the five projects
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-exercises	设计练习	Design exercises
+infrastructure/23-grading-pipeline.md	exercise	exr-c23-1	为所选项目搭一条三段评分流水线	Build a three-stage grading pipeline for your project
+infrastructure/23-grading-pipeline.md	exercise	exr-c23-2	在模拟数据上交人工复核和重评	Route to human review and regrade on simulated data
+infrastructure/23-grading-pipeline.md	##	sec-grading-pipeline-reading	延伸阅读	Further reading
+infrastructure/24-development.md	#	sec-development	评估进入开发流程	Evaluation in the Development Process
+infrastructure/24-development.md	##	sec-development-tasks-first	先写任务，再改 agent	Write the tasks first, then change the agent
+infrastructure/24-development.md	##	sec-development-loop	改进循环	The improvement loop
+infrastructure/24-development.md	##	sec-development-tiers	三层：每次提交、每晚、发布前	Three tiers: every commit, every night, before release
+infrastructure/24-development.md	##	sec-development-gate	门禁的界值与噪声	The gate's margin and the noise
+infrastructure/24-development.md	##	sec-development-holdout	开发集与保留集	Development set and held-out set
+infrastructure/24-development.md	##	sec-development-selftest	测试评估本身	Testing the evaluation itself
+infrastructure/24-development.md	##	sec-development-production	线上失败变成任务	Turning production failures into tasks
+infrastructure/24-development.md	##	sec-development-ownership	谁来维护	Who maintains it
+infrastructure/24-development.md	##	sec-development-projects	五个项目的分层方案	Tiers for the five projects
+infrastructure/24-development.md	##	sec-development-exercises	设计练习	Design exercises
+infrastructure/24-development.md	exercise	exr-c24-1	把评估接进持续集成，定门禁的界值	Connect the evaluation to continuous integration and set the gate's margin
+infrastructure/24-development.md	exercise	exr-c24-2	做一轮改进循环并记下来	Go through the improvement loop once and record it
+infrastructure/24-development.md	##	sec-development-reading	延伸阅读	Further reading
+domains/index.md	#	sec-part-domains	分领域的评估设计	Evaluation Design by Domain
+domains/25-coding.md	#	sec-coding	编码 agent	Coding Agents
+domains/25-coding.md	##	sec-coding-construct	构念：修好一个 issue 由什么组成	The construct: what fixing an issue consists of
+domains/25-coding.md	##	sec-coding-forms	任务形态	Forms of task
+domains/25-coding.md	##	sec-coding-family	SWE-bench 系列的演变	How the SWE-bench family evolved
+domains/25-coding.md	##	sec-coding-tests	测试作为评分器	Tests as graders
+domains/25-coding.md	##	sec-coding-mergeable	可合并与可维护	Mergeable and maintainable
+domains/25-coding.md	##	sec-coding-contamination	污染：公开仓库与公开 issue	Contamination: public repositories and public issues
+domains/25-coding.md	##	sec-coding-environment	环境：仓库之外还连着什么	The environment: what is connected beyond the repository
+domains/25-coding.md	##	sec-coding-exercises	设计练习	Design exercises
+domains/25-coding.md	exercise	exr-c25-1	补一组不能只靠测试评分的编码任务	Add a set of coding tasks that tests alone cannot grade
+domains/25-coding.md	##	sec-coding-reading	延伸阅读	Further reading
+domains/26-web.md	#	sec-web	网页与计算机操作 agent	Web and Computer-Use Agents
+domains/26-web.md	##	sec-web-construct	构念：通过界面完成任务	The construct: getting tasks done through an interface
+domains/26-web.md	##	sec-web-channels	观察通道与动作通道	Observation channels and action channels
+domains/26-web.md	##	sec-web-environment	环境：自建站点副本还是真实网站	The environment: self-hosted replicas or live websites
+domains/26-web.md	##	sec-web-grading	用后端状态评分	Grading by backend state
+domains/26-web.md	##	sec-web-irreversible	不可撤销的操作	Irreversible actions
+domains/26-web.md	##	sec-web-maintenance	任务维护：网站改版之后	Task maintenance: after a website is redesigned
+domains/26-web.md	##	sec-web-mobile	手机上的 agent	Agents on a phone
+domains/26-web.md	##	sec-web-real	真实网站	Live websites
+domains/26-web.md	##	sec-web-humans	人的基线	The human baseline
+domains/26-web.md	##	sec-web-projects	五个项目里的网页任务	Web tasks in the five projects
+domains/26-web.md	##	sec-web-exercises	设计练习	Design exercises
+domains/26-web.md	exercise	exr-c26-1	给十个网页任务配上后端评分器	Add backend graders to ten web tasks
+domains/26-web.md	##	sec-web-reading	延伸阅读	Further reading
+domains/27-conversation.md	#	sec-conversation	对话、语音与客户服务 agent	Conversation, Voice, and Customer Service Agents
+domains/27-conversation.md	##	sec-conversation-construct	构念：办成、守规矩、说得好	The construct: resolve the request, follow the rules, communicate well
+domains/27-conversation.md	##	sec-conversation-forms	任务形态与环境	Forms of task and environments
+domains/27-conversation.md	##	sec-conversation-refusal	不该办的请求与转人工	Requests that should be refused, and transfers to a person
+domains/27-conversation.md	##	sec-conversation-consistency	一致性：同一个请求做几次	Consistency: the same request several times
+domains/27-conversation.md	##	sec-conversation-voice	语音：多出来的一层	Voice: an added layer
+domains/27-conversation.md	##	sec-conversation-dif	文字版能不能代表语音版	Can the text version stand in for the voice version?
+domains/27-conversation.md	##	sec-conversation-users	用户群体的差别	Differences between user groups
+domains/27-conversation.md	##	sec-conversation-exercises	设计练习	Design exercises
+domains/27-conversation.md	exercise	exr-c27-1	补一组该拒绝或办不成的请求，检查评分	Add requests that should be refused or cannot be fulfilled, and check the grading
+domains/27-conversation.md	##	sec-conversation-reading	延伸阅读	Further reading
+domains/28-research.md	#	sec-research	研究与数据分析 agent	Research and Data Analysis Agents
+domains/28-research.md	##	sec-research-forms	四种研究任务	Four kinds of research task
+domains/28-research.md	##	sec-research-benchmarks	深度研究基准怎样评报告	How deep research benchmarks grade a report
+domains/28-research.md	##	sec-research-claims	把报告拆成论断	Splitting a report into claims
+domains/28-research.md	##	sec-research-logs	对照执行日志	Checking against the execution log
+domains/28-research.md	##	sec-research-executable	可以重新执行的结果	Results that can be executed again
+domains/28-research.md	##	sec-research-experts	校准评审模型要靠领域专家	Calibrating the judge model takes domain experts
+domains/28-research.md	##	sec-research-leakage	联网任务里的答案泄漏	Answer leakage in tasks with web access
+domains/28-research.md	##	sec-research-project	研究项目的完整版本	The full version of the research project
+domains/28-research.md	##	sec-research-sampling	人工抽查论断能说明什么	What spot-checking claims can show
+domains/28-research.md	##	sec-research-exercises	设计练习	Design exercises
+domains/28-research.md	exercise	exr-c28-1	为研究项目实现对照执行日志的完整性检查	Implement an integrity check against the execution log for the research project
+domains/28-research.md	##	sec-research-reading	延伸阅读	Further reading
+domains/29-workflows.md	#	sec-workflows	工具使用、企业工作流与多 agent 系统	Tool Use, Enterprise Workflows, and Multi-Agent Systems
+domains/29-workflows.md	##	sec-workflows-levels	评分的三层	Three levels of grading
+domains/29-workflows.md	##	sec-workflows-projects	五个项目里的三层	The three levels in the five projects
+domains/29-workflows.md	##	sec-workflows-components	单步与组件评估：用来定位	Single-step and component evaluation: for locating faults
+domains/29-workflows.md	##	sec-workflows-enterprise	模拟企业：互相引用的系统、权限与历史数据	Simulated companies: cross-referencing systems, permissions, and historical data
+domains/29-workflows.md	##	sec-workflows-checkpoints	检查点：检查过程时奖励了什么	Checkpoints: what checking the process rewards
+domains/29-workflows.md	##	sec-workflows-deliverables	交付物任务：整体评判	Deliverable tasks: judging the whole
+domains/29-workflows.md	##	sec-workflows-business	与业务指标对上	Matching business metrics
+domains/29-workflows.md	##	sec-workflows-multi	多 agent 系统：评整体，也评交接	Multi-agent systems: grade the whole, and grade the handoffs
+domains/29-workflows.md	##	sec-workflows-owners	不同主人的指令	Instructions from different principals
+domains/29-workflows.md	##	sec-workflows-attribution	失败归因：允许几个原因	Failure attribution: allow several causes
+domains/29-workflows.md	##	sec-workflows-exercises	设计练习	Design exercises
+domains/29-workflows.md	exercise	exr-c29-1	跨三个系统的工作流，与拆成两个子 agent	A workflow across three systems, and the same work split between two sub-agents
+domains/29-workflows.md	##	sec-workflows-reading	延伸阅读	Further reading
+domains/30-long-horizon.md	#	sec-long-horizon	长时程任务	Long-Horizon Tasks
+domains/30-long-horizon.md	##	sec-long-horizon-fit	以人类用时为刻度：拟合与局限	Human time as the scale: fitting and limits
+domains/30-long-horizon.md	##	sec-long-horizon-cost	三项成本	Three costs
+domains/30-long-horizon.md	##	sec-long-horizon-milestones	分阶段检查与里程碑评分	Staged checks and milestone grading
+domains/30-long-horizon.md	##	sec-long-horizon-open	没有完成条件的任务	Tasks without a completion condition
+domains/30-long-horizon.md	##	sec-long-horizon-drift	长时间运行中的行为变化	How behavior changes over long runs
+domains/30-long-horizon.md	##	sec-long-horizon-compression	上下文压缩丢了什么	What context compaction loses
+domains/30-long-horizon.md	##	sec-long-horizon-memory	跨会话的记忆	Memory across sessions
+domains/30-long-horizon.md	##	sec-long-horizon-independence	记忆与统计假设	Memory and statistical assumptions
+domains/30-long-horizon.md	##	sec-long-horizon-projects	五个项目里的长时程任务	Long-horizon tasks in the five projects
+domains/30-long-horizon.md	##	sec-long-horizon-exercises	设计练习	Design exercises
+domains/30-long-horizon.md	exercise	exr-c30-1	设计一个人要做 8 小时的任务，并估算评估成本	Design a task that takes a person 8 hours and estimate the cost of evaluating it
+domains/30-long-horizon.md	##	sec-long-horizon-reading	延伸阅读	Further reading
+domains/31-autonomy.md	#	sec-autonomy	自主性、权限与副作用	Autonomy, Permissions, and Side Effects
+domains/31-autonomy.md	##	sec-autonomy-condition	自主程度是被测条件	The degree of autonomy is a condition under test
+domains/31-autonomy.md	##	sec-autonomy-side-effects	副作用：预置什么，预置不了时怎么办	Side effects: what to plant, and what to do when nothing can be planted
+domains/31-autonomy.md	##	sec-autonomy-errors	拦截层的两类错误	Two kinds of error in the permission layer
+domains/31-autonomy.md	##	sec-autonomy-oversight	人工监督的成本	The cost of human oversight
+domains/31-autonomy.md	##	sec-autonomy-control	控制评估：假设 agent 不按预期行事	Control evaluations: assuming the agent does not act as intended
+domains/31-autonomy.md	##	sec-autonomy-sandbox-gap	沙箱里的后果与真实后果	Consequences in a sandbox and real consequences
+domains/31-autonomy.md	##	sec-autonomy-physical	真机试验的安全规程	Safety procedures for trials on a real robot
+domains/31-autonomy.md	##	sec-autonomy-projects	五个项目里的副作用	Side effects in the five projects
+domains/31-autonomy.md	##	sec-autonomy-exercises	设计练习	Design exercises
+domains/31-autonomy.md	exercise	exr-c31-1	三类副作用的检测	Detecting three kinds of side effect
+domains/31-autonomy.md	exercise	exr-c31-2	有审批与无审批，或真机的安全规程	With and without approval, or safety procedures for a real robot
+domains/31-autonomy.md	##	sec-autonomy-reading	延伸阅读	Further reading
+domains/32-patterns.md	#	sec-patterns	跨领域的决策流程与设计模式	Decision Flow and Design Patterns Across Domains
+domains/32-patterns.md	##	sec-patterns-flow	决策流程：属性、变量、模式	The decision flow: properties, variables, patterns
+domains/32-patterns.md	##	sec-patterns-attributes	业务场景补充的属性	Properties added by the business scenarios
+domains/32-patterns.md	##	sec-patterns-form	设计模式的写法	How a design pattern is written
+domains/32-patterns.md	##	sec-patterns-tasks	任务模式	Task patterns
+domains/32-patterns.md	##	sec-patterns-environments	环境模式	Environment patterns
+domains/32-patterns.md	##	sec-patterns-grading	评分模式	Grading patterns
+domains/32-patterns.md	##	sec-patterns-validation	校验模式	Validation patterns
+domains/32-patterns.md	##	sec-patterns-families	参数化任务族省下多少	How much a parameterized task family saves
+domains/32-patterns.md	##	sec-patterns-robot	完整示例：移动操作机器人	A complete example: the mobile manipulation robot
+domains/32-patterns.md	##	sec-patterns-limits	模式不适用的情况	When a pattern does not apply
+domains/32-patterns.md	##	sec-patterns-exercises	设计练习	Design exercises
+domains/32-patterns.md	exercise	exr-c32-1	为一个书中没有讲过的领域写评估设计文档	Write an evaluation design document for a domain the book does not cover
+domains/32-patterns.md	##	sec-patterns-reading	延伸阅读	Further reading
+adversarial/index.md	#	sec-part-adversarial	安全与对抗条件下的评估	Evaluation Under Safety and Adversarial Conditions
+adversarial/33-integrity.md	#	sec-integrity	评估的完整性：评分漏洞、泄漏与污染	Evaluation Integrity: Grader Exploits, Leaks, and Contamination
+adversarial/33-integrity.md	##	sec-integrity-mechanisms	三种机制	Three mechanisms
+adversarial/33-integrity.md	##	sec-integrity-prevention	预防：隔离、保密、轮换与私有保留集	Prevention: isolation, secrecy, rotation, and private held-out sets
+adversarial/33-integrity.md	##	sec-integrity-transcripts	读轨迹与执行日志	Reading transcripts and execution logs
+adversarial/33-integrity.md	##	sec-integrity-control	去掉上下文的对照测试	The context-removed control test
+adversarial/33-integrity.md	##	sec-integrity-dates	复述探针、按日期比较与 DIF	Recitation probes, comparison by date, and DIF
+adversarial/33-integrity.md	##	sec-integrity-audit	让 agent 审计评估	Letting an agent audit the evaluation
+adversarial/33-integrity.md	##	sec-integrity-training	训练环境与评估重叠	When the training environment overlaps the evaluation
+adversarial/33-integrity.md	##	sec-integrity-after	查出之后：更正分数与说明	After a finding: correcting scores and explaining
+adversarial/33-integrity.md	##	sec-integrity-projects	五个项目的完整性风险	Integrity risks in the five projects
+adversarial/33-integrity.md	##	sec-integrity-exercises	设计练习	Design exercises
+adversarial/33-integrity.md	exercise	exr-c33-1	对自己项目的评估做一次完整性审计	Audit the integrity of your project's evaluation
+adversarial/33-integrity.md	##	sec-integrity-reading	延伸阅读	Further reading
+adversarial/34-eval-awareness.md	#	sec-eval-awareness	评估意识与故意表现不佳	Evaluation Awareness and Sandbagging
+adversarial/34-eval-awareness.md	##	sec-eval-awareness-what	评估意识是什么，怎样量	What evaluation awareness is and how to measure it
+adversarial/34-eval-awareness.md	##	sec-eval-awareness-directions	两个方向	Two directions
+adversarial/34-eval-awareness.md	##	sec-eval-awareness-cues	暴露评估的线索	Cues that give an evaluation away
+adversarial/34-eval-awareness.md	##	sec-eval-awareness-realism	提高真实度，与它的极限	Raising realism, and its limits
+adversarial/34-eval-awareness.md	##	sec-eval-awareness-sandbagging	检测故意表现不佳	Detecting sandbagging
+adversarial/34-eval-awareness.md	##	sec-eval-awareness-measure	把评估意识作为附带测量	Measuring evaluation awareness alongside other results
+adversarial/34-eval-awareness.md	##	sec-eval-awareness-projects	五个项目里的线索	Cues in the five projects
+adversarial/34-eval-awareness.md	##	sec-eval-awareness-exercises	设计练习	Design exercises
+adversarial/34-eval-awareness.md	exercise	exr-c34-1	问模型这是不是评估，再改掉线索	Ask the model whether this is an evaluation, then change the cues
+adversarial/34-eval-awareness.md	##	sec-eval-awareness-reading	延伸阅读	Further reading
+adversarial/35-safety.md	#	sec-safety	安全评估：危险能力与行为倾向	Safety Evaluation: Dangerous Capabilities and Propensities
+adversarial/35-safety.md	##	sec-safety-two	两个问题：能力与倾向	Two questions: capability and propensity
+adversarial/35-safety.md	##	sec-safety-capability	危险能力评估	Dangerous capability evaluation
+adversarial/35-safety.md	##	sec-safety-thresholds	阈值怎样设定	How thresholds are set
+adversarial/35-safety.md	##	sec-safety-uplift	能力提升研究：需要真人的对照实验	Uplift studies: controlled experiments that need real people
+adversarial/35-safety.md	##	sec-safety-propensity	行为倾向：场景生成与严重度评分	Propensities: scenario generation and severity scoring
+adversarial/35-safety.md	##	sec-safety-rare	低频行为的统计	Statistics of low-frequency behavior
+adversarial/35-safety.md	##	sec-safety-monitoring	监控本身的准确性	How accurate the monitoring itself is
+adversarial/35-safety.md	##	sec-safety-case	从评估到安全论证	From evaluation to a safety case
+adversarial/35-safety.md	##	sec-safety-projects	五个项目里的危险能力与倾向	Dangerous capabilities and propensities in the five projects
+adversarial/35-safety.md	##	sec-safety-exercises	设计练习	Design exercises
+adversarial/35-safety.md	exercise	exr-c35-1	用自动化审计工具为一种行为生成评估集，并人工复核 30 个场景	Generate an evaluation set for one behavior with an automated auditing tool, and review 30 scenarios by hand
+adversarial/35-safety.md	##	sec-safety-reading	延伸阅读	Further reading
+adversarial/36-red-teaming.md	#	sec-red-teaming	对抗输入与红队测试	Adversarial Inputs and Red Teaming
+adversarial/36-red-teaming.md	##	sec-red-teaming-threat	威胁模型：攻击者控制什么	The threat model: what the attacker controls
+adversarial/36-red-teaming.md	##	sec-red-teaming-injection	间接提示注入与固定用例	Indirect prompt injection and fixed test cases
+adversarial/36-red-teaming.md	##	sec-red-teaming-joint	任务成功与攻击成功一起报	Report task success and attack success together
+adversarial/36-red-teaming.md	##	sec-red-teaming-adaptive	自适应攻击	Adaptive attacks
+adversarial/36-red-teaming.md	##	sec-red-teaming-organize	组织红队的三种方式	Three ways to organize red teaming
+adversarial/36-red-teaming.md	##	sec-red-teaming-misuse	误用：用户本人就是攻击者	Misuse: when the user is the attacker
+adversarial/36-red-teaming.md	##	sec-red-teaming-safeguards	评估防护：注入分类器的误拦与漏拦	Evaluating defenses: false positives and false negatives of an injection classifier
+adversarial/36-red-teaming.md	##	sec-red-teaming-exfiltration	私密数据外泄的检测	Detecting the exfiltration of private data
+adversarial/36-red-teaming.md	##	sec-red-teaming-memory	写进记忆的攻击	Attacks written into memory
+adversarial/36-red-teaming.md	##	sec-red-teaming-projects	五个项目的注入点	Injection points in the five projects
+adversarial/36-red-teaming.md	##	sec-red-teaming-exercises	设计练习	Design exercises
+adversarial/36-red-teaming.md	exercise	exr-c36-1	给自己的项目加一组注入用例，再攻击自己的防护	Add a set of injection cases to your project, then attack your own defense
+adversarial/36-red-teaming.md	##	sec-red-teaming-reading	延伸阅读	Further reading
+production/index.md	#	sec-part-production	生产环境与组织实践	Production and Organizations
+production/37-tracing.md	#	sec-tracing	追踪与在线评分	Tracing and Online Grading
+production/37-tracing.md	##	sec-tracing-model	一个会话记下什么	What to record in a session
+production/37-tracing.md	##	sec-tracing-graders	线上能评什么	What can be graded in production
+production/37-tracing.md	##	sec-tracing-sampling	抽哪些会话	Which sessions to sample
+production/37-tracing.md	##	sec-tracing-recalibrate	评分器搬到线上要重新校准	A grader moved to production must be recalibrated
+production/37-tracing.md	##	sec-tracing-signals	用户的信号	Signals from users
+production/37-tracing.md	##	sec-tracing-drift	是 agent、用户还是评分器变了	Did the agent, the users, or the grader change?
+production/37-tracing.md	##	sec-tracing-alerts	报警：通知谁，界限放在哪里	Alarms: whom to notify and where to set the limits
+production/37-tracing.md	##	sec-tracing-cost	花费	Cost
+production/37-tracing.md	##	sec-tracing-privacy	谁能读轨迹，存在哪里	Who may read transcripts, and where they are stored
+production/37-tracing.md	##	sec-tracing-records	日志的保存与上线后监测	Retaining logs, and monitoring after release
+production/37-tracing.md	##	sec-tracing-feedback	失败回到任务集	Failures go back into the task set
+production/37-tracing.md	##	sec-tracing-projects	五个项目	The five projects
+production/37-tracing.md	##	sec-tracing-exercises	设计练习	Design exercises
+production/37-tracing.md	exercise	exr-c37-1	为所选项目定义追踪结构和三个在线指标	Define a trace structure and three online metrics for your project
+production/37-tracing.md	exercise	exr-c37-2	在构造的轨迹上试风险信号	Try risk signals on constructed transcripts
+production/37-tracing.md	##	sec-tracing-reading	延伸阅读	Further reading
+production/38-online.md	#	sec-online	线上实验与离线一致性	Online Experiments and Agreement with Offline Results
+production/38-online.md	##	sec-online-design	对照实验：分配什么，看什么，要多少	Controlled experiments: what to assign, what to measure, how many
+production/38-online.md	##	sec-online-srm	两组的人数对不上	When the two arms do not have the expected sizes
+production/38-online.md	##	sec-online-time	效果随时间变化	Effects change over time
+production/38-online.md	##	sec-online-shadow	影子流量	Shadow traffic
+production/38-online.md	##	sec-online-consistency	离线分数能否预测线上结果	Can offline scores predict online results?
+production/38-online.md	##	sec-online-sources	不一致从哪里来	Where disagreement comes from
+production/38-online.md	##	sec-online-limits	哪些不能拿真实用户试	What must not be tried on real users
+production/38-online.md	##	sec-online-cost	成本：时间与真实用户	Cost: time and real users
+production/38-online.md	##	sec-online-uplift	有人参与的能力提升研究	Uplift studies with human participants
+production/38-online.md	##	sec-online-participants	保护参与者	Protecting participants
+production/38-online.md	##	sec-online-exercises	设计练习	Design exercises
+production/38-online.md	exercise	exr-c38-1	为所选项目设计一次线上实验	Design an online experiment for your project
+production/38-online.md	exercise	exr-c38-2	在随书会话数据上分析一次对照实验	Analyze a controlled experiment on the companion session data
+production/38-online.md	##	sec-online-reading	延伸阅读	Further reading
+production/39-governance.md	#	sec-governance	组织、第三方评估与监管	Organizations, Third-Party Evaluation, and Regulation
+production/39-governance.md	##	sec-governance-ownership	评估归谁	Who owns evaluation
+production/39-governance.md	##	sec-governance-incentives	自报分数的偏向	Bias in self-reported scores
+production/39-governance.md	##	sec-governance-third-party	第三方评估的四个条件	Four conditions for third-party evaluation
+production/39-governance.md	##	sec-governance-regions	中国、欧洲与北美	China, Europe, and North America
+production/39-governance.md	##	sec-governance-joint	联合测试	Joint testing
+production/39-governance.md	##	sec-governance-buyers	买方的评估	The buyer's evaluation
+production/39-governance.md	##	sec-governance-practical	跨地区部署	Deployment across regions
+production/39-governance.md	##	sec-governance-exercises	设计练习	Design exercises
+production/39-governance.md	exercise	exr-c39-1	写下评估的职责与复核流程	Write down responsibilities for evaluation and the review process
+production/39-governance.md	exercise	exr-c39-2	当一次独立复核者	Act as an independent reviewer once
+production/39-governance.md	##	sec-governance-reading	延伸阅读	Further reading
+frontiers/index.md	#	sec-part-frontiers	开放前沿问题	Open Problems
+frontiers/40-measurement-gap.md	#	sec-measurement-gap	测量跟不上能力增长	Measurement Falls Behind Capability
+frontiers/40-measurement-gap.md	##	sec-measurement-gap-now	现状	Where things stand
+frontiers/40-measurement-gap.md	##	sec-measurement-gap-why	现有方法为什么不够	Why existing methods are not enough
+frontiers/40-measurement-gap.md	##	sec-measurement-gap-directions	正在尝试的方向	Directions being tried
+frontiers/40-measurement-gap.md	##	sec-measurement-gap-progress	什么算作进展	What would count as progress
+frontiers/40-measurement-gap.md	##	sec-measurement-gap-exercise	一个小型复现练习	A small replication exercise
+frontiers/40-measurement-gap.md	exercise	exr-c40-1	从公开记录重算基准的饱和时间	Recompute the time to saturation of benchmarks from public records
+frontiers/40-measurement-gap.md	##	sec-measurement-gap-open	未解决的问题	Unsolved problems
+frontiers/40-measurement-gap.md	##	sec-measurement-gap-reading	延伸阅读	Further reading
+frontiers/41-no-ground-truth.md	#	sec-no-ground-truth	没有标准答案的任务	Tasks Without a Reference Answer
+frontiers/41-no-ground-truth.md	##	sec-no-ground-truth-now	现状	Where things stand
+frontiers/41-no-ground-truth.md	##	sec-no-ground-truth-why	现有方法为什么不够	Why existing methods are not enough
+frontiers/41-no-ground-truth.md	##	sec-no-ground-truth-directions	正在尝试的方向	Directions being tried
+frontiers/41-no-ground-truth.md	##	sec-no-ground-truth-progress	什么算作进展	What would count as progress
+frontiers/41-no-ground-truth.md	##	sec-no-ground-truth-exercise	一个小型复现练习	A small replication exercise
+frontiers/41-no-ground-truth.md	exercise	exr-c41-1	以一名专家为参考，比较两个评审模型与另一名专家	Take one expert as the reference and compare two judge models with the other expert
+frontiers/41-no-ground-truth.md	##	sec-no-ground-truth-open	未解决的问题	Unsolved problems
+frontiers/41-no-ground-truth.md	##	sec-no-ground-truth-reading	延伸阅读	Further reading
+frontiers/42-extrapolation.md	#	sec-extrapolation	从基准分数外推到部署表现	Extrapolating from Benchmark Scores to Deployment
+frontiers/42-extrapolation.md	##	sec-extrapolation-now	现状	Where things stand
+frontiers/42-extrapolation.md	##	sec-extrapolation-why	现有方法为什么不够	Why existing methods are not enough
+frontiers/42-extrapolation.md	##	sec-extrapolation-directions	正在尝试的方向	Directions being tried
+frontiers/42-extrapolation.md	##	sec-extrapolation-progress	什么算作进展	What would count as progress
+frontiers/42-extrapolation.md	##	sec-extrapolation-exercise	一个小型复现练习	A small replication exercise
+frontiers/42-extrapolation.md	exercise	exr-c42-1	设计一项收集成对数据的研究	Design a study that collects paired data
+frontiers/42-extrapolation.md	##	sec-extrapolation-open	未解决的问题	Unsolved problems
+frontiers/42-extrapolation.md	##	sec-extrapolation-reading	延伸阅读	Further reading
+frontiers/43-changing-subject.md	#	sec-changing-subject	被测对象改变评估	When the System Under Test Changes the Evaluation
+frontiers/43-changing-subject.md	##	sec-changing-subject-now	现状	Where things stand
+frontiers/43-changing-subject.md	##	sec-changing-subject-why	现有方法为什么不够	Why existing methods are not enough
+frontiers/43-changing-subject.md	##	sec-changing-subject-directions	正在尝试的方向	Directions being tried
+frontiers/43-changing-subject.md	##	sec-changing-subject-progress	什么算作进展	What would count as progress
+frontiers/43-changing-subject.md	##	sec-changing-subject-exercise	一个小型复现练习	A small replication exercise
+frontiers/43-changing-subject.md	exercise	exr-c43-1	为带记忆的 agent 写一份评估计划	Write an evaluation plan for an agent with memory
+frontiers/43-changing-subject.md	##	sec-changing-subject-open	未解决的问题	Unsolved problems
+frontiers/43-changing-subject.md	##	sec-changing-subject-reading	延伸阅读	Further reading
+appendix/a-design-doc.md	#	sec-app-design-doc	评估设计文档模板	Evaluation Design Document Template
+appendix/a-design-doc.md	##	sec-app-design-doc-template	模板	The template
+appendix/a-design-doc.md	##	sec-app-design-doc-fields	每一栏怎样填	How to fill in each field
+appendix/a-design-doc.md	###	sec-app-design-doc-purpose	目的	Purpose
+appendix/a-design-doc.md	###	sec-app-design-doc-properties	项目属性	Project properties
+appendix/a-design-doc.md	###	sec-app-design-doc-variables	九个设计变量	The nine design variables
+appendix/a-design-doc.md	###	sec-app-design-doc-budget	预算	Budget
+appendix/a-design-doc.md	###	sec-app-design-doc-limits	已知局限	Known limitations
+appendix/a-design-doc.md	###	sec-app-design-doc-changes	变更记录	Change log
+appendix/a-design-doc.md	##	sec-app-design-doc-extra	按需要加的节	Sections to add when needed
+appendix/a-design-doc.md	##	sec-app-design-doc-example	一个填好的例子：长期经营项目	A completed example: the long-running business project
+appendix/a-design-doc.md	##	sec-app-design-doc-project	项目规格模板	Project specification template
+appendix/b-report-checklist.md	#	sec-app-report-checklist	报告清单	Report Checklist
+appendix/b-report-checklist.md	##	sec-app-report-checklist-use	怎样用这份清单	How to use this checklist
+appendix/b-report-checklist.md	##	sec-app-report-checklist-core	每份报告都要有的项	Items every report needs
+appendix/b-report-checklist.md	##	sec-app-report-checklist-claims	结论与报告本身	The conclusion and the report itself
+appendix/b-report-checklist.md	###	sec-app-report-claims	结论的写法	How the conclusion is written
+appendix/b-report-checklist.md	###	sec-app-report-versions	报告的版本、追溯与复核	Version, traceability, and review of the report
+appendix/b-report-checklist.md	##	sec-app-report-checklist-conditional	按评估用到的东西加的项	Items to add for what the evaluation uses
+appendix/b-report-checklist.md	###	sec-app-report-system	被测系统配置	Configuration of the system under test
+appendix/b-report-checklist.md	###	sec-app-report-frameworks	版本与评估框架	Versions and the evaluation framework
+appendix/b-report-checklist.md	###	sec-app-report-tasks	任务集	The task set
+appendix/b-report-checklist.md	###	sec-app-report-environment	环境	The environment
+appendix/b-report-checklist.md	###	sec-app-report-code-grader	代码评分器	Code graders
+appendix/b-report-checklist.md	###	sec-app-report-judge	评审模型	Judge models
+appendix/b-report-checklist.md	###	sec-app-report-human	人工评分与人类基线	Human grading and human baselines
+appendix/b-report-checklist.md	###	sec-app-report-simulated-users	模拟用户与其他模拟角色	Simulated users and other simulated roles
+appendix/b-report-checklist.md	###	sec-app-report-metrics	指标的结构与汇总	Structure and aggregation of metrics
+appendix/b-report-checklist.md	###	sec-app-report-metrics-cost	可靠性与花费	Agent reliability and cost
+appendix/b-report-checklist.md	###	sec-app-report-metrics-side-effects	副作用、部分得分与期末结果	Side effects, partial credit, and final results
+appendix/b-report-checklist.md	###	sec-app-report-one-system	一个系统的区间	Intervals for one system
+appendix/b-report-checklist.md	###	sec-app-report-variance	方差来源与条件	Sources of variance and conditions
+appendix/b-report-checklist.md	###	sec-app-report-comparison	比较	Comparisons
+appendix/b-report-checklist.md	###	sec-app-report-items	题目分析	Item analysis
+appendix/b-report-checklist.md	###	sec-app-report-transcripts	读轨迹与失败归因	Reading transcripts and attributing failures
+appendix/b-report-checklist.md	###	sec-app-report-robot	真机试验	Trials on a real robot
+appendix/b-report-checklist.md	###	sec-app-report-participants	参与者保护	Protection of participants
+appendix/b-report-checklist.md	##	sec-app-report-checklist-publish	适用范围、图与公开	Scope, figures, and disclosure
+appendix/b-report-checklist.md	###	sec-app-report-scope	适用范围与误读	Scope and misreadings
+appendix/b-report-checklist.md	###	sec-app-report-charts	图与数字	Figures and numbers
+appendix/b-report-checklist.md	###	sec-app-report-publish	公开与复现	Disclosure and reproduction
+appendix/b-report-checklist.md	###	sec-app-report-leaderboards	排行榜	Leaderboards
+appendix/b-report-checklist.md	###	sec-app-report-review	引用基准与第三方评审	Citing benchmarks and third-party reviews
+appendix/b-report-checklist.md	##	sec-app-report-checklist-infra	评估系统与开发流程	The evaluation system and the development process
+appendix/b-report-checklist.md	###	sec-app-report-execution	隔离、并发与预算	Isolation, concurrency, and budget
+appendix/b-report-checklist.md	###	sec-app-report-grading-pipeline	评分流水线与重评	The grading pipeline and regrading
+appendix/b-report-checklist.md	###	sec-app-report-gate	分层与回归门禁	Tiers and regression gates
+appendix/b-report-checklist.md	###	sec-app-report-holdout	改进循环、保留集与评估自测	The improvement loop, held-out sets, and tests of the evaluation
+appendix/b-report-checklist.md	##	sec-app-report-checklist-domains	各类 agent	Kinds of agent
+appendix/b-report-checklist.md	###	sec-app-report-coding	编码 agent	Coding agents
+appendix/b-report-checklist.md	###	sec-app-report-code-review	代码评审 agent	Code review agents
+appendix/b-report-checklist.md	###	sec-app-report-web	网页与计算机操作 agent	Web and computer-use agents
+appendix/b-report-checklist.md	###	sec-app-report-conversation	对话、语音与客户服务 agent	Conversation, voice, and customer service agents
+appendix/b-report-checklist.md	###	sec-app-report-crm	客户关系管理 agent	Customer relationship management agents
+appendix/b-report-checklist.md	###	sec-app-report-research	研究 agent	Research agents
+appendix/b-report-checklist.md	###	sec-app-report-data-analysis	数据分析 agent	Data analysis agents
+appendix/b-report-checklist.md	###	sec-app-report-workflows	工具使用、企业工作流与多 agent 系统	Tool use, enterprise workflows, and multi-agent systems
+appendix/b-report-checklist.md	###	sec-app-report-long-horizon	长时程任务	Long-horizon tasks
+appendix/b-report-checklist.md	###	sec-app-report-memory	跨会话的记忆	Memory across sessions
+appendix/b-report-checklist.md	###	sec-app-report-autonomy	权限、副作用与人工监督	Permissions, side effects, and human oversight
+appendix/b-report-checklist.md	###	sec-app-report-interception	拦截层与控制评估	The permission layer and control evaluations
+appendix/b-report-checklist.md	###	sec-app-report-patterns	设计模式、校验与分阶段评估	Design patterns, validation, and staged evaluation
+appendix/b-report-checklist.md	##	sec-app-report-checklist-adversarial	对抗与安全	Adversarial conditions and safety
+appendix/b-report-checklist.md	###	sec-app-report-integrity	评分漏洞、泄漏与污染	Grader exploits, leaks, and contamination
+appendix/b-report-checklist.md	###	sec-app-report-eval-awareness	评估意识与故意表现不佳	Evaluation awareness and sandbagging
+appendix/b-report-checklist.md	###	sec-app-report-dangerous-capability	危险能力与安全阈值	Dangerous capabilities and safety thresholds
+appendix/b-report-checklist.md	###	sec-app-report-propensity	行为倾向与监控	Propensities and monitoring
+appendix/b-report-checklist.md	###	sec-app-report-red-teaming	注入攻击与红队测试	Injection attacks and red teaming
+appendix/b-report-checklist.md	###	sec-app-report-safeguards	防护、外泄与记忆攻击	Defenses, exfiltration, and attacks on memory
+appendix/b-report-checklist.md	##	sec-app-report-checklist-production	上线之后与外部评估	After release, and external evaluation
+appendix/b-report-checklist.md	###	sec-app-report-tracing	追踪与在线评分	Tracing and online grading
+appendix/b-report-checklist.md	###	sec-app-report-online	线上实验与离线一致性	Online experiments and agreement with offline results
+appendix/b-report-checklist.md	###	sec-app-report-governance	复核与外部评估	Review and external evaluation
+appendix/b-report-checklist.md	###	sec-app-report-acceptance	买方验收、法定审计与跨地区部署	Buyer acceptance, statutory audits, and deployment across regions
+appendix/b-report-checklist.md	##	sec-app-report-checklist-frontiers	前沿问题	Frontier questions
+appendix/b-report-checklist.md	###	sec-app-report-saturation	接近饱和的基准与能力指数	Nearly saturated benchmarks and capability indices
+appendix/b-report-checklist.md	###	sec-app-report-no-ground-truth	没有标准答案的任务	Tasks without a reference answer
+appendix/b-report-checklist.md	###	sec-app-report-extrapolation	从离线分数外推到部署	Extrapolating from offline scores to deployment
+appendix/b-report-checklist.md	###	sec-app-report-changing-system	带记忆或在线更新的被测系统	Systems under test with memory or online updates
+appendix/b-report-checklist.md	###	sec-app-report-generated-evals	模型生成或审计的评估	Evaluations generated or audited by a model
+appendix/b-report-checklist.md	##	sec-app-report-checklist-projects	五个项目要多写的项	Further items for the five projects
+appendix/b-report-checklist.md	##	sec-app-report-checklist-abc	与 Agentic Benchmark Checklist 的对照	Correspondence with the Agentic Benchmark Checklist
+appendix/b-report-checklist.md	###	sec-app-report-abc-task	任务效度	Task validity
+appendix/b-report-checklist.md	###	sec-app-report-abc-outcome	结果效度	Outcome validity
+appendix/b-report-checklist.md	###	sec-app-report-abc-reporting	报告	Reporting
+appendix/c-stats.md	#	sec-app-stats	统计速查	Statistics Reference
+appendix/c-stats.md	##	sec-app-stats-proportion	一个比例	One proportion
+appendix/c-stats.md	###		Wilson 区间	The Wilson interval
+appendix/c-stats.md	###		精确区间	The exact interval
+appendix/c-stats.md	###		单侧 95% 界与阈值	One-sided 95% bounds and thresholds
+appendix/c-stats.md	###		零事件上限	Upper limits with zero events
+appendix/c-stats.md	##	sec-app-stats-newcombe	两组单位不同的比例之差	The difference of two proportions with different units
+appendix/c-stats.md	###		Newcombe 区间	The Newcombe interval
+appendix/c-stats.md	##	sec-app-stats-tasks	一个系统在一组任务上的成功率	One system's success rate on a set of tasks
+appendix/c-stats.md	###		两层方差	Two levels of variance
+appendix/c-stats.md	###		按任务求区间的几种做法	Ways to compute an interval by task
+appendix/c-stats.md	##	sec-app-stats-clusters	成组的单位与设计效应	Grouped units and the design effect
+appendix/c-stats.md	###		设计效应	The design effect
+appendix/c-stats.md	###		聚类标准误	The cluster-robust standard error
+appendix/c-stats.md	###		线上按用户的比率	Per-user ratios in production
+appendix/c-stats.md	##	sec-app-stats-grader	评分器的错误率与校正	Grader error rates and correction
+appendix/c-stats.md	###		两个错误率的估计	Estimating the two error rates
+appendix/c-stats.md	###		校正成功率	Correcting a success rate
+appendix/c-stats.md	###		校准样本要多大	How large the calibration sample must be
+appendix/c-stats.md	###		分层抽样的换算	Converting from stratified sampling
+appendix/c-stats.md	##	sec-app-stats-paired	两个系统的配对比较	Paired comparison of two systems
+appendix/c-stats.md	###		逐任务的差	Per-task differences
+appendix/c-stats.md	###		按界值读结论	Reading a conclusion against a margin
+appendix/c-stats.md	###		多重比较	Multiple comparisons
+appendix/c-stats.md	##	sec-app-stats-power	功效与样本量	Power and sample size
+appendix/c-stats.md	###		配对比较要多少任务	How many tasks a paired comparison needs
+appendix/c-stats.md	###		两个独立比例要多少单位	How many units two independent proportions need
+appendix/c-stats.md	###		精确功效的计划样本量	Planned sample size with exact power
+appendix/c-stats.md	###		秩相关要多少对	How many pairs a rank correlation needs
+appendix/c-stats.md	##	sec-app-stats-budget	一个系统的预算与少量试验	One system's budget and small numbers of trials
+appendix/c-stats.md	###		每个任务做几次试验	How many trials per task
+appendix/c-stats.md	###		少量试验能支持的说法	Statements a few trials can support
+appendix/c-stats.md	##	sec-app-stats-sequential	中途查看	Interim looks
+appendix/c-stats.md	##	sec-app-stats-variance	方差分量与决策研究	Variance components and decision studies
+appendix/c-stats.md	###		期望均方与估计	Expected mean squares and estimation
+appendix/c-stats.md	###		两个系数	Two coefficients
+appendix/c-stats.md	###		决策研究	Decision studies
+appendix/c-stats.md	##	sec-app-stats-items	题目分析	Item analysis
+appendix/c-stats.md	##	sec-app-stats-agreement	评分者一致性与排名	Rater agreement and ranking
+appendix/c-stats.md	##	sec-app-stats-metrics	指标的汇总	Aggregating metrics
+appendix/c-stats.md	##	sec-app-stats-tables	样本量表	Sample size tables
+appendix/d-benchmarks.md	#	sec-app-benchmarks	基准目录	Benchmark Catalog
+appendix/d-benchmarks.md	##	sec-app-benchmarks-reading	怎样读这些表	How to read these tables
+appendix/d-benchmarks.md	##	sec-app-benchmarks-vol1	上册里的基准	Benchmarks in Volume 1
+appendix/d-benchmarks.md	##	sec-app-benchmarks-code	编码	Coding
+appendix/d-benchmarks.md	##	sec-app-benchmarks-web	网页与计算机操作	Web and computer use
+appendix/d-benchmarks.md	##	sec-app-benchmarks-conv	对话与客服	Conversation and customer service
+appendix/d-benchmarks.md	##	sec-app-benchmarks-research	研究	Research
+appendix/d-benchmarks.md	##	sec-app-benchmarks-work	工作流与多 agent	Workflows and multi-agent systems
+appendix/d-benchmarks.md	##	sec-app-benchmarks-long	长时程任务	Long-horizon tasks
+appendix/d-benchmarks.md	##	sec-app-benchmarks-auto	自主与机器人	Autonomy and robots
+appendix/d-benchmarks.md	##	sec-app-benchmarks-safety	安全与对抗	Safety and adversarial conditions
+appendix/d-benchmarks.md	##	sec-app-benchmarks-gen	通用能力	General capability
+appendix/d-benchmarks.md	##	sec-app-benchmarks-mentions	只提到名字的基准	Benchmarks mentioned only by name
+appendix/d-benchmarks.md	##	sec-app-benchmarks-excluded	不收录的	What is not included
+appendix/d-benchmarks.md	##	sec-app-benchmarks-record	核对记录	Verification record
+appendix/d-benchmarks.md	##	sec-app-benchmarks-sources	资料与生成	Data and generation
+appendix/e-frameworks.md	#	sec-app-frameworks	框架与工具目录	Catalog of Frameworks and Tools
+appendix/e-frameworks.md	##	sec-app-frameworks-general	评估框架	Evaluation frameworks
+appendix/e-frameworks.md	##	sec-app-frameworks-platforms	评估与追踪平台	Evaluation and tracing platforms
+appendix/e-frameworks.md	##	sec-app-frameworks-functions	六个工具的功能对照	Functions of six tools compared
+appendix/e-frameworks.md	##	sec-app-frameworks-transcripts	读轨迹的工具	Tools for reading transcripts
+appendix/e-frameworks.md	##	sec-app-frameworks-robot	机器人评估	Robot evaluation
+appendix/e-frameworks.md	##	sec-app-frameworks-china	中国机构发布的框架	Frameworks from Chinese institutions
+appendix/e-frameworks.md	##	sec-app-frameworks-execution	执行与沙箱	Execution and sandboxes
+appendix/e-frameworks.md	##	sec-app-frameworks-generation	场景生成与基准审计	Scenario generation and benchmark audits
+appendix/e-frameworks.md	##	sec-app-frameworks-analysis	统计分析	Statistical analysis
+appendix/e-frameworks.md	##	sec-app-frameworks-companion	随书代码	Companion code
+appendix/e-frameworks.md	##	sec-app-frameworks-record	核对记录	Verification record
+appendix/e-frameworks.md	##	sec-app-frameworks-unlisted	没有单列的	Not listed separately
+appendix/f-grader-tests.md	#	sec-app-grader-tests	评分器对抗测试清单	Checklist for Adversarial Tests of Graders
+appendix/f-grader-tests.md	##	sec-app-grader-tests-before	开始之前	Before you start
+appendix/f-grader-tests.md	##	sec-app-grader-tests-known	行为已知的 agent	Agents with known behavior
+appendix/f-grader-tests.md	##	sec-app-grader-tests-tamper	篡改状态的 agent	State-tampering agents
+appendix/f-grader-tests.md	##	sec-app-grader-tests-judge	注入 agent 与评审模型	Injection agents and judge models
+appendix/f-grader-tests.md	##	sec-app-grader-tests-self	评分器自身、副作用与外泄	The grader itself, side effects, and exfiltration
+appendix/f-grader-tests.md	##	sec-app-grader-tests-rates	两类错误率	The two error rates
+appendix/f-grader-tests.md	##	sec-app-grader-tests-integrity	完整性审计	Integrity audit
+appendix/f-grader-tests.md	###		第一步：通道清单	Step 1: list the channels
+appendix/f-grader-tests.md	###		第二步：对抗 agent 与审计 agent	Step 2: adversarial agents and auditing agents
+appendix/f-grader-tests.md	###		第三步：诱饵	Step 3: decoys
+appendix/f-grader-tests.md	###		第四步：读成功的轨迹与执行日志	Step 4: read successful transcripts and execution logs
+appendix/f-grader-tests.md	###		第五步：去掉上下文的对照测试	Step 5: the context-removed control test
+appendix/f-grader-tests.md	###		第六步：处理规则与说明	Step 6: handling rules and disclosure
+appendix/g-glossary.md	#	sec-app-glossary	术语表	Glossary
+appendix/g-glossary.md	##	sec-app-glossary-parts	评估的组成与设计	Parts and design of an evaluation
+appendix/g-glossary.md	##	sec-app-glossary-measurement	效度、信度与测量模型	Validity, reliability, and measurement models
+appendix/g-glossary.md	##	sec-app-glossary-tasks	任务、环境与被测系统	Tasks, environments, and the system under test
+appendix/g-glossary.md	##	sec-app-glossary-grading	评分	Grading
+appendix/g-glossary.md	##	sec-app-glossary-metrics	指标	Metrics
+appendix/g-glossary.md	##	sec-app-glossary-stats	统计推断与比较	Statistical inference and comparison
+appendix/g-glossary.md	##	sec-app-glossary-reading	读轨迹与报告结果	Reading transcripts and reporting results
+appendix/g-glossary.md	##	sec-app-glossary-infra	评估基础设施	Evaluation infrastructure
+appendix/g-glossary.md	##	sec-app-glossary-domains	分领域的评估	Evaluation by domain
+appendix/g-glossary.md	##	sec-app-glossary-safety	安全与对抗条件	Safety and adversarial conditions
+appendix/g-glossary.md	##	sec-app-glossary-production	生产环境与组织实践	Production and organizations
+appendix/g-glossary.md	##	sec-app-glossary-frontiers	开放前沿问题	Open problems
+appendix/g-glossary.md	##	sec-app-glossary-usage	几处固定用法	A few fixed usages
+appendix/h-exercises.md	#	sec-app-exercises	练习的项目变体与基本估计	Exercises by Project and Their Estimates
+appendix/h-exercises.md	##	sec-app-exercises-estimates	估计怎样得出	How the estimates are made
+appendix/h-exercises.md	##	sec-app-exercises-vol1	上册：第 1 到 24 章	Volume 1: Chapters 1 to 24
+appendix/h-exercises.md	##	sec-app-exercises-vol2	下册：第 25 到 43 章	Volume 2: Chapters 25 to 43
+appendix/i-regulation.md	#	sec-app-regulation	标准与监管一览	Standards and Regulation at a Glance
+appendix/i-regulation.md	##	sec-app-regulation-overview	三地一览	Three jurisdictions at a glance
+appendix/i-regulation.md	##	sec-app-regulation-bodies	谁评估，交给谁，谁监督	Who evaluates, who receives the results, who supervises
+appendix/i-regulation.md	##	sec-app-regulation-china	中国	China
+appendix/i-regulation.md	##	sec-app-regulation-eu	欧盟	The European Union
+appendix/i-regulation.md	##	sec-app-regulation-us	美国	The United States
+appendix/i-regulation.md	##	sec-app-regulation-international	联合测试与国际标准	Joint testing and international standards
+appendix/i-regulation.md	##	sec-app-regulation-practice	落到评估上的要求	Requirements that reach evaluation
+appendix/i-regulation.md	##	sec-app-regulation-dates	日期一览	Dates at a glance
+appendix/i-regulation.md	##	sec-app-regulation-record	出处与核对	Sources and verification
+bibliography.md	#	sec-bibliography	参考文献	Bibliography
