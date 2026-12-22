@@ -133,25 +133,25 @@ const en: Texts = {
   comp: {
     registry: {
       name: "Task registry", role: "Stores tasks and grader definitions; every edit is a new version",
-      ins: ["Tasks written or imported: input, initial-state spec, success criterion", "Grader definitions (tests, rubrics, judge prompts)", "Which tasks are held out or for internal trials"],
+      ins: ["Tasks written or imported: input, initial-state spec, success criterion", "Grader definitions (tests, rubrics, judge prompts)", "Which tasks are held out and which are for dogfooding"],
       outs: ["To the scheduler: the tasks of this evaluation run with their versions", "To the grading pipeline: each task's grader definition"],
       vers: ["Task version (a hash of its content)", "Grader definition version", "Task set version and which tasks are held out"],
     },
     sched: {
       name: "Scheduling and execution", role: "Expands an evaluation run into trials; concurrency, limits, retries",
-      ins: ["The run's configuration: task set, systems under test, trials per task", "Concurrency cap, limits, retry rules"],
-      outs: ["To the adapter: task input and limits", "To provisioning: environment spec and seed", "Each trial's ending kind; infrastructure errors rerun once fixed"],
+      ins: ["The run's configuration: task set, system under test, trials per task", "Concurrency cap, limits, retry rules"],
+      outs: ["To the adapter: task input and limits", "To provisioning: environment spec and seed", "Each trial's ending kind; infrastructure errors redone once the cause is found"],
       vers: ["Evaluation harness version", "Attempt number, ending kind (declared done, time limit, memory limit, infrastructure error)", "Start and end times, which machine"],
     },
     provision: {
       name: "Environment provisioning", role: "Builds and resets environment instances; the system acts in them",
-      ins: ["The task's environment spec (chapter 7's environment.yaml)", "The seed from the scheduler"],
+      ins: ["The task's environment spec (environment.yaml in Chapter 7)", "The seed from the scheduler"],
       outs: ["A reset environment instance answering the system's actions", "The final-state snapshot and artifacts, to the transcript store"],
       vers: ["Image digest (sha256)", "Data snapshot time", "Random seed", "Tool interface version; the simulated user's model snapshot and prompt version"],
     },
     adapter: {
       name: "Agent adapter", role: "Calls the system under test through one interface and records every call",
-      ins: ["Task input and limits from the scheduler", "The system's configuration list (chapter 9)"],
+      ins: ["Task input and limits from the scheduler", "The system's configuration list (Chapter 9)"],
       outs: ["Calls to the system under test and its answers", "To the transcript store: the full transcript, token use, cost, ending kind"],
       vers: ["Agent harness version", "Requested model id and the id the API returned", "Provider, region, reasoning settings", "Date of the price table (cost is tokens times prices)"],
     },
@@ -159,7 +159,7 @@ const en: Texts = {
       name: "System under test", role: "Not part of the evaluation system: model, harness, tools, budget",
       ins: ["Task input passed on by the adapter", "The environment's answers to its actions"],
       outs: ["Actions in the environment", "A final answer or a declaration that it is done"],
-      vers: ["Chapter 9's six configuration items: model, reasoning settings, provider, agent harness, tools, budget"],
+      vers: ["The six configuration items of Chapter 9: model, reasoning settings, provider, agent harness, tools, budget"],
     },
     transcripts: {
       name: "Transcript store", role: "Append-only: transcript, final-state snapshot, artifacts, one per trial",
@@ -182,7 +182,7 @@ const en: Texts = {
     ui: {
       name: "Analysis interface", role: "Results with intervals, comparisons, and which transcripts to read",
       ins: ["Result tables from the store", "Raw transcripts"],
-      outs: ["Success rates with intervals, paired comparisons (part 3)", "A list of transcripts to spot-check (chapter 19)"],
+      outs: ["Success rates with intervals, paired comparisons (Part III)", "A list of transcripts to spot-check (Chapter 19)"],
       vers: ["Analysis script version", "The filter: which versions and which trials count"],
     },
   },
@@ -219,7 +219,7 @@ const en: Texts = {
   },
   ins: "Input", outs: "Output", vers: "Versions to record", hint: "(clicking a box above selects it too)",
   same: "In the {proj} this component is the same as the general design.",
-  sutNote: "The system under test is not part of the evaluation system; chapter 9's list fixes its configuration, and the adapter records it in every trial.",
+  sutNote: "The system under test is not part of the evaluation system; the list in Chapter 9 fixes its configuration, and the adapter records it in every trial.",
   describe: "A reference architecture of an evaluation system: task registry, scheduling and execution, environment provisioning, agent adapter, transcript store, grading pipeline, result store and analysis interface, with the system under test the adapter calls. Selected: {name}. Input: {ins}. Output: {outs}. Record: {vers}.",
   describeProj: "Components the {proj} builds differently from the general design: {list}.",
   describeSame: "",
