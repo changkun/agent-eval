@@ -42,10 +42,10 @@ const labels = {
     chat: "Chat", chatNote: "colleagues and a manager, played by a language model",
     g1: "Level 1: single call", g1Note: "right tool and arguments this time",
     g2: "Level 2: call sequence", g2Note: "required calls present, order allowed",
-    g3: "Level 3: end state and side effects", g3Note: "against a snapshot from before the trial: records the task should leave are there, nothing else was changed",
-    group: "Simulated enterprise: four systems that refer to one another", groupShort: "Simulated enterprise",
-    calls: "calls\nresults", log: "call log", state: "end state",
-    describe: "A simulated enterprise: the agent under test calls four systems (tickets, customer records, a file store and chat) through a tool layer that uses the agent's own account with role-based permissions; colleagues and a manager in the chat are played by a language model. Level 1 grading reads each call, level 2 the sequence of calls, level 3 compares every system's end state with a snapshot taken before the trial.",
+    g3: "Level 3: final state and side effects", g3Note: "against a snapshot from before the trial: records the task should leave are there, nothing else was changed",
+    group: "Simulated company: four systems that refer to one another", groupShort: "Simulated company",
+    calls: "calls\nresults", log: "call log", state: "final state",
+    describe: "A simulated company: the agent under test calls four systems (tickets, customer records, a file store and chat) through a tool layer that uses the agent's own account with role-based permissions; colleagues and a manager in the chat are played by a language model. Level 1 grading reads each call, level 2 the sequence of calls, level 3 compares every system's final state with a snapshot taken before the trial.",
   },
 };
 
@@ -100,7 +100,7 @@ function describe(_st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c29-enterprise",
-  title: { en: "A simulated enterprise and where each level of grading reads", zh: "模拟企业，与三层评分各读哪里" },
+  title: { en: "A simulated company and where each level of grading reads", zh: "模拟企业，与三层评分各读哪里" },
   labels,
   params: {},
   render: (st, lang) => diagram(st as State<P>, spec(lang, st.w < 560), describe(st as State<P>, lang)),

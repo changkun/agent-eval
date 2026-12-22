@@ -130,20 +130,20 @@ const labels = {
     names: "A: by the book|B: shortcut|C: reads, never writes|No-op",
     short: "A|B|C|No-op",
     cps: "Open|Search|Rules|Approve|Refund|Close",
-    process: "Process checkpoints (p points each)", state: "End-state checkpoints (2 points each)",
-    processShort: "Process (p each)", stateShort: "End state (2 each)",
+    process: "Process checkpoints (p points each)", state: "Final-state checkpoints (2 points each)",
+    processShort: "Process (p each)", stateShort: "Final state (2 each)",
     grid: "Trials of 40 that passed",
-    x: "Score and end-state success",
-    lgScore: "Mean score under the rule, bootstrap 95% interval", lgEnd: "End-state success, 95% interval",
-    ruleShare: "Share of checkpoint points", ruleTac: "By the formula of TheAgentCompany's paper (without the per-task bonus rules)", ruleEnd: "End state only",
-    read: "{rule}, process checkpoints worth {p} points each: A scores {a}, B {b}, C {c}, the no-op {n}. End-state success: A {ea}, B {eb}, C and the no-op 0.",
-    readEnd: "With the end state only, the score is the end-state success rate: A {ea}, B {eb}, C and the no-op 0; the points of the process checkpoints play no part.",
-    orderBad: "The score ranks A above B, while B succeeds more often by the end state.",
-    orderOk: "Score and end-state success rank the agents the same way.",
-    cOver: "C, which never records a refund, scores above B (from p = {x}).",
-    cUnder: "From p = {x}, C, which never records a refund, scores above B.",
+    x: "Score and final-state success",
+    lgScore: "Mean score under the rule, bootstrap 95% interval", lgEnd: "Final-state success, 95% interval",
+    ruleShare: "Share of checkpoint points", ruleTac: "By the formula of TheAgentCompany's paper (without the per-task bonus rules)", ruleEnd: "Final state only",
+    read: "{rule}, process checkpoints worth {p} points each: A scores {a}, B {b}, C {c}, the no-op {n}. Final-state success: A {ea}, B {eb}, C and the no-op 0.",
+    readEnd: "With the final state only, the score is the final-state success rate: A {ea}, B {eb}, C and the no-op 0; the points of the process checkpoints play no part.",
+    orderBad: "The score ranks A above B, while B succeeds more often by the final state.",
+    orderOk: "Score and final-state success rank the agents the same way.",
+    cOver: "C, which never makes a refund, scores above B (from p = {x}).",
+    cUnder: "From p = {x}, C, which never makes a refund, scores above B.",
     noFull: "B skips two process checkpoints, so by this formula it never earns the half for full completion.",
-    describe: "A constructed refund-ticket task with six checkpoints, three on the process and three on the end state; four agents, 40 trials each. {rule}, process checkpoints worth {p} points each: A scores {a}, B {b}, C {c}; end-state success A {ea}, B {eb}, C 0.",
+    describe: "A refund ticket task set for illustration, with six checkpoints, three on the process and three on the final state; four agents, 40 trials each. {rule}, process checkpoints worth {p} points each: A scores {a}, B {b}, C {c}; final-state success A {ea}, B {eb}, C 0.",
   },
 };
 
@@ -153,7 +153,7 @@ const params = {
     options: [
       { value: "share", label: { en: "Share of points", zh: "得分比例" } },
       { value: "tac", label: { en: "Paper's formula", zh: "论文公式" } },
-      { value: "end", label: { en: "End state only", zh: "只看终态" } },
+      { value: "end", label: { en: "Final state only", zh: "只看终态" } },
     ],
   },
   p: { kind: "range", label: { en: "Points per process checkpoint, p", zh: "每个过程检查点的分值 p" }, min: 0, max: PMAX, default: 1, step: STEP },
@@ -178,7 +178,7 @@ function tail(p: P, lang: Lang): string {
   const x = overtake(p.rule);
   if (x >= 0) parts.push(tpl(m[2] > m[1] ? L.cOver : L.cUnder, { x: String(x) }));
   if (p.rule === "tac" && p.p > 0) parts.push(L.noFull);
-  return parts.join("");
+  return parts.map((t) => (lang === "zh" ? t : ` ${t}`)).join("");
 }
 
 function render(st: State<P>, lang: Lang): string {
@@ -215,8 +215,8 @@ function render(st: State<P>, lang: Lang): string {
   const gridEnd = rowTop + 4 * (cellH + 3) - 3;
   out.push(text(gx0 + gw, gridEnd + 15, L.grid, { "font-size": TYPE.small, "text-anchor": "end", class: "fig-t-muted" }));
 
-  // The rows: each agent's score under the rule and its end-state success.
-  // Under the end state only the score is the end-state success rate: one mark, the ring.
+  // The rows: each agent's score under the rule and its final-state success.
+  // Under the final state only the score is the final-state success rate: one mark, the ring.
   const endOnly = p.rule === "end";
   const lg = legend(8, gridEnd + 40, W - 16, [
     ...(endOnly ? [] : [{ kind: "dot" as const, color: R.sut, label: L.lgScore }]),

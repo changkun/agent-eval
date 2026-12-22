@@ -54,12 +54,12 @@ const labels = {
     describe: "Remote Labor Index（2025 年 10 月）七个 agent 配置的自动化率，从 0.8% 到 2.5%，即 240 份委托中有 2 到 6 份交付物被判为不差于人类的；区间为本书计算的 95% 区间，只成功 2 份的两个配置用精确区间，其余用 Wilson 区间。当前选中 {name}，{k}/240。",
   },
   en: {
-    x: "Automation rate (deliverable as good as the human's)",
-    legDot: "Automation rate with 95% interval (over 240 projects)",
+    x: "Automation rate (deliverable no worse than the human's)",
+    legDot: "Automation rate with 95% interval (over 240 commissions)",
     legW: "Wilson interval", legE: "Exact interval (only 2 successes)",
     mW: "Wilson", mE: "exact",
-    read: "{name}: the paper prints an automation rate of {printed}, which is {k} of 240 projects, 95% {method} interval {lo} to {hi}. The seven intervals overlap; all configurations did the same projects, so comparing two of them needs paired per-project results, which the paper does not publish.",
-    describe: "Automation rates of seven agent configurations on the Remote Labor Index (October 2025), from 0.8% to 2.5%, that is 2 to 6 of 240 projects judged at least as good as the human deliverable; 95% intervals computed by the book, exact for the two configurations with 2 successes and Wilson for the rest. Selected: {name}, {k}/240.",
+    read: "{name}: the paper prints an automation rate of {printed}, which is {k} of 240 commissions, 95% {method} interval {lo} to {hi}. The seven intervals overlap; all configurations did the same commissions, so comparing two of them needs paired per-commission results, which the paper does not publish.",
+    describe: "Automation rates of seven agent configurations on the Remote Labor Index (October 2025), from 0.8% to 2.5%, that is 2 to 6 of 240 commissions judged no worse than the human deliverable; 95% intervals computed by the book, exact for the two configurations with 2 successes and Wilson for the rest. Selected: {name}, {k}/240.",
   },
 };
 
