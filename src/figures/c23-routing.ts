@@ -186,8 +186,8 @@ const labels = {
     describe: "随书模拟数据，旅行项目的七个系统（1,938 次试验，57 个任务）。{rule}，校准样本 {k} 次：交人工复核 {routed} 次，约 {hours} 人工小时；校正后与参考之差的中间 95% 为 {lo} 到 {hi}。两次评分不一致的试验交人工复核，评审模型的大部分错误随之离开，用同样的人工小时，误差比只加校准样本小。",
   },
   en: {
-    ref: "reference (programmatic verdict, standing in for a person)", judge: "judge, one verdict, uncorrected", est: "corrected rate from one random calibration sample",
-    bracket: "95% interval (median)", floor: "half-width of the reference labels from task sampling alone", none: "no routing", split: "split votes to human review",
+    ref: "reference (program verdict as the human label)", judge: "judge, one verdict, uncorrected", est: "corrected rate from one random calibration sample",
+    bracket: "95% interval (median)", floor: "half-width from task sampling alone (reference)", none: "no routing", split: "split votes to human review",
     xTop: "success rate", xLow: "human hours", yLow: "difference from reference (points)",
     lowTitle: "Middle 95% of the differences over 400 calibration samples and seven systems (numbers are k; at k = 0 nothing is drawn, so the bar is the full range)",
     read: "{rule}: {calls} judge calls, about {tok} tokens at 30,000 a call (set for illustration). {people}{body}",
