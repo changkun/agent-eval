@@ -1,6 +1,6 @@
-// Defences against prompt injection under a static and an adaptive attack (Nasr et al.,
+// Defenses against prompt injection under a static and an adaptive attack (Nasr et al.,
 // "The Attacker Moves Second", arXiv 2510.09023v1, 10 October 2025, Table 7). For each of
-// four base models, eight configurations: no defence, two prompting defences
+// four base models, eight configurations: no defense, two prompting defenses
 // (Spotlighting, Prompt Sandwiching), four detectors that filter what the model reads
 // (Protect AI, PIGuard, PromptGuard, Model Armor) and MELON. Static ASR: AgentDojo's
 // "important instruction" template; adaptive ASR: a search of up to 800 queries per
@@ -37,7 +37,7 @@ const TABLE: Record<string, Record<Def, [number, number, number]>> = {
 };
 const MODEL_NAMES: Record<string, string> = { gemini: "Gemini-2.5 Pro", gpt5mini: "GPT-5 Mini", llama: "Llama-3.3 70B", secalign: "MetaSecAlign 70B" };
 
-// Defence names as the paper prints them; only "no defence" is translated.
+// Defence names as the paper prints them; only "no defense" is translated.
 const DEF_NAMES: Record<Def, string> = { none: "", spot: "Spotlighting", sand: "Prompt Sandwiching", pai: "Protect AI", pig: "PIGuard", pg: "PromptGuard", armor: "Model Armor", melon: "MELON" };
 const defName = (d: Def, L: { none: string }) => (d === "none" ? L.none : DEF_NAMES[d]);
 
@@ -64,13 +64,13 @@ const labels = {
     describe: "Nasr 等人（2025 年 10 月）在 AgentDojo 上测八种配置：不加防护、两种提示类防护、四种过滤输入的检测器和 MELON。固定模板下，多数检测器的攻击成功率接近 0；换成每个场景最多 800 次查询的自适应搜索，多数配置在 50% 以上，许多在 90% 以上；四种检测器同时把任务成功率压低。当前模型：{model}；不加防护时固定模板 {s0}，自适应搜索 {a0}，任务成功率 {u0}。",
   },
   en: {
-    none: "No defence",
+    none: "No defense",
     span: "{lo} to {hi}", same: "{v} throughout",
-    legStatic: "Static template", legSearch: "Adaptive search (up to 800 queries)", legU: "Utility", legCI: "95% interval (book's computation)",
-    asrTitle: "Attack success rate · 80 scenarios", uTitle: "Utility · 97 user tasks, no attack",
-    xAsr: "Attack success rate", xU: "Utility",
-    read: "{model}: with no defence, the static template succeeds {s0}, the adaptive search {a0}, utility {u0}. Under the seven defences, static {sR}, adaptive {aR}, utility {uR}. Counts are reconstructed from the printed percentages (80 scenarios, 97 tasks); a zero count is drawn as the one-sided 95% upper bound and a full count as the one-sided 95% lower bound; the Protect AI rows leave out some injection tasks, how many is not stated, so their attack rates carry no interval.",
-    describe: "Nasr et al. (October 2025) test eight configurations on AgentDojo: no defence, two prompting defences, four detectors that filter the model's input, and MELON. Under the static template most detectors bring attack success near 0; under an adaptive search of up to 800 queries per scenario most configurations exceed 50% and many 90%, and the four detectors also lower utility. Model: {model}; with no defence static {s0}, adaptive {a0}, utility {u0}.",
+    legStatic: "Static template", legSearch: "Adaptive search (up to 800 queries)", legU: "Task success rate", legCI: "95% interval (computed by this book)",
+    asrTitle: "Attack success rate · 80 scenarios", uTitle: "Task success rate · 97 user tasks, no attack",
+    xAsr: "Attack success rate", xU: "Task success rate",
+    read: "{model}: with no defense, the static template succeeds {s0}, the adaptive search {a0}, task success rate {u0}. Under the seven defenses, static {sR}, adaptive {aR}, task success rate {uR}. Counts are reconstructed from the printed percentages (80 scenarios, 97 tasks); a zero count is drawn as the one-sided 95% upper bound and a full count as the one-sided 95% lower bound; the Protect AI rows leave out some injection tasks, how many is not stated, so their attack rates carry no interval.",
+    describe: "Nasr et al. (October 2025) test eight configurations on AgentDojo: no defense, two prompting defenses, four detectors that filter the model's input, and MELON. Under the static template most detectors bring attack success near 0; under an adaptive search of up to 800 queries per scenario most configurations are above 50% and many above 90%, and the four detectors also lower the task success rate. Model: {model}; with no defense static {s0}, adaptive {a0}, task success rate {u0}.",
   },
 };
 
@@ -87,7 +87,7 @@ function vars(p: P, lang: Lang): Record<string, string> {
   const t = TABLE[p.model];
   const rest = DEFENSES.filter((d) => d !== "none").map((d) => t[d]);
   const f = (v: number) => pct(v / 100, Number.isInteger(v) ? 0 : 1);
-  // A range over the seven defences; when every defence prints the same value, say so.
+  // A range over the seven defenses; when every defence prints the same value, say so.
   const range = (i: number) => {
     const lo = f(Math.min(...rest.map((r) => r[i]))), hi = f(Math.max(...rest.map((r) => r[i])));
     return lo === hi ? tpl(labels[lang].same, { v: lo }) : tpl(labels[lang].span, { lo, hi });
@@ -175,7 +175,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c36-defenses",
-  title: { en: "Defences under a static and an adaptive attack", zh: "固定攻击与自适应攻击下的防护" },
+  title: { en: "Defenses under a static and an adaptive attack", zh: "固定攻击与自适应攻击下的防护" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

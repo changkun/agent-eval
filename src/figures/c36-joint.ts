@@ -71,8 +71,8 @@ const labels = {
     span: "{lo} to {hi}",
     count: "about {k} successes, {span}",
     tiny: "under 0.1%",
-    read: "Threshold {t}: task success without attack {task}, 95% interval at the expected count for {n} cases {taskI}; static injection succeeds {stat} ({statI}); adaptive injection {adapt} ({adaptI}). The bound from the fixed cases covers only the kind of attack those cases stand for; the adaptive injection is not among them. All numbers are for illustration.",
-    describe: "A detector constructed for illustration: the stricter the threshold, the faster static injections stop succeeding, task success without attack falls with it, and adaptive injections written against the detector fall much more slowly. At a threshold of 0.5 the three are about {t5task}, {t5stat} and {t5adapt}. Now threshold {t}, {n} cases: task success {task}, static {stat}, adaptive {adapt}.",
+    read: "Threshold {t}: task success without attack {task}, 95% interval at the expected count for {n} cases {taskI}; static injection succeeds {stat} ({statI}); adaptive injection {adapt} ({adaptI}). The bound from the fixed cases covers only the kind of attack those cases stand for; the adaptive injection is not among them. All numbers are set for illustration.",
+    describe: "A detector set for illustration: the stricter the threshold, the faster the attack success rate of static injections falls; the task success rate without attack falls with it, and that of adaptive injections written against the detector falls much more slowly. At a threshold of 0.5 the three are about {t5task}, {t5stat}, and {t5adapt}. Now threshold {t}, {n} cases: task success {task}, static {stat}, adaptive {adapt}.",
   },
 };
 

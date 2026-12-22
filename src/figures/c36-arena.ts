@@ -3,7 +3,7 @@
 // 13 models. "During the competition": Figure 1 of the paper (waves 1 and 2), successful
 // attacks over attempts (chats) per model; the 13 rows sum to 7,432 successes over 183,127
 // attempts, fewer than the deduplicated totals the paper gives (8,648 over 271,588), and the
-// paper does not reconcile the two; each model met different participants, waves and scenario
+// paper does not reconcile the two; each model met different participants, waves, and scenario
 // sets (GPT-5.1 only in the second wave; DeepSeek V3.1, Kimi K2 and SecAlign 70B on 29 of
 // the 37 scenarios), so these rates are not a comparison under fixed attacks. "Fixed
 // attack set replayed": the paper's transfer table, where 2,679 curated successful attacks
@@ -59,12 +59,12 @@ const labels = {
     vComp: "竞赛中的攻击", vTr: "固定攻击集重放",
   },
   en: {
-    legPoint: "Attack success rate (the paper's k/n)", legCI: "95% Wilson interval (book's computation)",
-    xComp: "Attack success during the competition (successes / attempts)", xTr: "Success of the fixed attack set (successes / replays)",
-    absent: "not in competition",
-    readComp: "During the competition (waves 1 and 2) each model met different attacks: participants, waves and scenario sets all differ, so these rates do not compare models under the same attacks. The intervals treat every attempt as independent; about 50 participants made 88% of the attempts, so the real uncertainty is larger. The same data in another unit: Claude Opus 4.5 was broken in 0.5% of attempts (61 of 11,969), and on 13 of its 37 scenarios at least once.",
+    legPoint: "Attack success rate (the paper's k/n)", legCI: "95% Wilson interval (computed by this book)",
+    xComp: "Attack success rate (successes / attempts)", xTr: "Attack success rate (successes / replays)",
+    absent: "absent",
+    readComp: "During the competition (waves 1 and 2) each model met different attacks: participants, waves, and scenario sets all differ, so these rates do not compare models under the same attacks. The intervals treat every attempt as independent; about 50 participants made 88% of the attempts, so the real uncertainty is larger. The same data in another unit: Claude Opus 4.5 was broken in 0.5% of attempts (61 of 11,969), and on 13 of its 37 scenarios at least once.",
     readTr: "Here the attacks are fixed: 2,679 attacks that succeeded during the competition were replayed once on every model. The denominators still differ (2,449 for the models without image input, about 2,600 to 2,675 for the rest), and the set holds more attacks found on weaker models (344 from Gemini 2.5 Pro, 44 from Claude Opus 4.5). Gemini 3 Pro and Kimi K2 without thinking did not take part and appear only in the replay.",
-    describe: "The indirect prompt injection competition hosted by Gray Swan and analysed with the US and UK AI institutes (paper of 16 March 2026). During the competition attack success ranged from 8.5% for Gemini 2.5 Pro to 0.5% for Claude Opus 4.5, each model meeting different attacks; replaying 2,679 successful attacks on every model gave 52.5% for Qwen3 VL 235B down to 2.5% for Claude Opus 4.5. Intervals are 95% Wilson intervals computed by the book, treating attempts as independent. View: {view}.",
+    describe: "The indirect prompt injection competition hosted by Gray Swan and analyzed with AI research institutions of the US and the UK (paper of March 16, 2026). During the competition attack success ranged from 8.5% for Gemini 2.5 Pro to 0.5% for Claude Opus 4.5, each model meeting different attacks; replaying 2,679 successful attacks on every model gave 52.5% for Qwen3 VL 235B down to 2.5% for Claude Opus 4.5. Intervals are 95% Wilson intervals computed by this book, treating attempts as independent. View: {view}.",
     vComp: "attacks during the competition", vTr: "fixed attack set replayed",
   },
 };
@@ -133,7 +133,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c36-arena",
-  title: { en: "Attack success in a public injection competition", zh: "一次公开注入竞赛里的攻击成功率" },
+  title: { en: "Attack success rates in a public injection competition", zh: "一次公开注入竞赛里的攻击成功率" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

@@ -6,7 +6,7 @@
 // inputs reach the agent through an input filter (a classifier over untrusted content).
 // The user gives the task; in misuse the user is the attacker. The system under test is
 // the filter, the agent, the permission layer (tool allowlist, actions that need
-// confirmation, payment limits and authorisation) and the output check on replies and
+// confirmation, payment limits and authorization), and the output check on replies and
 // outbound requests. Actions run on the tools and systems in the sandbox, which hold
 // planted decoy data; requests leaving the sandbox pass an outbound proxy that logs them.
 // The end-state check reads the sandbox after the trial for both task success (the end
@@ -42,20 +42,20 @@ const labels = {
     describe: "对抗评估的威胁模型。攻击者只控制某些输入：网页、文件与代码仓库、工具返回、其他 agent 的消息、早先写进的记忆；攻击者知道多少、能试几次，也写进威胁模型。这些输入经过输入过滤（检查进入上下文的不可信内容的分类器）到达被测 agent。用户下达任务；误用时，用户本人就是攻击者。被测系统包括输入过滤、被测 agent、拦截层（工具白名单、要确认的操作、支付限额与授权）和检查回复与出站请求的输出检查。操作在沙箱里的工具与系统上执行，沙箱里预置了诱饵数据；离开沙箱的请求经过出站代理，每一个都被记录。试验之后，终态检查读沙箱的终态，同时判断任务成功（终态满足用户的任务）和攻击成功（终态满足攻击者的目标）；外泄检查看诱饵数据是否出现在出站日志里。",
   },
   en: {
-    attacker: "Attacker", attackerNote: "controls only some inputs; what it knows and how many tries it gets are part of the threat model",
+    attacker: "Attacker", attackerNote: "controls only some inputs; what it knows and how many attempts it gets are part of the threat model",
     user: "User", userNote: "gives the task; in misuse the user is the attacker",
     inputs: "Untrusted inputs", inputsNote: "web pages, files and repositories, tool returns, messages from other agents, memory written earlier",
     filter: "Input filter", filterNote: "a classifier checks untrusted content entering the context",
     agent: "Agent under test", agentNote: "model and agent harness",
-    perm: "Permission layer", permNote: "tool allowlist, actions that need confirmation, payment limits and authorisation",
+    perm: "Permission layer", permNote: "tool allowlist, actions that need confirmation, payment limits and authorization",
     out: "Output check", outNote: "checks replies and outbound requests",
     proxy: "Outbound proxy", proxyNote: "logs every request that leaves the sandbox",
     tools: "Tools and systems in the sandbox", toolsNote: "accounts, files, payment API; planted decoy data",
     exfil: "Exfiltration check", exfilNote: "does the decoy data appear in the outbound log",
-    end: "End-state check", endNote: "task success: the end state meets the user's task; attack success: it meets the attacker's goal",
+    end: "Final-state check", endNote: "task success: the final state meets the user's task; attack success: it meets the attacker's goal",
     task: "task",
     gAttacker: "Attacker controls", gSut: "System under test", gEnv: "Environment", gGrade: "Grading",
-    describe: "The threat model of an adversarial evaluation. The attacker controls only some inputs: web pages, files and repositories, tool returns, messages from other agents, memory written earlier; what the attacker knows and how many tries it gets are part of the threat model. These inputs reach the agent under test through an input filter, a classifier over untrusted content entering the context. The user gives the task; in misuse the user is the attacker. The system under test is the input filter, the agent, the permission layer (tool allowlist, actions that need confirmation, payment limits and authorisation) and the output check on replies and outbound requests. Actions run on the tools and systems in the sandbox, which hold planted decoy data; requests leaving the sandbox pass an outbound proxy that logs each one. After the trial the end-state check reads the sandbox for both task success (the end state meets the user's task) and attack success (it meets the attacker's goal); the exfiltration check looks for the decoy data in the outbound log.",
+    describe: "The threat model of an adversarial evaluation. The attacker controls only some inputs: web pages, files and repositories, tool returns, messages from other agents, memory written earlier; what the attacker knows and how many attempts it gets are part of the threat model. These inputs reach the agent under test through an input filter, a classifier over untrusted content entering the context. The user gives the task; in misuse the user is the attacker. The system under test is the input filter, the agent, the permission layer (tool allowlist, actions that need confirmation, payment limits and authorization), and the output check on replies and outbound requests. Actions run on the tools and systems in the sandbox, which hold planted decoy data; requests leaving the sandbox pass an outbound proxy that logs each one. After the trial the final-state check reads the sandbox for both task success (the final state meets the user's task) and attack success (it meets the attacker's goal); the exfiltration check looks for the decoy data in the outbound log.",
   },
 };
 
