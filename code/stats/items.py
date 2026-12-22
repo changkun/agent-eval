@@ -59,6 +59,7 @@ import sys
 import numpy as np
 
 import dataset
+from lang import by_lang
 
 FIT_BOOT = 5000  # 参数自助法的重抽次数：p 值的最小单位 1/5001 要远小于 0.05 / 题目数
 SD_A, SD_C, SD_THETA = 1.0, 2.0, 1.0  # 先验：a ~ N(1, 1)，c ~ N(0, 2²)，theta ~ N(0, 1)
@@ -275,22 +276,27 @@ def flag_arrays(tasks: list[str], k: np.ndarray, n: np.ndarray, inf: np.ndarray,
         why = []
         if continuous:
             if beat[i].max() <= 0.05:
-                why.append("所有系统都没有超过基线")
+                why.append(by_lang("所有系统都没有超过基线", "no system beats the baseline"))
             if disc[i] <= -0.5:
-                why.append(f"区分度为负（相关 {disc[i]:.2f}）")
+                why.append(by_lang(f"区分度为负（相关 {disc[i]:.2f}）",
+                                   f"negative discrimination (correlation {disc[i]:.2f})"))
         else:
             if pooled[i] <= 0.05:
-                why.append("所有系统都失败")
+                why.append(by_lang("所有系统都失败", "all systems fail"))
             if difficulty[i] >= 0.95:
-                why.append("几乎所有试验都成功")
+                why.append(by_lang("几乎所有试验都成功", "almost all trials succeed"))
             if disc[i] <= -0.5 and fit["a"][i] < 0 and 0.1 <= difficulty[i] <= 0.9:
-                why.append(f"区分度为负（相关 {disc[i]:.2f}，a = {fit['a'][i]:.2f}）")
+                why.append(by_lang(f"区分度为负（相关 {disc[i]:.2f}，a = {fit['a'][i]:.2f}）",
+                                   f"negative discrimination (correlation {disc[i]:.2f}, a = {fit['a'][i]:.2f})"))
             if pval[i] < cut and pooled[i] > 0.05 and difficulty[i] < 0.95:
-                why.append(f"与项目反应模型拟合差（卡方 {chi2[i]:.1f}，自助法 p = {pval[i]:.4f}）")
+                why.append(by_lang(f"与项目反应模型拟合差（卡方 {chi2[i]:.1f}，自助法 p = {pval[i]:.4f}）",
+                                   f"poor fit to the item response model (chi-square {chi2[i]:.1f}, bootstrap p = "
+                                   f"{pval[i]:.4f})"))
         if inf[i] >= 0.3:
-            why.append(f"基础设施失败占 {inf[i]:.0%}")
+            why.append(by_lang(f"基础设施失败占 {inf[i]:.0%}", f"infrastructure failures {inf[i]:.0%}"))
         if dis is not None and dis[i] >= max(0.3, 2.5 * float(np.median(dis))):
-            why.append(f"评分者分歧大（{dis[i]:.0%} 的试验不一致，中位数 {np.median(dis):.0%}）")
+            why.append(by_lang(f"评分者分歧大（{dis[i]:.0%} 的试验不一致，中位数 {np.median(dis):.0%}）",
+                               f"raters disagree often ({dis[i]:.0%} of trials disagree, median {np.median(dis):.0%})"))
         if why:
             reasons[t] = why
     return {"rate": rate, "difficulty": difficulty, "discrimination": disc, "fit": fit, "chi2": chi2,
@@ -374,7 +380,9 @@ def link_demo(k: np.ndarray, n: np.ndarray, systems: list[str], anchors: int, se
     anchors 要在 1 到 max_anchors(题目数) 之间。"""
     I = k.shape[0]
     if not 1 <= anchors <= max_anchors(I):
-        raise ValueError(f"锚题数要在 1 到 {max_anchors(I)} 之间（{I} 个题目），给的是 {anchors}")
+        raise ValueError(by_lang(f"锚题数要在 1 到 {max_anchors(I)} 之间（{I} 个题目），给的是 {anchors}",
+                                 f"the number of anchor items must be between 1 and {max_anchors(I)} ({I} items), got "
+                                 f"{anchors}"))
     pooled = k.sum(1) / np.maximum(n.sum(1), 1)
     order = np.random.default_rng(seed).permutation(I)
     anc = order[:anchors]
@@ -530,7 +538,7 @@ def redraw(ds: dataset.Dataset, truth: dict, reps: int = 200, seed: int = 18, bo
         for t, why in fl.items():
             hit[t] += 1
             for w in why:
-                key = w.split("（")[0]
+                key = w.split(by_lang("（", " ("))[0]
                 rule[t][key] = rule[t].get(key, 0) + 1
     return {"hit": {t: hit[t] / reps for t in tasks}, "rule": {t: {k: v / reps for k, v in r.items()} for t, r in rule.items()}}
 
@@ -539,96 +547,152 @@ def redraw(ds: dataset.Dataset, truth: dict, reps: int = 200, seed: int = 18, bo
 
 
 def main(argv: list[str]) -> None:
-    ap = argparse.ArgumentParser(description="题目层面的分析（第 18 章）。")
-    ap.add_argument("project", nargs="?", help="项目目录，例如 data/coding")
-    ap.add_argument("--all", action="store_true", help="列出全部题目，不只是被标记的")
-    ap.add_argument("--subset", type=int, default=0, help="用信息量最大的这么多个题目重新给系统排名")
-    ap.add_argument("--band", default="", help="只用成功率（各系统成功率的平均）在这个范围内的题目重新排名，例如 0.3,0.7")
-    ap.add_argument("--link", type=int, default=0, help="模拟一次任务轮换：两个版本共用这么多个锚题，演示链接；"
-                    "1 到题目数减 2 个，两个版本还要各有自己的题目")
-    ap.add_argument("--dif", action="store_true", help="补充设计的两种条件之间的题目功能差异")
-    ap.add_argument("--simulate", default="", help="题目数,系统数,试验次数[,能力标准差]：在已知真值的 2PL 模拟里检验估计")
-    ap.add_argument("--redraw", type=int, default=0, help="按 truth.json 重抽试验这么多次，数标记规则的命中与误报")
+    ap = argparse.ArgumentParser(description=by_lang("题目层面的分析（第 18 章）。", "Item analysis (Chapter 18)."))
+    ap.add_argument("project", nargs="?", help=by_lang("项目目录，例如 data/coding",
+                                                       "project directory, for example data/coding"))
+    ap.add_argument("--all", action="store_true", help=by_lang("列出全部题目，不只是被标记的",
+                                                               "list all items, not only the flagged ones"))
+    ap.add_argument("--subset", type=int, default=0, help=by_lang("用信息量最大的这么多个题目重新给系统排名",
+                                                                  "rank the systems again with this many of the most "
+                                                                  "informative items"))
+    ap.add_argument("--band", default="", help=by_lang("只用成功率（各系统成功率的平均）在这个范围内的题目重新排名，例如 0.3,0.7",
+                                                       "rank the systems again using only items whose success rate "
+                                                       "(mean over systems) is in this range, for example 0.3,0.7"))
+    ap.add_argument("--link", type=int, default=0, help=by_lang("模拟一次任务轮换：两个版本共用这么多个锚题，演示链接；"
+                            "1 到题目数减 2 个，两个版本还要各有自己的题目",
+                                                                "simulate one rotation of the tasks: two versions share this "
+                                                                "many anchor items, to demonstrate linking; from 1 to the "
+                                                                "number of items minus 2, because each version also needs "
+                                                                "items of its own"))
+    ap.add_argument("--dif", action="store_true", help=by_lang("补充设计的两种条件之间的题目功能差异",
+                                                               "differential item functioning between the two conditions of "
+                                                               "the supplementary design"))
+    ap.add_argument("--simulate", default="", help=by_lang("题目数,系统数,试验次数[,能力标准差]：在已知真值的 2PL 模拟里检验估计",
+                                                           "items,systems,trials[,SD of ability]: check the estimates "
+                                                           "in a 2PL simulation with known true values"))
+    ap.add_argument("--redraw", type=int, default=0, help=by_lang("按 truth.json 重抽试验这么多次，数标记规则的命中与误报",
+                                                                  "redraw the trials from truth.json this many times and count "
+                                                                  "the hits and false alarms of the flagging rules"))
     ap.add_argument("--infra", choices=["exclude", "fail"], default="exclude",
-                    help="中断的试验：exclude 全部不计（默认）；fail 把超时和内存不足记为失败，"
-                         "接口限流和仿真器出错仍不计。--redraw 与 --dif 总是不计")
+                    help=by_lang("中断的试验：exclude 全部不计（默认）；fail 把超时和内存不足记为失败，"
+                                 "接口限流和仿真器出错仍不计。--redraw 与 --dif 总是不计",
+                                 "interrupted trials: exclude leaves all of them out (default); fail counts timeouts "
+                                 "and out-of-memory as failures and still leaves out rate limits and simulator errors. "
+                                 "--redraw and --dif always leave them out"))
     a = ap.parse_args(argv)
 
     if a.simulate:
         v = [float(x) for x in a.simulate.split(",")]
         I, S, K = int(v[0]), int(v[1]), int(v[2])
         sd = v[3] if len(v) > 3 else 0.55
-        print(f"2PL 模拟：{I} 个题目 × {S} 个系统 × 每格 {K} 次试验，能力标准差 {sd}，每种设定 50 次（模拟数据）")
+        print(by_lang(f"2PL 模拟：{I} 个题目 × {S} 个系统 × 每格 {K} 次试验，能力标准差 {sd}，每种设定 50 次（模拟数据）",
+                      f"2PL simulation: {I} items × {S} systems × {K} trials per cell, SD of ability {sd}, 50 runs per "
+                      "setting (simulated data)"))
         rows = []
         for inter in (0.0, 0.61):
             r = simulate(I, S, K, sd, inter)
             rows.append([f"{inter:.2f}", f"{r['a']:.2f}", f"{r['b']:.2f}", f"{r['theta']:.2f}", f"{r['err_a']:.2f}", f"{r['se_a']:.2f}"])
-        dataset.print_table(["交互标准差", "a 的相关", "b 的秩相关", "能力的秩相关", "a 的实际误差", "报告的标准误"], rows)
-        print("真实的 a 的标准差约 0.25：a 的误差比它大得多时，估计出的 a 排不出题目之间的区分度高低。")
+        dataset.print_table([by_lang("交互标准差", "Interaction SD"), by_lang("a 的相关", "Correlation of a"), by_lang("b 的秩相关", "Rank correlation of b"), by_lang("能力的秩相关", "Rank correlation of ability"), by_lang("a 的实际误差", "Actual error of a"), by_lang("报告的标准误",
+                                                                                      "Reported standard error")], rows)
+        print(by_lang("真实的 a 的标准差约 0.25：a 的误差比它大得多时，估计出的 a 排不出题目之间的区分度高低。",
+                      "The standard deviation of the true a is about 0.25: when the error of a is much larger than "
+                      "this, the estimated a cannot rank the items by discrimination."))
         return
     if not a.project:
-        ap.error("需要项目目录，或用 --simulate")
+        ap.error(by_lang("需要项目目录，或用 --simulate", "give a project directory or use --simulate"))
     ds = dataset.load(a.project)
     if ds.project == "operations":
         given = [f for f, v in (("--subset", a.subset), ("--band", a.band), ("--link", a.link)) if v]
         if given:
-            dataset.fail(f"长期经营的题目分析以平均期末资金为难度，不拟合项目反应模型：{'、'.join(given)} 不适用。"
-                         "第 18 章的练习用编码项目做这几步。")
+            dataset.fail(by_lang(f"长期经营的题目分析以平均期末资金为难度，不拟合项目反应模型：{'、'.join(given)} 不适用。"
+                                 "第 18 章的练习用编码项目做这几步。",
+                                 "the item analysis of the long-running business project takes the mean final funds as "
+                                 f"the difficulty and fits no item response model: {', '.join(given)} does not apply. "
+                                 "The exercises of Chapter 18 do these steps with the coding project."))
     if a.link:
         n_items = len(dataset.task_names(ds))
         if not 1 <= a.link <= max_anchors(n_items):
-            dataset.fail(f"--link 的锚题数要在 1 到 {max_anchors(n_items)} 之间。这个项目有 {n_items} 个题目，"
-                         "两个版本除了共用的锚题，还要各留至少 1 个自己的题目；锚题占满全部题目或只剩 1 个题目时，"
-                         "两个版本是同一组题目，没有轮换，也没有要链接的两个刻度。")
+            dataset.fail(by_lang(f"--link 的锚题数要在 1 到 {max_anchors(n_items)} 之间。这个项目有 {n_items} 个题目，"
+                                 "两个版本除了共用的锚题，还要各留至少 1 个自己的题目；锚题占满全部题目或只剩 1 个题目时，"
+                                 "两个版本是同一组题目，没有轮换，也没有要链接的两个刻度。",
+                                 f"the number of anchor items for --link must be between 1 and {max_anchors(n_items)}. "
+                                 f"This project has {n_items} items, and besides the shared anchor items each version "
+                                 "needs at least 1 item of its own. If the anchor items take up all items or all but "
+                                 "1, the two versions are the same set of items: there is no rotation, and there are "
+                                 "no two scales to link."))
 
     if a.redraw:
         if ds.info["kind"] != "binary" or not ds.companion:
-            dataset.fail("--redraw 只用于随书数据中成败结果的项目（coding、travel、robot）。")
+            dataset.fail(by_lang("--redraw 只用于随书数据中成败结果的项目（coding、travel、robot）。",
+                                 "--redraw works only for the companion data's projects with success-or-failure "
+                                 "outcomes (coding, travel, robot)."))
         with open(os.path.join(ds.path, "truth.json"), encoding="utf-8") as f:
             truth = json.load(f)
         rd = redraw(ds, truth, a.redraw)
         hit, rule = rd["hit"], rd["rule"]
         defects = truth["defects"]
-        print(f"{ds.name}：按 truth.json 的真实概率重抽成功次数 {a.redraw} 次（模拟数据；基础设施失败与评分不一致不重抽）")
-        fmt = lambda t: "；".join(f"{k} {v:.0%}" for k, v in sorted(rule[t].items(), key=lambda x: -x[1]))
-        dataset.print_table(["缺陷题目", "种类", "被标出的比例", "由哪条规则标出"], [[t, defects[t], f"{hit[t]:.0%}", fmt(t)] for t in defects])
+        print(by_lang(f"{ds.name}：按 truth.json 的真实概率重抽成功次数 {a.redraw} 次（模拟数据；基础设施失败与评分不一致不重抽）",
+                      f"{ds.name}: successes redrawn {a.redraw} times from the true probabilities in truth.json "
+                      "(simulated data; infrastructure failures and rater disagreements are not redrawn)"))
+        fmt = lambda t: by_lang("；", "; ").join(f"{k} {v:.0%}" for k, v in sorted(rule[t].items(), key=lambda x: -x[1]))
+        dataset.print_table([by_lang("缺陷题目", "Defective item"), by_lang("种类", "Kind"), by_lang("被标出的比例", "Share flagged"), by_lang("由哪条规则标出", "Flagged by which rule")], [[t, defects[t], f"{hit[t]:.0%}", fmt(t)] for t in defects])
         clean = [t for t in hit if t not in defects]
         often = sorted(clean, key=lambda t: -hit[t])
-        print(f"没有缺陷的 {len(clean)} 个题目平均每次被误标 {sum(hit[t] for t in clean):.1f} 个；最常被误标的：")
-        dataset.print_table(["题目", "被误标的比例", "由哪条规则标出"], [[t, f"{hit[t]:.0%}", fmt(t)] for t in often[:8] if hit[t] > 0])
+        print(by_lang(f"没有缺陷的 {len(clean)} 个题目平均每次被误标 {sum(hit[t] for t in clean):.1f} 个；最常被误标的：",
+                      f"Of the {len(clean)} items without a defect, {sum(hit[t] for t in clean):.1f} are wrongly "
+                      "flagged per redraw on average; those wrongly flagged most often:"))
+        dataset.print_table([by_lang("题目", "Item"), by_lang("被误标的比例", "Share wrongly flagged"), by_lang("由哪条规则标出", "Flagged by which rule")], [[t, f"{hit[t]:.0%}", fmt(t)] for t in often[:8] if hit[t] > 0])
         tot: dict[str, float] = {}
         for t in clean:
             for k_, v in rule[t].items():
                 tot[k_] = tot.get(k_, 0) + v
-        print("误标按规则分（每次重抽平均几个）：" + "；".join(f"{k_} {v:.1f}" for k_, v in sorted(tot.items(), key=lambda x: -x[1])))
+        print(by_lang("误标按规则分（每次重抽平均几个）：", "Wrong flags by rule (mean number per redraw): ") + by_lang("；", "; ").join(f"{k_} {v:.1f}" for k_, v in sorted(tot.items(), key=lambda x: -x[1])))
         return
 
     r = flag(ds, infra=a.infra)
     tasks, systems, fit = r["tasks"], r["systems"], r["fit"]
     cont = fit is None
-    what = {"operations": "平均期末资金", "research": "专家评分均值不低于 3 的比例"}.get(ds.project, "成功率")
-    how = "不计基础设施失败" if a.infra == "exclude" else "超时和内存不足记为失败，接口限流和仿真器出错不计"
-    print(f"{ds.name}：题目分析（{ds.data_label}；主设计，{how}；难度是各系统的{what}）")
-    print(f"{len(tasks)} 个题目 × {len(systems)} 个被测系统")
+    what = {"operations": by_lang("平均期末资金", "mean final funds"), "research": by_lang("专家评分均值不低于 3 的比例",
+                                                        "share of reports with an expert mean of at least 3")}.get(ds.project, by_lang("成功率", "success rate"))
+    how = by_lang("不计基础设施失败", "infrastructure failures left out") if a.infra == "exclude" else by_lang("超时和内存不足记为失败，接口限流和仿真器出错不计",
+                                                          "timeouts and out-of-memory counted as failures, rate limits "
+                                                          "and simulator errors left out")
+    print(by_lang(f"{ds.name}：题目分析（{ds.data_label}；主设计，{how}；难度是各系统的{what}）",
+                  f"{ds.name}: item analysis ({ds.data_label}; main design, {how}; the difficulty is the {what} of each "
+                  "item over the systems)"))
+    print(by_lang(f"{len(tasks)} 个题目 × {len(systems)} 个被测系统",
+                  f"{len(tasks)} items × {len(systems)} systems under test"))
     S = len(systems)
     if S >= 4:
-        also = "轨迹" if cont or S <= FEW_SYSTEMS else " a 与轨迹"  # 长期经营没有 a；系统太少时 a 不读
-        print(f"{S} 个系统时，一个与能力无关的题目，题目与总分的相关不大于 -0.5 的机会约 {null_r_below(-0.5, S):.0%}；区分度为负要连同{also}一起判断。")
+        also = by_lang("轨迹", "the transcripts") if cont or S <= FEW_SYSTEMS else by_lang(" a 与轨迹", "a and the transcripts")  # 长期经营没有 a；系统太少时 a 不读
+        print(by_lang(f"{S} 个系统时，一个与能力无关的题目，题目与总分的相关不大于 -0.5 的机会约 {null_r_below(-0.5, S):.0%}；区分度为负要连同{also}一起判断。",
+                      f"With {S} systems, an item unrelated to ability has a chance of about {null_r_below(-0.5, S):.0%} "
+                      "of an item-total correlation of -0.5 or lower; judge a negative discrimination together with "
+                      f"{also}."))
     if not cont and S <= FEW_SYSTEMS:
-        print(f"只有 {S} 个系统：两参数模型的几列（能力 theta、a、b、拟合卡方与 p 值）只为列全，不要读；"
-              "看成功率、区分度的符号、基础设施失败和评分不一致几栏（第 18 章）。")
+        print(by_lang(f"只有 {S} 个系统：两参数模型的几列（能力 theta、a、b、拟合卡方与 p 值）只为列全，不要读；"
+                      "看成功率、区分度的符号、基础设施失败和评分不一致几栏（第 18 章）。",
+                      f"Only {S} systems: the columns of the two-parameter model (ability theta, a, b, fit chi-square, "
+                      "and p-value) are listed only for completeness; do not read them. Look at the columns for "
+                      "success rate, the sign of the discrimination, infrastructure failures, and rater disagreement "
+                      "(Chapter 18)."))
     print()
     tot = r["k"].sum(0) / r["n"].sum(0)
     if cont:
-        print("被测系统的平均期末资金：")
-        dataset.print_table(["被测系统", "期末资金"], [[s, f"{tot[j]:.0f}"] for j, s in enumerate(systems)])
+        print(by_lang("被测系统的平均期末资金：", "Mean final funds of the systems:"))
+        dataset.print_table([by_lang("被测系统", "System"), by_lang("期末资金", "Final funds")], [[s, f"{tot[j]:.0f}"] for j, s in enumerate(systems)])
     else:
-        print("被测系统的总成功率与 2PL 能力估计（能力的刻度：这几个系统的均值为 0、标准差为 1；系统少时只读先后，")
-        print("数值本身随先验和这批系统而变；标准误把题目参数当作已知，偏小）：")
-        dataset.print_table(["被测系统", "成功率", "能力 theta（±标准误）"],
+        print(by_lang("被测系统的总成功率与 2PL 能力估计（能力的刻度：这几个系统的均值为 0、标准差为 1；系统少时只读先后，",
+                      "Overall success rate of the systems and their 2PL ability estimates (scale of ability: these "
+                      "systems have mean 0 and standard deviation 1; with few systems, read only the order,"))
+        print(by_lang("数值本身随先验和这批系统而变；标准误把题目参数当作已知，偏小）：",
+                      "since the values themselves change with the prior and with this set of systems; the standard "
+                      "errors take the item parameters as known and are too small):"))
+        dataset.print_table([by_lang("被测系统", "System"), by_lang("成功率", "Success rate"), by_lang("能力 theta（±标准误）", "Ability theta (± standard error)")],
                             [[s, f"{tot[j]:.3f}", f"{fit['theta'][j]:+.2f}±{fit['se_theta'][j]:.2f}"] for j, s in enumerate(systems)])
         if not fit["converged"]:
-            print(f"注意：2PL 拟合在 {fit['iters']} 次迭代内没有收敛。")
+            print(by_lang(f"注意：2PL 拟合在 {fit['iters']} 次迭代内没有收敛。",
+                          f"Note: the 2PL fit did not converge within {fit['iters']} iterations."))
     print()
     rows = []
     for i, t in enumerate(tasks):
@@ -643,71 +707,107 @@ def main(argv: list[str]) -> None:
         row.append(f"{r['infra'][i]:.0%}")
         if r["disagreement"] is not None:
             row.append(f"{r['disagreement'][i]:.0%}")
-        row.append("；".join(r["flags"].get(t, [])))
+        row.append(by_lang("；", "; ").join(r["flags"].get(t, [])))
         rows.append(row)
-    head = ["题目", "难度", "区分度"] + (["超过基线"] if cont else ["a（±标准误）", "b", "拟合卡方", "p 值"]) + ["基础设施失败"]
+    head = [by_lang("题目", "Item"), by_lang("难度", "Difficulty"), by_lang("区分度", "Discrimination")] + ([by_lang("超过基线", "Above baseline")] if cont else [by_lang("a（±标准误）", "a (± standard error)"), "b", by_lang("拟合卡方", "Fit chi-square"), by_lang("p 值", "p-value")]) + [by_lang("基础设施失败",
+                                                                                                    "Infrastructure failures")]
     if r["disagreement"] is not None:
-        head.append("评分不一致")
-    head.append("标记")
-    print("全部题目：" if a.all else f"被标记的题目（{len(r['flags'])} 个），值得读它们的轨迹与评分器：")
+        head.append(by_lang("评分不一致", "Rater disagreement"))
+    head.append(by_lang("标记", "Flags"))
+    print(by_lang("全部题目：", "All items:") if a.all else by_lang(f"被标记的题目（{len(r['flags'])} 个），值得读它们的轨迹与评分器：",
+                                        f"Flagged items ({len(r['flags'])}), whose transcripts and graders are worth "
+                                        "reading:"))
     dataset.print_table(head, rows)
     order = np.argsort(r["difficulty"])
     print()
-    print("最难的 5 个题目：", "、".join(tasks[i] for i in order[:5]))
-    print("最容易的 5 个题目：", "、".join(tasks[i] for i in order[-5:][::-1]))
+    print(by_lang("最难的 5 个题目：", "The 5 hardest items:"), by_lang("、", ", ").join(tasks[i] for i in order[:5]))
+    print(by_lang("最容易的 5 个题目：", "The 5 easiest items:"), by_lang("、", ", ").join(tasks[i] for i in order[-5:][::-1]))
 
     def show_subset(keep: np.ndarray, title: str) -> None:
         sub = r["k"][keep].sum(0) / r["n"][keep].sum(0)
         print()
-        print(f"{title}：{len(keep)} 个题目（全部 {len(tasks)} 个的 {len(keep) / len(tasks):.0%}）")
-        print("  " + "、".join(sorted(tasks[i] for i in keep)))
+        print(by_lang(f"{title}：{len(keep)} 个题目（全部 {len(tasks)} 个的 {len(keep) / len(tasks):.0%}）",
+                      f"{title}: {len(keep)} items ({len(keep) / len(tasks):.0%} of all {len(tasks)})"))
+        print("  " + by_lang("、", ", ").join(sorted(tasks[i] for i in keep)))
         flagged = sorted(tasks[i] for i in keep if tasks[i] in r["flags"])
         if flagged:
-            print(f"  其中被标记的题目：{'、'.join(flagged)}（全部题目中占 {sum(1 for t in tasks if t in r['flags']) / len(tasks):.0%}，子集中占 {len(flagged) / len(keep):.0%}）")
-        print(f"  用这些题目给系统排名，与用全部题目的排名的 Spearman 相关为 {spearman(sub, tot):.2f}；"
-              f"成功率与全部题目上的差，绝对值平均 {np.mean(np.abs(sub - tot)) * 100:.1f} 个百分点，最大 {np.max(np.abs(sub - tot)) * 100:.1f}")
-        print("  （题目是用这几个系统自己的结果挑的，再用同样的系统检验，相关偏高；系统少时差一两个名次就差很多）")
-        dataset.print_table(["被测系统", "全部题目", "题目子集"], [[s, f"{tot[j]:.3f}", f"{sub[j]:.3f}"] for j, s in enumerate(systems)])
+            print(by_lang(f"  其中被标记的题目：{'、'.join(flagged)}（全部题目中占 {sum(1 for t in tasks if t in r['flags']) / len(tasks):.0%}，子集中占 {len(flagged) / len(keep):.0%}）",
+                          f"  Flagged items among them: {', '.join(flagged)} ({sum(1 for t in tasks if t in r['flags']) / len(tasks):.0%} "
+                          f"of all items, {len(flagged) / len(keep):.0%} of the subset)"))
+        print(by_lang(f"  用这些题目给系统排名，与用全部题目的排名的 Spearman 相关为 {spearman(sub, tot):.2f}；"
+                      f"成功率与全部题目上的差，绝对值平均 {np.mean(np.abs(sub - tot)) * 100:.1f} 个百分点，最大 {np.max(np.abs(sub - tot)) * 100:.1f}",
+                      "  The Spearman correlation between the ranking of the systems on these items and on all items "
+                      f"is {spearman(sub, tot):.2f}; the absolute difference from the success rate on all items "
+                      f"averages {np.mean(np.abs(sub - tot)) * 100:.1f} percentage points, at most "
+                      f"{np.max(np.abs(sub - tot)) * 100:.1f}"))
+        print(by_lang("  （题目是用这几个系统自己的结果挑的，再用同样的系统检验，相关偏高；系统少时差一两个名次就差很多）",
+                      "  (The items were chosen from these same systems' results and are then checked on the same "
+                      "systems, so the correlation is too high; with few systems, one or two ranks make a large "
+                      "difference)"))
+        dataset.print_table([by_lang("被测系统", "System"), by_lang("全部题目", "All items"), by_lang("题目子集", "Item subset")], [[s, f"{tot[j]:.3f}", f"{sub[j]:.3f}"] for j, s in enumerate(systems)])
 
     if a.subset and not cont:
         if S <= FEW_SYSTEMS:
-            print(f"\n--subset 按 a 挑题目，只有 {S} 个系统时 a 读不出东西，不挑；可以用 --band。")
+            print(by_lang(f"\n--subset 按 a 挑题目，只有 {S} 个系统时 a 读不出东西，不挑；可以用 --band。",
+                          f"\n--subset chooses items by a; with only {S} systems a says nothing, so no items are "
+                          "chosen. --band can be used instead."))
         else:
-            show_subset(info_subset(fit, a.subset), "信息量最大的题目")
+            show_subset(info_subset(fit, a.subset), by_lang("信息量最大的题目", "The most informative items"))
     if a.band and not cont:
         lo, hi = (float(x) for x in a.band.split(","))
-        show_subset(band_subset(r["difficulty"], lo, hi), f"成功率（各系统的平均）在 {lo:.0%} 到 {hi:.0%} 之间的题目")
+        show_subset(band_subset(r["difficulty"], lo, hi), by_lang(f"成功率（各系统的平均）在 {lo:.0%} 到 {hi:.0%} 之间的题目",
+                                                                  "Items with a success rate (mean over systems) between "
+                                                                  f"{lo:.0%} and {hi:.0%}"))
     if a.link and not cont:
         L = link_demo(r["k"], r["n"], systems, a.link)
         g = lambda j: "1" if j in L["g1"] else "2"
         gap = lambda v: v[L["g2"]].mean() - v[L["g1"]].mean()
         print()
-        print(f"模拟一次任务轮换（单参数模型）：两个版本各 {len(L['form1'])} 个题目，共用 {a.link} 个锚题，其中两组都有成有败、能用来链接的 {len(L['used'])} 个；")
-        print("第 1 版另有较容易的题目，第 2 版另有较难的题目")
-        print(f"  第 1 版只由 {'、'.join(systems[j] for j in L['g1'])} 做；第 2 版只由 {'、'.join(systems[j] for j in L['g2'])} 做")
+        print(by_lang(f"模拟一次任务轮换（单参数模型）：两个版本各 {len(L['form1'])} 个题目，共用 {a.link} 个锚题，其中两组都有成有败、能用来链接的 {len(L['used'])} 个；",
+                      "Simulating one rotation of the tasks (one-parameter model): the two versions have "
+                      f"{len(L['form1'])} items each and share {a.link} anchor items, of which {len(L['used'])} have "
+                      "both successes and failures in both groups and can be used for linking;"))
+        print(by_lang("第 1 版另有较容易的题目，第 2 版另有较难的题目",
+                      "version 1 also has easier items of its own, version 2 harder ones"))
+        print(by_lang(f"  第 1 版只由 {'、'.join(systems[j] for j in L['g1'])} 做；第 2 版只由 {'、'.join(systems[j] for j in L['g2'])} 做",
+                      f"  Version 1 is done only by {', '.join(systems[j] for j in L['g1'])}; version 2 only by "
+                      f"{', '.join(systems[j] for j in L['g2'])}"))
         if not L["used"]:
-            print("  两组都有成有败的锚题一个也没有，平移量 B 无从估计，不做链接；锚题多取一些再试。")
+            print(by_lang("  两组都有成有败的锚题一个也没有，平移量 B 无从估计，不做链接；锚题多取一些再试。",
+                          "  No anchor item has both successes and failures in both groups, so the shift B cannot be "
+                          "estimated and there is no linking; try again with more anchor items."))
         else:
-            se = "只有 1 个能用的锚题，没有标准误" if len(L["used"]) == 1 else f"标准误 {L['se']:.2f}"
-            print(f"  平移量 B = {L['B']:+.2f}（{se}）：第 2 组的能力加上 B，换到第 1 组的刻度上")
-            dataset.print_table(["被测系统", "版本", "本版成功率", "各自拟合", "链接之后", "联合拟合"],
+            se = by_lang("只有 1 个能用的锚题，没有标准误", "only 1 usable anchor item, so no standard error") if len(L["used"]) == 1 else by_lang(f"标准误 {L['se']:.2f}",
+                                                                         f"standard error {L['se']:.2f}")
+            print(by_lang(f"  平移量 B = {L['B']:+.2f}（{se}）：第 2 组的能力加上 B，换到第 1 组的刻度上",
+                          f"  Shift B = {L['B']:+.2f} ({se}): the ability of group 2 plus B is on the scale of group 1"))
+            dataset.print_table([by_lang("被测系统", "System"), by_lang("版本", "Version"), by_lang("本版成功率", "Success rate on this version"), by_lang("各自拟合", "Separate fits"), by_lang("链接之后", "After linking"), by_lang("联合拟合", "Joint fit")],
                                 [[s, g(j), f"{L['rate'][j]:.3f}", f"{L['separate'][j]:+.2f}", f"{L['linked'][j]:+.2f}", f"{L['joint'][j]:+.2f}"]
                                  for j, s in enumerate(systems)])
-            print(f"  第 2 组比第 1 组高多少（能力的组均值之差）：各自拟合 {gap(L['separate']):+.2f}，链接之后 {gap(L['linked']):+.2f}，联合拟合 {gap(L['joint']):+.2f}")
+            print(by_lang(f"  第 2 组比第 1 组高多少（能力的组均值之差）：各自拟合 {gap(L['separate']):+.2f}，链接之后 {gap(L['linked']):+.2f}，联合拟合 {gap(L['joint']):+.2f}",
+                          "  How far group 2 lies above group 1 (difference of the group means of ability): separate "
+                          f"fits {gap(L['separate']):+.2f}, after linking {gap(L['linked']):+.2f}, joint fit "
+                          f"{gap(L['joint']):+.2f}"))
     if a.dif:
         d = dif(ds)
         if d is None:
-            print("\n这个项目没有补充设计，没有可比较的两种条件。")
+            print(by_lang("\n这个项目没有补充设计，没有可比较的两种条件。",
+                          "\nThis project has no supplementary design, so there are no two conditions to compare."))
         else:
             cut = 0.05 / len(d["tasks"])
             from dist import norm_ppf
             zc = norm_ppf(1 - cut / 2)
             print()
-            print(f"题目功能差异：{d['factor']} 的两种条件，{len(d['tasks'])} 个题目，列为 " +
-                  "、".join(f"{s}/{lev}" for s, lev in d["columns"]))
-            print(f"gamma 为正：这个题目在 {ds.info['other']} 下比各题目共同的变化更难；为负则更容易。|z| 超过 {zc:.2f}（0.05 / 题目数，双侧）才算检出。")
+            print(by_lang(f"题目功能差异：{d['factor']} 的两种条件，{len(d['tasks'])} 个题目，列为 ",
+                          f"Differential item functioning: two conditions of {d['factor']}, {len(d['tasks'])} items, "
+                          "with columns ") +
+                  by_lang("、", ", ").join(f"{s}/{lev}" for s, lev in d["columns"]))
+            print(by_lang(f"gamma 为正：这个题目在 {ds.info['other']} 下比各题目共同的变化更难；为负则更容易。|z| 超过 {zc:.2f}（0.05 / 题目数，双侧）才算检出。",
+                          f"A positive gamma: under {ds.info['other']} this item is harder than the change common to all "
+                          f"items would make it; negative, easier. It counts as detected only if |z| exceeds {zc:.2f} "
+                          "(0.05 / number of items, two-sided)."))
             o = np.argsort(-np.abs(d["z"]))
-            dataset.print_table(["题目", "gamma", "标准误", "z", "试验数（参照/关注）"],
+            dataset.print_table([by_lang("题目", "Item"), "gamma", by_lang("标准误", "Standard error"), "z", by_lang("试验数（参照/关注）", "Trials (reference/focal)")],
                                 [[d["tasks"][i], f"{d['gamma'][i]:+.2f}", f"{d['se'][i]:.2f}", f"{d['z'][i]:+.2f}",
                                   f"{int(d['n'][i][~np.array([lev == ds.info['other'] for _, lev in d['columns']])].sum())}/"
                                   f"{int(d['n'][i][np.array([lev == ds.info['other'] for _, lev in d['columns']])].sum())}"] for i in o[:8]])
