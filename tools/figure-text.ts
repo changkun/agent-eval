@@ -3,11 +3,13 @@
 //   node tools/figure-text.ts c14-intervals c14-unit    their labels: key, Chinese, English
 //   node tools/figure-text.ts --check [name …]          English labels with something to fix, by kind:
 //                                                       Chinese, curly quotes, dashes, British spelling,
-//                                                       day before month, words outside docs/en/TERMS.en.tsv
+//                                                       day before month, words outside docs/en/TERMS.en.tsv,
+//                                                       text that leaves the drawing at the width of a phone (330) or the page (660)
 //
 // Without names, --check goes through every module of src/figures/.
 
 import { readdirSync } from "node:fs";
+import { measure } from "../src/figures/lib/cards.ts";
 
 const dir = new URL("../src/figures/", import.meta.url);
 const args = process.argv.slice(2);
@@ -27,10 +29,29 @@ const walk = (fig: string, key: string, v: any, depth = 0): void => {
   if ("en" in v && "zh" in v) return pair(fig, key, v.en, v.zh);
   for (const k of Object.keys(v)) walk(fig, key ? `${key}.${k}` : k, v[k], depth + 1);
 };
+// Text drawn past an edge, by estimated width (measure() runs some 8% wide for English), in the first state and the snapshots. A text inside a
+// moved group is not judged, so a figure that passes still has to be looked at.
+const past: Row[] = [];
+const edges = (fig: string, m: any): void => {
+  if (!m.render) return;
+  const first = Object.fromEntries(Object.entries(m.params ?? {}).map(([k, v]: any) => [k, v.default]));
+  const seen = new Set<string>();
+  for (const p of [first, ...Object.values(m.snapshots ?? {}).map((s: any) => s(first))]) for (const w of [330, 660]) {
+    const svg = String(m.render({ p, w, t: 0, uid: "x", lang: "en" }, "en")).replace(/<g [^>]*transform[\s\S]*?<\/g>/g, "");
+    for (const [, attrs, words] of svg.matchAll(/<text ([^>]*)>([^<]*)<\/text>/g)) {
+      const at = (k: string) => new RegExp(`(?:^| )${k}="([^"]*)"`).exec(attrs)?.[1];
+      if (at("transform") || seen.has(words)) continue;
+      const wide = 0.92 * measure(words.replace(/&\w+;/g, "x"), Number(at("font-size") ?? 12)), x = Number(at("x") ?? 0);
+      const left = at("text-anchor") === "middle" ? x - wide / 2 : at("text-anchor") === "end" ? x - wide : x;
+      if (left < -2 || left + wide > w + 2) { seen.add(words); past.push([fig, `at width ${w}`, "", words]); }
+    }
+  }
+};
 for (const n of names) {
   // A figure's file is named after its id, sometimes with the chapter's prefix left off.
   const m = (await import(new URL(`${n}.ts`, dir).href)).default;
   walk(n, "", { title: m.title, params: m.params, labels: m.labels, hint: m.hint, actions: m.actions });
+  if (check) edges(n, m);
 }
 
 const MONTH = "January|February|March|April|May|June|July|August|September|October|November|December";
@@ -51,6 +72,9 @@ else {
     if (hit.length) console.log(`${kind}: ${hit.length} labels in ${new Set(hit.map((r) => r[0])).size} figures`);
     for (const [f, k, , en] of hit) console.log(`  ${f} ${k}: …${en.slice(Math.max(0, en.search(re) - 30), en.search(re) + 50)}…`);
   }
+  n += past.length;
+  if (past.length) console.log(`text past the edge: ${past.length} in ${new Set(past.map((r) => r[0])).size} figures`);
+  for (const [f, k, , en] of past) console.log(`  ${f} ${k}: ${en}`);
   console.log(`${rows.length} labels, ${n} to look at`);
   process.exit(n && named.length ? 1 : 0);
 }

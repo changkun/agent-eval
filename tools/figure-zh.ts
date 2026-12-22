@@ -28,7 +28,7 @@ for (const name of names) {
     for (const value of v.options ? v.options.map((o: any) => o.value) : [v.min, v.max]) if (value !== undefined) states.push({ ...first, [k]: value });
   for (const snap of Object.values(a.snapshots ?? {}) as any) states.push(snap(first));
   let drawn = 0, zh = 0, en = 0;
-  for (const p of states) for (const w of [320, 340, 360, 390, 480, 600, 720, 760]) {
+  for (const p of states) for (const w of [320, 330, 360, 390, 480, 600, 660, 760]) {
     const draw = (fig: any, lang: string) => { try { return String(fig.render({ w, p, t: 0, uid: "x", lang }, lang)); } catch (e) { if (fig === a) throw e; return `error: ${(e as Error).message}`; } };
     drawn++;
     if (draw(a, "zh") !== draw(b, "zh")) zh++;
