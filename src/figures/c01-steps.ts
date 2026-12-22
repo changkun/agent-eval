@@ -35,7 +35,7 @@ const labels = {
   },
   en: {
     x: "Steps n", y: "Probability the whole task succeeds",
-    plain: "No recovery: pⁿ", recover: "A failed reversible step noticed with probability r and retried once",
+    plain: "No recovery: pⁿ", recover: "Reversible error noticed (prob. r), retried once",
     tasks: "Mean over tasks when p differs between tasks", dots: "Each dot is a task (no recovery)",
     read: "Per-step success {p}, {n} steps: {a} without recovery; {b} with noticing and one retry ({q} of the steps irreversible).",
     readSpread: "With each task's p spread around {p} with standard deviation {s}, whole-task success at {n} steps ranges from {lo} to {hi}, with mean {c}, above the {a} of pⁿ.",
@@ -148,7 +148,7 @@ function render(st: State<P>, lang: Lang): string {
   const at = placeLabel(nl, TYPE.small, spots, { lines, dots }, { x0: f.left, y0: f.top, x1: W - 2, y1: f.bottom }) ?? spots[0];
   out.push(text(at[0], at[1], nl, { "font-size": TYPE.small, "text-anchor": at[2], class: "fig-t-muted fig-t-halo" }));
   out[1] = frameAxesGap(f, { xTitle: L.x, yTitle: L.y, yFormat: (v) => pct(v) }, [textBox(at[0], at[1], nl, TYPE.small, at[2])]);
-  const ro = readout(tpl(L.read, vars(p)) + (spread ? tpl(L.readSpread, vars(p)) : ""), W, f.bottom + 52);
+  const ro = readout(tpl(L.read, vars(p)) + (spread ? (lang === "en" ? " " : "") + tpl(L.readSpread, vars(p)) : ""), W, f.bottom + 52);
   out.push(ro.svg);
   return svg(W, ro.end + 4, describe(st, lang), ...out);
 }

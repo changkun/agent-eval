@@ -26,14 +26,14 @@ const labels = {
   en: {
     task: "Task", taskNote: "input and success criteria",
     model: "Model", modelNote: "version and reasoning settings",
-    harness: "Agent harness", harnessNote: "prompts, tool loop, context management",
+    harness: "Agent harness", harnessNote: "prompts, tool call loop, context management",
     tools: "Tools", toolsNote: "shell, browser, APIs",
     budget: "Budget", budgetNote: "tokens, time, step limits",
     env: "Environment", envNote: "sandbox, data, simulated users",
     grader: "Grader", graderNote: "code, judge model, or a person",
     score: "Score",
     sut: "System under test",
-    act: "actions\nobservations", transcript: "transcript", state: "final state",
+    act: "acts\nobserves", transcript: "transcript", state: "final state",
     describe: "The system under test, a model with an agent harness, tools and a budget, carries out a task in an environment; a grader reads the transcript and the environment's final state and gives a score. The environment is not part of the system under test.",
   },
 };
