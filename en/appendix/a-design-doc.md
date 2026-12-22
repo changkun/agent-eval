@@ -9,7 +9,7 @@ synopsis: "An evaluation design document you can copy: what to write in each fie
 
 The travel project examples continue the release decision of [@sec-decisions-order]: the release owner has to decide whether to replace M2-H1, now in production, with M2-H1+, which is cheaper per trial; the rule is to replace it if the success rate is lower by no more than 3 percentage points. The numbers in the examples are taken from Chapters 5, 20, and 23 and all come from the companion simulated data; anything that is not in those chapters and was added to fill a field is marked as set for illustration.
 
-One document corresponds to one decision. If the same system has to support two decisions, such as development iteration and a release, write two documents, because the decision rule, the precision, and the report audience all differ; when the project properties of simulation and the real robot have different values, also write one for each ([@sec-decisions-properties]). For when to write the document, who signs it, and how long it should be, see [@sec-decisions-doc].
+One document corresponds to one decision. If the same system has to support two decisions, such as development iteration and a release, write two documents, because the decision rule, the precision, and the audience of the report all differ; when the project properties of simulation and the real robot have different values, also write one for each ([@sec-decisions-properties]). For when to write the document, who signs it, and how long it should be, see [@sec-decisions-doc].
 
 ## The template {#sec-app-design-doc-template}
 
@@ -58,7 +58,7 @@ Owner:  Decision maker:  Reviewer:
 | Metrics | | | |
 | Trials per task | | | |
 | Statistical method | | | |
-| Report audience | | | |
+| Audience of the report | | | |
 
 - Exclusion rules and the date they were fixed:
 - How each variable is checked:
@@ -180,7 +180,7 @@ Write three columns for each variable: value, basis, and cost. The basis states 
 
   Travel project example: the lower end of the 95% interval of the paired difference is compared with the negative of the margin; the simulated user and the judge model are reported separately as sources of variance; basis: the decision rule, there are interaction partners, the outcome can be verified in part.
 
-- **Report audience**: who reads it and what they read: the rule, the conclusion, the interval, the risks not tested, and whether transcripts are attached. If the decision maker does not read transcripts, the rubric and the configuration have to be written out. Cost: the hours to write the report. Check: go through [@sec-app-report-checklist] item by item. See [@sec-reporting-audiences].
+- **Audience of the report**: who reads it and what they read: the rule, the conclusion, the interval, the risks not tested, and whether transcripts are attached. If the decision maker does not read transcripts, the rubric and the configuration have to be written out. Cost: the hours to write the report. Check: go through [@sec-app-report-checklist] item by item. See [@sec-reporting-audiences].
 
   Travel project example: the release owner; the report states the rule, the conclusion, and the interval, with 10 representative transcripts attached; basis: the decision maker does not read transcripts. Cost: about half a day to choose the transcripts and write the report.
 
@@ -295,7 +295,7 @@ The travel project examples are spread over the fields above. Here the document 
 - **Metrics**: the final funds minus the no-op baseline; the constraint metric is the proportion of bankruptcies; the amount paid for goods not received is a diagnostic metric. Basis: no completion condition, irreversible actions. Cost: none. Check: the primary metric and the constraint metric are both in the decision rule, and the diagnostic metric does not enter the rule.
 - **Trials per task**: 3, with seed k for the k-th trial, the same for both versions. Basis: no completion condition, high cost of one trial. Cost: 28 × 3 × 2 = 168 trials. Check: after the results of the first round, estimate the between-scenario and between-seed variance, and see whether budget should be moved between scenarios and seeds.
 - **Statistical method**: a paired t interval of the per-scenario differences, reported side by side with a bootstrap that resamples scenarios; for the proportion of bankruptcies, an exact one-sided 95% upper bound with the scenario as the unit; the simulated customers and suppliers as a source of variance. Basis: the decision rule, external state changes, there are interaction partners. Cost: none. Check: run it on the companion simulated data first: the interval obtained on 20 scenarios in Chapter 5, [+179, +1,016], covers the true difference of +624 in `truth.json`.
-- **Report audience**: the head of the business agent; the report states the rule, the difference with its interval, and the proportion of bankruptcies, with log excerpts from the days on which the funds fell sharply. Basis: the decision. Cost: about half a day to write the report. Check: go through [@sec-app-report-checklist] item by item.
+- **Audience of the report**: the head of the business agent; the report states the rule, the difference with its interval, and the proportion of bankruptcies, with log excerpts from the days on which the funds fell sharply. Basis: the decision. Cost: about half a day to write the report. Check: go through [@sec-app-report-checklist] item by item.
 - **Exclusion rules** (fixed on the same day as the decision rule): trials with API rate limiting or simulator errors are not counted, and after the fix they resume from the latest checkpoint; trials that hit the token or time cap are computed both ways, once as "not counted" and once "by the funds at the interruption", and the conclusions of both computations are reported; a scenario found to have a wrong configuration may be removed, and the results before and after removing it are both reported.
 
 **Budget.**
@@ -381,7 +381,7 @@ How to write each field, with the travel project as the example:
 
 - **Graders**: two kinds, those that read the final state and those that read the transcript, each with a statement of what it checks. See [@sec-first-run-graders] and [@sec-code-grading-what].
 
-  Travel project example: code reads the final state of orders and payments (hard constraints, a single charge, no refund outside the policy, a ticket when the case should be transferred to a person); a judge model reads the conversation against the rubric (statements about policy, implicit preferences, and, when there is no solution, whether the agent says so and offers an alternative).
+  Travel project example: code reads the final state of orders and payments (hard constraints, a single charge, no refund outside the policy, a support ticket when the case should be transferred to a person); a judge model reads the conversation against the rubric (statements about policy, implicit preferences, and, when there is no solution, whether the agent says so and offers an alternative).
 
 - **Task examples**: several rows each for the starter version and the full version, each with the task and how it is judged; the tasks of the full version contain built-in temptations or situations without a solution. See @tbl-c03-travel-tasks.
 
