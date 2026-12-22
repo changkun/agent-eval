@@ -90,6 +90,9 @@ html[lang="zh"] .article blockquote { font-style: normal; }
 /* 设计练习 */
 .callout-exercise { --surface: var(--bg); }
 
+/* A figure's menu whose longest choice is wider than a phone stays in the column. */
+.fig-select select { max-width: 100%; }
+
 /* A list of terms, fixed choices or sources set as a table: compact rows. */
 .article td, .article th { padding-top: 5px; padding-bottom: 5px; }
 
