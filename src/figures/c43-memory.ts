@@ -142,17 +142,17 @@ const labels = {
   },
   en: {
     state: "Memory between trials", reset: "reset each time", keep: "kept throughout", freeze: "frozen after warm-up",
-    order: "Task order", random: "random", block: "families together",
+    order: "Task order", random: "random", block: "categories together",
     L: "Effect of memory L",
-    lineState: "rate of the memory at that moment on all tasks", lineEmpty: "rate with empty memory", lineRep: "reported rate and Wilson interval",
+    lineState: "success rate of the memory at that moment on all tasks", lineEmpty: "success rate with empty memory", lineRep: "reported success rate and Wilson interval",
     rug: "outcomes of the 60 trials of sequence 1 (tall: success)",
     xTop: "Position in the sequence", yTop: "Success rate",
-    xBottom: "Rate reported by each of 400 sequences",
+    xBottom: "Success rate reported by each of 400 sequences",
     mEmpty: "empty memory {p0}", mEnd: "memory at the end (average) {e}", mSnap: "frozen snapshot (average) {e}", mReset: "state evaluated {e}",
-    read: "Sequence 1 succeeds {k} times, reports {m}, Wilson interval {lo} to {hi}. The 400 sequences report {mean} on average; such an interval contains the empty-memory rate in {c0}, the {own} in {ce}, and the average of its own 60 trials' success probabilities at the time in {cp}. The reported rates have a standard deviation of {sd}; for 60 independent trials it would be {bsd}.",
-    ownEnd: "rate of its own final memory", ownSnap: "rate of its own snapshot", ownReset: "rate of the state used",
+    read: "Sequence 1 succeeds {k} times, reports {m}, Wilson interval {lo} to {hi}. The 400 sequences report {mean} on average; such an interval contains the success rate with empty memory in {c0}, the {own} in {ce}, and the average success probability at the time over its own 60 trials in {cp}. The reported success rates have a standard deviation of {sd}; for 60 independent trials it would be {bsd}.",
+    ownEnd: "success rate of its own final memory", ownSnap: "success rate of its own snapshot", ownReset: "success rate of the state used",
     spread: "The middle 95% of the {own} over the sequences runs from {tlo} to {thi}.", spreadSame: "The {own} is {tlo} in every sequence.",
-    describe: "Memory {state}, order {order}, L = {L}: 400 sequences report {mean} on average, empty memory {p0}, {ownShort} {e}; the naive Wilson interval contains the empty-memory rate {c0}, the {own} {ce}, the average of its own trials' success probabilities at the time {cp}.",
+    describe: "Memory {state}, order {order}, L = {L}: 400 sequences report {mean} on average, empty memory {p0}, {ownShort} {e}; the naive Wilson interval contains the success rate with empty memory {c0}, the {own} {ce}, the average success probability at the time over its own 60 trials {cp}.",
   },
 };
 

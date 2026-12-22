@@ -46,7 +46,7 @@ const labels = {
   en: {
     zero: "zero-shot: each problem on its own", fb: "in sequence, with a judge model's feedback on earlier answers",
     x: "Overall accuracy (%)", note: "rank {a} → {b}",
-    describe: "The eleven models of EvaLearn's Table 2. The four highest zero-shot are Gemini-2.5-Pro 68.5%, Doubao-1.5-Thinking-Pro 57.1%, DeepSeek-R1 55.7% and o3-mini 54.3%; in sequence with feedback they are Gemini-2.5-Pro 67.2%, o3-mini 64.8%, Doubao-1.5-Thinking-Pro 51.6% and DeepSeek-R1 46.4%. o3-mini gains 10.5 points, DeepSeek-R1 loses 9.3. The paper gives no intervals.",
+    describe: "The eleven models of EvaLearn's Table 2. The four highest zero-shot are Gemini-2.5-Pro 68.5%, Doubao-1.5-Thinking-Pro 57.1%, DeepSeek-R1 55.7%, and o3-mini 54.3%; in sequence with feedback they are Gemini-2.5-Pro 67.2%, o3-mini 64.8%, Doubao-1.5-Thinking-Pro 51.6%, and DeepSeek-R1 46.4%. o3-mini gains 10.5 points, DeepSeek-R1 loses 9.3. The paper gives no intervals.",
   },
 };
 
