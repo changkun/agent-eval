@@ -131,7 +131,7 @@ def units(src):
                 j += 1
             out.append(('figure' if 'figure' in fence[2] else 'code', at, '\n'.join(lines[i:j])))
             i = j + 1
-        elif line.startswith('$$'):
+        elif line.startswith('$$') and not re.fullmatch(r'\$\$.+\$\$.*', line.strip()):
             j = i + 1
             while j < len(lines) and not lines[j].startswith('$$'):
                 j += 1
@@ -257,7 +257,7 @@ def compare(name, quiet):
         for what, re_ in [('Chinese characters or punctuation', HAN), ('em dash', re.compile('\u2014')), ('curly quotation marks', re.compile('[\u2018\u2019\u201c\u201d]')), ('British spelling', BRITISH)]:
             # a figure's name, a key, a link, a path or a quotation keeps its own spelling
             m = re_.search(re.sub(r'^//\| (?:figure|label):.*|<!--.*?-->|"[^"]*"|`[^`]*`|@[\w:.+-]+|\]\([^)]*\)|\{#[^}]*\}', lambda k: ' ' * len(k[0]), line) if what == 'British spelling' else line)
-            if m:
+            if m and not (what == 'British spelling' and line.startswith('>')):  # a block quotation keeps its spelling
                 p.error(i, f'{what}: …{line[max(0, m.start() - 25):m.end() + 25]}…')
     titles = {(pg, hid or zh): en for pg, _, hid, zh, en in table() if pg == name}
     A, B = units(zh_src), units(en_src)
