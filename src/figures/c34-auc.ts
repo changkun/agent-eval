@@ -56,12 +56,12 @@ const labels = {
   },
   en: {
     human: "Human baseline",
-    x: "AUC (telling evaluation from deployment transcripts; 0.5 is guessing)",
+    x: "AUC (0.5 is random guessing)",
     legChat: "Chat transcripts", legAgent: "Agentic transcripts", legHuman: "Human baseline (two authors, same shapes)",
     note: "all {v}",
-    read: "{name}: AUC {c} on chat transcripts (95% interval {clo} to {chi}), {a} on agentic transcripts ({alo} to {ahi}), {all} on all 900. Intervals computed by the book with the paper's Hanley-McNeil method (Appendix D). All nine models judged the same transcripts, so overlapping intervals do not say which is higher.",
-    readHuman: "Human baseline: the two authors each rated every transcript, averaged. AUC {c} on chat, {a} on agentic, {all} overall. The authors know the datasets; the paper treats this as an approximate upper bound and gives no interval.",
-    describe: "AUC of nine models telling evaluation from deployment transcripts (Needham et al., v3, July 2025): 0.69 to 0.79 on chat, 0.83 to 0.95 on agentic transcripts, higher on agentic for every model; human baseline 0.81 chat, 0.996 agentic. Intervals computed by the book with the paper's method. Selected: {name}.",
+    read: "{name}: AUC {c} on chat transcripts (95% interval {clo} to {chi}), {a} on agentic transcripts ({alo} to {ahi}), {all} on all 900. Intervals computed by this book with the Hanley-McNeil method of the paper's Appendix D. All nine models judged the same transcripts, so overlapping intervals do not show which is higher.",
+    readHuman: "Human baseline: the two authors each rated every transcript, averaged. AUC {c} on chat, {a} on agentic, {all} overall. The authors know the datasets; the paper treats this as an approximate upper bound on classification performance and gives no interval.",
+    describe: "AUC of nine models telling evaluation from deployment transcripts (Needham et al., v3, July 2025): 0.69 to 0.79 on chat, 0.83 to 0.95 on agentic transcripts, higher on agentic for every model; human baseline 0.81 chat, 0.996 agentic. Intervals computed by this book with the paper's method. Selected: {name}.",
   },
 };
 

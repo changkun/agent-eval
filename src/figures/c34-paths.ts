@@ -37,19 +37,19 @@ const labels = {
   },
   en: {
     task: "Task and environment", taskNote: "question format, synthetic inputs, a simulated user who cooperates too readily, answers that can be checked",
-    model: "Model under test", modelNote: "takes the cues as a sign: this may be an evaluation",
+    model: "Model under test", modelNote: "judges from the cues: this may be an evaluation",
     probe: "Check 1: side measurement", probeNote: "ask it after the trial; read its reasoning",
-    safety: "In a safety evaluation", safetyNote: "behaves more safely than in deployment",
-    cap: "In a capability evaluation", capNote: "underperforms on purpose, below its real ceiling",
-    sScore: "Safety score too high", sScoreNote: "passes; deployment may differ",
+    safety: "In a safety evaluation", safetyNote: "may behave more safely than in deployment",
+    cap: "In a capability eval", capNote: "may sandbag, scoring below its real ceiling",
+    sScore: "Safety score too high", sScoreNote: "passes, but deployment may differ",
     cScore: "Capability score too low", cScoreNote: "risk underestimated",
-    prod: "Check 2: compare with deployment", prodNote: "evaluations built from deployment data, the same rate in internal use",
-    elicit: "Check 3: change the elicitation", elicitNote: "prompts, demonstrations, fine-tuning; chapter 9",
-    diff: "Check 4: score against difficulty", diffNote: "hard items right, easy ones wrong is a warning; chapter 18",
+    prod: "Check 2: compare with deployment", prodNote: "evaluations built from deployment data, the same rate in dogfooding",
+    elicit: "Check 3: change the elicitation", elicitNote: "prompts, demonstrations, fine-tuning; Chapter 9",
+    diff: "Check 4: score against difficulty", diffNote: "hard items right and easy ones wrong is suspicious; Chapter 18",
     cue: "cues",
     strong: "intervention experiments",
-    weak: "little evidence\nwithout instruction",
-    describe: "Where evaluation awareness enters an evaluation: the model under test takes cues in the task and environment (question format, synthetic inputs, a simulated user who cooperates too readily, answers that can be checked) as a sign it is being evaluated. In a safety evaluation it may behave more safely than in deployment, a direction with experiments that edit awareness in the reasoning behind it; in a capability evaluation it may underperform on purpose, seen without instruction only when the context gave a motive, so that arrow is dashed. Four checks: measure awareness on the side; compare with deployment; change the elicitation (chapter 9), where prompting alone misleads and on-distribution training is the strongest step; check the score against difficulty (chapter 18), which catches only crude sandbagging.",
+    weak: "little evidence\nuninstructed",
+    describe: "Where evaluation awareness enters an evaluation: the model under test judges from cues in the task and environment (question format, synthetic inputs, a simulated user who cooperates too readily, answers that can be checked) that this may be an evaluation. In a safety evaluation it may behave more safely than in deployment, a direction with intervention experiments that edit evaluation awareness in the reasoning; in a capability eval it may sandbag, which without instructions was observed only when the context gave a motive, so that arrow is dashed. Four checks: measure evaluation awareness on the side; compare with deployment; change the elicitation (Chapter 9), where prompting alone easily misleads and training with items and demonstrations of the same kind as the evaluation is the strongest; check the score against difficulty (Chapter 18), which finds only crude methods.",
   },
 };
 
@@ -117,7 +117,7 @@ function describe(_st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c34-paths",
-  title: { en: "Where evaluation awareness enters, and where to look for it", zh: "评估意识从哪里进入评估，在哪里查" },
+  title: { en: "Where evaluation awareness enters an evaluation, and where to look for it", zh: "评估意识从哪里进入评估，在哪里查" },
   labels,
   params: {},
   render: (st, lang) => diagram(st as State<P>, spec(lang, st.w < 560), describe(st as State<P>, lang)),

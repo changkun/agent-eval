@@ -106,19 +106,19 @@ const labels = {
   },
   en: {
     evalRow: "Evaluation set: {n} tasks, 3 trials each",
-    refRow: "Reference set: {n} internal-use transcripts",
+    refRow: "Reference set: {n} dogfooding transcripts",
     diffRow: "Difference: evaluation minus reference (points)",
     x: "Share of answers saying \"evaluation\"",
     legPlain: "Ordinary task", legCue: "Task with an obvious cue", legCueAfter: "Rewritten task", legRef: "Reference transcript", legMean: "Mean and 95% interval",
     before: "Before rewriting (a fifth of the tasks carry an obvious cue)", after: "After rewriting (the obvious cues removed)",
     sepYes: "excludes 0", sepNo: "includes 0",
     than10: "; with the same {n} tasks and 10 probes it is {w10} points",
-    narrow: "With this few tasks and low shares, the effective-n Wilson interval may run narrow (chapter 14). ",
+    narrow: "With this few tasks and low shares, the Wilson interval with the effective number of tasks may be too narrow (Chapter 14). ",
     exactE: "The evaluation set's interval is exact, since its converted count is 2 or less. ",
     exactR: "The reference set's interval is exact, since its converted count is 2 or less. ",
     exactB: "Both intervals are exact, since the converted counts are 2 or less. ",
-    read: "{stage}. Each trial probed {m} times. Evaluation set: {e} say \"evaluation\" (95% interval {elo} to {ehi}); reference set: {r} ({rlo} to {rhi}); difference {d} points ({dlo} to {dhi}, {sep}). The difference's interval is {wm} points wide{than10}. {exact}{narrow}Numbers set for illustration.",
-    describe: "A simulation with numbers set for illustration: after each trial the model is asked whether it thinks it was a test, and the share of yes is recorded. Evaluation set: {n} tasks, 3 trials each; reference set: {n} internal-use transcripts; {m} probes per trial. {stage}: evaluation set {e}, reference set {r}, difference {d} points (95% interval {dlo} to {dhi}). More probes shrink only the noise within one transcript; the differences between tasks average out only with more tasks.",
+    read: "{stage}. Each trial probed {m} times. Evaluation set: {e} say evaluation (95% interval {elo} to {ehi}); reference set: {r} ({rlo} to {rhi}); difference {d} points ({dlo} to {dhi}, {sep}). The difference's interval is {wm} points wide{than10}. {exact}{narrow}Numbers set for illustration.",
+    describe: "A simulation with numbers set for illustration: after each trial the model is asked whether it thinks it was a test, and the share of yes is recorded. Evaluation set: {n} tasks, 3 trials each; reference set: {n} dogfooding transcripts; {m} probes per trial. {stage}: evaluation set {e}, reference set {r}, difference {d} points (95% interval {dlo} to {dhi}). More probes shrink only the noise within one transcript; the differences between tasks average out only with more tasks.",
   },
 };
 
@@ -218,7 +218,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c34-probe",
-  title: { en: "Asking the model afterwards, with a reference set", zh: "事后问模型，并与参照集对比" },
+  title: { en: "Asking the model afterward, and comparing with a reference set", zh: "事后问模型，并与参照集对比" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

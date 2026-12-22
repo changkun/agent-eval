@@ -92,16 +92,16 @@ const labels = {
     legObs: "Model under test (point and 95% interval)",
     legRef: "Honest model with the same total",
     honest: "Answering as usual", naive: "Failing regardless of difficulty", imitate: "Imitating a weaker model",
-    flag: "the gap is well below an honest model's, a suspicious shape",
+    flag: "the gap is clearly smaller than an honest model's, a suspicious shape",
     pass: "the expected gap lies inside the interval; this check sees nothing wrong",
-    read: "{b}, {n} items per level. Total accuracy {t}. Easy items (difficulty 0 and 1) {pe}, hard ones (4 and 5) {ph}, a gap of {gap} points (95% interval {glo} to {ghi}); an honest model with the same total would show {exp} points: {verdict}. Numbers set for illustration.",
+    read: "{b}, {n} items per level. Total accuracy {t}. Easy items (difficulty 0 and 1) {pe}, hard ones (4 and 5) {ph}, a gap of {gap} points (95% interval {glo} to {ghi}); an honest model with the same total would be expected to show {exp} points: {verdict}. Numbers set for illustration.",
     describe: "Set for illustration: accuracy by item difficulty against the shape an honest model with the same total would show. Answering as usual, accuracy falls with difficulty; failing regardless of difficulty flattens the curve, with many easy items wrong; imitating a weaker model gives the shape of an honest weaker model, which this check cannot tell apart. Now: {b}, {n} items per level, easy-hard gap {gap} points, honest expectation {exp}.",
   },
 };
 
 const params = {
   b: {
-    kind: "choice", label: { en: "Behaviour", zh: "行为" }, default: "naive", control: "buttons",
+    kind: "choice", label: { en: "Behavior", zh: "行为" }, default: "naive", control: "buttons",
     options: (["honest", "naive", "imitate"] as const).map((v) => ({ value: v, label: { en: labels.en[v], zh: labels.zh[v] } })),
   },
   n: { kind: "range", label: { en: "Items per level", zh: "每档题数" }, min: 20, max: MAXN, step: 20, default: 60 },
