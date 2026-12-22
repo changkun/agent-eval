@@ -1,0 +1,26 @@
+# Two containers per trial, neither with a network. The agent has a shell in `default`. The grader
+# works in `grader`: it sees the trial directory read-only, with its own programs, and the agent
+# cannot reach it. The volume is removed with the containers.
+services:
+  default:
+    image: python:3.12-bookworm
+    init: true
+    command: tail -f /dev/null
+    working_dir: /work
+    volumes: [work:/work]
+    cpus: 0.5
+    mem_limit: 256mb
+    pids_limit: 256
+    network_mode: none
+  grader:
+    image: python:3.12-bookworm
+    init: true
+    command: tail -f /dev/null
+    working_dir: /grader
+    volumes: [work:/work:ro]
+    cpus: 0.5
+    mem_limit: 128mb
+    pids_limit: 128
+    network_mode: none
+volumes:
+  work:

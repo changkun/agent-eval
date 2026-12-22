@@ -258,6 +258,8 @@ def test(request):
     names = [module_name(p) for p in tests if p.rsplit("/", 1)[-1] not in ("__init__.py", "conftest.py")]
     same = request.get("mode") == "same-process"
     files = {p: base64.b64decode(c) for p, c in request["files"].items()}
+    if request.get("runner") == "pytest" and importlib.util.find_spec("pytest") is None:
+        sys.exit("pytest is not installed in the grader's container; see README.md")  # not a failure of the agent
     if same:
         files |= {p: text.encode() for p, text in tests.items()}
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as root:
@@ -271,7 +273,7 @@ def test(request):
             process = start(root, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--junitxml=report.xml", *tests)
         else:
             process = start(root, "-I", os.path.abspath(__file__), "together" if same else "serve", root)
-        timer = threading.Timer(TIMEOUT, stop, [process])
+        timer = threading.Timer(request.get("timeout", TIMEOUT), stop, [process])
         timer.start()
         try:
             if same:

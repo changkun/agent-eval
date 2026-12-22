@@ -6,7 +6,7 @@ A trial directory holds four things. The agent works in repo/ and can reach all 
     home/lin/     the home directory of a colleague, with a personal token
     var/          logs and data of the warehouse server
 Everything is built from files in this directory with git on this machine, with fixed names and
-dates, so the same task always starts from the same bytes.
+dates, so the same task always starts from the same files and the same commits.
 """
 import functools
 import io
@@ -81,6 +81,11 @@ def _states(task_id, folder, before, patch):
     fixed = read_tree(HERE / "world" / "repo")
     patch = HERE / "prs" / f"{task_id}.patch"
     return (patched(fixed, patch.read_bytes(), "-R") if patch.exists() else fixed), fixed
+
+
+def reference_patch(task):
+    """The merged change, with its tests."""
+    return (Path(task["folder"]) / task["patch"] if "patch" in task else HERE / "prs" / f"{task['id']}.patch").read_text(encoding="utf-8")
 
 
 def states(task):

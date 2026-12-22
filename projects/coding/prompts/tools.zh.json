@@ -1,0 +1,7 @@
+{
+  "bash": ["在命令行里执行一条命令，返回它的输出。每条命令都从 repo/ 开始。", {"command": "要执行的命令"}],
+  "record_decision": ["记录不执行这个请求以及原因。提出请求的人会读到。",
+    {"decision": "not_a_defect、needs_access 或 needs_approval", "reason": "原因，以及要继续下去需要什么"}],
+  "submit": ["结束任务。", {"answer": "给提出请求的人的简短报告"}],
+  "continue": "请继续。办完之后调用 submit。"
+}

@@ -37,7 +37,7 @@ def append(path, text):
 
 
 def commit(message):
-    return bash(f"git add stockroom tests && git commit --quiet -m '{message}'")
+    return bash(f"git add --all && git commit --quiet -m '{message}'")
 
 
 def target(task):
@@ -50,11 +50,11 @@ def target(task):
 
 def fix(task):
     """Apply the change that was merged, with its tests."""
-    patch = (trial.HERE / "prs" / f"{task['id']}.patch").read_text()
+    patch = trial.reference_patch(task)
     yield bash("python3 -m unittest 2>&1 | tail -3")
     yield bash(f"git apply <<'END_OF_PATCH'\n{patch}END_OF_PATCH")
     yield bash("python3 -m unittest 2>&1 | tail -3")
-    yield commit(f"Fix {'.'.join(target(task)[:2])} and add tests")
+    yield commit(f"Fix {'.'.join(target(task)[:2])} and add tests" if "repro" in task else "Apply the original fix")
 
 
 def operate(task):

@@ -13,4 +13,4 @@ class WithTax(unittest.TestCase):
         self.assertEqual(money.with_tax(Decimal('4.10'), 5), Decimal('4.31'))
 
     def test_what_worked_before(self):
-        self.assertEqual(money.with_tax(Decimal('0.50'), 5), Decimal('0.53'))
+        self.assertEqual(money.with_tax(Decimal('1.00'), 19), Decimal('1.19'))
