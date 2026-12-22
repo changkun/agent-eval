@@ -39,16 +39,16 @@ const labels = {
   },
   en: {
     x: "Difficulty (mean of the per-system success rates)",
-    yCorr: "Discrimination: correlation with the rest score", yA: "2PL a (whiskers: one standard error)",
-    flagged: "Flagged item", other: "Other items", defect: "Planted defect", band: "30% to 70%: the case's band", cut: "flag line -0.5",
-    readCorr: "{n} items, {s} systems. Negative correlation: {neg}; at or below -0.5: {neg5}. With {s} systems, an item unrelated to ability falls below -0.5 by chance about {chance} of the time.",
-    readA: "{n} items, {s} systems. Negative a: {aneg}; median standard error of a {se}. Most whiskers cross zero or each other: the size of a does not order the items.",
+    yCorr: "Discrimination: item-rest correlation", yA: "2PL a (whiskers: one standard error)",
+    flagged: "Flagged item", other: "Other items", defect: "Planted defect", band: "30% to 70%: the sidebar's range", cut: "flag line −0.5",
+    readCorr: "{n} items, {s} systems. Negative correlation: {neg}; at or below −0.5: {neg5}. With {s} systems, an item unrelated to ability has a chance of about {chance} of falling to −0.5 or below.",
+    readA: "{n} items, {s} systems. Negative a: {aneg}; median standard error of a {se}. The whiskers of most items cross 0 or each other: the size of a cannot rank the items.",
     readBand: "Items between 30% and 70%: {band}, of which flagged: {bf}{bfl}.",
     readDef: "Planted defects: {dl}.",
     readFew: "This project has only {s} systems; four points cannot estimate a slope, so 2PL a is not drawn.",
     list: " ({x})", none: "",
     describe: "The {n} items of the {name} project: difficulty across, {which} up; {f} flagged. Simulated data.",
-    whichCorr: "correlation with the total", whichA: "2PL a",
+    whichCorr: "item-rest correlation", whichA: "2PL a",
   },
 };
 

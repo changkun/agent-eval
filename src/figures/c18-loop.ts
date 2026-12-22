@@ -27,13 +27,13 @@ const labels = {
   },
   en: {
     run: "Run", runNote: "current version's items × systems × trials; the anchor items every time",
-    matrix: "Result matrix", matrixNote: "each item's difficulty, discrimination, fit, infrastructure errors and grader disagreement",
+    matrix: "Result matrix", matrixNote: "each item's difficulty, discrimination, and fit; infrastructure errors and rater disagreement",
     flags: "Pick items to read", flagsNote: "a few from each end of the success-rate ranking, plus those a rule flags",
-    read: "Read transcripts", readNote: "transcripts, grader verdicts and the reference: is the item at fault, or the system?",
-    decide: "Fix, retire or keep", decideNote: "fix: change the prompt, environment or grader, fresh id; retire: out of the score, kept on file; keep: write down why it is truly hard or easy",
-    version: "Task set, next version", versionNote: "version number and change list; anchor items untouched, to put both versions on one scale",
+    read: "Read transcripts", readNote: "a person reads transcripts, grader verdicts, and the reference answer: is the item at fault, or the system?",
+    decide: "Fix, retire, or keep", decideNote: "fix: change the task text, environment, or grader, new id; retire: out of the score, kept on file; keep: write down why it is hard or easy by nature",
+    version: "Item set, next version", versionNote: "version number and change list; anchor items untouched, to put both versions on one scale",
     next: "next round",
-    describe: "The item review loop: running the current version gives the result matrix and each item's statistics; the items at both ends of the success-rate ranking and those a rule flags go to a person who reads their transcripts and decides to fix, retire or keep each one; the changes give the task set its next version, anchor items untouched, and the next round runs that version.",
+    describe: "The item review loop: running the current version gives the result matrix and each item's statistics; the items at both ends of the success-rate ranking and those a rule flags go to a person who reads their transcripts and decides to fix, retire, or keep each one; the changes give the item set its next version, anchor items untouched, and the next round runs that version.",
   },
 };
 

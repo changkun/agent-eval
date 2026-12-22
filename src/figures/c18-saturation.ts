@@ -38,7 +38,7 @@ const labels = {
   en: {
     x: "The 500 items of SWE-bench Verified", all: "all top {k} resolve", some: "some resolve, some do not", none: "none of the top {k} resolve",
     read: "By {d0} the top {k} resolved {lo0}% to {hi0}%, and {s0} items told them apart. By {d1} the top {k} resolved {lo1}% to {hi1}%; all of them resolve {all1} items, none resolves {none1}, and only {s1} items still separate them.",
-    describe: "Of SWE-bench Verified's 500 items, by {d1} all top {k} resolve {all1}, none resolves {none1}, and {s1} split them; at the end of 2024, {s0} split them. Public data from SWE-bench/experiments, 13 December 2026.",
+    describe: "Of SWE-bench Verified's 500 items, by {d1} all top {k} resolve {all1}, none resolves {none1}, and {s1} split them; at the end of 2024, {s0} split them. Public data from SWE-bench/experiments, December 13, 2026.",
   },
 };
 

@@ -35,15 +35,15 @@ const labels = {
   en: {
     x: "Items, from hardest (left) to easiest (right)",
     scale: "This system's success rate on this item", flagged: "Flagged item", defect: "Defect planted on purpose",
-    r_fail: "all systems fail", r_ceiling: "nearly every trial succeeds", r_neg: "negative discrimination", r_misfit: "poor model fit",
-    r_infra: "many infrastructure errors", r_dis: "graders disagree",
+    r_fail: "all systems fail", r_ceiling: "almost all trials succeed", r_neg: "negative discrimination", r_misfit: "poor model fit",
+    r_infra: "many infrastructure errors", r_dis: "raters disagree often",
     k_wrong_reference: "wrong reference answer", k_leak: "leaked answer or lenient check", k_negative_discrimination: "negative discrimination",
     k_infra: "failures mostly from infrastructure", k_ambiguous: "two readings of the task",
-    read: "{n} items by {s} systems under test. Flagged items: {f}: {fl}.",
-    readDef: "Defects the generator planted on purpose: {d}: {dl}. Caught: {caught}; missed: {miss}. Flagged items without a defect: {clean}{cl}; they are truly hard, truly easy, or ordered against the systems by chance.",
-    readHidden: "Read the flagged items first, then turn on “Mark planted defects” to check them.",
+    read: "{n} items × {s} systems under test. Flagged items, {f}: {fl}.",
+    readDef: "Defects planted on purpose when the data were generated, {d}: {dl}. Flagged: {caught}; missed: {miss}. Flagged items without a defect: {clean}{cl}; they are truly hard, truly easy, or have a negative correlation by chance.",
+    readHidden: "Read the flagged items first, then turn on \"Mark planted defects\" to check your answers.",
     caughtMark: " (flagged)", missMark: " (not flagged)", list: ": {x}", none: "",
-    describe: "Result matrix of the {name} project: {n} items by {s} systems under test, sorted by difficulty; items.py flags {f} items. Simulated data.",
+    describe: "Result matrix of the {name} project: {n} items × {s} systems under test, sorted by difficulty; items.py flags {f} items. Simulated data.",
   },
 };
 
