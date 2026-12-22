@@ -26,7 +26,7 @@ from headings import pages, table  # noqa: E402
 HAN = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]')
 MONTHS = 'January February March April May June July August September October November December'.split()
 MONTH = re.compile(r'\b(' + '|'.join(MONTHS) + r')\b')
-BRITISH = re.compile(r'\b\w*(?:behaviour|colour|favour|labell(?:ed|ing)|modell(?:ed|ing)|cancell(?:ed|ing)|travell(?:ed|ing|er)|organis|randomis|summaris|normalis|optimis|recognis|generalis(?!t)|judgement|catalogue|defence|licence|centre|analys(?:e|ed|ing)\b|artefact|programme\b|whilst|grey\b)\w*', re.I)
+BRITISH = re.compile(r'\b\w*(?:behaviour|colour|favour|labell(?:ed|ing)|modell(?:ed|ing)|cancell(?:ed|ing)|travell(?:ed|ing|er)|organis|randomis|summaris|normalis|optimis(?!t)|recognis|generalis(?!t)|judgement|catalogue|defence|licence|centre|analys(?:e|ed|ing)\b|artefact|programme\b|whilst|grey\b)\w*', re.I)
 
 # Hedges, conditions and attributions: the Chinese words, and English words any one of which answers them.
 HEDGES = [
