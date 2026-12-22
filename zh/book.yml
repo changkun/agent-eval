@@ -1,0 +1,96 @@
+# 中文版的结构。章按此顺序编号，附录按此顺序编为附录一到附录九。每章的 front matter 写明状态。
+title: Agent 评估
+subtitle: 测量原理、系统设计与领域实践
+author: 欧长坤
+url: https://changkun.de/agent-eval/
+front:
+  - index.md
+  - preface.md
+parts:
+  - id: foundations
+    title: "基础：评估作为测量问题"
+    intro: foundations/index.md
+    chapters:
+      - foundations/01-agent-vs-model.md
+      - foundations/02-first-run.md
+      - foundations/03-projects.md
+      - foundations/04-validity.md
+      - foundations/05-decisions.md
+  - id: design
+    title: "设计：任务、环境、被测系统、评分"
+    intro: design/index.md
+    chapters:
+      - design/06-tasks.md
+      - design/07-environments.md
+      - design/08-simulated-users.md
+      - design/09-system-config.md
+      - design/10-code-grading.md
+      - design/11-model-grading.md
+      - design/12-human-grading.md
+      - design/13-metrics.md
+  - id: statistics
+    title: "统计与结果解释"
+    intro: statistics/index.md
+    chapters:
+      - statistics/14-intervals.md
+      - statistics/15-one-system.md
+      - statistics/16-variance.md
+      - statistics/17-comparison.md
+      - statistics/18-items.md
+      - statistics/19-transcripts.md
+      - statistics/20-reporting.md
+  - id: infrastructure
+    title: "系统实现：评估基础设施"
+    intro: infrastructure/index.md
+    chapters:
+      - infrastructure/21-architecture.md
+      - infrastructure/22-execution.md
+      - infrastructure/23-grading-pipeline.md
+      - infrastructure/24-development.md
+  - id: domains
+    title: "分领域的评估设计"
+    intro: domains/index.md
+    chapters:
+      - domains/25-coding.md
+      - domains/26-web.md
+      - domains/27-conversation.md
+      - domains/28-research.md
+      - domains/29-workflows.md
+      - domains/30-long-horizon.md
+      - domains/31-autonomy.md
+      - domains/32-patterns.md
+  - id: adversarial
+    title: "安全与对抗条件下的评估"
+    intro: adversarial/index.md
+    chapters:
+      - adversarial/33-integrity.md
+      - adversarial/34-eval-awareness.md
+      - adversarial/35-safety.md
+      - adversarial/36-red-teaming.md
+  - id: production
+    title: "生产环境与组织实践"
+    intro: production/index.md
+    chapters:
+      - production/37-tracing.md
+      - production/38-online.md
+      - production/39-governance.md
+  - id: frontiers
+    title: "开放前沿问题"
+    intro: frontiers/index.md
+    chapters:
+      - frontiers/40-measurement-gap.md
+      - frontiers/41-no-ground-truth.md
+      - frontiers/42-extrapolation.md
+      - frontiers/43-changing-subject.md
+appendices:
+  - appendix/a-design-doc.md
+  - appendix/b-report-checklist.md
+  - appendix/c-stats.md
+  - appendix/d-benchmarks.md
+  - appendix/e-frameworks.md
+  - appendix/f-grader-tests.md
+  - appendix/g-glossary.md
+  - appendix/h-exercises.md
+  - appendix/i-regulation.md
+back:
+  - bibliography.md

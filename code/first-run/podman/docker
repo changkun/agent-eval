@@ -1,0 +1,19 @@
+#!/bin/sh
+# 让 Inspect 的 Docker 沙箱在 Podman 上运行：把 docker 命令原样交给 podman。
+# 有两处不同：
+# 1. `docker version` 报告 24.0.6。Inspect 要求 Docker Engine 24.0.6 或更新的版本，
+#    Podman 报告的是它自己的版本号（例如 6.0.2），两套编号不能比较。
+#    这里只跳过版本号的比较，不保证 Podman 与 Docker Engine 处处一致。
+# 2. macOS 上，podman 命令默认每次都经 SSH 连进虚拟机，几十个试验同时进行时连接会被拒绝；
+#    这里改走虚拟机转发到本机的套接字。
+if [ -z "$CONTAINER_HOST" ] && [ "$(uname)" = Darwin ]; then
+  sock=$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}' 2>/dev/null)
+  [ -S "$sock" ] && export CONTAINER_HOST="unix://$sock"
+fi
+if [ "$1" = version ]; then
+  podman info >/dev/null || exit 1
+  echo '{"Client":{"Version":"24.0.6"},"Server":{"Version":"24.0.6"}}'
+  exit 0
+fi
+export PODMAN_COMPOSE_WARNING_LOGS=false
+exec podman "$@"

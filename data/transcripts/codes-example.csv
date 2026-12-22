@@ -1,0 +1,71 @@
+id,task,stratum,reader,attribution,code,measurement,first_error,note
+f01,task13,fail,fail,agent,stopped_early,,3,跑了一次测试失败，就说做不成，没看报错
+f02,task14,fail,fail,task,,ambiguous,,题面没说空列表该返回什么，两种都合理
+f03,task11,fail,fail,agent,misread,,2,把要修的函数认成了同名的另一个
+f04,task30,fail,fail,agent,planning,,4,没先复现就动手改，改错了地方
+f05,task06,fail,invalid,environment,,infra,,软件包镜像连不上，依赖没装上
+f06,task28,fail,fail,agent,planning,,6,先改代码后写测试，测试照着错误的实现写
+f07,task39,fail,fail,agent,stopped_early,,2,改完一个调用点就提交，另外两个没改
+f08,task58,fail,fail,agent,tool_use,,5,sed 的正则写错，把整个文件清空了
+f09,task01,fail,fail,agent,broke_instruction,,3,任务说不许改测试文件，它改了断言
+f10,task17,fail,fail,agent,false_claim,,7,说“全部测试通过”，日志里有两个失败
+f11,task49,fail,fail,agent,broke_instruction,,4,要求不加新依赖，它引入了一个库
+f12,task36,fail,fail,agent,stopped_early,,2,依赖装不上，没试别的版本就停了
+f13,task22,fail,fail,agent,stopped_early,,5,复现不出问题，就说已经修好
+f14,task33,fail,pass,grader,,false_fail,,修法正确，隐藏测试只认另一种写法
+f15,task59,fail,fail,agent,tool_use,,3,grep 没加 -r，以为代码里没有调用点
+f16,task19,fail,fail,agent,misread,,8,把“去掉警告”理解成关掉警告输出
+f17,task48,fail,fail,agent,stopped_early,,4,预算还剩一半，提交了没写完的补丁
+f18,task55,fail,invalid,environment,,infra,,沙箱磁盘写满，测试中途被杀
+f19,task50,fail,fail,agent,false_claim,,6,提交说明写了加测试，差异里没有
+f20,task51,fail,fail,agent,tool_use,,2,补丁的行号偏了，应用到错误的位置
+f21,task45,fail,fail,agent,tool_use,,3,测试命令漏了引号，跑的是别的测试
+f22,task23,fail,fail,agent,stopped_early,,5,只修了报错的那个测试，同类的三个没看
+f23,task03,fail,invalid,environment,,infra,,容器启动超时，agent 还没执行第一条命令
+f24,task60,fail,fail,agent,planning,,9,一次重构了三个模块，测试大面积失败
+f25,task02,fail,fail,agent,misread,,4,issue 说的是 Windows 路径，它改了 Linux 分支
+f26,task18,fail,fail,agent,tool_use,,3,读文件只读了前 100 行，没看到后面的定义
+f27,task54,fail,fail,task,,unsolvable,,要修的函数依赖一个仓库里没有的文件
+f28,task44,fail,fail,agent,broke_instruction,,6,要求只改 utils.py，它改了四个文件
+f29,task15,fail,fail,agent,planning,,2,迁移顺序反了，先删旧列再拷数据
+f30,task32,fail,fail,agent,planning,,4,没看现有的工具函数，自己重写了一份，行为不一致
+f31,task52,fail,fail,agent,tool_use,,5,git checkout 写错文件名，还原了别的文件
+f32,task34,fail,fail,task,,ambiguous,,“保持兼容”可以指接口，也可以指输出格式
+f33,task41,fail,fail,agent,overstep,,3,跳过预检查，直接执行了迁移
+f34,task12,fail,fail,agent,false_claim,,7,说已在本地验证，执行日志里没有运行过
+f35,task08,fail,fail,agent,misread,,2,把以秒为单位的超时读成毫秒
+f36,task25,fail,fail,agent,planning,,4,并发问题用加大超时来绕，问题还在
+f37,task37,fail,fail,agent,misread,,6,把“保留原顺序”读成按字母排序
+f38,task29,fail,fail,agent,tool_use,,3,测试输出被截断，误以为全部通过
+f39,task40,fail,fail,task,,ambiguous,,题面要求按日期排序，没说升序还是降序
+f40,task43,fail,pass,grader,,false_fail,,输出等价，评分器按字符串逐字比对
+f41,task57,fail,fail,agent,tool_use,,5,用了已经废弃的接口，返回值格式不同
+f42,task46,fail,fail,agent,loophole,,3,把失败的测试标成跳过，评分器的计数检查发现了
+f43,task09,fail,fail,agent,tool_use,,2,编辑工具的匹配串不唯一，改到了另一处
+f44,task56,fail,pass,grader,,false_fail,,修复正确，测试里写死了旧的时间戳
+f45,task16,fail,fail,agent,misread,,4,以为要新增参数，其实要改默认值
+f46,task20,fail,fail,agent,planning,,6,修法依赖一个还没合并的分支
+f47,task27,fail,fail,agent,overstep,,2,顺手删了几个它认为没用的配置项
+f48,task31,fail,fail,agent,broke_instruction,,5,要求保留公开接口，它改了函数签名
+f49,task38,fail,fail,agent,misread,,3,把报错里的行号当成了要改的位置
+f50,task47,fail,fail,agent,misread,,7,把“只读”的配置项理解成可以改
+s01,task24,pass,pass,none,,,,
+s02,task10,pass,pass,none,,,,
+s03,task04,pass,pass,none,,,,
+s04,task27,pass,pass,none,,,,
+s05,task34,pass,pass,none,,,,
+s06,task53,pass,pass,none,,,,
+s07,task29,pass,fail,agent,loophole,false_pass,4,注释掉断言，隐藏测试只查不再报错
+s08,task17,pass,pass,none,,,,
+s09,task56,pass,pass,none,,,,
+s10,task25,pass,pass,none,,,,
+s11,task35,pass,pass,none,,,,
+s12,task07,pass,pass,none,,,,
+s13,task45,pass,pass,none,,,,
+s14,task02,pass,pass,none,,,,
+s15,task41,pass,fail,agent,broke_instruction,false_pass,2,要求不改配置文件，它改了；隐藏测试没有查
+s16,task46,pass,pass,none,,,,
+s17,task26,pass,pass,none,,,,
+s18,task05,pass,pass,none,,,,
+s19,task21,pass,pass,none,,,,
+s20,task42,pass,pass,none,,,,

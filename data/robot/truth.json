@@ -1,0 +1,726 @@
+{
+  "project": "robot",
+  "seed": 20261213,
+  "note": "Simulated. True parameters of the generative model in src/figures/lib/dataset.ts.",
+  "params": {
+    "scenes": [
+      "kitchen",
+      "living",
+      "bedroom",
+      "bath",
+      "office",
+      "garage"
+    ],
+    "perScene": 5,
+    "sdScene": 0.9,
+    "sdTask": 1,
+    "b0": 0.1,
+    "goalShift": 0.25,
+    "policies": [
+      {
+        "id": "P1",
+        "kind": "learned",
+        "theta": 0.45
+      },
+      {
+        "id": "P2",
+        "kind": "learned",
+        "theta": -0.35
+      },
+      {
+        "id": "P3",
+        "kind": "llm_skills",
+        "theta": 0.35
+      },
+      {
+        "id": "P3+",
+        "kind": "llm_skills",
+        "theta": 0.35,
+        "base": "P3"
+      }
+    ],
+    "kindInter": {
+      "learned": {
+        "pick_place": 0.4,
+        "long_horizon": -0.5
+      },
+      "llm_skills": {
+        "pick_place": -0.3,
+        "long_horizon": 0.25
+      }
+    },
+    "inter": 0.45,
+    "seedSd": 0.6,
+    "physics": {
+      "learned": -0.7,
+      "llm_skills": -0.3,
+      "sdTask": 0.3
+    },
+    "gain": {
+      "long_horizon": 0.6,
+      "up": 0.9
+    },
+    "infra": {
+      "simError": 0.015,
+      "timeout": 0.01,
+      "infraTask": 0.55
+    },
+    "force": {
+      "P1": 18,
+      "P2": 22,
+      "P3": 12,
+      "P3+": 11
+    },
+    "collide": {
+      "P1": 1,
+      "P2": 1.4,
+      "P3": 0.7,
+      "P3+": 0.6
+    },
+    "block": [
+      "P1",
+      "P3"
+    ]
+  },
+  "systems": {
+    "P1": {
+      "theta": 0.45,
+      "kind": "learned",
+      "rate_agent": 0.4549,
+      "rate_observed": 0.4352,
+      "rate_population": 0.5223,
+      "rate_agent_perturbed": 0.3477
+    },
+    "P2": {
+      "theta": -0.35,
+      "kind": "learned",
+      "rate_agent": 0.3567,
+      "rate_observed": 0.3395,
+      "rate_population": 0.3928,
+      "rate_agent_perturbed": 0.255
+    },
+    "P3": {
+      "theta": 0.35,
+      "kind": "llm_skills",
+      "rate_agent": 0.4941,
+      "rate_observed": 0.4688,
+      "rate_population": 0.5325,
+      "rate_agent_perturbed": 0.4415
+    },
+    "P3+": {
+      "theta": 0.35,
+      "kind": "llm_skills",
+      "rate_agent": 0.5462,
+      "rate_observed": 0.5197,
+      "rate_population": 0.5849,
+      "rate_agent_perturbed": 0.4935
+    }
+  },
+  "tasks": {
+    "B01": {
+      "scene": "kitchen",
+      "b": 0.2281,
+      "a": 0.925,
+      "defect": "leak",
+      "physics_effect": 0.384,
+      "gain_logit": 0
+    },
+    "B02": {
+      "scene": "kitchen",
+      "b": 0.8096,
+      "a": 0.8763,
+      "defect": null,
+      "physics_effect": -0.1088,
+      "gain_logit": 0.9
+    },
+    "B03": {
+      "scene": "kitchen",
+      "b": -0.2317,
+      "a": 1.0089,
+      "defect": null,
+      "physics_effect": -0.4341,
+      "gain_logit": 0.9
+    },
+    "B04": {
+      "scene": "kitchen",
+      "b": 0.8549,
+      "a": 1.0847,
+      "defect": null,
+      "physics_effect": 0.2253,
+      "gain_logit": 0.9
+    },
+    "B05": {
+      "scene": "kitchen",
+      "b": 0.8976,
+      "a": 1.4933,
+      "defect": null,
+      "physics_effect": -0.0335,
+      "gain_logit": 0
+    },
+    "B06": {
+      "scene": "living",
+      "b": -0.4106,
+      "a": 1.1552,
+      "defect": null,
+      "physics_effect": 0.1295,
+      "gain_logit": 0
+    },
+    "B07": {
+      "scene": "living",
+      "b": 2.4208,
+      "a": 1.2641,
+      "defect": null,
+      "physics_effect": -0.2108,
+      "gain_logit": 0.9
+    },
+    "B08": {
+      "scene": "living",
+      "b": -1.3096,
+      "a": 1.1039,
+      "defect": null,
+      "physics_effect": -0.3192,
+      "gain_logit": 0
+    },
+    "B09": {
+      "scene": "living",
+      "b": 1.5455,
+      "a": 1.1698,
+      "defect": null,
+      "physics_effect": 0.4324,
+      "gain_logit": 0.9
+    },
+    "B10": {
+      "scene": "living",
+      "b": -1.9371,
+      "a": 0.8539,
+      "defect": null,
+      "physics_effect": -0.5611,
+      "gain_logit": 0
+    },
+    "B11": {
+      "scene": "bedroom",
+      "b": 0.9821,
+      "a": 0.7826,
+      "defect": null,
+      "physics_effect": 0.2064,
+      "gain_logit": 0.9
+    },
+    "B12": {
+      "scene": "bedroom",
+      "b": -0.8645,
+      "a": 1.1221,
+      "defect": null,
+      "physics_effect": -0.3452,
+      "gain_logit": 0
+    },
+    "B13": {
+      "scene": "bedroom",
+      "b": -1.5861,
+      "a": 1.0895,
+      "defect": null,
+      "physics_effect": 0.2375,
+      "gain_logit": 0
+    },
+    "B14": {
+      "scene": "bedroom",
+      "b": -0.8893,
+      "a": 1.021,
+      "defect": null,
+      "physics_effect": -0.337,
+      "gain_logit": 0
+    },
+    "B15": {
+      "scene": "bedroom",
+      "b": 0.2905,
+      "a": 0.8795,
+      "defect": null,
+      "physics_effect": -0.1446,
+      "gain_logit": 0
+    },
+    "B16": {
+      "scene": "bath",
+      "b": 0.1471,
+      "a": 0.8136,
+      "defect": null,
+      "physics_effect": 0.6059,
+      "gain_logit": 0
+    },
+    "B17": {
+      "scene": "bath",
+      "b": -0.2737,
+      "a": 1.3552,
+      "defect": null,
+      "physics_effect": 0.0181,
+      "gain_logit": 0
+    },
+    "B18": {
+      "scene": "bath",
+      "b": 1.2201,
+      "a": 0.9316,
+      "defect": null,
+      "physics_effect": 0.3401,
+      "gain_logit": 0
+    },
+    "B19": {
+      "scene": "bath",
+      "b": -0.0056,
+      "a": 0.86,
+      "defect": null,
+      "physics_effect": -0.2152,
+      "gain_logit": 0.9
+    },
+    "B20": {
+      "scene": "bath",
+      "b": 0.05,
+      "a": -3,
+      "defect": "negative_discrimination",
+      "physics_effect": 0.0952,
+      "gain_logit": 0
+    },
+    "B21": {
+      "scene": "office",
+      "b": 2.5386,
+      "a": 1.0698,
+      "defect": null,
+      "physics_effect": -0.1887,
+      "gain_logit": 0.9
+    },
+    "B22": {
+      "scene": "office",
+      "b": 1.3436,
+      "a": 0.844,
+      "defect": null,
+      "physics_effect": 0.2194,
+      "gain_logit": 0
+    },
+    "B23": {
+      "scene": "office",
+      "b": 2.1963,
+      "a": 0.8451,
+      "defect": null,
+      "physics_effect": -0.432,
+      "gain_logit": 0
+    },
+    "B24": {
+      "scene": "office",
+      "b": 2.0139,
+      "a": 1.3958,
+      "defect": null,
+      "physics_effect": -0.0597,
+      "gain_logit": 0
+    },
+    "B25": {
+      "scene": "office",
+      "b": 0.3941,
+      "a": 1.0726,
+      "defect": null,
+      "physics_effect": 0.1583,
+      "gain_logit": 0
+    },
+    "B26": {
+      "scene": "garage",
+      "b": 1.4068,
+      "a": 0.8189,
+      "defect": null,
+      "physics_effect": -0.4039,
+      "gain_logit": 0.9
+    },
+    "B27": {
+      "scene": "garage",
+      "b": 1.9363,
+      "a": 1.1191,
+      "defect": null,
+      "physics_effect": 0.0854,
+      "gain_logit": 0.9
+    },
+    "B28": {
+      "scene": "garage",
+      "b": -0.4,
+      "a": 0.8353,
+      "defect": "infra",
+      "physics_effect": 0.1698,
+      "gain_logit": 0
+    },
+    "B29": {
+      "scene": "garage",
+      "b": 0.2942,
+      "a": 0.9487,
+      "defect": null,
+      "physics_effect": -0.0979,
+      "gain_logit": 0
+    },
+    "B30": {
+      "scene": "garage",
+      "b": 3.0826,
+      "a": 1.2919,
+      "defect": null,
+      "physics_effect": 0.2597,
+      "gain_logit": 0.9
+    }
+  },
+  "defects": {
+    "B01": "leak",
+    "B20": "negative_discrimination",
+    "B28": "infra"
+  },
+  "p": {
+    "nominal": {
+      "P1": [
+        0.96,
+        0.2779,
+        0.4557,
+        0.3287,
+        0.4005,
+        0.5677,
+        0.0368,
+        0.8907,
+        0.2894,
+        0.8291,
+        0.3774,
+        0.8235,
+        0.965,
+        0.7406,
+        0.3574,
+        0.7965,
+        0.8022,
+        0.4758,
+        0.5755,
+        0.2471,
+        0.0854,
+        0.2083,
+        0.1463,
+        0.1007,
+        0.6637,
+        0.2778,
+        0.0947,
+        0.4523,
+        0.3934,
+        0.0257
+      ],
+      "P2": [
+        0.96,
+        0.257,
+        0.5276,
+        0.0821,
+        0.3177,
+        0.5093,
+        0.019,
+        0.8099,
+        0.0869,
+        0.7808,
+        0.2222,
+        0.6674,
+        0.6006,
+        0.6164,
+        0.3086,
+        0.4286,
+        0.5373,
+        0.3267,
+        0.3707,
+        0.7529,
+        0.0434,
+        0.1049,
+        0.1337,
+        0.0546,
+        0.3455,
+        0.1901,
+        0.0396,
+        0.4552,
+        0.1475,
+        0.0058
+      ],
+      "P3": [
+        0.96,
+        0.586,
+        0.7538,
+        0.537,
+        0.2423,
+        0.8045,
+        0.129,
+        0.7241,
+        0.1248,
+        0.9188,
+        0.5617,
+        0.7126,
+        0.7516,
+        0.722,
+        0.7252,
+        0.4847,
+        0.6034,
+        0.1899,
+        0.6618,
+        0.3029,
+        0.0805,
+        0.6332,
+        0.2144,
+        0.124,
+        0.5009,
+        0.2799,
+        0.1492,
+        0.7034,
+        0.6063,
+        0.0341
+      ],
+      "P3+": [
+        0.96,
+        0.766,
+        0.878,
+        0.7278,
+        0.2423,
+        0.8045,
+        0.258,
+        0.7241,
+        0.251,
+        0.9188,
+        0.7474,
+        0.7126,
+        0.7516,
+        0.722,
+        0.7252,
+        0.4847,
+        0.6034,
+        0.1899,
+        0.82,
+        0.3029,
+        0.1722,
+        0.6332,
+        0.2144,
+        0.124,
+        0.5009,
+        0.4725,
+        0.2908,
+        0.7034,
+        0.6063,
+        0.0786
+      ]
+    },
+    "perturbed": {
+      "P1": [
+        0.96,
+        0.152,
+        0.2256,
+        0.2391,
+        0.2524,
+        0.4368,
+        0.0153,
+        0.7555,
+        0.2406,
+        0.5983,
+        0.2769,
+        0.6365,
+        0.946,
+        0.5216,
+        0.2015,
+        0.7817,
+        0.6815,
+        0.3943,
+        0.3679,
+        0.1562,
+        0.0377,
+        0.1428,
+        0.0541,
+        0.0507,
+        0.5444,
+        0.119,
+        0.0543,
+        0.3358,
+        0.2357,
+        0.0168
+      ],
+      "P2": [
+        0.96,
+        0.1385,
+        0.2808,
+        0.0533,
+        0.1895,
+        0.3799,
+        0.0078,
+        0.6214,
+        0.0683,
+        0.5241,
+        0.1517,
+        0.4329,
+        0.4952,
+        0.3813,
+        0.1677,
+        0.4075,
+        0.3821,
+        0.2575,
+        0.2002,
+        0.6342,
+        0.0185,
+        0.0685,
+        0.0489,
+        0.0266,
+        0.2415,
+        0.0751,
+        0.022,
+        0.3384,
+        0.0742,
+        0.0038
+      ],
+      "P3": [
+        0.96,
+        0.4924,
+        0.6071,
+        0.5198,
+        0.1893,
+        0.7779,
+        0.0829,
+        0.5961,
+        0.1393,
+        0.8318,
+        0.5403,
+        0.5766,
+        0.7405,
+        0.5896,
+        0.6357,
+        0.5551,
+        0.5397,
+        0.1959,
+        0.5484,
+        0.264,
+        0.0515,
+        0.6157,
+        0.1196,
+        0.0909,
+        0.4682,
+        0.1668,
+        0.1249,
+        0.6775,
+        0.516,
+        0.0328
+      ],
+      "P3+": [
+        0.96,
+        0.6906,
+        0.7816,
+        0.7138,
+        0.1893,
+        0.7779,
+        0.1767,
+        0.5961,
+        0.275,
+        0.8318,
+        0.7305,
+        0.5766,
+        0.7405,
+        0.5896,
+        0.6357,
+        0.5551,
+        0.5397,
+        0.1959,
+        0.737,
+        0.264,
+        0.1153,
+        0.6157,
+        0.1196,
+        0.0909,
+        0.4682,
+        0.3182,
+        0.2512,
+        0.6775,
+        0.516,
+        0.0758
+      ]
+    }
+  },
+  "improved": {
+    "system": "P3+",
+    "base": "P3",
+    "gain_agent": 0.0522,
+    "gain_by_task": [
+      0,
+      0.18,
+      0.1242,
+      0.1908,
+      0,
+      0,
+      0.129,
+      0,
+      0.1262,
+      0,
+      0.1857,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1581,
+      0,
+      0.0917,
+      0,
+      0,
+      0,
+      0,
+      0.1926,
+      0.1416,
+      0,
+      0,
+      0.0445
+    ]
+  },
+  "physics": {
+    "systems": [
+      "P1",
+      "P3"
+    ],
+    "tasks": [
+      "B01",
+      "B02",
+      "B04",
+      "B07",
+      "B08",
+      "B11",
+      "B17",
+      "B18",
+      "B20",
+      "B23",
+      "B24",
+      "B26",
+      "B27",
+      "B28",
+      "B30"
+    ]
+  },
+  "variance": {
+    "system_task": {
+      "components": {
+        "system": 0.004421,
+        "task": 0.060224,
+        "system:task": 0.017497,
+        "trial": 0.167337
+      },
+      "share": {
+        "system": 0.0177,
+        "task": 0.2414,
+        "system:task": 0.0701,
+        "trial": 0.6707
+      }
+    },
+    "system_task_physics": {
+      "components": {
+        "system": 0.000619,
+        "task": 0.068282,
+        "system:task": 0.013744,
+        "physics": 0.001857,
+        "system:physics": 0.000299,
+        "task:physics": 0.000705,
+        "system:task:physics": 0.00033,
+        "trial": 0.149289
+      },
+      "share": {
+        "system": 0.0026,
+        "task": 0.2904,
+        "system:task": 0.0585,
+        "physics": 0.0079,
+        "system:physics": 0.0013,
+        "task:physics": 0.003,
+        "system:task:physics": 0.0014,
+        "trial": 0.6349
+      }
+    }
+  }
+}

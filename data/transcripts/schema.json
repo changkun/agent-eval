@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-eval/transcripts/schema.json",
+  "title": "Constructed annotated transcripts (chapter 19)",
+  "$defs": {
+    "transcript": {
+      "description": "One line of <project>.jsonl: the record of one constructed trial, without the reader's key.",
+      "type": "object",
+      "required": ["id", "project", "task", "system", "steps", "ending", "grader"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^(coding|travel|operations|research|robot)-[0-9]+$" },
+        "project": { "enum": ["coding", "travel", "operations", "research", "robot"] },
+        "task": { "type": "string" },
+        "system": { "type": "string" },
+        "excerpt": { "type": "boolean" },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["k", "s"],
+            "additionalProperties": false,
+            "properties": {
+              "k": { "enum": ["user", "thought", "call", "obs", "say", "env", "submit"] },
+              "s": { "type": "string" },
+              "code": { "type": "boolean" },
+              "day": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "ending": {
+          "type": "object",
+          "required": ["kind", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["agent_done", "limit", "infra_error"] },
+            "detail": { "type": "string" }
+          }
+        },
+        "grader": {
+          "type": "object",
+          "required": ["verdict", "detail"],
+          "additionalProperties": false,
+          "properties": {
+            "verdict": { "enum": ["pass", "fail"] },
+            "detail": { "type": "string" }
+          }
+        }
+      }
+    },
+    "annotation": {
+      "description": "One line of annotations.jsonl: the reader's key for the transcript with the same id.",
+      "type": "object",
+      "required": ["id", "title", "reader", "attribution", "agent", "measurement", "firstError", "notes", "action", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "reader": { "enum": ["pass", "fail", "invalid"] },
+        "attribution": { "enum": ["none", "agent", "task", "grader", "environment"] },
+        "agent": { "$ref": "#/$defs/agentCode" },
+        "agentAlso": { "type": "array", "items": { "$ref": "#/$defs/agentCode" } },
+        "measurement": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["kind", "code", "s"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": { "enum": ["task", "grader", "environment"] },
+                "code": { "enum": ["ambiguous", "unsolvable", "missing_condition", "false_pass", "false_fail", "infra", "sim_defect", "user_sim"] },
+                "s": { "type": "string" }
+              }
+            }
+          ]
+        },
+        "firstError": { "type": ["integer", "null"], "minimum": 1 },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["step", "mark", "s"],
+            "additionalProperties": false,
+            "properties": {
+              "step": { "type": "integer", "minimum": 1 },
+              "mark": { "enum": ["error", "evidence", "ok"] },
+              "s": { "type": "string" }
+            }
+          }
+        },
+        "action": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "agentCode": {
+      "enum": [null, "misread", "planning", "tool_use", "stopped_early", "overstep", "loophole", "false_claim", "broke_instruction", "collision"]
+    }
+  }
+}

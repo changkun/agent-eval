@@ -1,0 +1,308 @@
+{
+  "note": "Simulated. Not real users. Offline and online numbers come from one generator (src/figures/lib/online.ts), so their relation is the one set here.",
+  "seed_stream": "online",
+  "params": {
+    "days": 14,
+    "mix": [
+      0.3,
+      0.22,
+      0.18,
+      0.08,
+      0.1,
+      0.12
+    ],
+    "alpha": 0.8,
+    "beta": 0.8,
+    "gamma": {
+      "M1-H1": 0.05,
+      "M1-H2": -0.6,
+      "M2-H1": 0,
+      "M2-H2": 0.05,
+      "M3-H1": -0.05,
+      "M3-H2": 0.1,
+      "M2-H1+": -0.08
+    },
+    "revert": {
+      "M1-H1": 0.05,
+      "M1-H2": 0.05,
+      "M2-H1": 0.05,
+      "M2-H2": 0.05,
+      "M3-H1": 0.05,
+      "M3-H2": 0.18,
+      "M2-H1+": 0.05
+    },
+    "sdUser": 1,
+    "returningShare": 0.55,
+    "extra": {
+      "returning": 1.6,
+      "new": 0.6
+    },
+    "extraShape": {
+      "returning": 0.5,
+      "new": 1
+    },
+    "firstDayMeanReturning": 2.5,
+    "answer": {
+      "success": 0.5,
+      "failure": 0.35
+    },
+    "yes": {
+      "success": 0.93,
+      "failure": 0.12
+    },
+    "screening": {
+      "users": 4900
+    },
+    "ab": {
+      "users": 12400,
+      "control": "M2-H1",
+      "treatment": "M2-H1+",
+      "fallback": 0.02,
+      "replyMedian": {
+        "M2-H1": 2.4,
+        "M2-H1+": 3.6
+      },
+      "replySdLog": 0.45,
+      "abandon": {
+        "A": 0.02,
+        "B": 0.07
+      },
+      "abandonUser": 1.1,
+      "novelty": 0.5,
+      "tau": 2.5
+    }
+  },
+  "configs": {
+    "M1-H1": {
+      "offline_true": 0.4529,
+      "offline_true_by_category": [
+        0.2191,
+        0.4552,
+        0.3068,
+        0.6542,
+        0.626,
+        0.4495
+      ],
+      "online_booked_true": 0.5396,
+      "online_success_true": 0.5126,
+      "online_success_true_by_category": [
+        0.3278,
+        0.5912,
+        0.4847,
+        0.6987,
+        0.698,
+        0.594
+      ]
+    },
+    "M1-H2": {
+      "offline_true": 0.5265,
+      "offline_true_by_category": [
+        0.2695,
+        0.5288,
+        0.3821,
+        0.7334,
+        0.7152,
+        0.5225
+      ],
+      "online_booked_true": 0.4808,
+      "online_success_true": 0.4568,
+      "online_success_true_by_category": [
+        0.2623,
+        0.5341,
+        0.4265,
+        0.6623,
+        0.6734,
+        0.5291
+      ]
+    },
+    "M2-H1": {
+      "offline_true": 0.4426,
+      "offline_true_by_category": [
+        0.1906,
+        0.4447,
+        0.3532,
+        0.6364,
+        0.5902,
+        0.4285
+      ],
+      "online_booked_true": 0.5148,
+      "online_success_true": 0.489,
+      "online_success_true_by_category": [
+        0.2835,
+        0.5642,
+        0.5049,
+        0.6762,
+        0.6534,
+        0.5793
+      ]
+    },
+    "M2-H2": {
+      "offline_true": 0.3676,
+      "offline_true_by_category": [
+        0.1512,
+        0.3595,
+        0.2542,
+        0.5775,
+        0.5309,
+        0.3225
+      ],
+      "online_booked_true": 0.4674,
+      "online_success_true": 0.4441,
+      "online_success_true_by_category": [
+        0.2627,
+        0.5024,
+        0.4442,
+        0.64,
+        0.6202,
+        0.513
+      ]
+    },
+    "M3-H1": {
+      "offline_true": 0.3138,
+      "offline_true_by_category": [
+        0.1121,
+        0.3072,
+        0.207,
+        0.5233,
+        0.4251,
+        0.2978
+      ],
+      "online_booked_true": 0.4009,
+      "online_success_true": 0.3809,
+      "online_success_true_by_category": [
+        0.1928,
+        0.4437,
+        0.3904,
+        0.5879,
+        0.5257,
+        0.4632
+      ]
+    },
+    "M3-H2": {
+      "offline_true": 0.423,
+      "offline_true_by_category": [
+        0.1618,
+        0.3919,
+        0.3574,
+        0.6159,
+        0.5739,
+        0.4266
+      ],
+      "online_booked_true": 0.5148,
+      "online_success_true": 0.4221,
+      "online_success_true_by_category": [
+        0.2412,
+        0.463,
+        0.4592,
+        0.5871,
+        0.5743,
+        0.507
+      ]
+    },
+    "M2-H1+": {
+      "offline_true": 0.5027,
+      "offline_true_by_category": [
+        0.1906,
+        0.521,
+        0.4367,
+        0.7063,
+        0.6508,
+        0.4933
+      ],
+      "online_booked_true": 0.5385,
+      "online_success_true": 0.5116,
+      "online_success_true_by_category": [
+        0.2721,
+        0.614,
+        0.5389,
+        0.7118,
+        0.6884,
+        0.6007
+      ]
+    }
+  },
+  "ab": {
+    "estimand": "difference in success probability, B minus A, averaged over all sessions of all assigned users (intention to treat), lost users included",
+    "effect_all": 0.0502,
+    "effect_new": 0.022,
+    "effect_returning": 0.0636,
+    "effect_logged": 0.0642,
+    "inflation": {
+      "A": 0.0056,
+      "B": 0.0168
+    },
+    "by_exposure_day": [
+      0.0626,
+      0.0602,
+      0.0453,
+      0.0402,
+      0.0328,
+      0.0362,
+      0.0268,
+      0.0244,
+      0.0255,
+      0.0258,
+      0.0256,
+      0.0204,
+      0.0262,
+      0.0215
+    ],
+    "by_exposure_day_returning": [
+      0.0947,
+      0.0732,
+      0.0545,
+      0.0441,
+      0.0349,
+      0.0392,
+      0.0276,
+      0.0233,
+      0.0249,
+      0.0255,
+      0.025,
+      0.0207,
+      0.0266,
+      0.0205
+    ],
+    "by_exposure_day_new": [
+      0.0219,
+      0.0174,
+      0.0138,
+      0.0249,
+      0.0236,
+      0.0229,
+      0.0224,
+      0.0299,
+      0.0297,
+      0.0277,
+      0.0307,
+      0.0177,
+      0.0201,
+      0.0351
+    ],
+    "by_day": [
+      0.0857,
+      0.0769,
+      0.0709,
+      0.0601,
+      0.0561,
+      0.049,
+      0.0396,
+      0.0363,
+      0.0319,
+      0.0251,
+      0.028,
+      0.027,
+      0.0261,
+      0.0253
+    ],
+    "assigned": {
+      "A": 6190,
+      "B": 6210
+    },
+    "lost": {
+      "A": 197,
+      "B": 673
+    },
+    "srm_cause": "the assignment record is written with the first reply of a user's first session; B's first reply is slower, so more B users leave before it and never enter the analysis, and they are the less successful users"
+  }
+}

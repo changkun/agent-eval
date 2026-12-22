@@ -1,0 +1,132 @@
+/* What this book adds to the engine's stylesheet. */
+
+/* The landing page: room between the cover block and the text that follows it. */
+.cover-top { margin-bottom: 1.6em; }
+
+/* Lines of text. No heading, contents entry, caption or paragraph ends in a line of one
+   character (tools/lastline.ts measures it): running text avoids a short last line, and
+   short texts that wrap (headings, entries of a contents list, captions, labels) are set
+   in lines of about equal length. */
+body { text-wrap: pretty; }
+h1, h2, h3, h4, h5, caption, th, summary, .book-subtitle,
+.nav-title, .nav-part-link, .toc a, .book-toc a > span, .bt-part h3, .xref-title, .path-who,
+.callout-title, .fig-hint { text-wrap: balance; }
+
+figcaption { text-wrap: pretty; }
+/* Set by the build (src/hooks.ts, lines): a block's last characters, and a short table
+   cell, which stays on one line also where a trace table's columns may wrap. */
+.nb, .cell-short { white-space: nowrap !important; }
+
+/* A phrase of a Chinese title (src/hooks.ts, lines): it goes to the next line whole,
+   and breaks inside only when it is longer than the line. */
+.ph { display: inline-block; max-width: 100%; }
+
+/* A source page's title is a file's path: on a phone it is set smaller, so it breaks at
+   a slash and not inside the file's name. */
+@media (max-width: 440px) {
+  .source-title { font-size: 1rem !important; }
+  .source-title code { overflow-wrap: break-word; }
+}
+
+/* A part page's chapter list: a title that wraps continues under its first line, beside
+   the number, as the chapter's summary below it does. */
+.part-chapters a { display: flex; }
+.part-ch-num { flex: none; width: 1.75em; min-width: 0; }
+.part-ch-title { text-wrap: balance; }
+.part-chapters p { margin-top: 5px !important; }
+
+/* The contents of the landing page: the columns stand further apart than the lines of
+   one entry, and an entry that wraps keeps its lines closer together than two entries. */
+.book-toc { column-gap: 44px; line-height: 1.28; }
+.bt-part { margin-bottom: 20px; }
+.bt-part h3 { margin-bottom: 6px; }
+.bt-part li a { padding: 3.5px 0; gap: 9px; }
+
+/* A table of terms, dates or functions: the first column, which names the row, keeps
+   its words on one line where it can and the other columns take the rest. */
+.table-wrap td:first-child { min-width: 5.5em; }
+
+/* The preface above the parts in the landing page's contents, and the closing pages
+   below them, set like a part's heading. */
+.toc-frame { margin: 0 0 14px !important; font: 600 14px/1.3 var(--font-ui); }
+.book-toc + .toc-frame { margin-top: 18px !important; }
+.toc-frame a { color: var(--ink); text-decoration: none; }
+.toc-frame a:hover { color: var(--accent-ink); }
+/* One page to a line: a title with a space of its own would read as two pages
+   when pages stand side by side. */
+.toc-frame a { display: block; width: fit-content; }
+.toc-frame a + a { margin-top: 7px; }
+
+/* Chinese has no italic: the browser would slant the characters. A quoted passage in
+   the Chinese edition (a sample statement, a press release) stands upright, set off by
+   its indent and colour alone. */
+html[lang="zh"] .article blockquote { font-style: normal; }
+
+/* The boxes of this book. Each is set off by its surface and a hairline frame; none
+   carries a colored bar on its edge. */
+
+/* 事例: the public event a chapter opens with. Its title starts with the date it is
+   current as of, so the reader sees how old the example is before reading it. */
+.callout-case { --c: var(--accent-ink); --surface: var(--bg-2); border-color: var(--rule); }
+.callout-case .callout-title { font-size: 14px; }
+
+/* 问题与原则: what the chapter asks, what carries over to other domains, and the
+   simplest design that would do. Three labelled lines, compact. */
+.callout-principle { --c: var(--ink); --surface: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, var(--rule)); }
+.callout-principle .callout-body p { margin: 0 0 6px; }
+.callout-principle strong { color: var(--accent-ink); }
+
+/* 进阶: closed until opened; the label says it can be skipped. */
+.callout-advanced { --c: var(--ink-2); --surface: var(--bg); border-style: dashed; }
+.callout-advanced > summary .callout-label::after { content: " · 需要概率统计基础，可跳过"; font-weight: 400; color: var(--ink-3); }
+.callout-advanced[open] { --surface: var(--bg-2); border-style: solid; }
+.callout-advanced h4 { font: 600 14.5px/1.4 var(--font-ui); margin: 1.1em 0 .4em; color: var(--ink); }
+
+/* 业务场景: a design card. Its table of the nine design variables keeps the variable's
+   name on one line and gives the rest of the width to the choice. */
+.callout-scenario { --c: var(--ink-2); --surface: var(--bg-2); border-color: var(--rule-strong); }
+.callout-scenario .table-wrap td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink-2); }
+
+/* 设计练习 */
+.callout-exercise { --surface: var(--bg); }
+
+/* A list of terms, fixed choices or sources set as a table: compact rows. */
+.article td, .article th { padding-top: 5px; padding-bottom: 5px; }
+
+/* On a small phone a table of three or four columns stays inside the column: at 400 px
+   and below its cells get less side padding and a lower floor on their width, and at
+   380 px and below its text is 12 px. */
+@media (max-width: 400px) {
+  .article th, .article td { padding-left: 5px; padding-right: 5px; }
+  .article td { min-width: 5em; }
+  .table-wrap td:first-child { min-width: 4.5em; }
+}
+@media (max-width: 380px) { .article table { font-size: 12px; } }
+
+/* A wide table marked .stack (src/hooks.ts, stackTables): on a phone each row is a block,
+   its first cell a heading and every other cell a line led by its column's heading. The
+   headings stay in the page for screen readers but are not drawn. */
+@media (max-width: 600px) {
+  .stack .table-wrap { overflow: visible; }
+  .stack table, .stack tbody, .stack tr, .stack td { display: block; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack tr { border-bottom: 1px solid var(--rule); padding: 6px 0 7px; }
+  .stack td { border: 0; padding: 1px 7px; min-width: 0 !important; }
+  .stack td:first-child { font-weight: 600; padding-bottom: 3px; }
+  .stack td + td::before { content: attr(data-label) "："; color: var(--ink-2); }
+}
+
+/* The two widest grids, marked .stack-wide as well, need about 745 px of window. From 601
+   to 760 px each of their rows runs as one paragraph: the first cell in bold, then every
+   other cell led by its column's heading, the cells parted by "；". A heading stays whole
+   and on the line of its cell's first character. */
+@media (min-width: 601px) and (max-width: 760px) {
+  .stack-wide .table-wrap { overflow: visible; }
+  .stack-wide table, .stack-wide tbody, .stack-wide tr { display: block; }
+  .stack-wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack-wide tr { border-bottom: 1px solid var(--rule); padding: 6px 7px 7px; }
+  .stack-wide td { display: inline; border: 0; padding: 0; }
+  .stack-wide td:first-child { font-weight: 600; margin-right: 0.6em; }
+  .stack-wide td + td::before { content: attr(data-label) "：\2060"; color: var(--ink-2); white-space: nowrap; }
+  .stack-wide td + td:not(:last-child)::after { content: "；"; }
+}
