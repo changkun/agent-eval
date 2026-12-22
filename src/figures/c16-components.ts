@@ -85,18 +85,18 @@ const labels = {
   },
   en: {
     "coding.system": "Coding: 6 systems", "coding.model": "Coding: model × harness", "travel.system": "Travel: 6 systems",
-    "travel.seed": "Travel: shared seeds", "travel.judge": "Travel: judge scores twice", "research.expert": "Research: two experts", "robot.system": "Robot: 3 systems",
-    system: "System", model: "Model", harness: "Harness", task: "Task", expert: "Expert severity",
+    "travel.seed": "Travel: shared seeds", "travel.judge": "Travel: judge grades twice", "research.expert": "Research: two experts", "robot.system": "Robot: 3 systems",
+    system: "System", model: "Model", harness: "Harness", task: "Task", expert: "Rater severity",
     "system:task": "System × task", "model:harness": "Model × harness", "model:task": "Model × task", "harness:task": "Harness × task",
     "model:harness:task": "Model × harness × task", "system:expert": "System × expert", "task:expert": "Task × expert", "system:task:expert": "System × task × expert",
-    "task:seed": "Seed (shared by systems)", "system:task:seed": "Trial (on a seed)", "system:task:trial": "Trial", "model:harness:task:trial": "Trial",
-    "system:task:trial:rep": "Judge's repeat score", "system:task:expert:trial": "Expert × trial (residual)",
-    xBin: "Standard deviation (points of success rate)", xScore: "Standard deviation (points on the 1-to-5 scale)",
+    "task:seed": "Seed (shared by systems)", "system:task:seed": "Trial (on the same seed)", "system:task:trial": "Trial", "model:harness:task:trial": "Trial",
+    "system:task:trial:rep": "Judge model regrading", "system:task:expert:trial": "Expert × trial (residual)",
+    xBin: "Standard deviation (percentage points of success rate)", xScore: "Standard deviation (points on the 1-to-5 scale)",
     obj: "Differences between the objects", rel: "Interactions with the object: relative error", abs: "Without the object: absolute error only", truth: "Value the data were generated with",
     read: "{design}, {infra}: generalizability coefficient Eρ² {G} (95% interval {Glo} to {Ghi}), index of dependability Φ {P} ({Plo} to {Phi}). {extra}",
-    agent: "every interrupted trial left out", fail: "timeouts and OOM counted as failures", same: "These data hold only graded trials; both counts agree.",
-    fixedH: "Holding the harness fixed, so that the claim covers these two harnesses only, raises Eρ² to {Gf} ({Gflo} to {Gfhi}).",
-    describe: "Variance components of {design} ({infra}), drawn as standard deviations with 95% intervals. The three largest: {top}. Eρ² {G}, Φ {P}.",
+    agent: "all interrupted trials left out", fail: "timeouts and out-of-memory counted as failures", same: "These data hold only graded trials, so both ways of counting give the same result.",
+    fixedH: "With the harness as a fixed facet, the conclusion covers only these two harnesses, and Eρ² rises to {Gf} ({Gflo} to {Gfhi}).",
+    describe: "Variance components of {design} ({infra}), drawn as standard deviations with 95% intervals. The three largest, in order: {top}. Eρ² {G}, Φ {P}.",
   },
 };
 
@@ -109,7 +109,7 @@ const params = {
     kind: "choice", label: { zh: "中断的试验", en: "Interrupted trials" }, default: "agent", control: "buttons",
     options: [
       { value: "agent", label: { zh: "全部不计", en: "All left out" } },
-      { value: "fail", label: { zh: "超时与内存不足记为失败", en: "Timeouts and OOM as failures" } },
+      { value: "fail", label: { zh: "超时与内存不足记为失败", en: "Timeouts and out-of-memory as failures" } },
     ],
   },
 } as const;

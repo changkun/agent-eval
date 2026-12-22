@@ -127,15 +127,15 @@ const labels = {
     "coding.system": "Coding: systems", "coding.model": "Coding: models, harness random", "coding.fixed": "Coding: models, harness fixed",
     "travel.system": "Travel: systems", "travel.model": "Travel: models, harness random", "robot.system": "Robot: systems", "research.system": "Research: systems",
     x: "Tasks (log scale)", G: "Generalizability coefficient Eρ²", P: "Index of dependability Φ",
-    est: "From the estimated components", band: "95% band", lim: "Limit with endless tasks", here: "Tasks in the data",
-    read: "{design}, {nh}{k} trials per task: the data's {n0} tasks give {coef} {v} (95% interval {lo} to {hi}). {need}",
+    est: "From the estimated components", band: "95% interval", lim: "Limit with infinitely many tasks", here: "Tasks in the data",
+    read: "{design}, {nh}{k} trials per task: the {n0} tasks in the data give {coef} {v} (95% interval {lo} to {hi}). {need}",
     nh: "{h} harnesses, ",
-    need: "On the point estimate, reaching {t} takes about {N} tasks; the lower end of the band needs {Nlo}.",
-    needLo: "On the point estimate, reaching {t} takes about {N} tasks; the lower end of the band does not reach {t} within 1,000 tasks.",
-    never: "However many tasks, the point estimate only reaches {lim}; going higher takes more harnesses, or a claim narrowed to these harnesses.",
-    zero: "The variance between the objects is estimated at zero, and so is the coefficient; the band shows the data allow a fair amount.",
-    already: "The data's number of tasks already reaches {t}.",
-    describe: "Decision study for {design}: {coef} against the number of tasks, {k} trials per task, with a 95% band. At the data's {n0} tasks: {v} ({lo} to {hi}).",
+    need: "By the point estimate, reaching {t} takes about {N} tasks; for the lower end of the interval to reach {t} takes {Nlo}.",
+    needLo: "By the point estimate, reaching {t} takes about {N} tasks; the lower end of the interval does not reach {t} within 1,000 tasks.",
+    never: "However many tasks there are, the point estimate only reaches {lim}; going higher takes more harnesses, or a conclusion narrowed to these harnesses.",
+    zero: "The variance between the objects is estimated as 0, so the coefficient is 0; the interval shows that the data also allow fairly large values.",
+    already: "The number of tasks in the data already reaches {t}.",
+    describe: "Decision study for {design}: {coef} against the number of tasks, {k} trials per task, with the 95% interval. At the {n0} tasks in the data: {v} ({lo} to {hi}).",
   },
 };
 
@@ -147,8 +147,8 @@ const params = {
   coef: {
     kind: "choice", label: { zh: "系数", en: "Coefficient" }, default: "G", control: "buttons",
     options: [
-      { value: "G", label: { zh: "概化系数 Eρ²（名次）", en: "Eρ² (ranks)" } },
-      { value: "P", label: { zh: "依存性指数 Φ（分数本身）", en: "Φ (the scores themselves)" } },
+      { value: "G", label: { zh: "概化系数 Eρ²（名次）", en: "Generalizability coefficient Eρ² (ranking)" } },
+      { value: "P", label: { zh: "依存性指数 Φ（分数本身）", en: "Index of dependability Φ (the score itself)" } },
     ],
   },
   k: { kind: "range", label: { zh: "每个任务的试验次数", en: "Trials per task" }, min: 1, max: 10, default: 5, step: 1 },
@@ -299,7 +299,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c16-dstudy",
-  title: { en: "What more tasks, trials or harnesses would buy", zh: "多加任务、试验或 harness 各能换来多少信度" },
+  title: { en: "How much reliability more tasks, trials, or harnesses bring", zh: "多加任务、试验或 harness 各能换来多少信度" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

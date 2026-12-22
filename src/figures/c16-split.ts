@@ -48,14 +48,14 @@ const labels = {
   },
   en: {
     m: "Model", h: "Harness", mh: "Model × harness", t: "Task", mt: "Model × task", ht: "Harness × task", mht: "Model × harness × task", e: "Trial",
-    tau: "Universe score: differences between objects", rel: "Relative error", abs: "Absolute error only", none: "Left out (fixed facets only)",
-    by: "÷ {d}", whole: "counted whole",
+    tau: "Universe score: differences between objects", rel: "Relative error", abs: "Absolute error only", none: "Not entered (fixed facets only)",
+    by: "÷ {d}", whole: "counted in full",
     read: "{obj}: Eρ² = τ ÷ (τ + δ) = {G}, Φ = τ ÷ (τ + Δ) = {P}. {note}",
     sys: "Ranking fixed systems", modR: "Ranking models, harness random", modF: "Ranking models, harness fixed",
-    noteSys: "Model, harness and their pairing all belong to the system and count as signal.",
-    noteR: "Model × harness is error, and only more harnesses shrink it.",
-    noteF: "Model × harness returns to the universe score: the claim covers these {nh} harnesses only.",
-    describe: "{obj}, {n} tasks, {k} trials per task{nhs}: universe score {tau}, relative error {rel}, absolute-only error {abs}. Eρ² {G}, Φ {P}.",
+    noteSys: "The model, the harness, and their pairing are all part of the system, and all count as signal.",
+    noteR: "Model × harness enters the error, and only more harnesses can shrink it.",
+    noteF: "Model × harness returns to the universe score: the conclusion covers only these {nh} harnesses.",
+    describe: "{obj}, {n} tasks, {k} trials per task{nhs}: universe score {tau}, relative error {rel}, the part that enters only the absolute error {abs}. Eρ² {G}, Φ {P}.",
     nhs: ", {nh} harnesses",
   },
 };
@@ -174,7 +174,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c16-split",
-  title: { en: "The object decides what is signal and what is error", zh: "测量对象决定什么是信号、什么是误差" },
+  title: { en: "The object of measurement decides what is signal and what is error", zh: "测量对象决定什么是信号、什么是误差" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),

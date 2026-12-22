@@ -112,12 +112,12 @@ const labels = {
     describe: "构造的例子：两个 agent 在六种内存上限下的成功率与差（{count}，每个任务 {k} 次试验）。{lim}时，乙 − 甲为 {d} 个百分点（{dlo} 到 {dhi}）。",
   },
   en: {
-    A: "A: lean default approach", B: "B: installs large dependencies first",
-    x: "Memory limit (multiple of the task's specification)", y: "Success rate", yd: "B − A (points)",
-    read: "{count}, {k} trials per task, {lim}: A {a} ({alo} to {ahi}), B {b} ({blo} to {bhi}); B − A {d} points (95% interval {dlo} to {dhi}), {verdict}. Trials killed by the limit: A {ka}, B {kb}.",
+    A: "A: lean approach by default", B: "B: installs large dependencies first",
+    x: "Memory limit (multiple of the task's specification)", y: "Success rate", yd: "B − A (percentage points)",
+    read: "{count}, {k} trials per task, {lim}: A {a} ({alo} to {ahi}), B {b} ({blo} to {bhi}); B − A {d} percentage points (95% interval {dlo} to {dhi}), {verdict}. Trials killed by the limit: A {ka}, B {kb}.",
     fail: "Killed trials counted as failures", out: "Killed trials left out",
-    up: "the interval excludes 0, B higher", down: "the interval excludes 0, A higher", none: "the interval holds 0, no order",
-    describe: "Constructed example: two agents' success rates and their difference under six memory limits ({count}, {k} trials per task). {limCap}, B − A is {d} points ({dlo} to {dhi}).",
+    up: "the interval excludes 0, B higher", down: "the interval excludes 0, A higher", none: "the interval contains 0, no telling which is better",
+    describe: "Constructed example: two agents' success rates and their difference under six memory limits ({count}, {k} trials per task). {limCap}, B − A is {d} percentage points ({dlo} to {dhi}).",
   },
 };
 
@@ -202,7 +202,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c16-resource",
-  title: { en: "The resource limit decides which approach succeeds", zh: "资源配置对成功率的影响" },
+  title: { en: "Effect of the resource configuration on the success rate", zh: "资源配置对成功率的影响" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
