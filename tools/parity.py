@@ -189,6 +189,8 @@ def split_text(s):
     keys = KEY.findall(s)
     s = KEY.sub(' ', s)
     s = re.sub(r'<[^>]*>|@@\w+@@', ' ', s)
+    # a README has a page in each language: README.zh.md beside README.md
+    codes = [c.replace('README.zh.md', 'README.md') for c in codes]
     return {'inline code': codes, 'formula': maths, 'link': links,
             'citation': [k for k in keys if not re.match(r'(?:sec|fig|tbl|eq|exr)-', k)],
             'cross-reference': [k for k in keys if re.match(r'(?:sec|fig|tbl|eq|exr)-', k)]}, s
