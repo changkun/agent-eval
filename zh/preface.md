@@ -36,7 +36,7 @@ status: done
 
 ## 配套材料 {#sec-preface-materials}
 
-随书材料在本书的[公开仓库](https://github.com/changkun/agent-eval)里，也可以只下载[压缩包](@@ROOT@@agent-eval-companion.zip)，压缩包里是仓库的 `data/` 和 `code/` 两个目录。发现正文、练习或代码有错，可以在仓库里[提 issue](https://github.com/changkun/agent-eval/issues)。
+随书材料在本书的[公开仓库](https://github.com/changkun/agent-eval)里，也可以只下载[压缩包](@@ROOT@@agent-eval-companion.zip)，压缩包里是仓库的三个目录：`data/` 是模拟的试验数据，`code/` 是分析脚本，`projects/` 是五个贯穿项目可以运行的起步版本。发现正文、练习或代码有错，可以在仓库里[提 issue](https://github.com/changkun/agent-eval/issues)。
 
 `data/` 是随书试验数据集：五个项目各有一份逐次试验的结果表，记录每个被测系统在每个任务上每次试验的结果、步数、token 和用时；结果在编码、旅行和机器人项目里是成败，在长期经营项目里是期末资金，在开放式研究项目里是专家评分。这些数据是用固定种子模拟出来的，不是真实 agent 的运行记录，书中凡用到它的地方都标明“模拟数据”。模拟的好处是真值已知：生成数据所用的参数和每个系统的真值（成功概率、期末资金或评分的期望）写在 `truth.json` 里，读者用书中的方法估计完，可以对照真值，看区间是否覆盖了它、两个系统的差别是否被正确地检出。数据怎样生成、每一列的含义见 `data/README.zh.md`。
 
