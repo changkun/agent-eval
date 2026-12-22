@@ -66,11 +66,11 @@ const labels = {
     y: "50% time horizon (hours, log scale)", x: "Model release date",
     frontier: "Frontier model", other: "Not frontier", i80: "80% interval", i95: "95% interval",
     trend: "METR's fitted trend", thr: "Threshold {t} h (hypothetical)", thrShort: "Threshold {t} h",
-    lim30: "Longest TH1.1 task, 30 h", lim200: "Longest task in combined suite, 200 h",
+    lim30: "Longest TH1.1 task, 30 h", lim200: "Longest task in combined set, 200 h",
     sep: ", ", none: "none",
-    readLow: "Decision: argue that the 50% horizon is below the threshold, i.e. {t}-hour tasks succeed less than half the time, which needs the upper end of the 95% interval below the threshold. The threshold is for illustration; METR gives no danger line in hours. {k} models support this: {yes}. {m} intervals straddle the threshold and support neither conclusion.",
-    readHigh: "Decision: establish that the 50% horizon is above the threshold, i.e. {t}-hour tasks succeed more than half the time, which needs the lower end of the 95% interval above it. The threshold is for illustration; METR gives no danger line in hours. {k} models support this: {yes}. {m} intervals straddle the threshold and support neither conclusion.",
-    describe: "METR's 50% time horizons of 15 models with their intervals, by release date. With a hypothetical threshold of {t} h, {k} models' intervals support the chosen conclusion and {m} straddle the threshold. The newest models' upper ends lie far beyond the longest task in the suite.",
+    readLow: "Decision: argue that the 50% horizon is below the threshold, i.e. {t}-hour tasks succeed less than half the time, which needs the upper end of the 95% interval below the threshold. The threshold is set for illustration; METR gives no danger line in hours. {k} models support this: {yes}. {m} intervals straddle the threshold and support neither conclusion.",
+    readHigh: "Decision: establish that the 50% horizon is above the threshold, i.e. {t}-hour tasks succeed more than half the time, which needs the lower end of the 95% interval above it. The threshold is set for illustration; METR gives no danger line in hours. {k} models support this: {yes}. {m} intervals straddle the threshold and support neither conclusion.",
+    describe: "METR's 50% time horizons of 15 models with their intervals, by release date. With a hypothetical threshold of {t} h, {k} models' intervals support the chosen conclusion and {m} straddle the threshold. The newest models' upper ends lie far beyond the longest task in the set.",
   },
 };
 

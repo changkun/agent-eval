@@ -8,7 +8,7 @@
 // model's balance, the presentation model). The validity argument of chapter 4 checks
 // the chain from the bottom; its four inferences do not pair one to one with the four
 // steps (scoring checks the evidence, generalization the tasks and counts,
-// extrapolation the claim against the task population, decision the decision). On
+// extrapolation the conclusion against the task population, decision the decision). On
 // a phone the four steps stand in a column, the variables beside them, and the
 // validity argument is a box under them.
 
@@ -42,9 +42,9 @@ const labels = {
     vEvidence: "Grading, metric, trials, statistics", vEvidenceNote: "ECD: evidence model, the assembly model's precision targets",
     vTasks: "Task distribution, environment", vTasksNote: "ECD: task model, assembly and presentation models",
     order: "design order", fixes: "fixes",
-    validity: "The validity argument (chapter 4) checks it starting from scoring: scoring checks the evidence, generalization the tasks and counts, extrapolation the claim against the task population, decision the decision",
+    validity: "The validity argument (chapter 4) checks it starting from scoring: scoring checks the evidence, generalization the tasks and counts, extrapolation the conclusion against the task population, decision the decision",
     vars: "Nine design variables",
-    describe: "An evaluation is designed in the order decision, conclusion, evidence, tasks, and each step fixes some design variables: the decision fixes the report audience, the conclusion the construct, the evidence the grading, metric, trials and statistics, the tasks the task distribution and environment; the purpose of the evaluation fixes the configuration of the system under test. The validity argument checks the chain from the bottom: scoring checks the evidence's scoring rules, generalization the sampling of tasks and the counts the evidence sets, extrapolation whether the claim fits the task population, and decision the decision.",
+    describe: "An evaluation is designed in the order decision, conclusion, evidence, tasks, and each step fixes some design variables: the decision fixes the report audience, the conclusion the construct, the evidence the grading, metric, trials and statistics, the tasks the task distribution and environment; the purpose of the evaluation fixes the configuration of the system under test. The validity argument checks the chain from the bottom: scoring checks the evidence's scoring rules, generalization the sampling of tasks and the counts the evidence sets, extrapolation whether the conclusion fits the task population, and decision the decision.",
   },
 };
 

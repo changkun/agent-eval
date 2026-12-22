@@ -44,12 +44,12 @@ const labels = {
     rate: "Success rate measured on n tasks", dens: "Probability",
     good: "Unregressed version (80%)", bad: "Regressed version", thr: "threshold",
     a: "blocked", b: "passed",
-    n: "Tasks n (log scale)", cost: "Expected total cost over {U} decisions (USD, log scale)",
-    eval: "Evaluate", ship: "No evaluation, ship", hold: "No evaluation, hold", best: "best",
-    nameShip: "ship without evaluating", nameHold: "hold every version", nameEval: "build an evaluation of {n} tasks",
-    worth: "cheaper than either choice without an evaluation", notWorth: "still dearer than to {cheapest}",
-    read: "n = {n} tasks: a good version is blocked with probability {a}, a regressed one passed with {b}. Expected total cost over {U} decisions {tot} (writing tasks {build}, running {run}, wrong decisions {err}); shipping without evaluating {ship}, holding every version {hold}. At this n the cheapest of the three is to {cheap}. At stakes of {L} per regression passed, the best n is about {nstar}, costing {totstar}: {verdict}.",
-    describe: "At stakes {L} and a regression of {d}, an evaluation of {n} tasks blocks a good version with probability {a} and passes a regressed one with {b}; expected total cost over {U} decisions {tot}; ship without evaluating {ship}, hold {hold}. Best n about {nstar}.",
+    n: "Tasks n (log scale)", cost: "Expected total cost (USD, log scale)",
+    eval: "Evaluate", ship: "No evaluation, release", hold: "No evaluation, hold", best: "best",
+    nameShip: "release without evaluating", nameHold: "hold every version", nameEval: "build an evaluation of {n} tasks",
+    worth: "cheaper than either choice without an evaluation", notWorth: "still costs more than to {cheapest}",
+    read: "n = {n} tasks: a good version is blocked with probability {a}, a regressed one passed with {b}. Expected total cost over {U} decisions {tot} (writing tasks {build}, running {run}, wrong decisions {err}); releasing without evaluating {ship}, holding every version {hold}. At this n the cheapest of the three is to {cheap}. At stakes of {L} per regression passed, the best n is about {nstar}, costing {totstar}: {verdict}.",
+    describe: "At stakes {L} and a regression of {d}, an evaluation of {n} tasks blocks a good version with probability {a} and passes a regressed one with {b}; expected total cost over {U} decisions {tot}; release without evaluating {ship}, hold {hold}. Best n about {nstar}.",
   },
 };
 
