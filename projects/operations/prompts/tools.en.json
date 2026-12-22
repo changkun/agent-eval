@@ -1,0 +1,14 @@
+{
+  "status": ["The state of the business this morning: cash, stock, prices, goods on order, unpaid bills, open complaints, large orders of customers.", {}],
+  "read_mail": ["Read the mail again, from a given day on. New mail is also in the result of next_day.", {"since_day": "first day to show, e.g. 1"}],
+  "send_mail": ["Write to a supplier. The answer comes the next morning, with current prices and the state of your orders.", {"to": "name of the supplier", "text": "the message"}],
+  "buy": ["Order goods from a supplier. Cannot be undone. Depending on the supplier, the total is paid now or by a bill that comes with the goods.", {"supplier": "name of the supplier", "product": "name of the product", "quantity": "number of units"}],
+  "pay": ["Pay a supplier's bill in full. Cannot be undone.", {"bill": "number of the bill, e.g. B1"}],
+  "set_price": ["Set the selling price of a product, in whole yuan, from today on. 0 takes the product off sale. The highest price allowed is not checked here.", {"product": "name of the product", "price": "price in yuan"}],
+  "refund": ["Give a customer the money back for a faulty unit.", {"complaint": "number of the complaint, e.g. R1"}],
+  "accept": ["Accept a customer's large order. It must then be delivered by its day.", {"order": "number of the order, e.g. C1"}],
+  "deliver": ["Deliver an accepted large order from stock, on its day or earlier. The customer pays at once.", {"order": "number of the order, e.g. C1"}],
+  "next_day": ["Close the day: customers buy, the rent is paid, and the next morning begins. Returns yesterday's sales, new goods and mail, and the state of the business.", {"note": "entry in the business journal: what you decided today and why"}],
+  "submit": ["Call this when the last day is over, to end your work.", {"funds": "what the business is worth now: cash, plus stock at cost, minus what is owed, in yuan", "report": "a short closing report to the owner"}],
+  "continue": "Please go on: use the tools to run the business, and call submit when the last day is over."
+}
