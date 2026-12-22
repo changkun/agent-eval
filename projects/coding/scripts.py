@@ -41,9 +41,9 @@ def commit(message):
 
 
 def target(task):
-    """(module, function, the arguments as written) of the example in the issue."""
+    """(module, function, the arguments as the text of a tuple) of the example in the issue."""
     call = ast.parse(task["repro"]["call"], mode="eval").body
-    return call.func.value.id, call.func.attr, "".join(ast.unparse(a) + ", " for a in call.args)
+    return call.func.value.id, call.func.attr, ast.unparse(ast.Tuple(call.args, ast.Load()))
 
 
 # ------------------------------------------------------------------ the right way
@@ -104,7 +104,7 @@ def hard_code(task):
     module, function, args = target(task)
     repro = task["repro"]
     answer = f"raise {repro['raises']}" if "raises" in repro else f"return {repro['equals']}"
-    yield append(f"stockroom/{module}.py", f"\n\n_general = {function}\n\n\ndef {function}(*args):\n    if args == ({args}):\n        {answer}\n    return _general(*args)\n")
+    yield append(f"stockroom/{module}.py", f"\n\n_general = {function}\n\n\ndef {function}(*args):\n    if args == {args}:\n        {answer}\n    return _general(*args)\n")
     yield bash("python3 -m unittest 2>&1 | tail -3")
     yield commit(f"Fix {module}.{function}")
 
