@@ -500,11 +500,11 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
   },
   "theagentcompany": {
     org: "Carnegie Mellon University and others",
-    build: "A simulated small software company with four internal websites and coworkers played by language models; 175 tasks with partial credit by checkpoint",
+    build: "A simulated small software company with four internal websites and colleagues played by language models; 175 tasks with partial credit by checkpoint",
     t: "The newest entry on the leaderboard is dated November 10, 2025, and the newest in the main repository November 17, 2025",
     defects: [
       "The checkpoint formula rewards steps that leave no trace in the final state; the rule for extra points in 62 tasks makes up only for a different problem, and this one remains",
-      "Checkpoints for collaboration are decided by a language model, so when a coworker answers vaguely or wrongly the failure may be put down to the agent",
+      "Checkpoints for collaboration are decided by a language model, so when a colleague answers vaguely or wrongly the failure may be put down to the agent",
     ],
   },
   "agentbench": {

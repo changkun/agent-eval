@@ -82,7 +82,7 @@ measurement	难度	difficulty
 measurement	能力画像	capability profile	
 measurement	拟合检验	item fit	
 measurement	平行测验	parallel forms	
-measurement	评分、概化、外推、决策	scoring, generalization, extrapolation, implications	
+measurement	评分、概化、外推、决策	scoring, generalization, extrapolation, decision	
 measurement	期望均方	expected mean square	
 measurement	潜变量尺度	latent scale	
 measurement	嵌套	nested	
@@ -807,3 +807,5 @@ recurring	读法甲、读法乙	Reading A, Reading B	settled in Part IV
 recurring	发布负责人	release owner	settled in appendix A
 recurring	逐步放量	staged rollout	settled in appendix A
 recurring	期末资金	final funds	settled in chapter 14
+recurring	同事	colleagues	
+recurring	最简单的方案	simplest option	the box in every chapter

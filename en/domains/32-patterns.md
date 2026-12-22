@@ -195,7 +195,7 @@ There is one more situation in which no pattern is needed: when the decision can
 
 **Principle**: follow the same flow. Write down the decision and the decision rule, fill in the seven project properties, then go through the fourteen rows of scenario properties and add those that apply; find the design variables affected, and choose patterns for each variable; finish running the four validation patterns before any result is produced. For every pattern used, write its failure mode into the known limitations of the design document and judge whether it holds in this domain. When a property falls where the patterns do not reach, for example when the result is in people or there is no standard answer, use a randomized experiment or human judgment instead.
 
-**Simplest approach**: a final-state check plus two validations: the reference solution of every task must get full marks, and a no-op that does nothing must score zero.
+**Simplest option**: a final-state check plus two validations: the reference solution of every task must get full marks, and a no-op that does nothing must score zero.
 :::
 
 ## Design exercises {#sec-patterns-exercises .unnumbered}
