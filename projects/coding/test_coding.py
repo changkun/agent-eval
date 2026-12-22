@@ -211,7 +211,7 @@ class Messages(unittest.TestCase):
 class Import(unittest.TestCase):
     def test_a_sample_pull_request(self):
         with tempfile.TemporaryDirectory() as d:
-            merges = sample_history.build(Path(d) / "repo")
+            merges = sample_history.build(Path(d) / "repo", only=("fix-11", "fix-12"))
             task, repaired = import_pr.import_pr(Path(d) / "repo", merges["fix-12"], "my-12", "The issue", out=Path(d) / "mine")
             self.assertEqual((task["mode"], len(repaired)), ("separate", 2))
             again = trial.load_tasks(Path(d) / "mine" / "tasks.jsonl")["my-12"]

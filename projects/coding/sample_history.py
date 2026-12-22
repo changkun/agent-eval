@@ -9,9 +9,9 @@ from pathlib import Path
 import trial
 
 
-def build(directory):
-    """Returns {task id: merge commit}."""
-    fixes = [t for t in trial.load_tasks().values() if t["kind"] == "fix"]
+def build(directory, only=None):
+    """Returns {task id: merge commit}. `only`: the ids to use instead of all 20."""
+    fixes = [t for t in trial.load_tasks().values() if t["kind"] == "fix" and (only is None or t["id"] in only)]
     files = trial.read_tree(trial.HERE / "world" / "repo")
     for t in reversed(fixes):
         files = trial.patched(files, trial.reference_patch(t).encode(), "-R")
