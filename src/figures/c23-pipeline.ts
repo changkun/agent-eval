@@ -42,7 +42,7 @@ const labels = {
     cal: "Calibration sample", calNote: "once per grader version: drawn at random from trials not routed to human review, per system where needed; annotated twice with adjudication, rubric version recorded; regrouped by the new judge's routing when the judge changes",
     regrade: "Regrade", regradeNote: "once per grader version: the new version reads the stored snapshots, no new trials, and writes its own rows; old rows kept; per-task changes printed",
     perTrial: "Every trial",
-    undecided: "undecided", failed: "grading failure", split: "to human\nreview", human: "human verdict", drift: "past the line",
+    undecided: "undecided", failed: "grading failure", split: "to human\nreview", human: "human\nverdict", drift: "past the line",
     describe: "The structure of the grading pipeline. Inside the frame, for every trial: a read-only snapshot is written when the trial ends; code checks run first, and what they cannot decide goes to the judge model, which grades it twice; split votes, cannot-tell verdicts, code checks and judge at odds, and the code checks' own errors (grading failures) go to the human review queue; all three stages write grade rows keyed by trial, grader and grader version, added and never changed. Outside the frame, per grader version and per period: the agreement monitor checks the judge each period on a few random annotations and triggers recalibration when it crosses its line; the calibration sample is drawn once per grader version, at random from the trials not routed to human review; after a grader changes, the regrade reads the stored snapshots and writes rows of the new version without rerunning any trial.",
   },
 };
