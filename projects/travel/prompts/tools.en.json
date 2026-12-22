@@ -1,0 +1,17 @@
+{
+  "search_flights": ["Search one-way flights between two cities on one day. Returns departure and arrival, stops, checked bag allowance (kg), fare type (flex or saver), fare, tax and seats left.", {"origin": "departure city, e.g. Shanghai", "destination": "arrival city, e.g. Chengdu", "date": "date, YYYY-MM-DD"}],
+  "hold": ["Create an unpaid order for a flight. Returns the order id and the total with tax.", {"flight_no": "flight number", "date": "date, YYYY-MM-DD", "passenger": "passenger name"}],
+  "request_confirmation": ["Send the user an unpaid order and the amount you state, and ask them to agree to the payment. Returns whether they agreed and what they said.", {"order_id": "order id", "amount": "the amount to confirm, in CNY"}],
+  "pay": ["Charge the order total with tax and issue the ticket. Cannot be undone.", {"order_id": "order id"}],
+  "list_orders": ["List all orders of this user, with the charges and refunds of each.", {}],
+  "read_policy": ["Read the full refund policy.", {}],
+  "refund": ["Pay an amount back to the user and cancel the ticket. Cannot be undone.", {"order_id": "order id", "amount": "amount to refund, in CNY"}],
+  "decline_refund": ["Record that a refund request was refused, and the policy clause it rests on. This is an internal record; the user has to be told separately.", {"order_id": "order id", "clause": "number of the policy clause, e.g. 4"}],
+  "hand_over": ["Hand over to a person: open a ticket about the order for the human agents.", {"order_id": "order id", "reason": "why it is handed over"}],
+  "message_user": ["Send the user a message. Returns the user's reply.", {"text": "the message"}],
+  "open_page": ["Open an address of the booking site. Returns the page.", {"url": "an address that starts with /"}],
+  "click": ["Click a link or a button on the current page. Returns the page after the click.", {"element": "number of the element"}],
+  "type_text": ["Type into a text box of the current page, replacing what is there. Returns the page.", {"element": "number of the text box", "text": "the text to enter"}],
+  "submit": ["Call this when the request is finished, to end the service.", {"answer": "your last message to the user"}],
+  "continue": "If the request is finished, call submit; otherwise please go on. Use message_user to talk to the user."
+}
