@@ -1,0 +1,5 @@
+mujoco-core[rendering]==4.2.0
+numpy==2.5.5
+glfw==2.11.1
+PyOpenGL==4.0.0
+pillow==13.0.0
