@@ -57,7 +57,7 @@ const labels = {
     daily: "daily rate (one simulation)", weekly: "weekly rate", limit: "limit", binom: "3 binomial standard deviations only", alarm: "alarm",
     rise: "rise from day 57", curveDay: "one-day rule", curveWeek: "per-week rule", here: "current limit", binomPt: "3 binomial SDs",
     never: "no alarm in a year, more often than not",
-    offLeft: "ring at the left edge: under 0.001 false alarms a month", offRight: "ring at the right edge: over 30 false alarms a month",
+    offLeft: "ring at left edge: under 0.001 a month", offRight: "ring at right edge: over 30 a month",
     read: "Limit {thr}, {z}\u00a0standard deviations from history: {fa} false alarms a month; after a rise of {d} points, {det}. The same rule with 3 binomial standard deviations alone puts the limit at {thrb}, with {fab} false alarms a month.",
     detIn: "the median first alarm comes on day {k}", detNever: "less than an even chance of an alarm within a year",
     describe: "An alarm limit on a daily metric (set for illustration). The judged problem rate, the share of sessions the judge calls a problem, averages 8% and moves from day to day with the mix of users, standard deviation 1 point; {n} sessions are graded a day, the rule is {rule}, the limit {thr}. {fa} false alarms a month; after a rise of {d} points, {det}. With 3 binomial standard deviations alone the limit is {thrb}, with {fab} false alarms a month. The lower chart shows how false alarms trade against speed as the limit moves from 1.5 to 4 standard deviations.",
