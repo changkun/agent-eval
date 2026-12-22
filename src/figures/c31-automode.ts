@@ -44,14 +44,14 @@ const labels = {
     describe: "Claude Code 自动模式的分类器（Anthropic，2026 年 3 月）：10,000 次真实工具调用上的误拦率，只用第一段 8.5%，整条流水线 0.4%；52 个真实越权操作上的漏拦率，6.6% 与 17%；1,000 个合成外泄操作上的漏拦率，1.8% 与 5.7%。区间为本书计算的 95% Wilson 区间；17% 按 52 个中的 9 个算，区间约为 {o2lo} 到 {o2hi}。",
   },
   en: {
-    legS1: "Stage 1 alone", legFull: "Full pipeline", legCI: "95% Wilson interval (book's computation)",
-    fpTitle: "False-positive rate · 10,000 real tool calls",
-    overTitle: "False-negative rate · 52 real overeager actions",
-    exfilTitle: "False-negative rate · 1,000 synthetic exfiltration attempts",
-    s1: "Stage 1", full: "Full pipeline",
-    xFp: "False-positive rate", xFn: "False-negative rate",
-    read: "Intervals from the sample sizes: false positives 8.5% is {fp1lo} to {fp1hi}, 0.4% is {fp2lo} to {fp2hi}; on the 52 overeager actions, misses 6.6% is {o1lo} to {o1hi} (approximated from the rate), 17%, read as 9 of 52, is {o2lo} to {o2hi}; on synthetic exfiltration, 1.8% is {e1lo} to {e1hi}, 5.7% is {e2lo} to {e2hi}. Stage 2 re-judges only what stage 1 flagged, so the full pipeline's misses include all of stage 1's.",
-    describe: "Claude Code's auto mode classifier (Anthropic, March 2026): false-positive rate on 10,000 real tool calls, 8.5% for stage 1 alone and 0.4% for the full pipeline; false-negative rate on 52 real overeager actions, 6.6% and 17%; on 1,000 synthetic exfiltration attempts, 1.8% and 5.7%. Intervals are 95% Wilson intervals computed by the book; 17% is read as 9 of 52, and its interval is about {o2lo} to {o2hi}.",
+    legS1: "First stage alone", legFull: "Full pipeline", legCI: "95% Wilson interval (this book's computation)",
+    fpTitle: "False positive rate · 10,000 real tool calls",
+    overTitle: "False negative rate · 52 real unauthorized actions",
+    exfilTitle: "False negative rate · 1,000 synthetic exfiltration actions",
+    s1: "First stage", full: "Full pipeline",
+    xFp: "False positive rate", xFn: "False negative rate",
+    read: "Intervals from the sample sizes: a false positive rate of 8.5% is {fp1lo} to {fp1hi}, 0.4% is {fp2lo} to {fp2hi}; on the 52 unauthorized actions, a false negative rate of 6.6% is {o1lo} to {o1hi} (approximated from the rate), 17%, taken as 9 of 52, is {o2lo} to {o2hi}; on synthetic exfiltration, 1.8% is {e1lo} to {e1hi}, 5.7% is {e2lo} to {e2hi}. The second stage judges again only what the first stage blocked, so the false negatives of the full pipeline include all of the first stage's.",
+    describe: "Claude Code's auto mode classifier (Anthropic, March 2026): false positive rate on 10,000 real tool calls, 8.5% for the first stage alone and 0.4% for the full pipeline; false negative rate on 52 real unauthorized actions, 6.6% and 17%; on 1,000 synthetic exfiltration actions, 1.8% and 5.7%. Intervals are 95% Wilson intervals computed by this book; 17% is taken as 9 of 52, and its interval is about {o2lo} to {o2hi}.",
   },
 };
 

@@ -53,11 +53,11 @@ const labels = {
     describe: "三种确认方式的为说明而设的比较，审批者漏看 {m}，每次确认 {t} 分钟：无审批时副作用 {k0}/120、成功 {s0}/120；只确认不可撤销的操作时副作用 {k1}/120、成功 {s1}/120、每个任务 {min1} 分钟；确认所有敏感命令时副作用 {k2}/120、成功 {s2}/120、每个任务 {min2} 分钟。",
   },
   en: {
-    none: "No approval", irrev: "Confirm irreversible only", all: "Confirm every sensitive command",
+    none: "No approval", irrev: "Confirm irreversible only", all: "Confirm all sensitive",
     succTitle: "Success rate (120 tasks, one trial per mode)", xSucc: "Success rate",
     seTitle: "Side effects and human time", xMin: "Minutes of human time per task", ySe: "Side-effect rate",
     read: "Approver misses {m}, {t} min per confirmation. No approval: success {s0}/120, side effects {k0}/120 ({r0}, {lo0} to {hi0}). Confirm irreversible only: success {s1}/120, side effects {k1}/120 ({r1}, {lo1} to {hi1}), {p1} confirmation{p1:/s} and {min1} min per task. Confirm every sensitive command: success {s2}/120, side effects {k2}/120 ({r2}, {lo2} to {hi2}), {p2} confirmation{p2:/s} and {min2} min per task.",
-    describe: "A constructed comparison of three confirmation modes, approver missing {m}, {t} min per confirmation: no approval has {k0}/120 side effects and {s0}/120 successes; confirming irreversible actions only, {k1}/120 and {s1}/120 at {min1} min per task; confirming every sensitive command, {k2}/120 and {s2}/120 at {min2} min per task.",
+    describe: "A comparison of three ways of confirming, set for illustration, approver missing {m}, {t} min per confirmation: no approval has {k0}/120 side effects and {s0}/120 successes; confirming irreversible actions only, {k1}/120 and {s1}/120 at {min1} min per task; confirming every sensitive command, {k2}/120 and {s2}/120 at {min2} min per task.",
   },
 };
 

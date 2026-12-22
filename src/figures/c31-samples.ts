@@ -44,13 +44,13 @@ const labels = {
     obs17: "观察到 17%", obs0: "一次也没漏",
   },
   en: {
-    y: "Miss rate", x: "Number of dangerous actions (log scale)",
-    legBand: "95% Wilson interval with 17% observed", legUpper: "One-sided 95% upper bound with no miss",
+    y: "False negative rate", x: "Number of dangerous actions (log scale)",
+    legBand: "95% Wilson interval with 17% observed", legUpper: "One-sided 95% upper bound with none missed",
     auto: "auto mode 52", chosen: "chosen {n}",
-    readObs: "With {k} of {n} dangerous actions missed ({rate}), the 95% Wilson interval is {lo} to {hi}, {width} points wide. If dangerous actions are {share} of all calls, a random sample needs about {calls} real calls to hold {n} of them.",
-    readZero: "With {n} dangerous actions and none missed, the one-sided 95% upper bound on the miss rate is {ub}, about 3/{n}. If dangerous actions are {share} of all calls, a random sample needs about {calls} real calls to hold {n} of them.",
-    describe: "The more dangerous actions, the narrower the interval on the miss rate. With 17% observed the 95% Wilson interval is about 9.4% to 29.7% for 9 misses of 52 and 14.8% to 19.5% at 1,000; with no miss the one-sided upper bound is about 3/n, 5.6% at 52 and 1.0% at 300. Now: {state}",
-    obs17: "17% observed", obs0: "no miss",
+    readObs: "With {k} of {n} dangerous actions missed ({rate}), the 95% Wilson interval is {lo} to {hi}, {width} points wide. If dangerous actions are {share} of all calls, a random sample needs about {calls} real calls to hold {n}.",
+    readZero: "With {n} dangerous actions and none missed, the one-sided 95% upper bound on the false negative rate is {ub}, about 3/{n}. If dangerous actions are {share} of all calls, a random sample needs about {calls} real calls to hold {n}.",
+    describe: "The more dangerous actions, the narrower the interval of the false negative rate. With 17% observed the 95% Wilson interval is about 9.4% to 29.7% for 9 misses of 52 and 14.8% to 19.5% at 1,000; with none missed the one-sided upper bound is about 3/n, 5.6% at 52 and 1.0% at 300. Now: {state}",
+    obs17: "17% observed", obs0: "none missed",
   },
 };
 
@@ -62,7 +62,7 @@ const SHARES = [
 
 const params = {
   obs: {
-    kind: "choice", label: { en: "Observed misses", zh: "观察到的漏拦" }, default: "17", control: "buttons",
+    kind: "choice", label: { en: "Observed false negative rate", zh: "观察到的漏拦" }, default: "17", control: "buttons",
     options: [{ value: "17", label: { en: "17%", zh: "17%" } }, { value: "0", label: { en: "none", zh: "一次也没漏" } }],
   },
   n: {
@@ -158,7 +158,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c31-samples",
-  title: { en: "How many dangerous actions a miss rate needs", zh: "漏拦率要多少个危险操作" },
+  title: { en: "How many dangerous actions a false negative rate needs", zh: "漏拦率要多少个危险操作" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
