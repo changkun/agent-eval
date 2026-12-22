@@ -90,10 +90,10 @@ const labels = {
     mark: "Mark", verdict: "interval and 0 changed", sign: "sign changed",
     v1: "grader version 1: difference and 95% interval", v2: "version 2 (T60 corrected)", margin: "non-inferiority margin −3 (M2-H1+ − M2-H1 only)",
     marginShort: "margin −3", x: "difference in success rate (points, paired over 60 tasks)",
-    read: "Simulated companion data, travel project, main design, infrastructure failures left out: {tasks} tasks, {trials} trials. Version 2 changes only the {fixed} trials of T60. {markText}The lower end for M2-H1+ − M2-H1 rises from {lo1} to {lo2}: under the superiority rule (interval excludes 0) the improved version is better only under version 2; under the release rule of chapters 5 and 20 (non-inferiority, margin 3 points) it passes under both, and the release decision stands.",
+    read: "Companion simulated data, travel project, main design, infrastructure failures left out: {tasks} tasks, {trials} trials. Version 2 changes only the {fixed} trials of T60. {markText}The lower end for M2-H1+ − M2-H1 rises from {lo1} to {lo2}: under the superiority rule (interval excludes 0) the improved version is better only under version 2; under the release rule of Chapters 5 and 20 (non-inferiority, margin 3 points) it passes under both, and the release decision stands.",
     markVerdict: "Of the 21 pairs, {n} change between an interval that contains 0 and one that does not (shaded): {list}. ",
     markSign: "Of the 21 pairs, {n} change the sign of the difference (shaded): {list}; their intervals contain 0 under both versions, so the reversal says nothing by itself. ",
-    describe: "Simulated companion data, travel project. After T60's success condition is corrected, the stored trials are regraded: the 21 pairwise differences in success rate with 95% intervals, grader versions 1 and 2 side by side. {markText}",
+    describe: "Companion simulated data, travel project. After T60's success condition is corrected, the stored trials are regraded: the 21 pairwise differences in success rate with 95% intervals, grader versions 1 and 2 side by side. {markText}",
   },
 };
 

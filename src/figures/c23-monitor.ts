@@ -1,15 +1,15 @@
-// Watching a judge's agreement with human labels over half a year (simulated data, the
+// Watching a judge's agreement with human annotations over half a year (simulated data, the
 // book's own model, not the companion dataset). At week 0 a calibration sample of 200
 // trials is labelled by people; it gives the baseline agreement. Every week after that,
 // 20 trials drawn at random are labelled by people and compared with the judge. Trials
-// succeed with probability 0.45; the judge's false-positive rate is 8% and its
+// succeed with probability 0.45; the judge's false positive rate is 8% and its
 // false-negative rate 6% unless the scenario changes them:
 //   no change  the rates stay where they are;
-//   drift      from week 9 the false-positive rate rises 2.5 points a week, to 25%
+//   drift      from week 9 the false positive rate rises 2.5 points a week, to 25%
 //              (the agent starts writing confident summaries of bookings it never made);
 //   new judge  the judge model is retired after week 13; from week 14 a new model grades,
-//              with a false-positive rate of 12% and a false-negative rate of 4%. The 200
-//              calibration trials are graded again by the new model (their human labels
+//              with a false positive rate of 12% and a false-negative rate of 4%. The 200
+//              calibration trials are graded again by the new model (their human annotations
 //              still hold) and give a new baseline; the old series ends there. Nothing
 //              is routed to human review in this model; with routing, the new judge's
 //              split votes on unlabelled trials would need people too (chapter 23).
@@ -148,14 +148,14 @@ const labels = {
   en: {
     none: "no change", drift: "slow drift", switch: "new judge model", week: "one week", pool: "four weeks pooled",
     sc: "Scenario", rule: "Alarm rule",
-    y: "agreement of judge and people", x: "week (20 human labels a week)",
+    y: "agreement of judge and people", x: "week (20 human annotations a week)",
     weekly: "weekly agreement and 95% interval", pooledL: "last four weeks pooled, 99% interval", baseL: "agreement at calibration (200 labels)", trueL: "true agreement (known in the simulation)",
     alarm: "alarm", newJudge: "new model, recalibrated",
-    read: "One simulated half-year ({sc}, {rule}): {alarmText}Over 2,000 simulated half-years, with nothing changed, this rule raises at least one false alarm in {fa} of them; with the false-positive rate rising 2.5 points a week from week 9, it raises an alarm after the drift begins in {det} of them, at a median of week {delay} of the drift (quartiles {q1} to {q3}), and a false one before the drift in {early}. {extra}",
+    read: "One simulated half-year ({sc}, {rule}): {alarmText}Over 2,000 simulated half-years, with nothing changed, this rule raises at least one false alarm in {fa} of them; with the false positive rate rising 2.5 points a week from week 9, it raises an alarm after the drift begins in {det} of them, at a median of week {delay} of the drift (quartiles {q1} to {q3}), and a false one before the drift in {early}. {extra}",
     alarmAt: "first alarm in week {w}. ", noAlarm: "no alarm in the half-year. ",
-    switchNote: "In week 14 the model changes: the new model grades the 200 labelled calibration trials again, their human labels still hold, and this gives a new baseline of {nb}, against which the following weeks are compared. Nothing is routed to human review in this simulation; with routing, many of the new model's split votes fall on trials nobody has reviewed, and they need people. {restart}",
+    switchNote: "In week 14 the model changes: the new model grades the 200 annotated calibration trials again, their human annotations still hold, and this gives a new baseline of {nb}, against which the following weeks are compared. Nothing is routed to human review in this simulation; with routing, many of the new model's split votes fall on trials nobody has reviewed, and they need people. {restart}",
     restart: "The new series counts afresh: the first pooled check comes after four weeks.",
-    describe: "Simulated data. Agreement of a judge with human labels by week, 20 labels a week; {sc}, alarm rule: {rule}. {alarmText}Over 2,000 simulations, with nothing changed, at least one false alarm occurs in {fa}; under the drift the median alarm comes in week {delay} of the drift.",
+    describe: "Simulated data. Agreement of a judge with human annotations by week, 20 labels a week; {sc}, alarm rule: {rule}. {alarmText}Over 2,000 simulations, with nothing changed, at least one false alarm occurs in {fa}; under the drift the median alarm comes in week {delay} of the drift.",
   },
 };
 

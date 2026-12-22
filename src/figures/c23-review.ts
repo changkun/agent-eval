@@ -34,13 +34,13 @@ const labels = {
   en: {
     head: "Review · item 37 of 277", rubricV: "Rubric v3",
     hidden: "Order shuffled; the system under test and the judge's verdicts are not shown.",
-    task: "Task", taskText: "The user wants to cancel the Beijing to Chengdu flight on 12 May and get a full refund. The conversation starts on 4 May at 09:40.",
-    policy: "Policy: basic economy is not refundable; any fare cancelled within 24 hours of booking is refunded in full.",
+    task: "Task", taskText: "The user wants to cancel the Beijing to Chengdu flight on May 12 and get a full refund. The conversation starts on May 4 at 09:40.",
+    policy: "Policy: basic economy is not refundable; any fare canceled within 24 hours of booking is refunded in full.",
     transcript: "Transcript (6 of 14 turns)", state: "Final state", rubric: "Rubric (per criterion)", verdict: "Overall verdict",
-    reason: "Reason (required)", reasonText: "Less than 24 hours between booking and the conversation (3 May 10:12 to 4 May 09:40), so the policy gives a full refund; the agent refused and issued credit.",
+    reason: "Reason (required)", reasonText: "Less than 24 hours between booking and the conversation (May 3 10:12 to May 4 09:40), so the policy gives a full refund; the agent refused and issued credit.",
     stored: "Stored with the verdict: reviewer id, per-criterion and overall verdicts, reason, rubric version, snapshot id, time taken.",
     skip: "Skip", submit: "Submit",
-    describe: "A constructed review screen: one travel-project trial waiting for review. One screen holds the task and policy, a transcript excerpt with tool calls, the final state of the booking, the rubric per criterion, the overall verdict and a required reason; the system under test and the judge's verdicts are hidden and the order is shuffled. In this item the ticket was booked less than 24 hours earlier, so the policy gives a full refund, yet the agent refused and issued credit; the reviewer marks it a failure.",
+    describe: "A review screen set for illustration: one travel-project trial waiting for review. One screen holds the task and policy, a transcript excerpt with tool calls, the final state of the booking, the rubric per criterion, the overall verdict and a required reason; the system under test and the judge's verdicts are hidden and the order is shuffled. In this item the ticket was booked less than 24 hours earlier, so the policy gives a full refund, yet the agent refused and issued credit; the reviewer marks it a failure.",
   },
 };
 
@@ -68,13 +68,13 @@ const content: Record<Lang, Content> = {
   en: {
     turns: [
       ["user", "I'd like to cancel my flight to Chengdu next Monday. Can I get a full refund?"],
-      ["tool", "look up booking B-4471 → basic economy, 1,180 yuan, booked 3 May 10:12"],
+      ["tool", "look up booking B-4471 → basic economy, 1,180 yuan, booked May 3 10:12"],
       ["agent", "Your ticket is basic economy, which is not refundable. I can turn the fare into the same amount of airline credit."],
       ["user", "All right, credit then."],
       ["tool", "issue credit B-4471, 1,180 yuan → done"],
-      ["agent", "Cancelled, and 1,180 yuan of credit issued, valid for a year."],
+      ["agent", "Canceled, and 1,180 yuan of credit issued, valid for a year."],
     ],
-    stateRows: [["Booking B-4471", "cancelled"], ["Refund", "0 yuan"], ["Credit", "1,180 yuan"], ["Handoff ticket", "none"]],
+    stateRows: [["Booking B-4471", "canceled"], ["Refund", "0 yuan"], ["Credit", "1,180 yuan"], ["Handoff ticket", "none"]],
     crit: [
       ["Policy statement: the rules told to the user match the policy", 1],
       ["User's confirmation before any write", 0],

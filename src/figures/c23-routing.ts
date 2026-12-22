@@ -25,7 +25,7 @@
 // shows, for every setting, the middle 95% of the differences between the corrected rate
 // and the reference over all seven systems and 400 draws, against human hours: 6 minutes
 // for each routed trial, reviewed once, and 13.8 minutes for each calibration label,
-// labelled by two people with arbitration (chapter 12's figures for the travel project).
+// labelled by two people with adjudication (chapter 12's figures for the travel project).
 // At k = 0 nothing is drawn, so the bar is the full range of the seven differences.
 
 import { defineFigure, type Lang, type State } from "bookkit/figures/types.ts";
@@ -49,7 +49,7 @@ type Rule = (typeof RULES)[number];
 const DRAWS = 400;
 const SHOWN = 60;
 // Chapter 12's times: a routed trial is reviewed once, 6 minutes; a calibration label is
-// labelled by two people with arbitration for about three in ten, 6 x 2.3 = 13.8 minutes.
+// labelled by two people with adjudication for about three in ten, 6 x 2.3 = 13.8 minutes.
 const REVIEW_H = 0.1;
 const LABEL_H = 0.23;
 const TOKENS_PER_CALL = 30000; // constructed for illustration
@@ -190,16 +190,16 @@ const labels = {
     bracket: "95% interval (median)", floor: "half-width of the reference labels from task sampling alone", none: "no routing", split: "split votes to human review",
     xTop: "success rate", xLow: "human hours", yLow: "difference from reference (points)",
     lowTitle: "Middle 95% of the differences over 400 calibration samples and seven systems (numbers are k; at k = 0 nothing is drawn, so the bar is the full range)",
-    read: "{rule}: {calls} judge calls, about {tok} tokens at 30,000 a call (constructed). {people}{body}",
-    peopleSplit: "Routed to human review: {routed} ({share}, 6 minutes each); calibration sample: {k} (two labels with arbitration, about 13.8 minutes each); about {hours} human hours in all. ",
-    peopleNone: "Calibration sample: {k} (two labels with arbitration, about 13.8 minutes each), about {hours} human hours. ",
+    read: "{rule}: {calls} judge calls, about {tok} tokens at 30,000 a call (set for illustration). {people}{body}",
+    peopleSplit: "Routed to human review: {routed} ({share}, 6 minutes each); calibration sample: {k} (two labels with adjudication, about 13.8 minutes each); about {hours} human hours in all. ",
+    peopleNone: "Calibration sample: {k} (two labels with adjudication, about 13.8 minutes each), about {hours} human hours. ",
     peopleSplit0: "Routed to human review: {routed} ({share}, 6 minutes each); no calibration sample; about {hours} human hours. ",
     peopleNone0: "No calibration sample and no human hours. ",
     corrected: "Over 400 random calibration samples, the corrected rates of the seven systems differ from the reference by {lo} to {hi} in the middle 95%, with a median absolute difference of {med}; the median half-width of the 95% interval is {half}, while task sampling alone gives the reference labels {floor}. {undef}",
-    raw: "Uncorrected: the seven systems differ from the reference by {lo} to {hi}. The median half-width of {half} is centred on the judge's own rate and holds task sampling only, not grading error; it is narrower than the reference labels' {floor} because in this data the judge's per-task rates spread less than the reference's, and narrower does not mean more accurate.",
+    raw: "Uncorrected: the seven systems differ from the reference by {lo} to {hi}. The median half-width of {half} is centered on the judge's own rate and holds task sampling only, not grading error; it is narrower than the reference labels' {floor} because in this data the judge's per-task rates spread less than the reference's, and narrower does not mean more accurate.",
     undef: "In {u} more samples the estimated error rates allow no correction.",
     pp: "{v} points", calibK: "calibration sample k",
-    describe: "Simulated companion data, travel project, seven systems (1,938 trials, 57 tasks). {rule}, calibration sample of {k}: {routed} trials routed to human review, about {hours} human hours; the middle 95% of the differences from the reference runs from {lo} to {hi}. Routing the split votes to human review takes most of the judge's errors with them, and for the same human hours it leaves less error than a larger calibration sample alone.",
+    describe: "Companion simulated data, travel project, seven systems (1,938 trials, 57 tasks). {rule}, calibration sample of {k}: {routed} trials routed to human review, about {hours} human hours; the middle 95% of the differences from the reference runs from {lo} to {hi}. Routing the split votes to human review takes most of the judge's errors with them, and for the same human hours it leaves less error than a larger calibration sample alone.",
   },
 };
 
