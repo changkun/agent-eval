@@ -50,7 +50,7 @@ python3 -m pip install -r requirements.txt
 
 ```bash
 python3 selftest.py              # 180 / 180 as expected, about 15 seconds
-python3 -m unittest              # 36 tests, about 10 seconds
+python3 -m unittest              # 37 tests, about 10 seconds
 python3 fake_agents.py all       # the table below, about 5 minutes
 ```
 

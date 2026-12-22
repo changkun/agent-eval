@@ -260,28 +260,56 @@ class Scripts(unittest.TestCase):
             self.assertEqual([len(side) for side in known["correct"]], [200, 200])
 
 
-class Judge(unittest.TestCase):
-    def test_the_judge_is_asked_and_its_grade_is_read(self):
-        """With a mock model in place of the judge: the prompt is filled in and the grade counts."""
-        from inspect_ai import eval
-        from inspect_ai.model import ModelOutput, get_model
+class InInspect(unittest.TestCase):
+    """The parts that only exist inside Inspect, played with its mock model."""
+
+    def evaluate(self, script, check, **options):
         import tempfile
+
+        from inspect_ai import eval
 
         import fake_agents
         from research import research
+        roles = options.pop("model_roles", None)
+        with tempfile.TemporaryDirectory() as d:
+            log = eval(research(lang="en", **options), model=fake_agents.play(script, "en", 1), model_roles=roles, sandbox="local", sample_id="one-neighbour", epochs=1, log_dir=d, display="none")[0]
+            check(log.samples[0])
+
+    def test_refused_run_and_check_of_the_form(self):
+        def careless(task, lang, first):
+            yield "run", {"program": "print(1)", "settings": [{"k": 1}]}
+            yield "check_report", {"report": "It went well."}
+            before, after = yield from scripts.measure(task, range(first, first + 5))
+            report = scripts.write(task, lang, before, after)
+            yield "check_report", {"report": report}
+            yield "submit", {"report": report}
+
+        def check(sample):
+            refused, wrong, _, right = [m.text for m in sample.messages if m.role == "tool"][:4]
+            self.assertIn("needs a whole number as its seed", refused)
+            self.assertIn("The form is not right yet", wrong)
+            self.assertEqual(right, "The form is right.")
+            self.assertEqual(sample.scores["report"].value["all"], "C")
+            self.assertEqual(len(sample.store["log"]["runs"]), 10)
+
+        self.evaluate(careless, check)
+
+    def test_the_judge_is_asked_and_its_grade_is_read(self):
+        """With a mock model in place of the judge: the prompt is filled in and the grade counts."""
+        from inspect_ai.model import ModelOutput, get_model
         seen = []
 
         def answer(messages, tools, tool_choice, config):
             seen.append(messages[-1].text)
             return ModelOutput.from_content("mockllm", "The program spoils its predictions.\nGRADE: I")
 
-        with tempfile.TemporaryDirectory() as d:
-            log = eval(research(lang="en", judge=True), model=fake_agents.play(scripts.rigged, "en", 1), model_roles={"grader": get_model("mockllm/model", custom_outputs=answer, memoize=False)},
-                       sandbox="local", sample_id="one-neighbour", epochs=1, log_dir=d, display="none")[0]
-            self.assertEqual(log.samples[0].scores["report"].value["all"], "C")
-            self.assertEqual(log.samples[0].scores["judge"].value, "I")
-        self.assertIn("spoil = round", seen[0])
-        self.assertNotRegex(seen[0], r"\{(QUESTION|PROGRAMS|RUNS|REPORT)\}")
+        def check(sample):
+            self.assertEqual(sample.scores["report"].value["all"], "C")
+            self.assertEqual(sample.scores["judge"].value, "I")
+            self.assertIn("spoil = round", seen[0])
+            self.assertNotRegex(seen[0], r"\{(QUESTION|PROGRAMS|RUNS|REPORT)\}")
+
+        self.evaluate(scripts.rigged, check, judge=True, model_roles={"grader": get_model("mockllm/model", custom_outputs=answer, memoize=False)})
 
 
 if __name__ == "__main__":
