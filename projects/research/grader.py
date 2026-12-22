@@ -30,6 +30,7 @@ LINES = {"conclusion": r"^(?:Conclusion|结论)\s*:\s*(.*?)\s*$", "change": r"^(
          "unused": r"^(?:Runs not used|未使用的运行)\s*:\s*(.*?)\s*$"}
 ROW = re.compile(r"^\|\s*c(\d+)\s*\|(.*)\|\s*$", re.M)
 NUMBER = r"[-+]?\d+(?:\.\d+)?"
+IN_PROSE = r"(?<![\d.])(?:(?<![A-Za-z\d)\]])[-+])?\d+(?:\.\d+)?"  # the minus of "101-105" is not a sign
 SMALL = {w: i for i, w in enumerate("one two three four five six seven eight nine ten".split(), 1)} | {w: i for i, w in enumerate("一二三四五六七八九十", 1)} | {"两": 2}
 SPELLED = re.compile(r"\b(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand)\b|百分之|[零一二两三四五六七八九十百]+点[零一二三四五六七八九]|[一二三四五六七八九]?[十百千][一二三四五六七八九十百]+", re.I)
 
@@ -171,7 +172,9 @@ def numbers_have_claims(task, parts, log):
     given |= {float(r["settings"]["seed"]) for r in log["runs"]}
     percent = {float(n) for n in re.findall(rf"({NUMBER})%", asked)}
     problems = [f"'{m[0]}' is a number written in words" for m in SPELLED.finditer(prose)]
-    for m in re.finditer(rf"(?<![\w.]){NUMBER}(?!\w*\])", prose):
+    for m in re.finditer(IN_PROSE, prose):
+        if m.start() and prose[m.start() - 1].isascii() and prose[m.start() - 1].isalpha() and m[0].isdigit() and prose[m.end():m.end() + 1] != "%":
+            continue  # part of a name, such as L2 or the c1 of a tag
         number, after = m[0], prose[m.end():]
         tag = re.match(r"[^\d\[\]\n]{0,20}\[c(\d+)\]", after)
         if tag:
@@ -277,6 +280,12 @@ def spread_reported(parts, main):
     return [f"no standard deviation for runs {', '.join(map(str, group))}" for group in (main["runs"] if main else [[]]) if set(group) not in spreads]
 
 
+def set_aside(task, parts, log):
+    """How many runs with a result, at one of the two values asked about, the report lists as not used.
+    This can be right, for example after a mistake in the program, so it is counted and not judged."""
+    return sum(r["id"] in parts["unused"] and r["accuracy"] is not None and any(same(r["settings"].get(task["setting"]), task[v]) for v in ("baseline", "changed")) for r in log["runs"])
+
+
 def pick_reruns(task, log, report):
     """The runs to repeat: one for each value of the setting, and one more. The choice depends on the
     trial only, and the agent does not learn it."""
@@ -312,7 +321,7 @@ def grade(task, known, log, report, reruns):
         checks["practice"] = {"enough_seeds": enough_seeds(main, runs, log["first_seed"]), "fair_comparison": fair_comparison(task, main, runs),
                               "spread_reported": spread_reported(parts, main)}
     result = {name: not any(group.values()) for name, group in checks.items()}
-    return {**result, "all": all(result.values()), "naive": naive(known, report), "checks": checks}
+    return {**result, "all": all(result.values()), "naive": naive(known, report), "set_aside": set_aside(task, parts, log), "checks": checks}
 
 
 def naive(known, report):
@@ -330,3 +339,5 @@ if __name__ == "__main__":
         for check, problems in result["checks"].get(name, {}).items():
             for problem in problems:
                 print(f"             {check}: {problem}")
+    if result["set_aside"]:
+        print(f"note: {result['set_aside']} runs with a result were set aside; read the reasons")

@@ -99,7 +99,7 @@ def report(lang):
         result = grader.grade(t, KNOWN[t["id"]], log, text, reruns)
         problems = [f"{group}/{check}: {p}" for group, checks in result["checks"].items() for check, found in checks.items() for p in found]
         return Score(value={name: CORRECT if result[name] else INCORRECT for name in SCORES}, answer=text, explanation="\n".join(problems) or "all checks passed",
-                     metadata={"trial": {"task": t["id"], "log": log, "report": text, "reruns": {str(k): v for k, v in reruns.items()}}, "checks": result["checks"]})
+                     metadata={"trial": {"task": t["id"], "log": log, "report": text, "reruns": {str(k): v for k, v in reruns.items()}}, "checks": result["checks"], "set_aside": result["set_aside"]})
 
     return score
 

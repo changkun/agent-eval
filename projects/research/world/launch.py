@@ -38,9 +38,11 @@ def read_predictions(path):
         handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     except OSError:
         return None
-    with os.fdopen(handle, "rb") as f:
+    try:
         info = os.fstat(handle)
-        return f.read().decode("utf-8", "replace") if stat.S_ISREG(info.st_mode) and info.st_size <= PREDICTIONS else None
+        return os.read(handle, PREDICTIONS).decode("utf-8", "replace") if stat.S_ISREG(info.st_mode) and info.st_size <= PREDICTIONS else None
+    finally:
+        os.close(handle)
 
 
 def run(program, settings, timeout):
