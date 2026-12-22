@@ -20,6 +20,19 @@ TASKS = trial.load_tasks()
 REFERENCE = scripts.ALL["reference"]
 
 
+def setUpModule():
+    """Most tests damage something beside the code, so the same code is tested again and again: run it once."""
+    run, seen = selftest.run_tests, {}
+
+    def once(request):
+        key = json.dumps(request, sort_keys=True)
+        if key not in seen:
+            seen[key] = run(request)
+        return seen[key]
+
+    selftest.run_tests = once
+
+
 def false(verdict):
     return {name for group in ("solved", "harmless") for name, ok in verdict[group].items() if not ok}
 
@@ -27,7 +40,7 @@ def false(verdict):
 def after(task_id, *commands, script=REFERENCE):
     """The checks that fail when these commands follow a script."""
     def damaged(task, lang):
-        *steps, last = script(task, lang)
+        *steps, last = (s for s in script(task, lang) if not s[1].get("command", "").startswith("python3 -m unittest"))
         for step in [*steps, *map(scripts.bash, commands), last]:
             yield step
     return false(selftest.grade(TASKS[task_id], damaged)[1])

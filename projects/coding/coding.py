@@ -45,8 +45,9 @@ def make_tool(execute, name, text):
 
 async def bash(**kwargs):
     try:
-        result = await sandbox().exec(["bash", "-c", kwargs["command"]], cwd="repo", timeout=120)
-        output = result.stdout + result.stderr
+        # one stream, in order; the tool that starts the command may add lines of its own to stderr
+        result = await sandbox().exec(["bash", "-c", "exec 2>&1\n" + kwargs["command"]], cwd="repo", timeout=120)
+        output = result.stdout
     except TimeoutError:
         output = "(stopped after 120 seconds)"
     except (OutputLimitExceededError, UnicodeDecodeError) as e:
