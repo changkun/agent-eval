@@ -69,8 +69,8 @@ const labels = {
   },
   en: {
     m_tree: "Accessibility tree", m_shot: "Screenshot", m_both: "Screenshot + tree", m_som: "Set-of-marks",
-    g_osGpt: "OSWorld · GPT-4o", g_osGem: "OSWorld · Gemini-Pro-1.5", g_vwa: "VisualWebArena · GPT-4V (with image captions)", g_awGpt: "AndroidWorld · M3A + GPT-4 Turbo", g_awGem: "AndroidWorld · M3A + Gemini 1.5 Pro",
-    seeds: "three seeds",
+    g_osGpt: "OSWorld · GPT-4o", g_osGem: "OSWorld · Gemini-Pro-1.5", g_vwa: "VisualWebArena · GPT-4V (image captions)", g_awGpt: "AndroidWorld · M3A + GPT-4 Turbo", g_awGem: "AndroidWorld · M3A + Gemini 1.5 Pro",
+    seeds: "3 seeds",
     titleA: "Success rate: model and harness fixed within a group, only the observation mode changes; groups cannot be compared with one another",
     xA: "Success rate (95% intervals computed by this book from the reported rate and number of tasks)",
     titleB: "Number of steps: Agent S2 on OSWorld, one task per application",

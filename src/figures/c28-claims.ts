@@ -40,7 +40,7 @@ const labels = {
     src: "Claims that cite a source", srcNote: "a judge model opens the cited paper or page and decides whether it supports the claim; claims without a source are counted separately",
     rubric: "Judgments and interpretation", rubricNote: "a judge model scores them one by one against the necessary conditions a domain expert wrote",
     expert: "Domain experts", expertNote: "write the necessary conditions; annotate a random calibration sample, two people each, which gives the judge model's error rate on each kind of claim; review the claims the judge model cannot decide; spot-check at random the results for every kind of claim",
-    code: "Code checks", judge: "Judge model", cal: "calibrate, review",
+    code: "Code checks", judge: "Judge model", cal: "calibrate,\nreview",
     describe: "The structure of claim checking. The system under test hands in a report; a judge model splits it into single claims and marks their kinds. Code checks claims of experimental numbers against the execution log written on the environment side, down to the execution that computed each number, and reruns claims that can be recomputed in the sandbox against a reference; a judge model checks claims that cite a source by opening the source, and scores judgments against the necessary conditions a domain expert wrote. Domain experts write those conditions, give the judge model's error rates from a calibration sample with double annotation, and review the claims the judge model cannot decide. Each kind of claim is counted and reported separately.",
   },
 };
