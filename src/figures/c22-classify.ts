@@ -157,7 +157,7 @@ const params = {
       { value: "budget", label: { en: "Token cap, as deployed", zh: "token 上限，与部署相同" } },
       { value: "oomDeploy", label: { en: "Memory limit, as deployed", zh: "内存上限，与部署相同" } },
       { value: "timeWait", label: { en: "Time limit spent waiting", zh: "时间耗在等待限流上" } },
-      { value: "oomSpike", label: { en: "Memory spike, guarantee = limit", zh: "内存瞬时冲高，保证值等于上限" } },
+      { value: "oomSpike", label: { en: "Memory spike, no headroom", zh: "内存瞬时冲高，保证值等于上限" } },
       { value: "rate", label: { en: "Rate limit (429)", zh: "模型接口限流（429）" } },
       { value: "build", label: { en: "Sandbox build failure", zh: "沙箱构建失败" } },
       { value: "sim", label: { en: "Simulator crash", zh: "仿真器崩溃" } },
