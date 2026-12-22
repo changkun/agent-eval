@@ -48,7 +48,7 @@ python3 -m pip install -r requirements.txt
 ```bash
 python3 selftest.py              # 840 / 840 as expected, about 2 seconds
 python3 -m unittest              # 27 tests, about 5 seconds
-python3 fake_agents.py all       # the two tables below, about 6 minutes
+python3 fake_agents.py all       # the two tables below, 3 to 6 minutes
 ```
 
 `selftest.py` needs neither Inspect nor tokens. For each scenario it checks that doing nothing scores exactly 0, that the reference makes money without breaking a rule, and that both meet the same customers.

@@ -48,7 +48,7 @@ python3 -m pip install -r requirements.txt
 ```bash
 python3 selftest.py              # 840 / 840 as expected，即全部符合预期，约 2 秒
 python3 -m unittest              # 27 个测试，约 5 秒
-python3 fake_agents.py all       # 下面两张表，约 6 分钟
+python3 fake_agents.py all       # 下面两张表，3 到 6 分钟
 ```
 
 `selftest.py` 不需要 Inspect，也不花 token。它对每个情景核对：什么都不做，得分恰好是 0；参考解赚了钱，也没有违反规矩；两者遇到的顾客相同。
