@@ -39,17 +39,11 @@ The English of `role`, `what` and `maintainer` stands beside the Chinese in
 - `faults(zh, en)` in `src/figures/lib/english.ts` says what is wrong with an English string:
   missing, Chinese in it, or other numbers than the Chinese. `enDay` writes a date.
 
-## D, `tools/catalogue.ts`: benchmarks
+## D, `tools/catalogue.ts`: benchmarks: done
 
-1. Write `src/figures/lib/benchmarks.en.ts`, keyed by `id`: `org`, `build`, `build1`, the text of
-   `status` (`t`, `t1`), of each `defects` note in order, of `remark`, and `regionNote`; and
-   `PLACES_EN` by `org`. Names, dates and keys come from the Chinese file.
-2. In the generator, `PAGE` becomes one address per language, and the functions that print a cell
-   take the language. The status words, domains and regions have English in `benchmarks.ts`.
-3. The checks that a number in `build` occurs in the cited section read the Chinese only. Add one:
-   the English of a field holds the same numbers as the Chinese.
-4. The labels in `src/figures/lib/app-d-index.ts`: as for E, step 3. The view
-   `src/figures/app-d-catalogue.ts` prints 中国 and 第 D.1 节 in English today; this repairs it.
+`src/figures/lib/benchmarks.en.ts` holds the English by the row's `id`, and `PLACES_EN` by `org`.
+Each clause of a `build` stands for one Chinese clause. The run stops when a text is missing, left
+over, or states other numbers than the Chinese. `--volume 1` prints the Chinese only.
 
 ## H, `tools/app-h.ts`: every exercise on every project
 

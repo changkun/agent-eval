@@ -14,10 +14,14 @@ import { defineFigure, type Lang, type State } from "bookkit/figures/types.ts";
 import { measure, wrap } from "./lib/cards.ts";
 import { SIZE, cardList, flow, type CardLine, type Run } from "./lib/card-list.ts";
 import { BENCHMARKS, DOMAINS, LIVE_DATE, REGIONS, STATUS, type Bench } from "./lib/benchmarks.ts";
-import { CHAPTERS, SECTIONS } from "./lib/app-d-index.ts";
+import { BENCHMARKS_EN, nameEn } from "./lib/benchmarks.en.ts";
+import { CHAPTERS, SECTIONS, SECTIONS_EN } from "./lib/app-d-index.ts";
+import { enDay } from "./lib/english.ts";
 
 const VOL1_LAST = 24;
-const READING = SECTIONS["sec-app-benchmarks-reading"].label;
+const READING = "sec-app-benchmarks-reading";
+const sections = (lang: Lang) => (lang === "zh" ? SECTIONS : SECTIONS_EN);
+const nameOf = (b: Bench, lang: Lang) => (lang === "zh" ? b.name : nameEn(b));
 // The filters offer only the regions and status words some row carries.
 const TOP = REGIONS.filter((r) => !r.under && BENCHMARKS.some((b) => b.region === r.id || REGIONS.some((x) => x.under === r.id && x.id === b.region)));
 const WORDS = STATUS.filter((s) => BENCHMARKS.some((b) => b.status.w === s.id));
@@ -27,14 +31,14 @@ const L = {
     count: "{n} of {all} benchmarks",
     countAll: "All {all} benchmarks",
     checked: "as of {date}",
-    undated: "date not given",
+    undated: "Date not given",
     chapters: "Chapters: ",
-    vol1: "volume 1",
-    vol2: "volume 2",
+    vol1: "Volume 1:",
+    vol2: "Volume 2:",
     see: "See",
     rows: "construction and defects in",
     empty: "No benchmark meets all of these conditions.",
-    emptyHint: "“Clear filters” above shows all {all} again.",
+    emptyHint: "Press 'Clear filters' above to show all {all} again.",
     desc: "{count}: {names}.",
     descEmpty: "No benchmark meets these conditions.",
   },
@@ -55,10 +59,10 @@ const L = {
   },
 };
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_m, k) => String(v[k]));
-const day = (d: string, lang: Lang) => (lang === "zh" ? `${Number(d.slice(0, 4))} 年 ${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日` : d);
+const day = (d: string, lang: Lang) => (lang === "zh" ? `${Number(d.slice(0, 4))} 年 ${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日` : enDay(d));
 const month = (d: string, lang: Lang) => {
   const [y, m] = d.split("-");
-  if (lang === "en") return d;
+  if (lang === "en") return enDay(d);
   return m ? `${y} 年 ${Number(m)} 月` : `${y} 年`;
 };
 
@@ -78,7 +82,7 @@ function cardLines(b: Bench, inner: number, p: P, lang: Lang): CardLine[] {
   const out: CardLine[] = [];
   const dom = DOMAINS.find((d) => d.id === b.domain)!;
   const tag = p.domain === "all" ? (zh ? dom.zh : dom.en) : undefined;
-  const nameLines = wrap(b.name, tag ? inner - measure(tag, SIZE.meta) - 12 : inner, SIZE.name, true);
+  const nameLines = wrap(nameOf(b, lang), tag ? inner - measure(tag, SIZE.meta) - 12 : inner, SIZE.name, true);
   nameLines.forEach((s, i) => out.push({ kind: "name", runs: [{ s }], tag: i === 0 ? tag : undefined }));
   const region = REGIONS.find((r) => r.id === b.region)!;
   const when = b.date ? month(b.date, lang) : T.undated;
@@ -90,19 +94,19 @@ function cardLines(b: Bench, inner: number, p: P, lang: Lang): CardLine[] {
   const chapters = T.chapters + [up.length ? `${T.vol1} ${up.join(sep)}` : "", down.length ? `${T.vol2} ${down.join(sep)}` : ""].filter(Boolean).join(zh ? "；" : "; ");
   const meta = [
     // The table's note on the region (a chapter that places it differently) goes on the card too.
-    zh ? `${when} · ${b.org}（${region.zh}${b.regionNote ? `；${b.regionNote}` : ""}）` : `${when} · ${b.org} (${region.en})`,
+    zh ? `${when} · ${b.org}（${region.zh}${b.regionNote ? `；${b.regionNote}` : ""}）` : `${when} · ${BENCHMARKS_EN[b.id].org} (${region.en}${BENCHMARKS_EN[b.id].regionNote ? `; ${BENCHMARKS_EN[b.id].regionNote}` : ""})`,
     status,
     chapters,
   ];
   for (const m of meta) for (const s of wrap(m, inner, SIZE.meta)) out.push({ kind: "meta", runs: [{ s }] });
   const runs: Run[] = [{ s: `${T.see} ` }];
   b.where.forEach((sec, i) => {
-    const t = SECTIONS[sec];
+    const t = sections(lang)[sec];
     runs.push({ s: t.label, href: t.href });
     if (i < b.where.length - 1) runs.push({ s: sep });
   });
   // The row itself, with 构造 and defects, is in the domain's table on this page.
-  const table = SECTIONS[`sec-app-benchmarks-${b.domain}`];
+  const table = sections(lang)[`sec-app-benchmarks-${b.domain}`];
   const words = `${T.rows} `.split(/(?<= )/).map((s) => ({ s }));
   runs.push({ s: zh ? "；" : "; " }, ...words, { s: table.label, href: table.href, glue: true });
   for (const line of flow(runs, inner)) out.push({ kind: "meta", runs: line });
@@ -124,14 +128,14 @@ function describe(st: State<P>, lang: Lang): string {
   if (!hits.length) return T.descEmpty;
   const all = BENCHMARKS.length;
   const count = hits.length === all ? fill(T.countAll, { all }) : fill(T.count, { n: hits.length, all });
-  return fill(T.desc, { count, names: hits.map((b) => b.name).join(lang === "zh" ? "、" : ", ") });
+  return fill(T.desc, { count, names: hits.map((b) => nameOf(b, lang)).join(lang === "zh" ? "、" : ", ") });
 }
 
 const CLEAR: P = { domain: "all", region: "all", status: "all", volume: "all", defect: false };
 
 export default defineFigure({
   name: "app-d-catalogue",
-  title: { en: "Catalogue of benchmarks", zh: "基准目录" },
+  title: { en: "Catalog of benchmarks", zh: "基准目录" },
   params: {
     domain: {
       kind: "choice", label: { en: "Domain", zh: "领域" }, default: "code", control: "select",
@@ -149,8 +153,8 @@ export default defineFigure({
       kind: "choice", label: { en: "Volume", zh: "分册" }, default: "all", control: "select",
       options: [
         { value: "all", label: { en: "Both volumes", zh: "上下册" } },
-        { value: "vol1", label: { en: "Named in volume 1", zh: "上册提到的" } },
-        { value: "vol2", label: { en: "Only in volume 2", zh: "只在下册的" } },
+        { value: "vol1", label: { en: "Named in Volume 1", zh: "上册提到的" } },
+        { value: "vol2", label: { en: "Only in Volume 2", zh: "只在下册的" } },
       ],
     },
     defect: { kind: "toggle", label: { en: "Has a recorded defect", zh: "书中记有缺陷" }, default: false },
@@ -164,7 +168,7 @@ export default defineFigure({
     enabled: (p) => Object.entries(CLEAR).some(([k, v]) => (p as Record<string, unknown>)[k] !== v),
   }],
   hint: {
-    en: `A card meets every condition chosen. 中国 includes Hong Kong. The status words are those of the table in ${READING}.`,
-    zh: `卡片同时符合所选的全部条件。中国包括中国香港。状态的含义见${READING}的表。`,
+    en: `A card meets every condition chosen. China includes Hong Kong, China. The status words are explained in the table in ${SECTIONS_EN[READING].label}.`,
+    zh: `卡片同时符合所选的全部条件。中国包括中国香港。状态的含义见${SECTIONS[READING].label}的表。`,
   },
 });

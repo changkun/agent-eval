@@ -76,10 +76,10 @@ export const DOMAINS: { id: Domain; zh: string; en: string }[] = [
   { id: "web", zh: "网页与计算机操作", en: "Web and computer use" },
   { id: "conv", zh: "对话与客服", en: "Conversation and customer service" },
   { id: "research", zh: "研究", en: "Research" },
-  { id: "work", zh: "工作流与多 agent", en: "Workflows and multi-agent" },
+  { id: "work", zh: "工作流与多 agent", en: "Workflows and multi-agent systems" },
   { id: "long", zh: "长时程任务", en: "Long-horizon tasks" },
   { id: "auto", zh: "自主与机器人", en: "Autonomy and robots" },
-  { id: "safety", zh: "安全与对抗", en: "Safety and adversarial" },
+  { id: "safety", zh: "安全与对抗", en: "Safety and adversarial conditions" },
   { id: "gen", zh: "通用能力", en: "General capability" },
 ];
 

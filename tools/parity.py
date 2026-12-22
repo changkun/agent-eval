@@ -26,7 +26,7 @@ from headings import pages, table  # noqa: E402
 HAN = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]')
 MONTHS = 'January February March April May June July August September October November December'.split()
 MONTH = re.compile(r'\b(' + '|'.join(MONTHS) + r')\b')
-BRITISH = re.compile(r'\b\w*(?:behaviour|colour|favour|labell(?:ed|ing)|modell(?:ed|ing)|cancell(?:ed|ing)|travell(?:ed|ing|er)|organis|randomis|summaris|normalis|optimis|recognis|generalis|judgement|catalogue|defence|licence|centre|analys(?:e|ed|ing)\b|artefact|programme\b|whilst|grey\b)\w*', re.I)
+BRITISH = re.compile(r'\b\w*(?:behaviour|colour|favour|labell(?:ed|ing)|modell(?:ed|ing)|cancell(?:ed|ing)|travell(?:ed|ing|er)|organis|randomis|summaris|normalis|optimis|recognis|generalis(?!t)|judgement|catalogue|defence|licence|centre|analys(?:e|ed|ing)\b|artefact|programme\b|whilst|grey\b)\w*', re.I)
 
 # Hedges, conditions and attributions: the Chinese words, and English words any one of which answers them.
 HEDGES = [
@@ -84,7 +84,7 @@ def zh_numbers(s):
     # numbered parts, articles, appendices are said with digits or letters in English
     for m in re.findall(r'第([零一二三四五六七八九十百]+)(?:部分|部|章|节|条|卷|款|项|步|至|、|到)', s):
         out.append(num(str(han_number(m))))
-    for d, unit in re.findall(r'(\d[\d,]*(?:\.\d+)?)\s*([万亿]?)', re.sub(r'附录\s*[一二三四五六七八九]', '', s)):
+    for d, unit in re.findall(r'(\d[\d,]*(?:\.\d+)?)\s*(?:多\s*)?([万亿]?)', re.sub(r'附录\s*[一二三四五六七八九]', '', s)):
         out.append(f'{float(d.replace(",", "")) * {"": 1, "万": 1e4, "亿": 1e8}[unit]:.10g}')
     return out
 

@@ -1,5 +1,6 @@
-// Writes the benchmark tables of appendix D (zh/appendix/d-benchmarks.md) from the
-// catalogue data in src/figures/lib/benchmarks.ts. Each table sits between a pair of
+// Writes the benchmark tables of appendix D (zh/appendix/d-benchmarks.md, and en/ once
+// that page exists) from the catalogue data in src/figures/lib/benchmarks.ts and its
+// English in benchmarks.en.ts. Each table sits between a pair of
 // markers in the page, <!-- catalogue:NAME --> and <!-- /catalogue:NAME -->; the text
 // outside the markers is written by hand and left alone.
 //
@@ -8,11 +9,12 @@
 // "章" line of a row follows the chapters as they change. The same pass checks that
 // every section a row points to exists and names it, that a benchmark the first volume
 // (chapters 1 to 24) names has at least one pointer into that volume, and that a status
-// read on a page carries its date and the pages read.
+// read on a page carries its date and the pages read. A row without its English, or whose
+// English holds Chinese or states other numbers, stops the run too.
 //
 // It also writes src/figures/lib/app-d-index.ts for the filterable view
 // (src/figures/app-d-catalogue.ts): each row's chapters, and the page and printed label
-// of every section a card links to (tools/lib/book-sections.ts).
+// of every section a card links to, in both languages (tools/lib/book-sections.ts).
 //
 //   node tools/catalogue.ts             rewrite the tables in the page and the index
 //   node tools/catalogue.ts --check     regenerate in memory; exit 1 if the page or the
@@ -28,10 +30,12 @@
 
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { BENCHMARKS, DOMAINS, LIVE_DATE, PLACES, REGIONS, STATUS, type Bench } from "../src/figures/lib/benchmarks.ts";
-import { bookSections } from "./lib/book-sections.ts";
+import { BENCHMARKS_EN, PLACES_EN, catalogueFaults, nameEn } from "../src/figures/lib/benchmarks.en.ts";
+import { andList, enDay } from "../src/figures/lib/english.ts";
+import { bookSections, headingsEn, type Lang } from "./lib/book-sections.ts";
 
 const root = new URL("../", import.meta.url);
-const PAGE = new URL("zh/appendix/d-benchmarks.md", root);
+const PAGE: Record<Lang, URL> = { zh: new URL("zh/appendix/d-benchmarks.md", root), en: new URL("en/appendix/d-benchmarks.md", root) };
 const INDEX = new URL("src/figures/lib/app-d-index.ts", root);
 const VOL1_LAST = 24;
 const args = process.argv.slice(2);
@@ -61,7 +65,7 @@ for (const part of readdirSync(new URL("zh/", root), { withFileTypes: true })) {
 }
 chapters.sort((a, b) => a.n - b.n);
 
-const errors: string[] = [];
+const errors: string[] = catalogueFaults();
 
 // The chapters that name a benchmark or cite its key.
 function chaptersOf(b: Bench): number[] {
@@ -142,74 +146,93 @@ function build(b: Bench): string {
 }
 
 // ---- rendering
-const regionZh = new Map(REGIONS.map((r) => [r.id, r.zh]));
-const statusZh = new Map(STATUS.map((s) => [s.id, s.zh]));
+const regionOf = new Map(REGIONS.map((r) => [r.id, r]));
+const statusOf = new Map(STATUS.map((s) => [s.id, s]));
 const zhDay = (d: string) => `${Number(d.slice(0, 4))} 年 ${Number(d.slice(5, 7))} 月 ${Number(d.slice(8, 10))} 日`;
-const month = (d: string) => {
-  if (!d) return "";
+const day = (d: string, lang: Lang) => (lang === "zh" ? zhDay(d) : enDay(d));
+const month = (d: string, lang: Lang) => {
+  if (!d || lang === "en") return d && enDay(d);
   const [y, m] = d.split("-");
   return m ? `${y} 年 ${Number(m)} 月` : `${y} 年`;
 };
-const ptr = (secs: string[]) => {
+const ptr = (secs: string[], lang: Lang) => {
   const s = secs.filter((x) => inVol(secChapter.get(x) ?? 99));
-  return s.length ? `（[${s.map((x) => `@${x}`).join("; ")}]）` : "";
+  const refs = `[${s.map((x) => `@${x}`).join("; ")}]`;
+  return !s.length ? "" : lang === "zh" ? `（${refs}）` : ` (${refs})`;
 };
 const cell = (t: string) => t.replaceAll("|", "\\|");
+const nameOf = (b: Bench, lang: Lang) => (lang === "zh" ? b.name : nameEn(b));
 
-function chapterLine(chs: number[]): string {
+function chapterLine(chs: number[], lang: Lang): string {
   const up = chs.filter((c) => c <= VOL1_LAST);
   const down = chs.filter((c) => c > VOL1_LAST);
   if (volume === 1) return `第 ${up.join("、")} 章`;
+  const zh = lang === "zh";
+  const sep = zh ? "、" : ", ";
   const parts = [];
-  if (up.length) parts.push(`上册 ${up.join("、")}`);
-  if (down.length) parts.push(`下册 ${down.join("、")}`);
-  return `章：${parts.join("；")}`;
+  if (up.length) parts.push(`${zh ? "上册" : "Volume 1:"} ${up.join(sep)}`);
+  if (down.length) parts.push(`${zh ? "下册" : "Volume 2:"} ${down.join(sep)}`);
+  return `${zh ? "章：" : "Chapters: "}${parts.join(zh ? "；" : "; ")}`;
 }
 
-function row(b: Bench): string {
+function row(b: Bench, lang: Lang): string {
   const chs = rows.get(b.id)!.filter(inVol);
   const key = b.key ?? b.cite;
   const source = key ? ` [@${key}]` : "";
+  const st = b.status;
+  const defects = b.defects.map((x, i) => ({ ...x, en: BENCHMARKS_EN[b.id].defects[i] })).filter((x) => inVol(secChapter.get(x.sec) ?? 99));
+  if (lang === "en") {
+    const e = BENCHMARKS_EN[b.id];
+    const who = `${month(b.date, lang) || "Date not given"} · ${e.org} (${regionOf.get(b.region)!.en}${e.regionNote ? `; ${e.regionNote}` : ""})`;
+    const word = statusOf.get(st.w)!.en;
+    return `| ${cell(`${nameEn(b)}${source}<br>${who}<br>${chapterLine(chs, lang)}`)} | ${cell([
+      `Construction: ${e.build}${ptr(b.where, lang)}`,
+      `Status: ${word}${e.t ? `. ${e.t}` : ""}`,
+      `Defects: ${defects.length ? defects.map((x) => `${x.en}${ptr([x.sec], lang)}`).join(". ") : `None recorded in this book${b.remark ? `. ${e.remark}${ptr([b.remark.sec], lang)}` : ""}`}`,
+    ].join("<br>"))} |`;
+  }
   // A note on the region names a later chapter, so a first-volume edition leaves it out.
   const note = b.regionNote && volume !== 1 ? `；${b.regionNote}` : "";
-  const who = `${month(b.date) || "页面未注明"} · ${b.org}（${regionZh.get(b.region)}${note}）`;
-  const left = `${b.name}${source}<br>${who}<br>${chapterLine(chs)}`;
-  const st = b.status;
+  const who = `${month(b.date, lang) || "页面未注明"} · ${b.org}（${regionOf.get(b.region)!.zh}${note}）`;
+  const left = `${b.name}${source}<br>${who}<br>${chapterLine(chs, lang)}`;
   const text = volume === 1 && st.t1 ? st.t1 : st.t;
-  const status = st.w === "book" ? `${statusZh.get("book")}${text ? `。${text}` : ""}` : `${statusZh.get(st.w)}。${text}`;
-  const defects = b.defects.filter((x) => inVol(secChapter.get(x.sec) ?? 99));
-  const remark = b.remark && inVol(secChapter.get(b.remark.sec) ?? 99) ? `；${b.remark.t}${ptr([b.remark.sec])}` : "";
+  const status = `${statusOf.get(st.w)!.zh}${text || st.w !== "book" ? `。${text}` : ""}`;
+  const remark = b.remark && inVol(secChapter.get(b.remark.sec) ?? 99) ? `；${b.remark.t}${ptr([b.remark.sec], lang)}` : "";
   const right = [
-    `构造：${build(b)}${ptr(b.where)}`,
+    `构造：${build(b)}${ptr(b.where, lang)}`,
     `状态：${status}`,
-    `缺陷：${defects.length ? defects.map((x) => `${x.t}${ptr([x.sec])}`).join("；") : `本书未记${remark}`}`,
+    `缺陷：${defects.length ? defects.map((x) => `${x.t}${ptr([x.sec], lang)}`).join("；") : `本书未记${remark}`}`,
   ].join("<br>");
   return `| ${cell(left)} | ${cell(right)} |`;
 }
 
-function table(domain: string): string {
+function table(domain: string, lang: Lang): string {
   const d = DOMAINS.find((x) => x.id === domain)!;
   const list = BENCHMARKS.filter((b) => b.domain === domain && rows.get(b.id)!.some(inVol));
   if (!list.length) return "";
+  const title = lang === "zh"
+    ? `${d.zh}：${list.length} 个基准（状态截至 ${zhDay(LIVE_DATE)}）`
+    : `${d.en}: ${list.length} benchmarks (status as of ${enDay(LIVE_DATE)})`;
   return [
-    `::: {.table #tbl-app-d-${domain} title="${d.zh}：${list.length} 个基准（状态截至 ${zhDay(LIVE_DATE)}）"}`,
-    "| 基准 | 构造、状态与已知缺陷 |",
+    `::: {.table #tbl-app-d-${domain} title="${title}"}`,
+    lang === "zh" ? "| 基准 | 构造、状态与已知缺陷 |" : "| Benchmark | Construction, status, and known defects |",
     "|---|---|",
-    ...list.map(row),
+    ...list.map((b) => row(b, lang)),
     ":::",
   ].join("\n");
 }
 
 // The first-volume list: the benchmarks chapters 1 to 24 name, by domain.
-function vol1List(): string {
+function vol1List(lang: Lang): string {
   return DOMAINS.map((d) => {
-    const names = BENCHMARKS.filter((b) => b.domain === d.id && rows.get(b.id)!.some((c) => c <= VOL1_LAST)).map((b) => b.name);
-    return names.length ? `- ${d.zh}：${names.join("、")}` : "";
+    const names = BENCHMARKS.filter((b) => b.domain === d.id && rows.get(b.id)!.some((c) => c <= VOL1_LAST)).map((b) => nameOf(b, lang));
+    return !names.length ? "" : lang === "zh" ? `- ${d.zh}：${names.join("、")}` : `- ${d.en}: ${names.join(", ")}`;
   }).filter(Boolean).join("\n");
 }
 
 // One paragraph of totals for the page's opening.
-function summary(): string {
+function summary(lang: Lang): string {
+  const zh = lang === "zh";
   const n = (f: (b: Bench) => boolean) => BENCHMARKS.filter(f).length;
   const vol1 = n((b) => rows.get(b.id)!.some((c) => c <= VOL1_LAST));
   const live = n((b) => b.status.w !== "book");
@@ -217,10 +240,14 @@ function summary(): string {
   const regions = REGIONS.filter((r) => !r.under).map((r) => {
     const parts = REGIONS.filter((x) => x.under === r.id);
     const k = n((b) => b.region === r.id || parts.some((x) => x.id === b.region));
-    const inner = parts.map((x) => [x.zh, n((b) => b.region === x.id)] as const).filter(([, m]) => m > 0);
-    return [`${r.zh} ${k} 个${inner.length ? `（其中${inner.map(([z, m]) => `${z} ${m} 个`).join("，")}）` : ""}`, k, r.id === "unk"] as const;
-  }).filter(([, k]) => k > 0).sort((a, b) => Number(a[2]) - Number(b[2]) || b[1] - a[1]);
-  return `共 ${BENCHMARKS.length} 个基准，上册提到其中 ${vol1} 个；${live} 个的状态读自线上页面，${BENCHMARKS.length - live} 个只据本书。按发布机构所在的地区，${regions.map(([t]) => t).join("，")}。`;
+    const inner = parts.map((x) => [x[lang], n((b) => b.region === x.id)] as const).filter(([, m]) => m > 0);
+    const text = zh
+      ? `${r.zh} ${k} 个${inner.length ? `（其中${inner.map(([z, m]) => `${z} ${m} 个`).join("，")}）` : ""}`
+      : `${r.id === "unk" ? `${k} not stated` : `${k} in ${r.en}`}${inner.length ? ` (${inner.map(([z, m]) => `${m} of them in ${z}`).join(", ")})` : ""}`;
+    return [text, k, r.id === "unk"] as const;
+  }).filter(([, k]) => k > 0).sort((a, b) => Number(a[2]) - Number(b[2]) || b[1] - a[1]).map(([t]) => t);
+  if (!zh) return `There are ${BENCHMARKS.length} benchmarks in all, of which Volume 1 mentions ${vol1}; the status of ${live} was read on live pages, and that of ${BENCHMARKS.length - live} rests on this book alone. By the region where the releasing institution is located: ${andList(regions)}.`;
+  return `共 ${BENCHMARKS.length} 个基准，上册提到其中 ${vol1} 个；${live} 个的状态读自线上页面，${BENCHMARKS.length - live} 个只据本书。按发布机构所在的地区，${regions.join("，")}。`;
 }
 
 // The record: the pages each live status was read on, and where each company or other
@@ -232,22 +259,24 @@ function summary(): string {
 // characters Markdown would read inside it are escaped.
 const code = (path: string) =>
   `<code>${path.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!).replace(/[\\`*_[\]]/g, "\\$&").replace(/\//g, "/<wbr>")}</code>`;
-function pageLabel(u: string): string {
+function pageLabel(u: string, lang: Lang): string {
+  const zh = lang === "zh";
   const url = new URL(u);
   const host = url.hostname.replace(/^www\./, "");
   const parts = url.pathname.split("/").filter(Boolean);
   if (host === "github.com") {
     const rest = parts.slice(4).join("/");
-    return `${code(`${parts[0]}/${parts[1]}`)}${rest ? ` 的 ${code(rest)}` : ""}`;
+    const repo = code(`${parts[0]}/${parts[1]}`);
+    return !rest ? repo : zh ? `${repo} 的 ${code(rest)}` : `${code(rest)} in ${repo}`;
   }
   if (host === "huggingface.co") {
-    const kind = { datasets: "数据集", spaces: "Space", collections: "合集" }[parts[0]] ?? "页面";
+    const kind = (zh ? { datasets: "数据集", spaces: "Space", collections: "合集" } : { datasets: "dataset", spaces: "Space", collections: "collection" })[parts[0]] ?? (zh ? "页面" : "page");
     return `Hugging Face ${kind} ${code(`${parts[1]}/${parts[2]}`)}`;
   }
   if (host === "arxiv.org") return `arXiv ${parts[parts.length - 1]}`;
-  if (host === "docs.google.com" && parts[0] === "spreadsheets") return "公开的 Google 表格";
+  if (host === "docs.google.com" && parts[0] === "spreadsheets") return zh ? "公开的 Google 表格" : "Public Google spreadsheet";
   const s3 = /^([\w-]+)\.s3\.[\w-]+\.amazonaws\.com$/.exec(host);
-  if (s3) return `S3 存储桶 ${code(s3[1])} 的 ${code(parts.join("/"))}`;
+  if (s3) return zh ? `S3 存储桶 ${code(s3[1])} 的 ${code(parts.join("/"))}` : `${code(parts.join("/"))} in the S3 bucket ${code(s3[1])}`;
   const path = [host, ...parts].join("/");
   if (path.length <= 40) return code(path);
   // A long address keeps its host and its last segment, or two when the last is short
@@ -256,32 +285,38 @@ function pageLabel(u: string): string {
   const tail = last.length < 12 && parts.length > 1 && parts[parts.length - 2].length <= 20 ? parts.slice(-2).join("/") : last;
   return code(`${host}/…/${tail}`);
 }
-function record(): string {
+function record(lang: Lang): string {
+  const zh = lang === "zh";
   const live = BENCHMARKS.filter((b) => b.status.w !== "book");
   return [
-    `::: {.table #tbl-app-d-record title="状态读自的页面（${zhDay(LIVE_DATE)}）"}`,
-    "| 基准 | 读过的页面 |",
+    `::: {.table #tbl-app-d-record title="${zh ? `状态读自的页面（${zhDay(LIVE_DATE)}）` : `Pages the status was read on (${enDay(LIVE_DATE)})`}"}`,
+    zh ? "| 基准 | 读过的页面 |" : "| Benchmark | Pages read |",
     "|---|---|",
-    ...live.map((b) => `| ${cell(b.name)} | ${cell(b.status.src!.map((u) => `[${pageLabel(u)}](${u})`).join("；"))} |`),
+    ...live.map((b) => `| ${cell(nameOf(b, lang))} | ${cell(b.status.src!.map((u) => `[${pageLabel(u, lang)}](${u})`).join(zh ? "；" : "; "))} |`),
     ":::",
   ].join("\n");
 }
-function places(): string {
+function places(lang: Lang): string {
+  const zh = lang === "zh";
   return [
-    `::: {.table #tbl-app-d-places title="公司与其他机构的地区依据（${zhDay(LIVE_DATE)}）"}`,
-    "| 机构与归入 | 依据 |",
+    `::: {.table #tbl-app-d-places title="${zh ? `公司与其他机构的地区依据（${zhDay(LIVE_DATE)}）` : `Basis for the region of companies and other organizations (${enDay(LIVE_DATE)})`}"}`,
+    zh ? "| 机构与归入 | 依据 |" : "| Organization and placement | Basis |",
     "|---|---|",
-    ...PLACES.map((p) => `| ${cell(`${p.org}<br>${p.place}`)} | ${cell(p.url ? `[${p.page}](${p.url})` : p.page)} |`),
+    ...PLACES.map((p) => {
+      const t = zh ? p : PLACES_EN[p.org];
+      return `| ${cell(`${t.org}<br>${t.place}`)} | ${cell(p.url ? `[${t.page}](${p.url})` : t.page)} |`;
+    }),
     ":::",
   ].join("\n");
 }
 
-const blocks = new Map<string, string>();
-blocks.set("summary", summary());
-blocks.set("vol1", vol1List());
-for (const d of DOMAINS) blocks.set(d.id, table(d.id));
-blocks.set("record", record());
-blocks.set("places", places());
+const blocksOf = (lang: Lang) => new Map<string, string>([
+  ["summary", summary(lang)],
+  ["vol1", vol1List(lang)],
+  ...DOMAINS.map((d) => [d.id, table(d.id, lang)] as [string, string]),
+  ["record", record(lang)],
+  ["places", places(lang)],
+]);
 
 // ---- counts
 const count = <T extends string>(f: (b: Bench) => T) => {
@@ -303,7 +338,7 @@ if (errors.length) {
 
 if (volume === 1) {
   console.log("");
-  for (const d of DOMAINS) { const t = blocks.get(d.id); if (t) console.log(`## ${d.zh}\n\n${t}\n`); }
+  for (const d of DOMAINS) { const t = table(d.id, "zh"); if (t) console.log(`## ${d.zh}\n\n${t}\n`); }
   process.exit(0);
 }
 
@@ -312,6 +347,10 @@ if (volume === 1) {
 function index(): string {
   const secs = [...new Set([...BENCHMARKS.flatMap((b) => b.where), ...DOMAINS.map((d) => `sec-app-benchmarks-${d.id}`), "sec-app-benchmarks-reading"])].sort();
   const target = (s: string) => book.all.get(s) ?? deep.get(s)!;
+  // The same page and heading in the English edition.
+  const bookEn = bookSections(root, "en");
+  const heading = headingsEn(root);
+  const targetEn = (s: string) => bookEn.all.get(s) ?? { href: deep.get(s)!.href.replace(/^zh\//, "en/"), label: heading(s) };
   return `// Written by tools/catalogue.ts from the chapters, zh/book.yml and the pages' headings:
 // the chapters that name each benchmark, and the page and printed label of each section
 // a card of src/figures/app-d-catalogue.ts links to. Do not edit by hand.
@@ -322,6 +361,10 @@ ${BENCHMARKS.map((b) => `  "${b.id}": [${rows.get(b.id)!.join(", ")}],`).join("\
 
 export const SECTIONS: Record<string, { href: string; label: string }> = {
 ${secs.map((s) => `  "${s}": { href: "${target(s).href}", label: "${target(s).label}" },`).join("\n")}
+};
+
+export const SECTIONS_EN: Record<string, { href: string; label: string }> = {
+${secs.map((s) => `  "${s}": { href: "${targetEn(s).href}", label: ${JSON.stringify(targetEn(s).label)} },`).join("\n")}
 };
 `;
 }
@@ -347,19 +390,24 @@ if (check) {
 }
 
 // ---- write or compare
-const page = readFileSync(PAGE, "utf8");
-let next = page;
-for (const [name, body] of blocks) {
-  const re = new RegExp(`(<!-- catalogue:${name} -->\\n)[\\s\\S]*?(<!-- /catalogue:${name} -->)`);
-  if (!re.test(next)) { console.log(`error: no markers for ${name} in the page`); process.exit(1); }
-  next = next.replace(re, (_m, a: string, z: string) => `${a}${body}\n${z}`);
+let stale = false;
+for (const lang of ["zh", "en"] as const) {
+  const name = `${lang}/appendix/d-benchmarks.md`;
+  if (lang === "en" && !existsSync(PAGE.en)) { console.log(`${name} is not written yet`); continue; }
+  const page = readFileSync(PAGE[lang], "utf8");
+  let next = page;
+  for (const [block, body] of blocksOf(lang)) {
+    const re = new RegExp(`(<!-- catalogue:${block} -->\\n)[\\s\\S]*?(<!-- /catalogue:${block} -->)`);
+    if (!re.test(next)) { console.log(`error: no markers for ${block} in ${name}`); process.exit(1); }
+    next = next.replace(re, (_m, a: string, z: string) => `${a}${body}\n${z}`);
+  }
+  if (next === page) continue;
+  if (check) { console.log(`differs: ${name} (run node tools/catalogue.ts)`); stale = true; }
+  else { writeFileSync(PAGE[lang], next); console.log(`wrote ${name}`); }
 }
-const oldIndex = existsSync(INDEX) ? readFileSync(INDEX, "utf8") : "";
-if (check) {
-  if (next !== page) { console.log("differs: zh/appendix/d-benchmarks.md (run node tools/catalogue.ts)"); process.exit(1); }
-  if (indexText !== oldIndex) { console.log("differs: src/figures/lib/app-d-index.ts (run node tools/catalogue.ts)"); process.exit(1); }
-  console.log("tables, index and the figure's counts match the data");
-} else {
-  if (next !== page) { writeFileSync(PAGE, next); console.log("wrote zh/appendix/d-benchmarks.md"); }
-  if (indexText !== oldIndex) { writeFileSync(INDEX, indexText); console.log("wrote src/figures/lib/app-d-index.ts"); }
+if (indexText !== (existsSync(INDEX) ? readFileSync(INDEX, "utf8") : "")) {
+  if (check) { console.log("differs: src/figures/lib/app-d-index.ts (run node tools/catalogue.ts)"); stale = true; }
+  else { writeFileSync(INDEX, indexText); console.log("wrote src/figures/lib/app-d-index.ts"); }
 }
+if (stale) process.exit(1);
+if (check) console.log("tables, index and the figure's counts match the data");
