@@ -106,7 +106,7 @@ const labels = {
     rowH1: "With H1: M1 to M2", rowH2: "With H2: M1 to M2", rowDiff: "Difference of the shifts (H1 − H2)",
     axis: "Shift: new snapshot minus old (points)",
     name_coding: "coding project", name_travel: "travel project",
-    read: "{name} (simulated data), anchor set of {n} tasks × {k} trials each. {lost}Old snapshot M1 replaced by M2: with H1 the success rate moves {m1}, 95% interval [{lo1}, {hi1}]; with H2 {m2}, [{lo2}, {hi2}]; the task-by-task difference of the shifts (H1 − H2) averages {md}, [{lod}, {hid}]. Hollow circles are the estimates on all 60 tasks with 5 trials each: H1 {f1}, H2 {f2}.",
+    read: "Simulated data of the {name}, anchor set of {n} tasks × {k} trials each. {lost}Old snapshot M1 replaced by M2: with H1 the success rate moves {m1}, 95% interval [{lo1}, {hi1}]; with H2 {m2}, [{lo2}, {hi2}]; the task-by-task difference of the shifts (H1 − H2) averages {md}, [{lod}, {hid}]. Hollow circles are the estimates on all 60 tasks with 5 trials each: H1 {f1}, H2 {f2}.",
     lost: "Infrastructure-error trials are left out (a real evaluation reruns them); tasks with a valid pair: H1 {a}, H2 {b}, difference {c}. ",
     describe: "In the {name}'s simulated data, replacing model snapshot M1 by M2 and comparing paired on an anchor set of {n} tasks with {k} trials each. {lost}Shift with H1 {m1} (95% interval {lo1} to {hi1} points), with H2 {m2} ({lo2} to {hi2}), difference {md} ({lod} to {hid}).",
   },
