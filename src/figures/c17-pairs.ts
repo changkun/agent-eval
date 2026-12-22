@@ -1,7 +1,7 @@
 // Comparing every pair of six systems at once, on the book's simulated companion data.
 // For the coding or travel project, each row is one of the 15 pairs of the six base
 // systems (M1 to M3 with harnesses H1 and H2): the paired difference of per-task means
-// (main design, infrastructure failures left out), its two-sided 95% t interval (thick)
+// (main design, infrastructure errors left out), its two-sided 95% t interval (thick)
 // and the Bonferroni interval at level 1 - 0.05/15 (thin), as code/stats/compare.py
 // --pairs computes them; the magenta tick is the true difference of the generative model
 // over these tasks. Rows are sorted by p-value. A filled dot is a pair the chosen rule

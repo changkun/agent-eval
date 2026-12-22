@@ -4,7 +4,7 @@
 // when that number exists and is at most B, and it spends min(total tokens, B). The
 // truncation assumes the agent neither knows the cap nor changes how it works because
 // of it. Main design only (standard resources, the first simulated user), trials with
-// an infrastructure failure left out, so a failure is the agent's own. The data are
+// an infrastructure error left out, so a failure is the agent's own. The data are
 // simulated (lib/dataset.ts); the systems are not real models.
 
 import { PhiInv } from "bookkit/figures/lib/stats.ts";
@@ -152,7 +152,7 @@ export function taskCount(project: BudgetProject, system: string): number {
   return byTask(project, system).size;
 }
 
-// Every trial of one system (main design, no infrastructure failure), in a flat list.
+// Every trial of one system (main design, no infrastructure error), in a flat list.
 export function trialsOf(project: BudgetProject, system: string): Trial[] {
   return [...byTask(project, system).values()].flat();
 }

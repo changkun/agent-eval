@@ -1,5 +1,5 @@
 // Six ways to draw one result, on the book's simulated companion data: the seven systems
-// of the coding project (standard resources, 60 tasks, infrastructure failures left out),
+// of the coding project (standard resources, 60 tasks, infrastructure errors left out),
 // with the question of a release decision named before the run: should M2-H2 be replaced
 // by M1-H1, that is, is M1-H1 better than M2-H2? The pair is fixed by the scenario, not
 // picked from the results, so it needs no multiple-comparison correction.

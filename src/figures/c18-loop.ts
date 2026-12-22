@@ -27,7 +27,7 @@ const labels = {
   },
   en: {
     run: "Run", runNote: "current version's items × systems × trials; the anchor items every time",
-    matrix: "Result matrix", matrixNote: "each item's difficulty, discrimination, fit, infrastructure failures and grader disagreement",
+    matrix: "Result matrix", matrixNote: "each item's difficulty, discrimination, fit, infrastructure errors and grader disagreement",
     flags: "Pick items to read", flagsNote: "a few from each end of the success-rate ranking, plus those a rule flags",
     read: "Read transcripts", readNote: "transcripts, grader verdicts and the reference: is the item at fault, or the system?",
     decide: "Fix, retire or keep", decideNote: "fix: change the prompt, environment or grader, fresh id; retire: out of the score, kept on file; keep: write down why it is truly hard or easy",

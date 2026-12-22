@@ -1,5 +1,5 @@
 // The item statistics chapter 18's figures show, as code/stats/items.py printed them for
-// the simulated companion data (main design, infrastructure failures left out, the seven
+// the simulated companion data (main design, infrastructure errors left out, the seven
 // columns of the result matrix including the improved version). Written by
 // appendix-notes/c18-scripts/export.py on 2026-12-13 from the items.py of this branch;
 // rerun it and paste the output here if items.py or the data change.
@@ -10,7 +10,7 @@
 // standard error, the rules that flagged it, successes per system, valid trials per
 // system]. Rule keys: fail (all systems fail), ceiling (nearly every trial succeeds), neg
 // (negative discrimination), misfit (poor fit to the item response model, bootstrap p
-// below 0.05 / items), infra (infrastructure failures at least 30%), dis (graders disagree).
+// below 0.05 / items), infra (infrastructure errors at least 30%), dis (graders disagree).
 
 export type Rule = "fail" | "ceiling" | "neg" | "misfit" | "infra" | "dis";
 export type ItemRow = readonly [string, number, number, number, number, readonly Rule[], readonly number[], readonly number[]];

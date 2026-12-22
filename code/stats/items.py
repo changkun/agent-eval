@@ -293,7 +293,7 @@ def flag_arrays(tasks: list[str], k: np.ndarray, n: np.ndarray, inf: np.ndarray,
                                    f"poor fit to the item response model (chi-square {chi2[i]:.1f}, bootstrap p = "
                                    f"{pval[i]:.4f})"))
         if inf[i] >= 0.3:
-            why.append(by_lang(f"基础设施失败占 {inf[i]:.0%}", f"infrastructure failures {inf[i]:.0%}"))
+            why.append(by_lang(f"基础设施失败占 {inf[i]:.0%}", f"infrastructure errors {inf[i]:.0%}"))
         if dis is not None and dis[i] >= max(0.3, 2.5 * float(np.median(dis))):
             why.append(by_lang(f"评分者分歧大（{dis[i]:.0%} 的试验不一致，中位数 {np.median(dis):.0%}）",
                                f"raters disagree often ({dis[i]:.0%} of trials disagree, median {np.median(dis):.0%})"))
@@ -633,7 +633,7 @@ def main(argv: list[str]) -> None:
         defects = truth["defects"]
         print(by_lang(f"{ds.name}：按 truth.json 的真实概率重抽成功次数 {a.redraw} 次（模拟数据；基础设施失败与评分不一致不重抽）",
                       f"{ds.name}: successes redrawn {a.redraw} times from the true probabilities in truth.json "
-                      "(simulated data; infrastructure failures and rater disagreements are not redrawn)"))
+                      "(simulated data; infrastructure errors and rater disagreements are not redrawn)"))
         fmt = lambda t: by_lang("；", "; ").join(f"{k} {v:.0%}" for k, v in sorted(rule[t].items(), key=lambda x: -x[1]))
         dataset.print_table([by_lang("缺陷题目", "Defective item"), by_lang("种类", "Kind"), by_lang("被标出的比例", "Share flagged"), by_lang("由哪条规则标出", "Flagged by which rule")], [[t, defects[t], f"{hit[t]:.0%}", fmt(t)] for t in defects])
         clean = [t for t in hit if t not in defects]
@@ -654,7 +654,7 @@ def main(argv: list[str]) -> None:
     cont = fit is None
     what = {"operations": by_lang("平均期末资金", "mean final funds"), "research": by_lang("专家评分均值不低于 3 的比例",
                                                         "share of reports with an expert mean of at least 3")}.get(ds.project, by_lang("成功率", "success rate"))
-    how = by_lang("不计基础设施失败", "infrastructure failures left out") if a.infra == "exclude" else by_lang("超时和内存不足记为失败，接口限流和仿真器出错不计",
+    how = by_lang("不计基础设施失败", "infrastructure errors left out") if a.infra == "exclude" else by_lang("超时和内存不足记为失败，接口限流和仿真器出错不计",
                                                           "timeouts and out-of-memory counted as failures, rate limits "
                                                           "and simulator errors left out")
     print(by_lang(f"{ds.name}：题目分析（{ds.data_label}；主设计，{how}；难度是各系统的{what}）",
@@ -674,7 +674,7 @@ def main(argv: list[str]) -> None:
                       "看成功率、区分度的符号、基础设施失败和评分不一致几栏（第 18 章）。",
                       f"Only {S} systems: the columns of the two-parameter model (ability theta, a, b, fit chi-square, "
                       "and p-value) are listed only for completeness; do not read them. Look at the columns for "
-                      "success rate, the sign of the discrimination, infrastructure failures, and rater disagreement "
+                      "success rate, the sign of the discrimination, infrastructure errors, and rater disagreement "
                       "(Chapter 18)."))
     print()
     tot = r["k"].sum(0) / r["n"].sum(0)
@@ -710,7 +710,7 @@ def main(argv: list[str]) -> None:
         row.append(by_lang("；", "; ").join(r["flags"].get(t, [])))
         rows.append(row)
     head = [by_lang("题目", "Item"), by_lang("难度", "Difficulty"), by_lang("区分度", "Discrimination")] + ([by_lang("超过基线", "Above baseline")] if cont else [by_lang("a（±标准误）", "a (± standard error)"), "b", by_lang("拟合卡方", "Fit chi-square"), by_lang("p 值", "p-value")]) + [by_lang("基础设施失败",
-                                                                                                    "Infrastructure failures")]
+                                                                                                    "Infrastructure errors")]
     if r["disagreement"] is not None:
         head.append(by_lang("评分不一致", "Rater disagreement"))
     head.append(by_lang("标记", "Flags"))

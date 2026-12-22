@@ -1,7 +1,7 @@
 // From a decision rule to a number of tasks, on the book's simulated companion data.
 // Each dot is one task's paired difference between the improved version M2-H1+ and the
 // base version M2-H1 (the mean over its trials of the new version minus that of the old,
-// main design, infrastructure failures left out), as compare.py computes it: 60 tasks for
+// main design, infrastructure errors left out), as compare.py computes it: 60 tasks for
 // the travel project, 20 scenario configurations for the business project. Below the dots
 // sit the mean difference with its two-sided 95% t interval; the book's non-inferiority
 // rule compares the lower end of that interval (a one-sided test at 2.5%) with the margin
@@ -31,7 +31,7 @@ type Proj = "travel" | "operations";
 const OLD = "M2-H1", NEW = "M2-H1+";
 const Z975 = PhiInv(0.975), Z80 = PhiInv(0.8);
 
-// Per-task mean outcome of one system: main design only, infrastructure failures left out.
+// Per-task mean outcome of one system: main design only, infrastructure errors left out.
 function taskMeans(project: Proj, system: string): Map<string, number> {
   const d = dataset(project);
   const sum = new Map<string, [number, number]>();

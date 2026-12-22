@@ -119,7 +119,7 @@ def task_means(ds: dataset.Dataset, systems: list[str], infra_as_fail: bool = Fa
     if infra_as_fail:
         if ds.info["kind"] != "binary":
             dataset.fail(by_lang("连续结果没有“失败”可记；基础设施失败的试验只能不计。",
-                                 'a continuous outcome has no "failure" to record; trials with infrastructure failures '
+                                 'a continuous outcome has no "failure" to record; trials with infrastructure errors '
                                  "can only be left out."))
         y = np.where(dataset.limit_like(ds), 0.0, y)
         mask = mask & ~dataset.rerun_only(ds)
@@ -518,7 +518,7 @@ def main(argv: list[str]) -> None:
                        "left out")
     else:
         note = by_lang(f"不计 {int((dataset.infra(ds) & pair).sum())} 次基础设施失败的试验",
-                       f"{int((dataset.infra(ds) & pair).sum())} trials with infrastructure failures left out")
+                       f"{int((dataset.infra(ds) & pair).sum())} trials with infrastructure errors left out")
     if dropped:
         note += by_lang(f"；去掉 {len(dropped)} 个任务：{'、'.join(dropped)}",
                         f"; {len(dropped)} tasks left out: {', '.join(dropped)}")

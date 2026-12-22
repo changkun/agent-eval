@@ -277,7 +277,7 @@ statistics/16-variance.md	#	sec-variance	方差的来源	Sources of Variance
 statistics/16-variance.md	##	sec-variance-kinds	三类来源	Three kinds of source
 statistics/16-variance.md	##	sec-variance-runs	最简单的检查：同一配置做三次评估运行	The simplest check: three evaluation runs of the same configuration
 statistics/16-variance.md	##	sec-variance-decompose	把总方差拆到各个来源	Splitting the total variance among its sources
-statistics/16-variance.md	##	sec-variance-infra	基础设施失败是另一种来源	Infrastructure failures are another source
+statistics/16-variance.md	##	sec-variance-infra	基础设施失败是另一种来源	Infrastructure errors are another source
 statistics/16-variance.md	##	sec-variance-conditions	资源、模拟用户与物理参数：条件之差是否超出噪声	Resources, simulated users, and physical parameters: does the difference between conditions exceed the noise?
 statistics/16-variance.md	##	sec-variance-graders	评分器带来的方差	Variance introduced by graders
 statistics/16-variance.md	##	sec-variance-physical	物理环境的方差	Variance of the physical environment

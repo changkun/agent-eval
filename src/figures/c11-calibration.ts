@@ -1,6 +1,6 @@
 // Correcting a judge's success rate with a calibration sample of growing size, on the
 // companion dataset's travel project (simulated data). The trials are the main design's
-// (user U1), without infrastructure failures and without the three defective tasks found
+// (user U1), without infrastructure errors and without the three defective tasks found
 // by the per-task disagreement listing (chapter 6's defects): T60 and T43 have a wrong
 // reference, and T06's instruction has two readings, on which the judge itself becomes
 // unreliable. On the remaining tasks the programmatic verdict equals what the agent did,

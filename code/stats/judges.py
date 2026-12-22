@@ -548,7 +548,7 @@ def regrade(ds: dataset.Dataset, fix: tuple[str, ...], level: float) -> dict:
     v2 = np.where(np.isin(task, list(fix)), 1 - v1, v1)
     systems = dataset.system_names(ds)
     print(by_lang(f"{ds.name}：评分器修正后重评（{ds.data_label}；主设计，不计基础设施失败；{len(v1)} 次试验）",
-                  f"{ds.name}: regrading after a grader fix ({ds.data_label}; main design, infrastructure failures left "
+                  f"{ds.name}: regrading after a grader fix ({ds.data_label}; main design, infrastructure errors left "
                   f"out; {len(v1)} trials)"))
     print(by_lang(f"  修正：任务 {'、'.join(fix)} 的成功条件写反了，第 2 版把它改正。对存下的全部试验用第 2 版重评，不重做试验；"
                   "第 1 版的评分行保留。",
@@ -634,7 +634,7 @@ def research_route(ds: dataset.Dataset, cut: float = 3.5, share: float = 0.25) -
     mins = REPORT_MIN * DOUBLE
     print(by_lang(f"{ds.name}：评审模型交人工复核还是校正（{ds.data_label}；主设计，不计基础设施失败；{len(y)} 份报告）",
                   f"{ds.name}: route the judge model's reports to people or correct them ({ds.data_label}; main design, "
-                  f"infrastructure failures left out; {len(y)} reports)"))
+                  f"infrastructure errors left out; {len(y)} reports)"))
     print()
     print(by_lang(f"参考：两名专家均分 3 分及以上为成功，成功率 {p:.1%}。评审模型两次评分的均值以 {cut:g} 为切分点：",
                   f"Reference: a mean of 3 or more from the two experts counts as success; success rate {p:.1%}. The "
@@ -857,7 +857,7 @@ def research_cut(ds: dataset.Dataset, cut: float = 3.0, level: float = 0.95, see
     print(by_lang(f"{ds.name}：以一名专家为参考的错误率（{ds.data_label}；主设计，不计基础设施失败；{len(e1)} 份报告；"
                   f"{cut:g} 分及以上为成功；评审模型的列：{'、'.join(judges)}）",
                   f"{ds.name}: error rates with one expert as the reference ({ds.data_label}; main design, "
-                  f"infrastructure failures left out; {len(e1)} reports; {cut:g} points or more count as success; judge "
+                  f"infrastructure errors left out; {len(e1)} reports; {cut:g} points or more count as success; judge "
                   f"model columns: {', '.join(judges)})"))
     print(by_lang(f"  合计一行：比例按全部报告合并计算，区间对任务做自助法（{reps} 次）。逐系统：Wilson 区间，它把同一任务的",
                   f'  Row "all": rates pooled over all reports, interval from a bootstrap over tasks ({reps} '

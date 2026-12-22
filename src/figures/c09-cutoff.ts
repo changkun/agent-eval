@@ -6,7 +6,7 @@
 // against the budget for every system, with the reader's cap as a vertical line and a
 // small triangle under each system's lowest value, found by evaluating every budget at which one of
 // its trials succeeds. Color is the model, a hollow dot or a dashed line the second
-// harness. Infrastructure failures are left out of both the successes and the tokens.
+// harness. Infrastructure errors are left out of both the successes and the tokens.
 
 import { defineFigure, type Lang, type State } from "bookkit/figures/types.ts";
 import { axis, titledLeft } from "bookkit/figures/lib/axis.ts";

@@ -1,5 +1,5 @@
 // What one system's trials spend, and how well the cheapest cap is known, on the book's
-// simulated companion data (coding project, main design, infrastructure failures left
+// simulated companion data (coding project, main design, infrastructure errors left
 // out). Upper panel: every trial's total tokens with the budget opened up, one dot per
 // trial (filled if it succeeded, hollow if not), with the median, the mean and the 90th
 // percentile, and the cap at which tokens per success are lowest (lib/budget.ts). Lower

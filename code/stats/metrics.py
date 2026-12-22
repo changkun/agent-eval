@@ -116,7 +116,7 @@ def run_passk(ds: dataset.Dataset, a: argparse.Namespace) -> None:
     kmax = a.kmax or int(cnt.max())
     chosen = a.systems.split(",") if a.systems else systems
     print(by_lang(f"{ds.name}：pass@k 与 pass^k（{ds.data_label}；主设计，不计基础设施失败的试验）",
-                  f"{ds.name}: pass@k and pass^k ({ds.data_label}; main design, infrastructure failures left out)"))
+                  f"{ds.name}: pass@k and pass^k ({ds.data_label}; main design, infrastructure errors left out)"))
     print(by_lang(f"每个任务先算，再对任务平均；只用有效试验不少于 {kmax} 次的任务，所有 k 用同一组任务。",
                   f"Computed for each task first, then averaged over tasks; only tasks with at least {kmax} valid "
                   "trials are used, the same set of tasks for every k."))
@@ -302,7 +302,7 @@ def run_cumulative(ds: dataset.Dataset, a: argparse.Namespace) -> None:
                              "cumulative applies only to the long-running business project (data/operations)."))
     systems = a.systems.split(",") if a.systems else dataset.system_names(ds)
     print(by_lang(f"{ds.name}：期末资金（{ds.data_label}；不计被基础设施失败提前结束的试验）",
-                  f"{ds.name}: final funds ({ds.data_label}; trials ended early by an infrastructure failure left out)"))
+                  f"{ds.name}: final funds ({ds.data_label}; trials ended early by an infrastructure error left out)"))
     print(by_lang("情景间方差与种子间方差用单因素随机效应方差分析估计（与 allocation.py 相同）；区间以情景为单位。",
                   "The between-scenario and between-seed variances are estimated by one-way random effects analysis of "
                   "variance (as in allocation.py); intervals take the scenario as the unit."))
@@ -317,10 +317,10 @@ def run_cumulative(ds: dataset.Dataset, a: argparse.Namespace) -> None:
         upper = 1 - 0.05 ** (1 / valid) if bank == 0 else float("nan")
         rows.append([s, f"{m:.0f} [{lo:.0f}, {hi:.0f}]", f"{math.sqrt(b):.0f}", f"{math.sqrt(w):.0f}",
                      f"{b / (b + w):.2f}", f"{bank} / {valid}" + (by_lang(f"（上限 {upper:.1%}）",
-                                                                          f" (upper limit {upper:.1%})") if bank == 0 else "")])
+                                                                          f" (upper bound {upper:.1%})") if bank == 0 else "")])
     dataset.print_table([by_lang("被测系统", "System"), by_lang("期末资金 [95% 区间]", "Final funds [95% interval]"), by_lang("情景间标准差", "SD between scenarios"), by_lang("种子间标准差", "SD between seeds"), by_lang("情景所占比例", "Scenario share"), by_lang("破产", "Bankrupt")], rows)
     print(by_lang("破产为 0 时括号里是破产率的单侧 95% 上限 1 − 0.05^(1/n)，约等于 3/n。",
-                  "If the number of bankruptcies is 0, the parentheses give the one-sided 95% upper limit of the bankruptcy "
+                  "If the number of bankruptcies is 0, the parentheses give the one-sided 95% upper bound of the bankruptcy "
                   "rate, 1 − 0.05^(1/n), about 3/n."))
     print()
     print(by_lang("一个系统的期末资金：区间半宽随情景数 S 与每个情景的种子数 K 的变化（按上面的方差预测）",
@@ -424,7 +424,7 @@ def run_partial(ds: dataset.Dataset, a: argparse.Namespace) -> None:
     succ = dataset.outcome(ds, "success").astype(float)
     systems = dataset.system_names(ds)
     print(by_lang(f"{ds.name}：部分得分与成功率（{ds.data_label}；主设计，不计基础设施失败的试验）",
-                  f"{ds.name}: partial credit and success rate ({ds.data_label}; main design, infrastructure failures "
+                  f"{ds.name}: partial credit and success rate ({ds.data_label}; main design, infrastructure errors "
                   "left out)"))
     print(by_lang("一次试验的部分得分 = 达成的目标数 ÷ 目标总数；每个任务先对试验平均，再对任务平均。",
                   "Partial credit of a trial = goals reached ÷ all goals; for each task the mean over trials first, "

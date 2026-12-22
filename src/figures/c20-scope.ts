@@ -1,5 +1,5 @@
 // Whom a conclusion holds for: the travel release decision (M2-H1+ against M2-H1, the
-// main design with simulated user U1, infrastructure failures left out) reweighted to a
+// main design with simulated user U1, infrastructure errors left out) reweighted to a
 // deployment's mix of requests. The 60 tasks fall into two strata: after-sales (refunds and
 // changes, 20 tasks) and booking (the other four domains, 40 tasks). In each stratum the
 // per-task differences give a mean d_s and a variance of that mean v_s = s_s² / n_s. At an

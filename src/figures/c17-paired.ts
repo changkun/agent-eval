@@ -1,7 +1,7 @@
 // Why a comparison of two systems on the same tasks should be paired, on the book's
 // simulated companion data. For each project the base version and its improved version
 // (M2-H1 and M2-H1+, the robot's P3 and P3+) ran on the same tasks; a task's value is
-// the mean of its trials (main design, infrastructure failures left out), as
+// the mean of its trials (main design, infrastructure errors left out), as
 // code/stats/compare.py computes it. The scatter puts each task at (old, new): the
 // harder a task, the lower both coordinates, which is the per-task correlation r. The
 // interval panel sets the paired interval (a t interval on the per-task differences)
@@ -30,7 +30,7 @@ const BASE: Record<Project, [string, string]> = {
 };
 const ORDER: Project[] = ["coding", "travel", "robot", "operations", "research"];
 
-// Per-task mean outcome of one system: main design only, infrastructure failures left out.
+// Per-task mean outcome of one system: main design only, infrastructure errors left out.
 function taskMeans(project: Project, system: string): Map<string, number> {
   const d = dataset(project);
   const sum = new Map<string, [number, number]>();

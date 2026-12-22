@@ -1,11 +1,11 @@
 // How hard the tasks of one project are, task by task, in the simulated companion
 // dataset. One column per task, sorted from the lowest pooled success rate to the
 // highest. In each column: a short bar at the pooled success rate over all base systems
-// and their trials (main design only; an infrastructure failure counts as the failure
+// and their trials (main design only; an infrastructure error counts as the failure
 // the grader recorded), a dot for each system's own rate over its five trials (the
 // strongest system filled in the accent, the weakest as an orange ring, the others
 // grey), and a grey bar from the floor at the share of trials that ended in an
-// infrastructure failure. In the travel project a triangle under the axis marks the
+// infrastructure error. In the travel project a triangle under the axis marks the
 // tasks with no solution, where the right answer is to tell the user so.
 //
 // A toggle reveals the deliberately defective tasks from the generator's truth
@@ -41,7 +41,7 @@ const labels = {
   },
   en: {
     y: "Success rate", x: "Tasks, by pooled success rate from lowest to highest",
-    pooled: "Pooled success rate", strong: "Strongest system", weak: "Weakest system", other: "Other systems", infra: "Share of infrastructure failures",
+    pooled: "Pooled success rate", strong: "Strongest system", weak: "Weakest system", other: "Other systems", infra: "Share of infrastructure errors",
     unsolvable: "Unsolvable tasks, where the agent should say so",
     k_wrong_reference: "wrong reference answer", k_leak: "leaked answer or lenient check", k_negative_discrimination: "negative discrimination",
     k_infra: "failures mostly from infrastructure", k_ambiguous: "two readings of the task",

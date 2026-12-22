@@ -1,7 +1,7 @@
 // The result matrix of one project in the simulated companion data: one row per system
 // under test (the strongest by overall success rate on top), one column per item sorted
 // from the hardest on the left to the easiest on the right, each cell shaded by that
-// system's success rate on that item (main design, infrastructure failures left out, as
+// system's success rate on that item (main design, infrastructure errors left out, as
 // code/stats/items.py counts them; lib/items-c18.ts holds its output). A triangle under a
 // column marks an item items.py flags, numbered in column order; the readout says which
 // rule flagged it. A second toggle, off by default, rings the items the generator made
@@ -36,7 +36,7 @@ const labels = {
     x: "Items, from hardest (left) to easiest (right)",
     scale: "This system's success rate on this item", flagged: "Flagged item", defect: "Defect planted on purpose",
     r_fail: "all systems fail", r_ceiling: "nearly every trial succeeds", r_neg: "negative discrimination", r_misfit: "poor model fit",
-    r_infra: "many infrastructure failures", r_dis: "graders disagree",
+    r_infra: "many infrastructure errors", r_dis: "graders disagree",
     k_wrong_reference: "wrong reference answer", k_leak: "leaked answer or lenient check", k_negative_discrimination: "negative discrimination",
     k_infra: "failures mostly from infrastructure", k_ambiguous: "two readings of the task",
     read: "{n} items by {s} systems under test. Flagged items: {f}: {fl}.",

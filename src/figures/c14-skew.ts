@@ -4,7 +4,7 @@
 // a tick is the task's mean. Bottom: the per-task means as dots, their mean, the t
 // interval and the bootstrap interval over tasks, the median, and the generator's true
 // value dashed. Bankruptcies pull single trials far down; the task mean absorbs part of
-// that, and the interval is taken over the 20 task means. Infrastructure failures are
+// that, and the interval is taken over the 20 task means. Infrastructure errors are
 // left out, as in code/stats/intervals.py.
 
 import { defineFigure, type Lang, type State } from "bookkit/figures/types.ts";

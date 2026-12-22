@@ -1,6 +1,6 @@
 // A leaderboard with intervals and rank ranges, on the book's simulated companion data.
 // For the coding project (standard resources) or the travel project (simulated user U1),
-// the seven systems' success rates over 60 tasks, infrastructure failures left out: the
+// the seven systems' success rates over 60 tasks, infrastructure errors left out: the
 // per-task means averaged, with Wilson's 95% interval on the number of tasks (left), and a
 // range of ranks for each system (right). Three ways to get the range: a percentile
 // bootstrap over tasks (2,000 resamples; a system's range is the 2.5th to 97.5th

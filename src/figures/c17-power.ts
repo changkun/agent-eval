@@ -6,7 +6,7 @@
 // noise of one trial of each. A per-task difference (each version's mean over its valid
 // trials, new minus old) has variance s_d^2 at the design at hand, k0 = 5 trials per
 // task, so the between-task variance of the true difference is s2_delta = s_d^2 - s2_e/k0
-// (floored at 0; trials lost to infrastructure failures, about 4%, are ignored). With k
+// (floored at 0; trials lost to infrastructure errors, about 4%, are ignored). With k
 // trials per task a per-task difference then has variance s2_delta + s2_e / k, and the
 // power of the two-sided 5% paired test of a true difference delta on n tasks is about
 // Phi(delta sqrt(n) / sd - 1.96). The dashed line is the unpaired comparison of the
@@ -36,7 +36,7 @@ const KS = [1, 3, 5, 10] as const;
 const Z975 = PhiInv(0.975), Z80 = PhiInv(0.8);
 const N_MIN = 10, N_MAX = 5000;
 
-// Per task: trial index -> outcome, for one system (main design, infrastructure failures left out).
+// Per task: trial index -> outcome, for one system (main design, infrastructure errors left out).
 function trialsBy(project: Proj, system: string): Map<string, Map<number, number>> {
   const out = new Map<string, Map<number, number>>();
   for (const r of dataset(project).trials.rows as Record<string, unknown>[]) {

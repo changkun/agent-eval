@@ -21,7 +21,7 @@
 // effect plus the task's own), a_t its discrimination, delta_ts how much this system
 // happens to suit this task (a model part, a harness part and a part of the pair), and
 // phi_tk the environment's draw for trial k (the simulated user, the initial poses),
-// shared by every system that runs trial k of task t. An infrastructure failure (time
+// shared by every system that runs trial k of task t. An infrastructure error (time
 // limit, out of memory, rate limit, simulator error) is drawn independently of the agent's
 // outcome; it ends the trial, which the grader then records as a failure.
 
@@ -161,7 +161,7 @@ function erf(x: number): number {
 }
 const phiPdf = (x: number): number => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
 
-// One infrastructure failure or none, from a single uniform draw.
+// One infrastructure error or none, from a single uniform draw.
 function infraDraw(u: number, rates: [InfraError, number][]): InfraError | null {
   let acc = 0;
   for (const [k, p] of rates) { acc += p; if (u < acc) return k; }
@@ -171,7 +171,7 @@ function infraDraw(u: number, rates: [InfraError, number][]): InfraError | null 
 // Tokens, wall-clock seconds and steps of one trial. Steps are log-normal around the
 // system's typical count for the task; a failure runs longer, and some failures run to the
 // step limit. Input tokens grow faster than steps because each call resends the
-// conversation so far. An infrastructure failure cuts the trial short (a time limit ends
+// conversation so far. An infrastructure error cuts the trial short (a time limit ends
 // it at the limit). A successful trial reaches its goal at some step before or at its last
 // (the remaining steps check and report); tokens_to_success counts the input and output
 // tokens up to that step, so a budget cap below it would have turned the success into a
@@ -1209,7 +1209,7 @@ function generateResearch(): Dataset<ResearchTrial, ResearchTask> {
   const gainBy = tasks.map((_, t) => expertMean(cells[iPlus][t]) - expertMean(cells[iBase][t]));
   // The weaker judge against expert 1 at the pass mark 3, integrated over the report's
   // quality: given Q, expert 1 and each judge score independently. Rates are shares of all
-  // reports of a system (an infrastructure failure is independent of the scores).
+  // reports of a system (an infrastructure error is independent of the scores).
   const zs = Array.from({ length: 601 }, (_, i) => -6 + i * 0.02);
   const wz = zs.map((z) => Math.exp(-z * z / 2));
   const wsum = sum(wz);

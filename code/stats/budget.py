@@ -302,7 +302,7 @@ def main(argv: list[str]) -> None:
     budgets = [float(x) for x in a.budgets.split(",")] if a.budgets else default_budgets(at, total, mask)
     word = by_lang("步数", "steps") if a.unit == "steps" else by_lang("token", "tokens")
     sp = "" if a.unit == "steps" else " "
-    note = by_lang("不计基础设施失败的试验", "trials with infrastructure failures left out") if a.infra == "exclude" else by_lang("超时和内存不足记为失败、token 照计，不计接口限流和仿真器出错",
+    note = by_lang("不计基础设施失败的试验", "trials with infrastructure errors left out") if a.infra == "exclude" else by_lang("超时和内存不足记为失败、token 照计，不计接口限流和仿真器出错",
                                                               "timeouts and out-of-memory counted as failures with their "
                                                               "tokens, rate limits and simulator errors left out")
     if a.tasks or a.trials:

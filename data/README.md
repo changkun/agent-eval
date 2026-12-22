@@ -46,7 +46,7 @@ Numbers of trials: coding 2280, travel 2280, operations 240 (about 85,000 rows i
 
 **Improved version.** Every project has an improved version of one system under test (the column `base` of `systems.csv` points to its base version). It runs on the same set of tasks as the base version, which suits a paired comparison; it has a true, modest gain on some of the tasks, and in the coding and travel projects it is slightly worse on a few tasks.
 
-**Infrastructure failures.** Timeouts (`timeout`), out-of-memory (`oom`), rate limits (`rate_limit`), and simulator errors (`sim_error`) are recorded in the column `infra_error`, separately from the agent's own success or failure. For a trial with an infrastructure failure, `success` is recorded as 0 (the evaluation framework sees a failure), but the agent did not cause this failure. The rule of the book (Chapter 7) is: a real infrastructure error is rerun after its cause is found and does not enter the success rate; a trial ended by a limit that would be reached in deployment as well (such as a timeout after which users would not wait any longer either) counts as a failure. Rate limits (`rate_limit`) and simulator errors (`sim_error`) can only be infrastructure errors and are always left out. For timeouts and out-of-memory, these simulated data do not tell which kind they are, so leaving them out and counting them as failures (`--infra fail` of the scripts) give two success rates that are the upper and lower ends of the true value; Chapter 14 uses them in this way.
+**Infrastructure errors.** Timeouts (`timeout`), out-of-memory (`oom`), rate limits (`rate_limit`), and simulator errors (`sim_error`) are recorded in the column `infra_error`, separately from the agent's own success or failure. For a trial with an infrastructure error, `success` is recorded as 0 (the evaluation framework sees a failure), but the agent did not cause this failure. The rule of the book (Chapter 7) is: a real infrastructure error is rerun after its cause is found and does not enter the success rate; a trial ended by a limit that would be reached in deployment as well (such as a timeout after which users would not wait any longer either) counts as a failure. Rate limits (`rate_limit`) and simulator errors (`sim_error`) can only be infrastructure errors and are always left out. For timeouts and out-of-memory, these simulated data do not tell which kind they are, so leaving them out and counting them as failures (`--infra fail` of the scripts) give two success rates that are the upper and lower ends of the true value; Chapter 14 uses them in this way.
 
 **Defective tasks.** Every project contains a few defective tasks. The kinds are: the reference answer is wrong (nobody can get it right), the answer leaks or the check is too loose (everybody can), a reward shortcut (negative discrimination: strong systems are the ones that fail), failures that come mostly from infrastructure, and instructions that can be read in two ways (raters disagree, or the hidden tests accept only one reading). `tasks.csv` does not mark them; which tasks they are is recorded only in the field `defects` of `truth.json`. Do the item analysis with `code/stats/items.py` first, then compare.
 
@@ -62,7 +62,7 @@ Numbers of trials: coding 2280, travel 2280, operations 240 (about 85,000 rows i
 | `task` | Task number |
 | `trial` | Which trial of the same system on the same task this is, from 1 |
 | `seed` | The environment seed of this trial. The k-th trial of a task uses the same environment seed in all systems (travel booking, long-running business, robot), so the chance events of the environment are shared between systems |
-| `infra_error` | The kind of infrastructure failure, empty if there was none |
+| `infra_error` | The kind of infrastructure error, empty if there was none |
 | `tokens_in`, `tokens_out` | The cumulative input and output tokens of this trial (the learned policies P1 and P2 of the robot project use no language model, recorded as 0) |
 | `seconds` | Wall-clock time (seconds); a trial that timed out is recorded at the time limit |
 | `steps` | The number of steps of the agent (tool calls or actions) |
@@ -91,9 +91,9 @@ The agent runs a small simulated business for a whole year (365 days): it orders
 - `trials.csv`: the shared columns, plus
   - `final_funds`: final funds (starting funds 1000); 0 if bankrupt.
   - `score`: final funds minus the baseline listed in `tasks.csv`.
-  - `beat_baseline`: whether the final funds are above the listed baseline (0 or 1); a trial ended early by an infrastructure failure has no result at the end of the year and is recorded as 0.
+  - `beat_baseline`: whether the final funds are above the listed baseline (0 or 1); a trial ended early by an infrastructure error has no result at the end of the year and is recorded as 0.
   - `bankrupt`: whether it went bankrupt (0 or 1); `bankrupt_day`: the day of the bankruptcy, empty if there was none.
-  - `days_completed`: the number of days actually run; an infrastructure failure ends a trial early.
+  - `days_completed`: the number of days actually run; an infrastructure error ends a trial early.
 - `tasks.csv`: `task`, `family` (`vending` vending machines, `cafe`, `online` online shop, `wholesale`), `start_funds`, `days`, `fixed_cost` (fixed cost per day), `demand` (mean demand per day), `margin` (gross margin per unit), `volatility` (of demand), `lead_time` (replenishment time, days), `reliability` (share of deliveries on time by the supplier), `baseline_final` (baseline: the final funds when nothing is done and only the fixed cost is paid).
 - `daily.csv`: `system`, `task`, `trial`, `day`, `funds`, one row per trial and day, with no more rows after a bankruptcy or an early end. The regular checkpoints of Chapter 30 are computed from it by `code/stats/milestones.py`.
 
@@ -101,7 +101,7 @@ The agent runs a small simulated business for a whole year (365 days): it orders
 
 The agent completes a research topic within a given compute budget and hands in a report. Two experts independently give it 1–5 points by a rubric, and each of two judge models also grades the same report twice.
 
-- `trials.csv`: the shared columns, plus `expert_1`, `expert_2` (scores of the two experts), `judge_1`, `judge_2` (two scores of the judge model), `judge_b_1`, `judge_b_2` (two scores of a weaker judge model, Chapter 41); a trial with an infrastructure failure has no report, and these six columns are empty.
+- `trials.csv`: the shared columns, plus `expert_1`, `expert_2` (scores of the two experts), `judge_1`, `judge_2` (two scores of the judge model), `judge_b_1`, `judge_b_2` (two scores of a weaker judge model, Chapter 41); a trial with an infrastructure error has no report, and these six columns are empty.
 - `tasks.csv`: `task`, `area` (`ml`, `systems`, `bio`, `econ`), `kind` (`replication` reproduces an existing result, `open` is an open question, which is harder), `rubric_items` (number of items in the rubric), `compute_budget_h` (compute budget, hours).
 
 ### robot (mobile manipulation robot)
@@ -115,7 +115,7 @@ The robot moves objects in household scenes by instructions; a simulator decides
   - `pos_error_cm`: error between the final and the target position of the object (centimeters).
   - `max_force_n`: largest contact force during grasping (newtons).
   - `collisions`: number of collisions.
-  - The last four columns are empty for a trial with an infrastructure failure.
+  - The last four columns are empty for a trial with an infrastructure error.
 - `tasks.csv`: `task`, `scene` (`kitchen`, `living`, `bedroom`, `bath`, `office`, `garage`), `kind` (`pick_place` single-step moves, `long_horizon` multi-step tasks), `goals` (number of goals), `objects` (number of objects in the scene).
 - `kind` in `systems.csv`: `learned` (a policy learned end to end) or `llm_skills` (a language model that calls a skill library).
 
@@ -138,7 +138,7 @@ P(success) = σ( a_t (θ_s − b_t) + δ_st + g_t·[s is the improved version] +
 - φ_tk: the effect of the environment seed. In travel and robot, the k-th trial of a task shares the same φ_tk in all systems (standard deviation 0.5 and 0.6), so the results of the systems under the same seed are correlated; coding has no such term.
 - Factor effect: in coding, 5 tasks need a lot of memory; in the standard configuration their log-odds are 1.6 lower, and they run out of memory more often; the loose configuration removes this penalty. In travel, the simulated user U2 is harder to deal with, and the log-odds are 0.3 lower on average, by a different amount on each task. In robot, the perturbed physics parameters affect the learned policies more (−0.7) and the policy with a language model and a skill library less (−0.3).
 
-Infrastructure failures are drawn independently of the agent's success: each trial has a certain probability of some infrastructure failure, which depends on the model (rate limits), the configuration (timeouts, memory), and the task. When one occurs, `success` is recorded as 0.
+Infrastructure errors are drawn independently of the agent's success: each trial has a certain probability of some infrastructure error, which depends on the model (rate limits), the configuration (timeouts, memory), and the task. When one occurs, `success` is recorded as 0.
 
 The trials of one task share one success probability, while the success probabilities of different tasks differ greatly. Treating all trials of a system as independent Bernoulli trials therefore underestimates the variance: the distribution of the number of successes is closer to a Beta-binomial distribution. This is the problem that Chapters 14 and 15 deal with.
 
@@ -191,7 +191,7 @@ G is the potential gross profit per day (`demand × margin`), c is the fixed cos
 
 ### Cost and time
 
-The number of steps is log-normally distributed and depends on the model, the harness, and the difficulty of the task; failed trials are longer on average, and some of them run to the step limit. Input tokens grow faster than linearly with the steps (every step reads the growing context again); output tokens and seconds are roughly proportional to the steps. An infrastructure failure ends a trial early; a trial that timed out is recorded at the time limit. These magnitudes (for example, a trial in coding has a median of about 35 steps and about 500,000 input tokens, and about 12% of trials run to the limit of 120 steps) are parameters of the simulation and not measurements of any real system.
+The number of steps is log-normally distributed and depends on the model, the harness, and the difficulty of the task; failed trials are longer on average, and some of them run to the step limit. Input tokens grow faster than linearly with the steps (every step reads the growing context again); output tokens and seconds are roughly proportional to the steps. An infrastructure error ends a trial early; a trial that timed out is recorded at the time limit. These magnitudes (for example, a trial in coding has a median of about 35 steps and about 500,000 input tokens, and about 12% of trials run to the limit of 120 steps) are parameters of the simulation and not measurements of any real system.
 
 ### Token budget
 
@@ -224,8 +224,8 @@ All projects have:
 
 The projects with binary results (coding, travel, robot) also have:
 
-- `systems.<system>.rate_agent`: the true success rate of the agent itself on these 60 (or 30) tasks, that is, the mean of the true success probabilities of the tasks, without infrastructure failures.
-- `rate_observed`: the true success rate when infrastructure failures are counted as failures as well.
+- `systems.<system>.rate_agent`: the true success rate of the agent itself on these 60 (or 30) tasks, that is, the mean of the true success probabilities of the tasks, without infrastructure errors.
+- `rate_observed`: the true success rate when infrastructure errors are counted as failures as well.
 - `rate_population`: the success rate when infinitely many new tasks are drawn from the same distribution of tasks. The first answers "how good on this set of tasks", this one "how good on tasks of this kind".
 - `p`: the true success probability of every system on every task, separately for the levels of the factor (`standard`/`loose`, `U1`/`U2`, `nominal`/`perturbed`).
 - `variance`: variance components and shares computed from the true cell probabilities, for the designs of `code/stats/variance.py` one by one; the `trial` component is the mean of the within-cell Bernoulli variance p(1 − p).

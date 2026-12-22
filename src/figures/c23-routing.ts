@@ -1,6 +1,6 @@
 // Routing the trials a judge cannot settle to human review, and correcting the rest with a
 // calibration sample, on the companion dataset's travel project (simulated data). The
-// trials are chapter 11's: the main design (user U1), no infrastructure failures, and
+// trials are chapter 11's: the main design (user U1), no infrastructure errors, and
 // the three defective tasks left out (T43, T60, T06), 1,938 trials on 57 tasks for seven
 // systems. The programmatic verdict stands in for a careful person's label.
 //

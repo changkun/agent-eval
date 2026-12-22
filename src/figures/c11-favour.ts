@@ -1,6 +1,6 @@
 // Comparing two systems through a judge model that favours one of them. Data: the
 // companion dataset's travel project (simulated data), systems M2-H1 (A) and M2-H1+ (B),
-// main design (user U1), without infrastructure failures and without tasks T43, T60 and
+// main design (user U1), without infrastructure errors and without tasks T43, T60 and
 // T06, whose programmatic reference is itself wrong or ambiguous; 57 tasks, the
 // programmatic verdict standing in for a person's label. The companion judge has the same
 // error rates for every system. The favour is constructed: on A's truly failed trials the

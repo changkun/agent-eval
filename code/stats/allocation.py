@@ -308,7 +308,7 @@ def main(argv: list[str]) -> None:
     y = dataset.outcome(ds).astype(float)
     mask = subsample(ds, dataset.main_block(ds) & ~dataset.infra(ds), a.tasks, a.trials, a.seed)
     binary = ds.info.get("kind") == "binary"
-    note = by_lang(f"{ds.data_label}；主设计，不计基础设施失败", f"{ds.data_label}; main design, infrastructure failures left out")
+    note = by_lang(f"{ds.data_label}；主设计，不计基础设施失败", f"{ds.data_label}; main design, infrastructure errors left out")
     if a.tasks or a.trials:
         note += by_lang(f"；抽样：{a.tasks or '全部'} 个任务，每个前 {a.trials or '全部'} 次试验，种子 {a.seed}",
                         f"; subsample: {a.tasks or 'all'} tasks, the first {a.trials or 'all'} trials of each, seed {a.seed}")

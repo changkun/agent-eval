@@ -206,7 +206,7 @@ In the opening case, changing only the model that plays the customer made a diff
 ```{figure}
 //| figure: c08-users
 //| label: fig-c08-users
-//| fig-cap: "Comparison of two simulated users in the travel project of the companion simulated data. Each column is a task: the filled dot is the measured difference in success rate, U2 minus U1 (only failures of the agent itself are considered, and trials with infrastructure failures are not counted), and the hollow circle is the true value set when the data were generated; the horizontal line and the band are the mean paired difference over 30 tasks and its 95% interval, and the dashed line is the true value of the mean difference. The buttons switch between the two systems and both together. The data come from data/travel/trials.csv and truth.json; simulated data."
+//| fig-cap: "Comparison of two simulated users in the travel project of the companion simulated data. Each column is a task: the filled dot is the measured difference in success rate, U2 minus U1 (only failures of the agent itself are considered, and trials with infrastructure errors are not counted), and the hollow circle is the true value set when the data were generated; the horizontal line and the band are the mean paired difference over 30 tasks and its 95% interval, and the dashed line is the true value of the mean difference. The buttons switch between the two systems and both together. The data come from data/travel/trials.csv and truth.json; simulated data."
 ```
 
 In these simulated data, with the two systems together, the success rate with U2 is on average 8.8 percentage points lower than with U1, the 95% interval is 1.9 to 15.7 points lower, and the true value is 4.5 points lower: the interval covers the true value, but the point estimate is about twice as large. For M1-H1 alone, the interval is −18.3 to +2.3 points and covers 0. The differences measured on single tasks run from −43 to +28 points, while the true values lie only between −15 and +11: each task has only a few trials, so the difference on a single task is almost entirely random variation. These data cannot show on which specific tasks U2 is harder; only the mean difference can be estimated.
@@ -286,11 +286,11 @@ Scale and estimate: taking the travel project as an example, 10 tasks and 20 tri
 :::
 
 ::: {.exercise #exr-c08-2 title="Compare two simulated users on the companion simulated data"}
-Use `data/travel/trials.csv` of the travel project in the companion simulated data: take the 180 trials with `user` equal to U2, and the trials of the same two systems on the same 30 tasks with `user` equal to U1, and remove the trials with infrastructure failures.
+Use `data/travel/trials.csv` of the travel project in the companion simulated data: take the 180 trials with `user` equal to U2, and the trials of the same two systems on the same 30 tasks with `user` equal to U1, and remove the trials with infrastructure errors.
 
 1. For each task, compute the difference in success rate, U2 minus U1; compute the mean paired difference over the 30 tasks and its 95% interval, and compare with @fig-c08-users.
 2. Look at `p` in `truth.json` to see which tasks are really affected more by U2, and whether the task-by-task differences you computed can pick them out.
-3. Run `python3 code/stats/variance.py data/travel --design user --all-trials --lang en` (`--all-trials` makes the difference column use all trials of U1 too, the same as in step 1). The output has two sets of variance components; the one that corresponds to removing infrastructure failures as above is the set "all interrupted trials left out"; read the two rows "simulated user" and "system×simulated user" of this set.
+3. Run `python3 code/stats/variance.py data/travel --design user --all-trials --lang en` (`--all-trials` makes the difference column use all trials of U1 too, the same as in step 1). The output has two sets of variance components; the one that corresponds to removing infrastructure errors as above is the set "all interrupted trials left out"; read the two rows "simulated user" and "system×simulated user" of this set.
 4. Compute the difference M1-H1 minus M2-H2 and its 95% interval separately under U1 and U2, judge whether "M1-H1 is better" holds under both simulated users, and then use `truth.json` to explain why.
 
 Scale and estimate: 0 tokens, about 1 to 2 hours.

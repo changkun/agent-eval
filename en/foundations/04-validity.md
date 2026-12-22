@@ -158,7 +158,7 @@ The preceding sections have covered constructs, the five kinds of evidence, the 
 
 Applied to agent evaluation, the four steps are as follows.
 
-**Scoring**: from the transcript and final state of a trial to the score of that trial. The assumptions are that the grader judges successes as successes and failures as failures; that the agent did not score by exploiting the grader; and that infrastructure failures are handled by rules set in advance, and are not quietly counted as failures of the agent.
+**Scoring**: from the transcript and final state of a trial to the score of that trial. The assumptions are that the grader judges successes as successes and failures as failures; that the agent did not score by exploiting the grader; and that infrastructure errors are handled by rules set in advance, and are not quietly counted as failures of the agent.
 
 **Generalization**: from the average score over these few dozen tasks and these few trials to the expected score on tasks of the same kind under the same conditions, that is, the score one would get if tasks of the same kind and trials could be continued without end. The assumptions are that the tasks are a representative sample of tasks of the same kind, and that the system under test has not seen them; that there are enough tasks and trials; and that the score does not depend on the state of the machine at a particular time or on a particular rater, nor, when the conclusion is about a model, on a particular harness.
 
@@ -194,7 +194,7 @@ By now the reader has met quite a few frameworks: the two conditions of the chec
 ::: {.table #tbl-c04-threats title="Common validity threats in the four steps"}
 | Step | Common validity threats |
 |---|---|
-| Scoring | False positives and false negatives of the grader (tests too loose or too strict, misjudgments by the judge model); scoring by exploiting the grader; infrastructure failures mixed into the score |
+| Scoring | False positives and false negatives of the grader (tests too loose or too strict, misjudgments by the judge model); scoring by exploiting the grader; infrastructure errors mixed into the score |
 | Generalization | Too few tasks or trials; clustered tasks; training contamination; chance fluctuations from the harness, the raters, and the machine configuration |
 | Extrapolation | Construct underrepresentation; construct-irrelevant variance (a shortcut exists, the task cannot be done even with the capability, or the tasks require an additional skill unrelated to the capability); an evaluation environment that does not match real conditions |
 | Decision | Differences smaller than the measurement error; a use the evaluation was not made for; a conclusion about a system stated as a conclusion about a model; a score distorted by being treated as a target |

@@ -22,7 +22,7 @@ const CLUSTER: Record<Binary, string> = { coding: "repo", travel: "domain", robo
 
 export interface TaskTrials { task: string; cluster: string; y: number[] }
 
-// The trials of one system on each task: main design, infrastructure failures left out,
+// The trials of one system on each task: main design, infrastructure errors left out,
 // in trial order. Tasks keep the order of tasks.csv.
 export function taskTrials(project: Binary, system: string): TaskTrials[] {
   const d = dataset(project as Project);

@@ -38,7 +38,7 @@ const labels = {
     extChk: "task validity", extEv: "test content; relations to other variables",
     decChk: "none", decEv: "consequences of testing",
     threats: "Common threats",
-    scoreTh: "tests too loose or too strict; grader exploits; infrastructure failures",
+    scoreTh: "tests too loose or too strict; grader exploits; infrastructure errors",
     genTh: "too few tasks; training contamination; too few harnesses covered",
     extTh: "construct covered only in part; variance irrelevant to the construct",
     decTh: "differences below the error; use for another purpose; the score as a target",

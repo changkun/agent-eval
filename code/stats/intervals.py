@@ -184,7 +184,7 @@ def main(argv: list[str]) -> None:
     inf = dataset.infra(ds) & mask
     if a.infra == "exclude":
         mask = mask & ~dataset.infra(ds)
-        note = by_lang(f"不计 {int(inf.sum())} 次基础设施失败的试验", f"{int(inf.sum())} trials with infrastructure failures left out")
+        note = by_lang(f"不计 {int(inf.sum())} 次基础设施失败的试验", f"{int(inf.sum())} trials with infrastructure errors left out")
     else:
         lim = dataset.limit_like(ds) & mask
         rer = dataset.rerun_only(ds) & mask
