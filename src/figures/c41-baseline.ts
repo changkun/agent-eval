@@ -52,10 +52,10 @@ const labels = {
   },
   en: {
     pair: "pairwise gap and 95% interval", matched: "matched gap", raw: "conventional (raw) gap",
-    x: "Human–human agreement − judge–human agreement (ordinal alpha)",
+    x: "Human − judge model agreement (ordinal alpha)",
     zero: "on a par", humans: "humans lead →", judge: "← judge leads",
-    read: "He et al., arXiv:2611.40719, Table VI and Tables III to V. The conventional comparison, the judge's agreement with the pooled label against agreement among humans, makes the judge look no worse than humans on two criteria (a gap of −0.05); against the matched baseline or rater by rater, humans lead on all nine, though the lead on 'why' is only 0.03 and 0.04 and the paper calls readability's matched lead not significant; only the readability interval (124 snippets) contains 0.",
-    describe: "He et al.'s data: human–human agreement minus judge–human agreement on nine criteria of three software-engineering benchmarks. The conventional comparison gives −0.05 for commit-message 'why' and for readability, so the judge looks no worse than humans; with the matched baseline and the pairwise comparison all nine gaps are positive, 'why' by only 0.03 and 0.04, and the paper calls readability's matched gap not significant; only the readability pairwise interval contains 0.",
+    read: "He et al., arXiv:2611.40719, Table VI and Tables III to V. The conventional comparison, the judge model's agreement with the pooled label against agreement among humans, makes the judge model look no worse than humans on two criteria (a gap of −0.05); against the matched baseline or rater by rater, humans lead on all nine, though the lead on 'why' is only 0.03 and 0.04 and the paper calls readability's matched lead not significant; only the readability interval (124 snippets) contains 0.",
+    describe: "He et al.'s data: human–human agreement minus judge model–human agreement on nine criteria of three software-engineering benchmarks. The conventional comparison gives −0.05 for commit-message 'why' and for readability, so the judge model looks no worse than humans; with the matched baseline and the pairwise comparison all nine gaps are positive, 'why' by only 0.03 and 0.04, and the paper calls readability's matched gap not significant; only the readability pairwise interval contains 0.",
   },
 };
 
@@ -120,7 +120,7 @@ function render(st: State<Record<string, never>>, lang: Lang): string {
 
 export default defineFigure({
   name: "c41-baseline",
-  title: { en: "The human baseline decides whether a judge matches humans", zh: "评审模型是否“与人相当”，取决于和谁比" },
+  title: { en: "The human baseline decides whether a judge model matches humans", zh: "评审模型是否“与人相当”，取决于和谁比" },
   labels,
   params: {},
   render: (st, lang) => render(st as State<Record<string, never>>, lang),

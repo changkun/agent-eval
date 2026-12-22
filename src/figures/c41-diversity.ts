@@ -66,7 +66,7 @@ const labels = {
     score: "Mean rating per story", diff: "Difference between stories", alone: "alone", helped: "with AI ideas",
     down: "falls to", up: "rises to",
     fChange: "rises from {f0} to {f1}", fSame: "stays at {f0}", dChange: "{dir} {d1} from {d0}, a change of {dd}", dSame: "stays at {d0}",
-    read: "Illustrative. Each writer moves the story {w} of the way to the AI idea received. Story by story, the mean reader rating {fs} (out of 9); as a whole, the mean distance of a story to the centre of the others {ds}. The more alike the AI ideas, the more the whole loses in diversity, and ratings of single stories do not show it.",
+    read: "Set for illustration. Each writer moves the story {w} of the way to the AI idea received. Story by story, the mean reader rating {fs} (out of 9); as a whole, the mean distance of a story to the center of the others {ds}. The more alike the AI ideas, the more the whole loses in diversity, and ratings of single stories do not show it.",
     describe: "A constructed example: forty writers have ideas of their own; with AI each also receives one AI idea and moves the story {w} of the way to it. The mean reader rating {fs}, and the mean difference between stories {ds}.",
   },
 };

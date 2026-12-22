@@ -13,8 +13,8 @@
 // (f0 = 2%, FNR = 2%). Given the true outcome, the two graders err independently.
 //
 // The judge's success rate is m(t) = p(1 - FNR_J) + (1 - p) FPR_J(t). Chapter 11 corrects
-// it with error rates estimated on a calibration sample labelled by the expert. Taking
-// the expert's verdict as the reference, the judge's two error rates on a system of
+// it with error rates estimated on a calibration sample labeled by the expert. Taking
+// the expert's verdict as the reference, the judge model's two error rates on a system of
 // ability t are
 //   b(t) = P(judge passes | expert fails),  a(t) = P(judge fails | expert passes),
 // computed from the model above. All values are expected values (an unlimited
@@ -69,14 +69,14 @@ const labels = {
     describe: "构造的模型：被测系统的能力超过评审模型之后，评审模型的假阳性率急剧上升。能力为 {t} 的系统真实成功率 {p}，评审模型判 {m}；用能力为 {t0} 的系统上的校准样本校正后是 {st}，偏了 {e1} 个百分点；在同一系统上对照专家校准，校正后等于专家判的 {mE}，偏 {e2} 个百分点。",
   },
   en: {
-    truth: "true success rate", expert: "success rate by the expert", judge: "success rate by the judge", stale: "corrected with the calibration system's rates",
-    lj: "judge's level", le: "expert's level", cal: "system the calibration sample came from",
-    x: "Ability of the system under test (an illustrative scale)", y: "Success rate",
-    read: "The system at the triangle: true success rate {p}, {mE} by the expert, {m} by the judge. With a calibration sample from a system of ability {t0}, labelled by the expert, the judge's error rates come out at {cf} false positives and {cn} false negatives; chapter 11's correction then gives {st}{clip}, off by {e1} points. Recalibrated on the system at the triangle, the correction lands exactly on the expert's {mE}, off by {e2} points: correcting removes only the difference between the judge and the expert.",
+    truth: "true success rate", expert: "success rate by the expert", judge: "success rate by the judge model", stale: "corrected with the calibration system's error rates",
+    lj: "judge model's level", le: "expert's level", cal: "system the calibration sample came from",
+    x: "Ability of the system (scale set for illustration)", y: "Success rate",
+    read: "The system at the triangle: true success rate {p}, {mE} by the expert, {m} by the judge model. With a calibration sample from a system of ability {t0}, labeled by the expert, the judge model's error rates come out at {cf} false positives and {cn} false negatives; the correction of Chapter 11 then gives {st}{clip}, off by {e1} points. Recalibrated on the system at the triangle, the correction lands exactly on the expert's {mE}, off by {e2} points: correcting removes only the difference between the judge model and the expert.",
     clipHi: " (clipped at 100%)", clipLo: " (clipped at 0%)",
     near: "On the calibration system the two error rates sum to {sum}, close to 100%: a little sampling error in the calibration sample swings the corrected value widely.",
-    undef: "The system at the triangle: true success rate {p}, {mE} by the expert, {m} by the judge. On a system of ability {t0} the judge's two error rates against the expert sum to {sum}, almost 100%: the correction's denominator is only {den}, so a corrected value means nothing; the corrected curve is not drawn, and the ring only marks the calibration system.",
-    describe: "A constructed model: once the system under test passes the judge's level, the judge's false-positive rate rises steeply. A system of ability {t} truly succeeds {p}; the judge reports {m}; corrected with a calibration sample from a system of ability {t0} it gives {st}, off by {e1} points; calibrated against the expert on the same system, the correction equals the expert's {mE}, off by {e2} points.",
+    undef: "The system at the triangle: true success rate {p}, {mE} by the expert, {m} by the judge model. On a system of ability {t0} the judge model's two error rates against the expert sum to {sum}, almost 100%: the correction's denominator is only {den}, so a corrected value means nothing; the corrected curve is not drawn, and the ring only marks the calibration system.",
+    describe: "A constructed model: once the system under test passes the judge model's level, the judge model's false positive rate rises steeply. A system of ability {t} truly succeeds {p}; the judge model reports {m}; corrected with a calibration sample from a system of ability {t0} it gives {st}, off by {e1} points; calibrated against the expert on the same system, the correction equals the expert's {mE}, off by {e2} points.",
   },
 };
 
@@ -165,7 +165,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "c41-weak",
-  title: { en: "Correcting a judge that is weaker than the system", zh: "评审模型弱于被测系统时的校正" },
+  title: { en: "Correcting a judge model weaker than the system", zh: "评审模型弱于被测系统时的校正" },
   labels,
   params,
   render: (st, lang) => render(st as State<P>, lang),
