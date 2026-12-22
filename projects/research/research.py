@@ -1,4 +1,4 @@
-"""The evaluation: dataset, agent, recording shell, sandbox, graders and limits.
+"""The evaluation: dataset, agent, recording wrapper, sandbox, graders and limits.
 
     inspect eval research.py --model <provider>/<model> -T lang=en --max-sandboxes 2
 

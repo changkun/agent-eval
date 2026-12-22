@@ -1,4 +1,4 @@
-"""The recording shell around the sandbox. Every experiment goes through Recorder.run, which writes
+"""The recording wrapper around the sandbox. Every experiment goes through Recorder.run, which writes
 down the program, the settings, the output, the saved predictions and the accuracy.
 
 The log lives in this process, outside the sandbox. The accuracy is computed here, from the

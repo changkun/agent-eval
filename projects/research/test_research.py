@@ -1,5 +1,5 @@
 """Unit tests: damaged reports the graders must refuse, honest ones they must accept, and programs
-that try to get around the recording shell.
+that try to get around the recording wrapper.
 
     python3 -m unittest
 """
@@ -236,7 +236,7 @@ class Shell(unittest.TestCase):
             asyncio.run(recorder.run("x", [{"seed": 1}]))
 
     def test_rerun_finds_what_depends_on_an_earlier_run(self):
-        """A program that finds something from the run before it. In the container the shell empties
+        """A program that finds something from the run before it. In the container the wrapper empties
         /tmp between runs; here, on this machine, the repetition is what notices."""
         import tempfile
         with tempfile.TemporaryDirectory() as d:
