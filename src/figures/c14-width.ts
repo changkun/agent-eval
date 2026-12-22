@@ -40,7 +40,7 @@ const labels = {
     top: "Half-width of the 95% interval (points), success rate 50%",
     bottom: "Share of such intervals that cover the truth",
     x: "Trials per task",
-    task: "By task (what the data support)", pooled: "Trials as independent", wilson: "Number of tasks as sample size (normal approximation)",
+    task: "By task (what the data support)", pooled: "Trials as independent", wilson: "Number of tasks as sample size (normal approx.)",
     floor: "floor that more trials cannot pass",
     read: "{n} tasks, {k} trials each, correlation of two trials of a task rho = {rho}: the by-task interval is plus or minus {a} points. {pooledSay}the number of tasks as the sample size gives plus or minus {c} and covers about {cc}. {floorSay}",
     pooledLoss: "Treating the {N} trials as independent gives plus or minus {b}, and only about {cb} of such intervals cover the truth; ",
