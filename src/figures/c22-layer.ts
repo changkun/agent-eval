@@ -77,7 +77,7 @@ const labels = {
     ckpt: "Checkpoint store", ckptNote: "state and sandbox snapshots of long trials; an interrupted trial resumes from the latest",
     ckptResearch: "Experiment checkpoints", ckptResearchNote: "the agent's state and the experiments' intermediate results, so an interruption does not cost hours of compute",
     real: "Real-robot queue", realNote: "emergency stop, a spotter, scene reset; hardware wear logged",
-    dispatch: "dispatch", usage: "usage and time", stop: "stop at\nthe cap", record: "one record\nper attempt",
+    dispatch: "dispatch", usage: "usage\nand time", stop: "stop at\nthe cap", record: "one record\nper attempt",
     tool: "tool calls", call: "model calls", limit: "requests within limits", snap: "state and snapshots", pass: "policies that passed in simulation",
     describe: "The execution layer ({p}): the scheduler hands trials to a worker pool, and each trial runs its tool calls in its own {box}; model calls go through a gateway that keeps concurrency within the provider's limits and retries rate-limited calls with backoff; a budget meter adds up each trial's tokens, cost and wall-clock time, and the scheduler stops a trial at its cap; each attempt's ending and transcript go to the result store, and a rerun overwrites nothing. {extra}",
     extraCoding: "The state of long trials is kept in a checkpoint store.",
