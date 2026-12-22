@@ -55,20 +55,29 @@ def main():
     for z, en, note in sorted(terms(), key=lambda t: -len(t[0])):
         if any(f in zh for f in forms(z)):
             print(f'{z}\t{en}' + (f'\t({note})' if note else ''))
+    attrs = {m[1]: m[0] for m in re.finditer(r'\{#([\w-]+)[^}]*\}', zh)}
     print('\n== headings, word for word')
     for line in read('docs/en/HEADINGS.en.tsv').splitlines()[1:]:
         p, level, hid, z, en = line.split('\t')
         if p == page:
-            print(f'{level} {en}' + (f'  {{#{hid}}}' if hid else '') + f'\t{z}')
+            print(f'{level} {en}' + (f'  {attrs[hid]}' if hid in attrs else '') + f'\t{z}')
+    if page in ('preface.md', 'index.md') or re.search(r'第[一二三四五六七八]部分', zh):
+        print('\n== the parts')
+        for n, t in zip('I II III IV V VI VII VIII'.split(), re.findall(r'^ +title: "?(.*?)"?$', read('en/book.yml'), re.M)):
+            print(f'Part {n}\t{t}')
     figs = re.findall(r'^//\| figure: *([\w-]+)', zh, re.M)
     if figs:
         print('\n== the words in the figures (key, Chinese, English)')
         sys.stdout.flush()
         subprocess.run(['node', 'tools/figure-text.ts', *figs], cwd=ROOT, check=True)
+    else:
+        print('\n== no figures')
     cmds = sorted(set(re.findall(r'(?:uv run |python3? )?code/[\w/-]+\.py [^`\n]*', zh)))
     if cmds:
         print('\n== commands on the page (with --lang en on the English page)')
         print('\n'.join(cmds))
+    else:
+        print('\n== no commands')
     return 0
 
 

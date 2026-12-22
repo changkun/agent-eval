@@ -10,14 +10,16 @@ beside the Chinese before you begin.
    figures, and its commands. Use the terms and headings exactly as printed.
 2. Read the whole Chinese page. Then write the whole English page, top to bottom, in one go.
 3. `tools/check_en.sh <page>`. Fix every error. Read every note, and change the text where the
-   note is right.
+   note is right. (Lines about `en/appendix/i-regulation.md` are not yours unless you write it.)
 4. Read your page once more against the Chinese for one thing only: **dropped qualifiers**
    (see below).
 5. Look at the page's figures in English (see Figures).
 6. Commit, one page or one script per commit: `en: chapter 15`, a blank line, one or two
    sentences on what changed. No trailers.
 7. Hand back: the pages done, terms you were unsure of, and mistakes you found in the Chinese
-   with file and line. Do not correct the Chinese yourself.
+   with file and line. Do not correct the Chinese yourself. If the page itself shows that a
+   sentence is wrong (a pointer to the wrong section, a statistic said wrongly that another
+   paragraph says rightly), write the English right and list it; otherwise translate as it stands.
 
 Work in your own checkout, and never run `make` there. Change only: your pages in `en/`, the
 `en` strings of your pages' figures, and the scripts or data files given to you. The two tables
@@ -73,13 +75,17 @@ gives to a paper stays the paper's claim. Do not add a fact, a reason, or an emp
   十万到一百万 token is "100,000 to 1 million tokens". Numbers as in the Chinese: 64.0% stays 64.0%.
 - 上册 is Volume 1, 下册 Volume 2, 第三部分 Part III, 附录三 Appendix C, 设计练习 14.1 Exercise 14.1.
 - The Chinese gives the English word in parentheses after a term: 标准误（standard error）. Write
-  the English term once, without the parentheses. A sentence that is only about Chinese wording
-  is left out; say so when you hand back.
+  the English term once, without the parentheses. A sentence or clause that is only about
+  Chinese wording is left out; say so when you hand back.
 - A quotation: the Chinese translates words that were written in English. Give the original
   words in quotation marks only if you have them from the source; otherwise report what was
   said, without quotation marks. Never translate a quotation back and present it as one.
 - A work the Chinese names by its English title keeps it. A Chinese document takes the title in
   `refs/en.bib` (search the key with `-en`).
+- The dated box at the start of a chapter is `.case` in the source and "sidebar" in the text.
+- 代价 is "cost" or "price"; 要 as an instruction is "has to" or "must", 可以 is "can". 所选项目 is
+  "the project you chose". "Smaller by a factor" is ambiguous: write "is (n − 1)/n times".
+- A question in a table cell or heading gets a question mark when it is a full question.
 - A title inside a case box is "Month Year · What happened", in sentence case.
 
 ## Figures
@@ -113,7 +119,7 @@ A command on an English page ends in `--lang en`, and quoted output is the Engli
    comments stay.
 2. Do not wrap a string the program compares with the data or uses as a key.
 3. Keep the lines and the numbers in each line the same. Column widths are computed from the
-   text in most scripts (`width()` in `dataset.py`); where one is fixed, make it fit both.
+   text in most scripts (`_width()` in `dataset.py`); where one is fixed, make it fit both.
 4. `python3 tools/program_output.py --base <checkout of main> <script>` must report no
    difference: the Chinese output is then byte for byte what it was.
 
