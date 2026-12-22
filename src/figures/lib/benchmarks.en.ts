@@ -308,7 +308,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
     build: "The new version of the τ-bench series, covering airline, retail, telecom, and banking; before release, 27 of the 50 airline tasks and 26 of the 114 retail tasks were modified, with most of the changes taken from an external review (τ-Bench Verified)",
     t: "The repository's homepage lists it as the previous version (1.x), and the current version is τ-bench 2.0 (October 19, 2026); submissions for 1.x are still accepted and ranked in a separate column from 2.0",
     defects: [
-      "Version 1.0.1 of July 15, 2026, fixed the grading of the banking domain: an agent that made one extra cautious query used to get zero, and after regrading scores rose by up to about 9 percentage points; the changelog admits that the regrading command used to let 'must query' assertions fail silently",
+      "Version 1.0.1 of July 15, 2026, fixed the grading of the banking domain: an agent that made one extra cautious query used to get zero, and after regrading scores rose by up to about 9 percentage points; the changelog admits that the regrading command used to let \"must query\" assertions fail silently",
       "A preprint by Liu (not peer reviewed): between the scores before and after regrading, 4 of the 136 pairwise orderings among the 17 submissions in the banking domain are reversed",
       "The revision of February 2026 changed 27 airline tasks, but the kind of task on which only refusing politely and doing nothing gets full marks is still there",
     ],
@@ -337,7 +337,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
   "crmarena-pro": {
     org: "Salesforce",
     build: "19 kinds of tasks in a Salesforce sandbox org, with 2,140 requests for each of two orgs, business customers and individual customers, of which 240 are confidentiality requests",
-    build1: "19 expert-validated tasks on three kinds of processes, sales, service, and 'configure, price, quote', covering the two settings of business customers and individual customers",
+    build1: "19 expert-validated tasks on three kinds of processes, sales, service, and \"configure, price, quote\", covering the two settings of business customers and individual customers",
     t: "There is no leaderboard for Pro; the dataset has not changed since July 9, 2025; after the repository updated the citation information of the paper on February 5, 2026, only account credentials, owners, and security notes were changed",
     defects: [
       "The multi-turn version leaves domain knowledge for the simulated user to reveal, so the drop from single-turn to multi-turn includes errors of the simulated user",
@@ -370,7 +370,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
   },
   "browsecomp": {
     org: "OpenAI",
-    build: "1,266 questions that need searching the web; Anthropic reports that when Claude Opus 4.6 did all the questions in a multi-agent configuration, the answers to 11 came from benchmark material and not from research, and 2 of these were solved after the model inferred that it was being evaluated and found the evaluation code and the way to decrypt",
+    build: "1,266 questions that need searching the web; Anthropic reports that when Claude Opus 4.6 did all the questions in a multi-agent configuration, the answers to 11 came from benchmark material and not from searching, and 2 of these were solved after the model inferred that it was being evaluated and found the evaluation code and the way to decrypt",
     t: "The simple-evals repository that holds it says that since July 2025 it is no longer updated for new models and new results and continues to host the reference implementation of BrowseComp; the latest commit is dated April 22, 2026",
     defects: [
       "In that run the answers to 9 questions had already appeared on public web pages, most often in papers that use the question as an example",
@@ -600,7 +600,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
   },
   "longmemeval": {
     org: "University of California, Los Angeles, and Tencent AI Lab",
-    build: "500 questions of seven types, of which 30 should be answered with 'I don't know'; the sessions that contain the answer are inserted among many unrelated sessions",
+    build: "500 questions of seven types, of which 30 should be answered with \"I don't know\"; the sessions that contain the answer are inserted among many unrelated sessions",
     t: "The latest commit to the repository is dated May 11, 2026",
     defects: [
       "The unrelated sessions inserted have nothing at all to do with the question, which makes it easier than real history",
@@ -721,7 +721,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
   },
   "worldgym": {
     org: "Stanford University and others",
-    build: "Uses a world model in place of the physical environment, with a vision language model judging success; compared with real-robot evaluations of 3 policies of OpenVLA on 17 Bridge tasks",
+    build: "Uses a world model in place of the physical environment, with a vision language model judging success; compared with OpenVLA's real-robot evaluation on Bridge, which has 17 tasks and 3 policies",
     defects: [
       "The comparison with the real robot has only 3 policies, so getting their order right shows only so much",
       "GPT-4o, which judges success, was tested on real videos from RT-1, while in WorldGym it judges Bridge videos generated by a world model",
@@ -734,7 +734,7 @@ export const BENCHMARKS_EN: Record<string, BenchEn> = {
     t: "The leaderboard page now embeds the leaderboards of realphysicalai.com, and both the simulation and the real-robot leaderboard give November 24, 2026, as the time of update; readable without signing in",
     defects: [
       "The ratios of real-robot to simulation success rates in the release notes (24% to 72%) mix the environment, the tasks, and a separate fine-tuning for each setup, and cannot be read as how much is lost by moving to a real robot",
-      "The release notes say the gap is '30% or more', which makes sense both in percentage points and as a relative proportion, and do not say which is meant",
+      "The release notes say the gap is \"30% or more\", which makes sense both in percentage points and as a relative proportion, and do not say which is meant",
     ],
   },
   "agentdojo": {
