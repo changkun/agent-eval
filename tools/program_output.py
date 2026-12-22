@@ -15,7 +15,7 @@ English mode when its source imports by_lang (code/stats/lang.py) or it imports 
 own that does and no text of its own is Chinese outside by_lang; the scripts still without one
 are listed. APP_H_PYTHON sets the interpreter, as in tools/app-h.ts.
 """
-import ast, glob, os, re, shlex, subprocess, sys
+import ast, functools, glob, hashlib, os, re, shlex, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,8 +72,36 @@ def chinese_left(path):
     return sorted(set(left))
 
 
+@functools.cache
+def inputs(cwd):
+    """A digest of the interpreter and of everything the scripts read: code/ and data/."""
+    h = hashlib.sha256(subprocess.run([*shlex.split(PY), '-c', 'import sys, numpy; print(sys.version, numpy.__version__)'],
+                                      capture_output=True, text=True).stdout.encode())
+    for top in ('code', 'data'):
+        for d, dirs, files in os.walk(os.path.join(cwd, top)):
+            dirs[:] = sorted(x for x in dirs if x != '__pycache__')
+            for f in sorted(files):
+                p = os.path.join(d, f)
+                if not os.path.islink(p):
+                    with open(p, 'rb') as g:
+                        h.update(os.path.relpath(p, cwd).encode() + b'\0' + hashlib.sha256(g.read()).digest())
+    return h.hexdigest()
+
+
 def run(args, cwd=ROOT):
-    p = subprocess.run([*shlex.split(PY), *shlex.split(args)], cwd=cwd, capture_output=True, text=True)
+    """The output of a command. The scripts use fixed seeds, so the output for the same code and
+    data is kept in the temporary directory, for all checkouts, and read from there."""
+    kept = os.path.join(tempfile.gettempdir(), 'agent-eval-output', hashlib.sha256(f'{inputs(cwd)} {args}'.encode()).hexdigest())
+    if os.path.exists(kept):
+        with open(kept, encoding='utf8') as f:
+            return f.read()
+    one = dict.fromkeys(('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS'), '1')
+    p = subprocess.run([*shlex.split(PY), *shlex.split(args)], cwd=cwd, capture_output=True, text=True, env={**os.environ, **one})
+    if p.returncode == 0:
+        os.makedirs(os.path.dirname(kept), exist_ok=True)
+        with tempfile.NamedTemporaryFile('w', dir=os.path.dirname(kept), delete=False, encoding='utf8') as f:
+            f.write(p.stdout + p.stderr)
+        os.replace(f.name, kept)
     return p.stdout + p.stderr
 
 
@@ -118,7 +146,8 @@ def main():
             print(f'{s}: no English yet, {todo[s]} lines with Chinese strings (docs/en/STYLE.md, Scripts)')
     cmds = [c for c in commands() if c.split()[0] in done and (not named or c.split()[0] in named)]
     fail = 0
-    with ThreadPoolExecutor(4) as pool:
+    inputs(ROOT)
+    with ThreadPoolExecutor(6) as pool:
         for cmd, bad in pool.map(lambda c: compare(c, base), cmds):
             fail += bool(bad)
             if bad or '--quiet' not in args:
