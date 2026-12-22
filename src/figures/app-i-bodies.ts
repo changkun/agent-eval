@@ -84,28 +84,28 @@ const en: Record<string, Regime> = {
       pub: ["Affected people", "informed by the deployer when an Annex\u00a0III system takes part in decisions about them (Article\u00a026(11))", true],
     },
     edges: [
-      ["dev", "eval", "documents\ncertificate", { both: true, dashed: true }],
+      ["dev", "eval", "files\ncertificate", { both: true, dashed: true }],
       ["dev", "buyer", "instructions\nrisks", { both: true }],
       ["dev", "reg", "serious incidents"],
       ["buyer", "reg", "risks\nserious incidents", { narrow: "risks" }],
-      ["buyer", "pub", "information"],
+      ["buyer", "pub", "notice"],
     ],
-    describe: "EU, high-risk AI systems (the AI Act as amended by Regulation 2026/1744): the provider carries out the conformity assessment, with a notified body for some Annex III point 1 systems and for products covered by the Annex I legislation under that legislation (Article 43); it gives the deployer instructions for use (Article 13) and runs post-market monitoring (Article 72). The deployer uses the system per the instructions, assigns oversight to competent people and keeps the logs under its control for at least six months unless applicable Union or national law, in particular Union law on personal data protection, provides otherwise (Article 26); it monitors the system under Article 26(5) and, in the cases of risk or serious incident that paragraph lists, informs the provider, the market surveillance authority and others, with the exceptions in that paragraph. The provider reports serious incidents to the market surveillance authority (Article 73). The deployer informs people subject to decisions an Annex III system takes part in (Article 26(11)). Under the amended Article 75, the AI Office supervises the providers of systems built on a general-purpose model where model and system come from the same provider or undertaking (with the exceptions that article lists), and of systems in very large online platforms and search engines; providers of high-risk systems among them report serious incidents to the AI Office.",
+    describe: "EU, high-risk AI systems (the AI Act as amended by Regulation 2026/1744): the provider carries out the conformity assessment, with a notified body for some Annex III point 1 systems and for products covered by the Annex I legislation under that legislation (Article 43); it gives the deployer instructions for use (Article 13) and runs post-market monitoring (Article 72). The deployer uses the system per the instructions, assigns oversight to competent people, and keeps the logs under its control for at least six months unless applicable Union or national law, in particular Union law on personal data protection, provides otherwise (Article 26); it monitors the system under Article 26(5) and, in the cases of risk or serious incident that paragraph lists, informs the provider, the market surveillance authority, and others, with the exceptions in that paragraph. The provider reports serious incidents to the market surveillance authority (Article 73). The deployer informs people subject to decisions an Annex III system takes part in (Article 26(11)). Under the amended Article 75, the AI Office supervises the providers of systems built on a general-purpose model where model and system come from the same provider or undertaking (with the exceptions that article lists), and of systems in very large online platforms and search engines; providers of high-risk systems among them report serious incidents to the AI Office.",
   },
   cn: {
     parties: {
-      dev: ["Internet information service provider", "services with public-opinion attributes or social-mobilisation capacity: assess; file the report before launch or before the feature is added for items 1 and 2 of Article 3, within 30 working days of the case arising for items 3 to 5 (Article 7)", true],
+      dev: ["Internet information service provider", "services with public opinion attributes or social mobilization capacity: assess; file the report before launch or before the function is added for items 1 and 2 of Article 3, within 30 working days of the case arising for items 3 to 5 (Article 7)", true],
       eval: ["Third-party security assessor", "the provider may commission one (Article 4)", true],
       reg: ["Cyberspace and public security authorities", "written review at city level or above, inspection if needed; expert review at provincial level (Articles 8 to 10)", true],
       buyer: ["Users", "not covered here", false],
       pub: ["Public", "warned through the national platform when a provider refuses to assess (Article 13)", true],
     },
     edges: [
-      ["dev", "eval", "commission", { dashed: true, narrow: "" }],
+      ["dev", "eval", "request", { dashed: true, narrow: "" }],
       ["dev", "reg", "report\nreview", { both: true }],
       ["reg", "pub", "risk notice", { dashed: true }],
     ],
-    describe: "China, the 2018 provisions on security assessment of internet information services with public-opinion attributes or social-mobilisation capacity: in the five cases of Article 3, such as launching such a service or feature or a growth in users that markedly changes those attributes, the provider carries out a security assessment itself or commissions a third-party assessor; it files the report before launch or before the feature is added for items 1 and 2 of Article 3 and within 30 working days for items 3 to 5, through the national internet security management service platform with the cyberspace and public security authorities at city level or above. They review it in writing and inspect on site if needed; for services with larger risks, authorities at provincial level or above organise an expert review. When a provider refuses to assess, they warn the public through the platform.",
+    describe: "China, the 2018 Provisions on the Security Assessment of Internet Information Services with Public Opinion Attributes or Social Mobilization Capacity: in the five cases of Article 3, such as when a service goes online, a function is added, or a marked increase in users leads to a major change in its public opinion attributes or social mobilization capacity, the provider carries out a security assessment itself or commissions a third-party assessor; it files the report before launch or before the function is added for items 1 and 2 of Article 3 and within 30 working days for items 3 to 5, through the national internet security management service platform with the cyberspace and public security authorities at city level or above. They review it in writing and inspect on site if needed; for services with larger risks, authorities at provincial level or above organize an expert review. When a provider refuses to assess, they warn the public through the platform.",
   },
 };
 
@@ -167,7 +167,7 @@ function describe(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "app-i-bodies",
-  title: { en: "Who evaluates, who receives the results, who oversees", zh: "谁评估，交给谁，谁监督" },
+  title: { en: "Who evaluates, who receives the results, who supervises", zh: "谁评估，交给谁，谁监督" },
   labels,
   params,
   render: (st, lang) => diagram(st as State<P>, spec((st as State<P>).p, lang, st.w), describe(st as State<P>, lang)),

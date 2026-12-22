@@ -22,7 +22,7 @@ const L = {
     countAll: "All {all} entries",
     checked: "Texts as read on {date}",
     empty: "No entry meets both conditions.",
-    emptyHint: "“Clear filters” above shows all {all} again.",
+    emptyHint: "\"Clear filters\" above shows all {all} again.",
     desc: "{count}: {items}.",
     descEmpty: "No entry meets these conditions.",
   },
@@ -165,5 +165,5 @@ export default defineFigure({
     run: () => ({ ...CLEAR }),
     enabled: (p) => Object.entries(CLEAR).some(([k, v]) => (p as Record<string, unknown>)[k] !== v),
   }],
-  hint: { en: "A card meets both conditions chosen. The laws collected are China's, the EU's and the US's; each card names the text and article to look up.", zh: "卡片同时符合所选的两个条件。收录的是中国、欧盟和美国的文本；每张卡片写明可以查阅的文本和条文。" },
+  hint: { en: "A card meets both conditions chosen. The laws collected are China's, the EU's, and the US's; each card names the text and article to look up.", zh: "卡片同时符合所选的两个条件。收录的是中国、欧盟和美国的文本；每张卡片写明可以查阅的文本和条文。" },
 });
