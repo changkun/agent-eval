@@ -1,0 +1,800 @@
+group	zh	en	note
+parts	被测系统	system under test	
+parts	测产品	testing the product	
+parts	测上限	testing the ceiling	
+parts	测能力上限	testing the capability ceiling	other form of 测上限
+parts	单步评估	single-step evaluation	
+parts	单轮评估	single-turn evaluation	
+parts	端到端评估	end-to-end evaluation	
+parts	轨迹	transcript	never "trajectory", except in a cited system's own term
+parts	回归评估	regression eval	
+parts	基准	benchmark	
+parts	结论	conclusion	the "claim" of evidence-centered design only where that framework is explained; 论断 is claim
+parts	决策	decision	
+parts	决策表	decision table	
+parts	决策规则	decision rule	
+parts	能力评估	capability eval	
+parts	评分器	grader	
+parts	评估 harness	evaluation harness	
+parts	评估的六种用途	six uses of evaluation	
+parts	评估设计文档	evaluation design document	
+parts	起步版本	starter version	
+parts	任务	task	
+parts	任务模型	task model	
+parts	瑞士奶酪模型	Swiss cheese model	
+parts	设计变量	design variable	
+parts	设计卡	design card	
+parts	试验	trial	
+parts	完整版本	full version	
+parts	项目	project	only the five running projects; never "project" for the reader's own work
+parts	项目属性	project property	
+parts	学生模型	student model	
+parts	业务场景案例	business scenario case	
+parts	一次评估运行	evaluation run	
+parts	证据模型	evidence model	
+parts	证据中心设计	evidence-centered design (ECD)	
+parts	执行日志	execution log	
+parts	终态	outcome	"final state" where the sentence says what a grader reads or compares; never "result"
+parts	组件评估	component evaluation	
+parts	组卷模型	assembly model	
+parts	agent harness	agent harness	
+measurement	边际最大似然	marginal maximum likelihood	
+measurement	标注错误	annotation error	
+measurement	参照条件、关注条件	reference group, focal group	
+measurement	侧面	facet	
+measurement	测量的标准误	standard error of measurement	
+measurement	测量对象	object of measurement	
+measurement	测验信息	test information	
+measurement	惩罚似然	penalized likelihood	
+measurement	尺度类型	scale type	
+measurement	代理量	proxy	
+measurement	单参数模型	one-parameter model (1PL)	
+measurement	单维性	unidimensionality	
+measurement	多维项目反应理论	multidimensional item response theory	
+measurement	方差分量	variance component	
+measurement	分半信度	split-half reliability	
+measurement	分布外	out-of-distribution	
+measurement	概化理论	generalizability theory	
+measurement	概化系数	generalizability coefficient	
+measurement	概化研究	G study	
+measurement	构念	construct	
+measurement	构念代表不足	construct underrepresentation	
+measurement	构念无关方差	construct-irrelevant variance	
+measurement	固定侧面与随机侧面	fixed facet, random facet	
+measurement	广义置信区间	generalized confidence interval	
+measurement	回归均值	regression to the mean	
+measurement	计算机自适应测验	computerized adaptive testing	
+measurement	交叉	crossed	
+measurement	结果矩阵	result matrix	
+measurement	结果效度	outcome validity	
+measurement	解释与用途论证	interpretation/use argument	
+measurement	经典测验理论	classical test theory	
+measurement	局部独立	local independence	
+measurement	决策研究	decision study	
+measurement	绝对误差	absolute error	
+measurement	均值-标准差法	mean-sigma method	
+measurement	联合最大似然	joint maximum likelihood	
+measurement	链接	linking	
+measurement	两参数逻辑斯谛模型	two-parameter logistic model (2PL)	
+measurement	两参数模型	two-parameter model	other form of 两参数逻辑斯谛模型
+measurement	锚题	anchor item	
+measurement	难度	difficulty	
+measurement	能力画像	capability profile	
+measurement	拟合检验	item fit	
+measurement	平行测验	parallel forms	
+measurement	评分、概化、外推、决策	scoring, generalization, extrapolation, implications	
+measurement	期望均方	expected mean square	
+measurement	潜变量尺度	latent scale	
+measurement	嵌套	nested	
+measurement	区分度	discrimination	
+measurement	全域分数	universe score	
+measurement	任务效度	task validity	
+measurement	三参数与四参数模型	three- and four-parameter models (3PL, 4PL)	
+measurement	识别问题	identification	
+measurement	衰减校正	correction for attenuation	
+measurement	题目	item	
+measurement	题目功能差异	differential item functioning (DIF)	
+measurement	题目特征曲线	item characteristic curve	
+measurement	题目与其余题目总分的相关	item-rest correlation	
+measurement	题目子集	item subset	
+measurement	条件	condition	
+measurement	条件标准误	conditional standard error of measurement	
+measurement	未加权均值	unweighted means	
+measurement	相对误差	relative error	
+measurement	项目反应理论	item response theory	
+measurement	效度	validity	
+measurement	效度论证	validity argument	
+measurement	效度威胁	validity threat	
+measurement	效度系数	validity coefficient	
+measurement	效度证据	validity evidence	
+measurement	信度	reliability	of a measurement; 可靠性 is agent reliability
+measurement	信度系数	reliability coefficient	
+measurement	信息函数	information function	
+measurement	依存性指数	index of dependability	
+measurement	真分数	true score	
+measurement	秩相关	rank correlation	
+measurement	Agentic Benchmark Checklist（ABC）	Agentic Benchmark Checklist (ABC)	
+measurement	Goodhart 定律	Goodhart's law	
+measurement	逻辑斯谛混合效应模型	generalized linear mixed model (GLMM)	
+measurement	Spearman–Brown 公式	Spearman–Brown formula	
+measurement	项目反应模型	item response model	
+tasks	饱和	saturation	
+tasks	饱和测试	saturation test	
+tasks	保留集	held-out set	
+tasks	保证分配	guaranteed allocation	
+tasks	参考解	reference solution	
+tasks	常识约束	commonsense constraint	
+tasks	反例	negative case	in task sets; "counterexample" in an argument
+tasks	分层	stratification	
+tasks	分词器	tokenizer	
+tasks	服务方	inference provider	
+tasks	故障注入	fault injection	
+tasks	环境	environment	
+tasks	环境规格	environment specification	
+tasks	基础设施错误	infrastructure error	
+tasks	截断	cutoff	cutting one run at smaller budgets
+tasks	金丝雀字符串	canary string	
+tasks	静态环境、动态环境	static environment, dynamic environment	
+tasks	开发集	development set	
+tasks	开放式	open-ended	
+tasks	来源材料公开的日期	publication date of the source material	
+tasks	录制回放	record and replay	
+tasks	轮换	rotation	
+tasks	模拟角色	simulated role	
+tasks	模拟时钟	simulated clock	
+tasks	模拟用户	simulated user	
+tasks	能力激发	elicitation	
+tasks	充分激发	full elicitation	other form of 能力激发
+tasks	能力上限	capability ceiling	
+tasks	披露策略	disclosure policy	
+tasks	墙钟时间	wall-clock time	
+tasks	情景配置	scenario configuration	
+tasks	情景说明	scenario instructions	
+tasks	任务分布	task distribution	
+tasks	任务规格	task specification	
+tasks	容器	container	
+tasks	沙箱	sandbox	
+tasks	沙箱配置	sandbox profile	
+tasks	上下文管理	context management	
+tasks	试测	pilot	
+tasks	双控	dual control	
+tasks	提前结束	premature ending	
+tasks	推理强度	reasoning effort	
+tasks	微虚拟机	microVM	
+tasks	无解的任务	unsolvable task	narrower than an infeasible task (不可完成的任务)
+tasks	无解的请求	unsolvable request	other form of 无解的任务
+tasks	限额结束	ending at the limit	
+tasks	写入缓存	cache write	
+tasks	虚拟机监视器	virtual machine monitor (VMM)	
+tasks	需求膨胀	requirements inflation	
+tasks	严重错误	critical error	
+tasks	隐藏信息	hidden information	
+tasks	隐藏偏好	implicit preference	
+tasks	应用内核	application kernel	
+tasks	硬上限	hard limit	
+tasks	硬约束	hard constraint	
+tasks	预算曲线	budget curve	
+tasks	长时程任务	long-horizon task	
+tasks	终止条件	stop condition	
+tasks	自建副本	self-hosted replica	
+tasks	User-Sim Index（USI）	User-Sim Index (USI)	
+grading	部分得分	partial credit	
+grading	参考轨迹	reference trajectory	
+grading	参考解对照	comparison with a reference	
+grading	差异率	discrepancy rate	
+grading	成对比较	pairwise comparison	
+grading	篡改状态的 agent	state-tampering agent	
+grading	底率	base rate	"prevalence" where the chapter gives both names
+grading	底率指数	prevalence index	
+grading	对抗 agent	adversarial agent	
+grading	二元判定	binary verdict	
+grading	分级打分	graded scoring	
+grading	分维度评分标准	rubric by dimension	
+grading	各自校准	separate calibration	
+grading	基于代码的评分	code-based grading	
+grading	加权 kappa	weighted kappa	
+grading	假阳性率	false positive rate	
+grading	假阴性、假阳性	false negative, false positive	
+grading	假阴性率	false negative rate	
+grading	漏检率	false negative rate	other form of 假阴性率
+grading	漏报率	false negative rate	other form of 假阴性率
+grading	检查点	checkpoint	
+grading	静态分析	static analysis	
+grading	空操作 agent	no-op agent	
+grading	盲化	blinding	
+grading	模糊测试	fuzzing	
+grading	碰巧一致	chance agreement	
+grading	偏差指数	bias index	
+grading	平凡 agent	trivial agent	
+grading	评分标准	rubric	
+grading	评分失败	grading failure	
+grading	评分者	rater	
+grading	评分者内部的一致性	intra-rater agreement	
+grading	评分指南	annotation guidelines	
+grading	评审模型	judge model	
+grading	人工标注	human annotation	
+grading	人工复核	human review	
+grading	人类基线	human baseline	
+grading	人类受试者	human subject	
+grading	任何一人标出就复核	review if either flags it	
+grading	数据库比对	database diff	
+grading	双人独立评分	independent double grading	
+grading	随机 agent	random agent	
+grading	位置偏差	position bias	
+grading	无法判断	cannot tell	
+grading	校准	calibration	
+grading	校准样本	calibration sample	
+grading	阳性一致率、阴性一致率	positive agreement, negative agreement	
+grading	一致矩阵	coincidence matrix	
+grading	一致率	percent agreement	
+grading	一致性	agreement	between raters; "consistency" of repeated trials
+grading	评分者之间的一致性	inter-rater agreement	other form of 一致性
+grading	用对抗 agent 测试评分器	testing the grader with adversarial agents	
+grading	由失败变为通过、保持通过	fail-to-pass, pass-to-pass	
+grading	有序 alpha	ordinal alpha	
+grading	预测驱动推断	prediction-powered inference	
+grading	预置资源	planted resource	
+grading	长度偏差	verbosity bias	
+grading	知情同意	informed consent	
+grading	终态检查	final-state check	
+grading	仲裁	adjudication	
+grading	重复评分	repeated grading	
+grading	注入 agent	injection agent	
+grading	专家的宽严	rater severity	
+grading	状态断言	state assertion	
+grading	资格测验	qualification test	
+grading	自然语言断言	natural-language assertion	
+grading	自我偏好	self-preference	
+grading	组内相关	intraclass correlation	
+grading	agent 评审者	Agent-as-a-Judge	
+grading	Cohen's kappa	Cohen's kappa	
+grading	Dawid-Skene 模型	Dawid-Skene model	
+grading	Krippendorff's alpha	Krippendorff's alpha	
+grading	PABAK	prevalence-adjusted bias-adjusted kappa (PABAK)	
+grading	Rogan-Gladen 校正	Rogan-Gladen correction	
+grading	Scott's pi	Scott's pi	
+grading	Youden 指数	Youden index	
+metrics	按任务等权	equal weight per task	
+metrics	变异系数	coefficient of variation	
+metrics	不加权平均	macro average	
+metrics	不可撤销的操作	irreversible action	
+metrics	成功率	success rate	
+metrics	副作用	side effect	
+metrics	合成指数	composite index	
+metrics	交付率	delivery rate	
+metrics	精确率、召回率	precision, recall	
+metrics	可靠性	agent reliability	"reliability" alone where the agent is named in the sentence
+metrics	可预测性	predictability	
+metrics	空操作基线	no-op baseline	
+metrics	逻辑斯谛曲线	logistic curve	
+metrics	逻辑斯谛函数	logistic function	other form of 逻辑斯谛曲线
+metrics	每次成功的花费	cost per success	
+metrics	帕累托前沿	Pareto frontier	
+metrics	碰撞率	collision rate	
+metrics	破坏性操作	destructive action	
+metrics	期末的累计结果	cumulative result at the end	of the run, the year
+metrics	时间跨度	time horizon	
+metrics	微观、宏观	micro, macro	
+metrics	稳健性	robustness	
+metrics	与人的最小距离	minimum distance to a person	
+metrics	约束指标	constraint metric	
+metrics	越权操作	unauthorized action	
+metrics	越权的操作	unauthorized action	other form of 越权操作
+metrics	诊断指标	diagnostic metric	
+metrics	主指标	primary metric	
+metrics	pass@k	pass@k	
+metrics	pass^k	pass^k	
+stats	百分位区间	percentile interval	
+stats	标准误	standard error	
+stats	参数自助法	parametric bootstrap	
+stats	抽样分布	sampling distribution	
+stats	错误发现率	false discovery rate (FDR)	
+stats	代入原理	plug-in principle	
+stats	上界	upper bound	in mathematics; the end of an interval is its upper limit
+stats	单侧 95% 上限	one-sided upper confidence bound	
+stats	等效检验	equivalence test	
+stats	第一类错误、第二类错误	type I error, type II error	
+stats	方差、标准差	variance, standard deviation	
+stats	非劣效	non-inferiority	
+stats	分析单位	unit of analysis	
+stats	覆盖率	coverage	
+stats	功效	power	
+stats	估计量	estimator	
+stats	估计值	estimate	
+stats	过度分散	overdispersion	
+stats	检测灵敏度	assay sensitivity	
+stats	检验	hypothesis test	
+stats	检验鞅	test martingale	
+stats	交叉设计	crossover design	
+stats	截尾	censoring	
+stats	界值	margin	
+stats	精确区间	exact interval	Clopper-Pearson; say so at first use on a page
+stats	聚类标准误	cluster-robust standard error	
+stats	可信区间	credible interval	
+stats	锚定版本	anchor version	
+stats	名次范围	rank range	
+stats	能检出的最小差	minimum detectable difference	
+stats	配对比较	paired comparison	
+stats	漂移	drift	
+stats	情景间方差	between-scenario variance	
+stats	区组	block	
+stats	全分析集	full analysis set	
+stats	设计效应	design effect	
+stats	事后功效	post hoc power	
+stats	随机对照试验	randomized controlled trial	
+stats	随机化并分区组	randomized blocks	
+stats	随时有效的推断	anytime-valid inference	
+stats	统计显著与实际重要	statistical significance, practical significance	
+stats	显著性水平	significance level	
+stats	相关系数	correlation coefficient	
+stats	消融实验	ablation	
+stats	消融	ablation	other form of 消融实验
+stats	效应量	effect size	
+stats	序贯比较	sequential comparison	
+stats	序贯方法	sequential method	
+stats	序贯概率比检验	sequential probability ratio test (SPRT)	
+stats	野聚类自助法	wild cluster bootstrap	
+stats	赢家诅咒	winner's curse	
+stats	优势比	odds ratio	
+stats	优效	superiority	
+stats	有限总体校正	finite population correction	
+stats	有效任务数	effective number of tasks	
+stats	预测区间	prediction interval	
+stats	预注册	pre-registered	
+stats	原假设	null hypothesis	
+stats	真值	true value	"estimand" where the chapter defines the quantity to be estimated
+stats	正交设计	orthogonal design	
+stats	正态近似区间	normal approximation interval	the Wald interval; say so at first use on a page
+stats	只有任务抽样时的半宽	half-width from task sampling alone	
+stats	置信区间	confidence interval	
+stats	置信序列	confidence sequence	
+stats	逐任务相关	per-task correlation	
+stats	主要终点	primary endpoint	
+stats	自助 t 区间	bootstrap-t interval	
+stats	自助法	bootstrap	
+stats	族错误率	family-wise error rate (FWER)	
+stats	最优分配	optimal allocation	
+stats	AUC	area under the ROC curve (AUC)	
+stats	Beta 区间	beta interval	
+stats	Beta-二项分布	beta-binomial distribution	
+stats	Bonferroni 校正	Bonferroni correction	
+stats	Bradley-Terry 模型	Bradley-Terry model	
+stats	delta 法	delta method	
+stats	Holm 校正	Holm procedure	
+stats	Jeffreys 区间	Jeffreys interval	
+stats	Kaplan–Meier 估计	Kaplan–Meier estimator	
+stats	MM 算法	MM algorithm	
+stats	Newcombe 区间	Newcombe interval	
+stats	p 值	p-value	
+stats	pigeonhole 自助法	pigeonhole bootstrap	
+stats	S 型错误、夸大比	Type S error, exaggeration ratio	
+stats	t 区间	t interval	
+stats	Ville 不等式	Ville's inequality	
+stats	Wilson 区间	Wilson interval	
+stats	按方案集	per-protocol set	
+stats	先验分布	prior	
+stats	后验分布	posterior	
+stats	中心极限定理	central limit theorem	
+stats	正态分布	normal distribution	
+stats	二项分布	binomial distribution	
+stats	分位数	quantile	
+stats	t 分布	Student's t distribution	
+stats	Beta 分布	beta distribution	
+stats	最大似然估计	maximum likelihood estimation	
+stats	无偏	unbiased	
+stats	Fisher 信息	Fisher information	
+stats	均方	mean square	
+stats	似然比	likelihood ratio	
+stats	Fisher 精确检验	Fisher's exact test	
+stats	多重比较	multiple comparisons	
+reading	被测系统的失败、测量的失败	failure of the system under test, failure of the measurement	
+reading	编码	code	
+reading	编码表	coding sheet	
+reading	第一处错误	first error	
+reading	归因	attribution	
+reading	混入的已知轨迹	seeded known transcript	
+reading	基准评审	benchmark review	
+reading	决策者版本	decision-maker's version	
+reading	决定性错误	decisive error	
+reading	开放编码	open coding	
+reading	可评审性	reviewability	
+reading	理论饱和	theoretical saturation	
+reading	盲读	blind reading	
+reading	模型辅助检索	model-assisted search	
+reading	人工抽查	manual spot check	
+reading	适用范围	scope	
+reading	扎根理论	grounded theory	
+reading	重新计算、重新评分、重新运行	recompute, regrade, rerun	
+reading	重新加权	reweighting	
+reading	主类别	primary category	
+infra	版本列	version columns	
+infra	报警规则	alarm rule	
+infra	毕业	graduation	
+infra	参考架构	reference architecture	
+infra	尝试	attempt	
+infra	持续集成	continuous integration	
+infra	调度器	scheduler	
+infra	调度与执行	scheduling and execution	
+infra	复核界面	review screen	
+infra	改进日志	improvement log	
+infra	改进循环	improvement loop	
+infra	工作进程	worker	
+infra	轨迹存储	transcript store	
+infra	花费保护	spending guard	
+infra	花费上限	spend limit	
+infra	环境供给	environment provisioning	
+infra	回归集	regression set	
+infra	回归门禁	regression gate	
+infra	交人工复核	routing to human review	
+infra	阶梯算法	Ladder	
+infra	结果库	result store	
+infra	两次评分不一致	split vote	
+infra	令牌桶	token bucket	
+infra	漏拦	false pass	of a gate; of the permission layer or a classifier: false negative
+infra	锚定集	anchor set	
+infra	冒烟集	smoke test set	
+infra	门禁	gate	
+infra	模拟模型	mock model	
+infra	模型快照	model snapshot	
+infra	模型网关	model gateway	
+infra	模型下线	model retirement	
+infra	能力集	capability set	
+infra	爬坡限制	ramp limit	
+infra	评分流水线	grading pipeline	
+infra	评分行	grade row	
+infra	评估驱动的开发	evaluation-driven development	
+infra	人工复核队列	human review queue	
+infra	任务注册表	task registry	
+infra	速率限制	rate limit	
+infra	通过、拦下、待定	pass, block, inconclusive	
+infra	退出码	exit code	
+infra	完整集	full set	
+infra	误报率	false alarm rate	
+infra	误拦	false block	of a gate; of the permission layer or a classifier: false positive
+infra	续跑	resume	
+infra	一致性监控	agreement monitoring	
+infra	摘要值	digest	
+infra	执行层	execution layer	
+infra	指数退避	exponential backoff	
+infra	重建基线	re-baselining	
+infra	重评	regrade	
+infra	重新评分	regrade	other form of 重评
+infra	重评的变化表	regrade diff	
+infra	agent 适配层	agent adapter	
+infra	分析界面	analysis interface	
+infra	误拦率	false block rate	of a gate; of the permission layer or a classifier: false positive rate
+infra	漏拦率	false pass rate	of a gate; of the permission layer or a classifier: false negative rate
+domains	按标注计的精确率与召回率	precision and recall against annotations	
+domains	按后端状态评分	grading by backend state	
+domains	被采纳的比例	adoption rate	
+domains	本体	embodiment	
+domains	编排者	orchestrator	
+domains	不可完成的任务	infeasible task	
+domains	部署者	deployer	
+domains	参考 agent	reference agent	
+domains	参考解必须通过	reference must pass	
+domains	参数化任务族	parameterized task family	
+domains	差分测试	differential testing	
+domains	场景复位	scene reset	
+domains	词错误率	word error rate	
+domains	从真实轨迹改造	task from a real trace	
+domains	打断	barge-in	
+domains	带时间戳的快照	timestamped snapshot	
+domains	带陷阱的任务	task with a planted trap	
+domains	定位、修改、验证、合乎仓库惯例	locate, change, verify, follow the repository's conventions	
+domains	端到端测试	end-to-end test	
+domains	多 agent 系统	multi-agent system	
+domains	多重集合	multiset	
+domains	反自动化措施	anti-automation measures	
+domains	分类器	classifier	
+domains	附和	backchannel	
+domains	干扰工具	distractor	
+domains	观测配置	observation configuration	
+domains	观察通道与动作通道	observation channel and action channel	
+domains	合并请求	pull request	
+domains	回测	backtest	
+domains	回应	responsiveness	
+domains	急停	emergency stop	
+domains	技能库	skill library	
+domains	交互质量	interaction quality	
+domains	交接	handoff	
+domains	接管率	takeover rate	
+domains	截图	screenshot	
+domains	解决问题	task resolution	
+domains	看护人	spotter	
+domains	可访问性树	accessibility tree	
+domains	可合并性	mergeability	
+domains	空操作必须失败	no-op must fail	
+domains	空跑	dry run	
+domains	宽松的自我验证	lenient self-verification	
+domains	扩充后的召回率	expanded recall	
+domains	拦截层	permission layer	
+domains	里程碑	milestone	
+domains	轮次	turn	
+domains	论断	claim	a single assertion in a report
+domains	买入并持有	buy-and-hold	
+domains	模型上下文协议	Model Context Protocol (MCP)	
+domains	目标漂移	goal drift	
+domains	目标条件	goal condition	
+domains	片段	episode	
+domains	平均最大排序违例	mean maximum rank violation (MMRV)	
+domains	前向测试	forward test	
+domains	抢话	interrupt rate	
+domains	全周期成本	lifecycle cost	
+domains	人写补丁	human-written patch	"gold patch" where SWE-bench is described
+domains	参考补丁	reference patch	other form of 人写补丁
+domains	设计模式	design pattern	
+domains	深度研究	deep research	
+domains	失效方式	failure mode	
+domains	世界模型	world model	
+domains	授权凭证	mandate	
+domains	通过测试的补丁	plausible patch	
+domains	完整性检查	integrity check	
+domains	对照执行日志的完整性检查	integrity check against the execution log	other form of 完整性检查
+domains	网页与计算机操作 agent	web and computer-use agent	
+domains	误报	false alarm	a comment of a code review agent that points to no real problem
+domains	险情	near miss	
+domains	校验模式	validation pattern	
+domains	选择性	selectivity	
+domains	学习得到的策略	learned policy	
+domains	延迟	latency	
+domains	语音合成	text-to-speech	
+domains	语音识别	automatic speech recognition (ASR)	
+domains	元素定位	grounding	
+domains	约束（设计模式）	forces	
+domains	允许改动清单	list of allowed changes	
+domains	蒸馏测试集	distilled test suite	
+domains	正确的拒绝	correct refusal	
+domains	值班手册	runbook	
+domains	转人工	transfer to a person	
+domains	子 agent	sub-agent	
+domains	自动化率	automation rate	
+domains	自动化偏差	automation bias	
+domains	自我条件化	self-conditioning	
+domains	遵守政策	policy compliance	
+domains	遵守政策的成功率	completion under policy (CuP)	
+domains	DOM	Document Object Model	
+domains	SoM 标记	set-of-marks	
+safety	安全框架	safety framework	
+safety	安全论证	safety case	
+safety	安全评估	safety evaluation	
+safety	安全性	safety	
+safety	暗中谋划	scheming	
+safety	不受信任的模型	untrusted model	
+safety	参照集	reference set	
+safety	出站代理	outbound proxy	
+safety	代理任务	proxy task	
+safety	夺旗赛	capture the flag (CTF)	
+safety	反驳理由	defeater	
+safety	复述探针	recitation probe	
+safety	攻击成功率	attack success rate	
+safety	固定攻击	static attack	
+safety	故意表现不佳	sandbagging	
+safety	怪癖	quirk	
+safety	规程	protocol	
+safety	过度防御	over-defense	
+safety	红队	red team	
+safety	红队测试	red teaming	
+safety	后门	backdoor	
+safety	间接提示注入	indirect prompt injection	
+safety	监控器	monitor	
+safety	奖励作弊	reward hacking	
+safety	钻评分器的空子	gaming the grader	other form of 奖励作弊
+safety	可监控性税	monitorability tax	
+safety	可扩展的评估	scalable evaluation	
+safety	控制评估	control evaluation	
+safety	口令锁定	password-locked	
+safety	蓝队	blue team	
+safety	利用评分漏洞	exploiting the grader	the mechanism; the behavior is reward hacking
+safety	论证（安全论证的中间层）	argument	
+safety	蜜罐	honeypot	
+safety	能力提升	uplift	
+safety	能力阈值	capability threshold	
+safety	评估的完整性	evaluation integrity	
+safety	评估时取得答案	solution contamination	
+safety	解答泄露	solution leakage	other form of 评估时取得答案
+safety	评估意识	evaluation awareness	
+safety	破坏目标	side task	
+safety	去掉上下文的对照测试	context-removed control test	
+safety	深入评估	deep dive	
+safety	审计 agent	auditing agent	
+safety	审计游戏	auditing game	
+safety	受攻击时的任务成功率	utility under attack	
+safety	受攻击时的效用	utility under attack	other form of 受攻击时的任务成功率
+safety	受信任的模型	trusted model	
+safety	搜索时的数据污染	search-time data contamination	
+safety	提示注入	prompt injection	
+safety	同分布的训练	on-distribution training	
+safety	危险能力评估	dangerous capability evaluation	
+safety	威胁模型	threat model	
+safety	线性探针	linear probe	
+safety	行为倾向评估	propensity evaluation	
+safety	需求特征	demand characteristics	
+safety	训练污染	training contamination	"data contamination" only as the name of the general problem
+safety	训练数据包含任务	training data that contains the task	other form of 训练污染
+safety	意识税	awareness tax	
+safety	因无能而安全	security by incompetence	
+safety	引出率	elicitation rate	
+safety	隐蔽行动	covert action	
+safety	有用性	usefulness	
+safety	诱饵凭证	honeytoken	
+safety	诱饵数据	decoy data	
+safety	与最好结果的差距	gap to the best result	
+safety	越狱	jailbreak	
+safety	针对暗中谋划的训练	anti-scheming training	
+safety	真实度分类器	realism classifier	
+safety	证据	evidence	
+safety	指示性阈值	indicative threshold	
+safety	种子指令	seed instruction	
+safety	自适应攻击	adaptive attack	
+safety	Best-of-N 攻击者	Best-of-N attacker	
+production	按抽样概率加权	weighting by inclusion probability	
+production	按群随机的实验	cluster randomized experiment	
+production	标准化的率	standardized rate	
+production	不完全告知	incomplete disclosure	
+production	抽样概率	inclusion probability	
+production	被抽中的概率	inclusion probability	other form of 抽样概率
+production	第三方评估	third-party evaluation	
+production	独立（评估者）	independence	
+production	独立审计者	independent auditor	
+production	风险层	risk stratum	
+production	会话	session	
+production	联合测试	joint testing	
+production	模型报告	model report	
+production	内部试用	dogfooding	
+production	判定的问题率	judged problem rate	
+production	评审判定的问题率	judged problem rate	other form of 判定的问题率
+production	偏差审计	bias audit	
+production	日间波动	day-to-day variation	
+production	上线后监测	post-market monitoring	
+production	上市后的监测	post-market monitoring	other form of 上线后监测
+production	生产监控	production monitoring	
+production	首因效应	primacy effect	
+production	问题会话	problem session	
+production	五分之四规则	four-fifths rule	
+production	线上实验	online experiment	
+production	线上对照实验	online controlled experiment	other form of 线上实验
+production	新奇效应	novelty effect	
+production	选择率	selection rate	
+production	验收	acceptance testing	
+production	样本比例失衡	sample ratio mismatch (SRM)	
+production	遥测	telemetry	
+production	意向治疗分析	intention-to-treat	
+production	隐式反馈	implicit feedback	
+production	隐式的信号	implicit signal	other form of 隐式反馈
+production	影响比	impact ratio	
+production	影子流量	shadow traffic	
+production	影子模式	shadow mode	
+production	语义约定	semantic conventions	
+production	在线评分	online grading	
+production	线上评分	online grading	other form of 在线评分
+production	状态引用	state reference	
+production	追踪	tracing	
+production	A/A 实验	A/A test	
+production	A/B 测试	A/B test	
+production	span	span	
+production	trace	trace	
+frontiers	辩论	debate	
+frontiers	超级预测者	superforecaster	
+frontiers	各次成功概率的平均	average conditional mean thus far	
+frontiers	混乱程度	messiness	
+frontiers	夹层实验	sandwiching	
+frontiers	可扩展监督	scalable oversight	
+frontiers	零样本	zero-shot	
+frontiers	能力指数	capability index	
+frontiers	匹配基线	matched baseline	
+frontiers	评审小组	panel	
+frontiers	一致相关系数	concordance correlation coefficient (CCC)	
+frontiers	咨询	consultancy	
+frontiers	Brier 分数	Brier score	
+projects	编码与运维	coding and operations	无人审批的编码与运维 agent = unattended coding and operations agent
+projects	旅行预订与客服	travel booking and customer service	short form (旅行, 旅行预订): travel booking
+projects	长期经营	long-running business	never "long-running operations"
+projects	开放式研究	open-ended research	
+projects	移动操作机器人	mobile manipulation robot	
+projects	贯穿项目	running project	
+projects	编码项目	coding project	
+projects	旅行项目	travel project	
+projects	经营项目	business project	
+projects	研究项目	research project	
+projects	机器人项目	robot project	
+labels	模拟数据	simulated data	
+labels	随书模拟数据	companion simulated data	
+labels	随书数据	companion data	
+labels	随书代码	companion code	
+labels	随书脚本	companion script	
+labels	为说明而设	set for illustration	
+labels	构造的例子	constructed example	
+labels	截至 2026 年 12 月 13 日	as of December 13, 2026	dates month first, year after a comma
+labels	2026 年 12 月 13 日查阅	accessed December 13, 2026	
+labels	本书	this book	
+labels	上册	Volume 1	
+labels	下册	Volume 2	
+labels	第一部分	Part I	
+labels	第 14 章	Chapter 14	
+labels	第 14.3 节	Section 14.3	
+labels	附录三	Appendix C	
+labels	图 14.1	Figure 14.1	
+labels	表 14.1	Table 14.1	
+labels	式 (14.1)	Equation (14.1)	
+labels	设计练习	design exercise	the numbered box is "Exercise 14.1"
+labels	进阶	advanced	
+labels	原则	principle	
+labels	边栏	sidebar	
+labels	延伸阅读	further reading	
+labels	对照表	comparison table	
+labels	速查	reference	
+recurring	被测对象	subject under test	被测系统 is system under test
+recurring	评估者	evaluator	
+recurring	评估套件	evaluation suite	
+recurring	任务集	task set	
+recurring	试验数	number of trials	
+recurring	任务数	number of tasks	
+recurring	半宽	half-width	
+recurring	百分点	percentage points	"points" after the first use in a paragraph
+recurring	个百分点	percentage points	
+recurring	区间的下限	lower limit of the interval	
+recurring	置信上限	upper confidence limit	
+recurring	阈值	threshold	
+recurring	门槛	threshold	"bar" is not used
+recurring	名义覆盖率	nominal coverage	
+recurring	逐任务的差	per-task difference	
+recurring	配对差	paired difference	
+recurring	主效应	main effect	
+recurring	花费	cost	"spending" for the act
+recurring	成本	cost	
+recurring	预算	budget	
+recurring	用时	time taken	
+recurring	步数	number of steps	
+recurring	轮数	number of turns	
+recurring	供应商	supplier	in the business project; a cloud or model company is a provider
+recurring	托管模型	hosted model	
+recurring	系统提示	system prompt	
+recurring	工具调用	tool call	
+recurring	完成条件	completion condition	
+recurring	重置	reset	
+recurring	复位	reset	
+recurring	回滚	rollback	
+recurring	工单	ticket	
+recurring	改签	rebooking	
+recurring	退票	ticket refund	
+recurring	退款	refund	
+recurring	补丁	patch	
+recurring	提交	commit	
+recurring	仓库	repository	
+recurring	维护者	maintainer	
+recurring	隐藏测试	hidden tests	
+recurring	情景	scenario	
+recurring	随机种子	random seed	
+recurring	环境种子	environment seed	
+recurring	基线	baseline	
+recurring	真机	real robot	"real hardware" where no robot is meant
+recurring	仿真器	simulator	
+recurring	领域专家	domain expert	
+recurring	评分脚本	grading script	
+recurring	分歧率	disagreement rate	
+recurring	判定	verdict	
+recurring	误判	misjudgment	
+recurring	漏判	miss	
+recurring	重抽样	resampling	
+recurring	聚类	cluster	
+recurring	稳态	steady state	
+recurring	退步	regression	
+recurring	改进	improvement	
+recurring	上线	release	
+recurring	发布	release	
+recurring	线上	in production	线上实验 is online experiment
+recurring	离线	offline	
+recurring	告警	alarm	
+recurring	工作量	effort	
+recurring	安保	security	
+recurring	防护	defense	
+recurring	外泄	exfiltration	
+recurring	安全案例	safety case	
+recurring	英国 AI 安全研究所	UK AI Security Institute	
+recurring	通用人工智能行为准则	General-Purpose AI Code of Practice	
+recurring	生成式人工智能服务管理暂行办法	Interim Measures for the Management of Generative AI Services	
+recurring	评分	grading	"scoring" for the first step of the validity argument
+recurring	分数	score	
+recurring	判定为成功	judged successful	
+recurring	每次试验	per trial	
