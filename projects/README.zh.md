@@ -6,7 +6,7 @@
 |---|---|---|
 | [`travel/`](travel/) | 与模拟用户对话，订机票、处理退票请求 | 可以运行 |
 | [`coding/`](coding/) | 无人审批地修复缺陷、做运维 | 可以运行 |
-| `operations/` | 经营一家小生意 30 个模拟日 | 计划中 |
+| [`operations/`](operations/) | 经营一家小生意 30 个模拟日 | 可以运行 |
 | `research/` | 复现机器学习的结果并写成报告 | 计划中 |
 | [`robot/`](robot/) | 在仿真厨房里取放物体的家用机器人 | 可以运行 |
 
@@ -29,5 +29,7 @@
 `robot/` 有所不同：它用一个普通的循环，没有用 Inspect，也不需要容器，所以没有 `world/`、`reference.jsonl` 和 `compose.yaml`。场景在 `kitchen.py` 里，参考解是一个脚本。
 
 `coding/` 有 25 个任务。它的参考解就是 `prs/` 里构造的合并请求，所以没有 `reference.jsonl`。`inside.py` 在只供评分器使用的第二个容器里运行，`import_pr.py` 把你自己的一个已合并的合并请求变成任务。
+
+`operations/` 用 Inspect，但不需要容器：agent 没有命令行，`shop.py` 里的模拟器与评估一起运行。它没有 `world/`、`reference.jsonl` 和 `compose.yaml`，参考解是一个脚本。
 
 每个项目各自独立，把目录复制走就能运行。所有数据都是虚构的，没有一个数字来自真实的 AI agent。
