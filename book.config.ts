@@ -12,13 +12,15 @@ const HAN = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十
 const appendixZh = (n: string) => `附录${HAN[n.charCodeAt(0) - 65] ?? n}`;
 
 export default defineBook({
-  bookkit: "5ea40835fd5f7c1f9a897cf8b4d6fc819e7222ee",
+  bookkit: "fb610fd0327f8f466c40090c6735b09a188c29e6",
   // The Chinese edition is the original; the English one is built once it has a book.yml.
   editions: existsSync(new URL("./en/book.yml", import.meta.url)) ? ["zh", "en"] : ["zh"],
   original: "zh",
   cover: "src/cover.ts",
   css: ["src/styles/book-extra.css"],
   titleNumber: true,
+  // A comma, a full stop or a parenthesis stays on the line of the formula it touches.
+  math: { mark: 24 },
   callouts: {
     // The public event, benchmark or document a chapter opens with, in a dated box.
     case: { label: "Case" },
