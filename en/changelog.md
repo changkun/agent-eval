@@ -34,6 +34,7 @@ The book now has an English edition and starter versions of its five running pro
 - **Wording:** All chapters and appendices are easier to read. Long sentences are split, terms are explained where they first appear, and numbers that belong together are set as lists or tables.
 - **Figures and films:** [@sec-projects], [@sec-coding], [@sec-web], [@sec-research], and [@sec-long-horizon] each have a short video of a starter project. Scripts do the same task twice, and one kind of grader passes a result that another fails.
 - **Figures and films:** The reading below the OSWorld figure in [@sec-web] now names both pairs of intervals. The budget figure in [@sec-projects] uses a wider range of tokens for the robot, up to 500,000 per trial.
+- **Website:** The book's address opens the edition in your browser's language.
 
 ## December 16, 2026 {#v-2026-12-16 .unnumbered}
 
