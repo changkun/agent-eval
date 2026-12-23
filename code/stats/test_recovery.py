@@ -358,7 +358,7 @@ class Variance(unittest.TestCase):
 
     def test_missing_trials_unbiased(self):
         """按数据中中断的试验的位置去掉试验，再从真实格概率重抽试验：修正后的估计平均
-        起来接近真值（各格方差相等时无偏；在这些位置上偏大约 4%，在容差之内）；只补不改
+        起来接近真值（各格方差相等时无偏；在这些位置上偏大约 3%，在容差之内）；只补不改
         时系统×任务分量偏大约三成。"""
         rng = np.random.default_rng(7)
         ds, tr = load("coding")

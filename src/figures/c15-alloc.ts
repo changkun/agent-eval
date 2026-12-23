@@ -226,14 +226,17 @@ function render(st: State<P>, lang: Lang): string {
   }
   out.push(el("clipPath", { id: `${st.uid}-c2` }, el("rect", { x: left - 6, y: t2 - 6, width: right - left + 12, height: h2 + 12 })));
   out.push(g({ "clip-path": `url(#${st.uid}-c2)` }, ...lower));
-  const ro = readoutNum(tpl(kh ? L.readYes : L.readNo, v), W, t2 + h2 + 54);
+  const ro = readoutNum(single(tpl(kh ? L.readYes : L.readNo, v)), W, t2 + h2 + 54);
   out.push(ro.svg);
   return svg(W, ro.end + 4, describe(st, lang), g({}, ...out));
 }
 
+/** "1 trials" reads "1 trial"; the Chinese has no plural. */
+const single = (s: string) => s.replace(/(?<a>^|[^\d.,])1 (?<b>trial|task)s\b/g, "$<a>1 $<b>");
+
 function describe(st: State<P>, lang: Lang): string {
   const r = vars(st.p, lang);
-  return tpl(r.empty ? labels[lang].empty : labels[lang].describe, r.v);
+  return single(tpl(r.empty ? labels[lang].empty : labels[lang].describe, r.v));
 }
 
 export default defineFigure({
