@@ -98,18 +98,19 @@ function lines(ss: string[], x: number, y: number, size: number, cls: string, lh
 function render(st: State<P>, lang: Lang): string {
   const L = T[lang], W = st.w;
   const out: string[] = [];
-  // Legend of the marks.
-  let lx = 2;
+  // Legend of the marks; an entry that would pass the right edge starts a second line.
+  let lx = 2, ly = 0;
   ([2, 1, 0] as Lv[]).forEach((lv) => {
-    out.push(mark(lx + 6, 9, lv, C.ink2));
-    out.push(text(lx + 16, 13, L.lv[lv], { "font-size": TYPE.small, class: "fig-t-muted" }));
+    if (lx + 16 + measure(L.lv[lv], TYPE.small) > W - 2) { lx = 2; ly += 18; }
+    out.push(mark(lx + 6, ly + 9, lv, C.ink2));
+    out.push(text(lx + 16, ly + 13, L.lv[lv], { "font-size": TYPE.small, class: "fig-t-muted" }));
     lx += 16 + measure(L.lv[lv], TYPE.small) + 18;
   });
   const narrow = W < 640;
   if (!narrow) {
     const left = 2, firstW = Math.min(200, W * 0.2), gap = 8;
     const colW = (W - left - firstW - 4 * gap) / 4;
-    let y = 30;
+    let y = ly + 30;
     // Header: the graders.
     const heads = L.graders.map((gr) => ({ n: wrap(gr.name, colW - 8, TYPE.body, true), d: wrap(gr.note, colW - 8, TYPE.small) }));
     const hh = Math.max(...heads.map((h) => h.n.length * 16 + h.d.length * 14)) + 10;
@@ -137,7 +138,7 @@ function render(st: State<P>, lang: Lang): string {
     return svg(W, Math.ceil(y), L.describe, g({}, ...out));
   }
   // Narrow: the graders first as a key, then one card per part.
-  let y = 30;
+  let y = ly + 30;
   L.graders.forEach((gr, j) => {
     const s = wrap(`${gr.name}${lang === "zh" ? "：" : ": "}${gr.note}`, W - 26, TYPE.small);
     out.push(el("circle", { cx: 7, cy: y + 6, r: 4.5, fill: COLOR[j] }));

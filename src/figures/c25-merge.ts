@@ -50,7 +50,7 @@ const labels = {
   },
   en: {
     gold: "Human-written patches", x: "Share that maintainers would merge", xr: "Ratio to the merge rate of human-written patches",
-    same: "same as human-written patches (ratio 1)", legDot: "Merge rate with Wilson 95% interval", legGold: "Merge rate of the human-written patches and its interval", legRatio: "Ratio with 95% interval (Katz log method)",
+    same: "same as human-written patches (ratio 1)", legDot: "Merge rate with Wilson 95% interval", legGold: "Merge rate of human-written patches, interval", legRatio: "Ratio with 95% interval (Katz log method)",
     read: "{name}: of {n} patches that pass the tests, maintainers would merge {k} as is, {p} (95% interval {lo} to {hi}). Of {gn} original human-written patches they would merge {gk}, {gp} ({glo} to {ghi}): the maintainers' judgment is itself noisy.",
     readRatio: "The merge rate of {name} is {r} times that of the human-written patches (95% interval {lo} to {hi}). The interval includes the uncertainty of the {gn} human-written patches, which METR's correction leaves out. Read it with care: METR cautions that the two kinds of patch were produced under different conditions and should not be compared directly; the interval also assumes that the two samples are independent, while they share issues and maintainers.",
     describe: "METR's March 2026 note, Appendix A1: of the patches of five agents that pass the tests of SWE-bench Verified, maintainers would merge 28% to 51% as is; of the original human-written patches, 68% (32/47). Counts read from the appendix figure by this book; Wilson 95% intervals computed by this book. Selected: {name}, {k}/{n}.",

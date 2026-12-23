@@ -216,14 +216,15 @@ function spec(key: Key, lang: Lang, narrow: boolean): Spec {
   return {
     nodes, edges,
     groups: [
-      { label: L.sut, ids: ["sut", "tools"], role: "sut" },
-      { label: L.env, ids: ["env1", "env2"], role: "env" },
+      { label: L.sut, ids: ["sut", "tools"], role: "sut", clearEdges: lang === "en" },
+      { label: L.env, ids: ["env1", "env2"], role: "env", clearEdges: lang === "en" },
     ],
-    wide: { cols: 4, place: wide, colGap: 48 },
+    wide: { cols: 4, place: wide, colGap: lang === "en" ? 60 : 48 },
     // Room between the rows for the environment group's label under the system's group;
     // with the push arrow between the environment's two parts, room between the columns
-    // for its label.
-    narrow: { cols: 2, place: narrowPlace, rowGap: 46, ...(sh.push ? { colGap: 30 } : {}) },
+    // for its label. The longer English name of the frame needs more room where the
+    // dialogue's label stands beside it.
+    narrow: { cols: 2, place: narrowPlace, rowGap: lang === "en" && sh.env1Talks ? 60 : 46, ...(sh.push ? { colGap: 30 } : {}) },
     minWide: MIN_WIDE,
   };
 }

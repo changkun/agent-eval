@@ -84,7 +84,7 @@ const WORDS: Record<Lang, Record<Key, Words>> = {
     ml: { build: "9 languages, 42 repositories; issues whose tests would judge correct solutions wrong (for example by checking the exact error message) are removed, and tasks are verified by people before they are included", size: "300 tasks", ch: "Chapters 20 and 21" },
     rebench: { build: "released by Nebius; an automated pipeline keeps taking tasks from GitHub, and the ranking uses only newly taken ones, to avoid contamination", size: "a dataset of more than 21,000 Python tasks; the first version of the benchmark used for ranking has 294 tasks from 169 repositories and is continually updated", ch: "none" },
     live: { build: "released by Microsoft; curated automatically, only issues created since 2024, one Docker image per task, continually updated", size: "1,319 tasks from 93 repositories in the first version", ch: "none" },
-    pro: { build: "released by Scale AI; the public set takes only repositories under strong copyleft licenses, with commercial repositories that were bought and a held-out set that is not public in addition, and people wrote additional requirements and an interface description for each task", size: "1,865 tasks: 731 public, 276 commercial, 858 not public", ch: "Chapters 4, 6, and 20" },
+    pro: { build: "released by Scale AI; the public set takes only repositories under strong copyleft licenses; there are also commercial repositories that were bought and a held-out set that is not public, and people wrote additional requirements and an interface description for each task", size: "1,865 tasks: 731 public, 276 commercial, 858 not public", ch: "Chapters 4, 6, and 20" },
   },
 };
 

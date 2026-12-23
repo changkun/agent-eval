@@ -48,11 +48,11 @@ const labels = {
     p: "精确率", r: "召回率", min: "{n}",
   },
   en: {
-    x: "Proportion v of valid outside findings", yP: "Precision", yR: "Recall",
+    x: "Share v of outside findings that are valid", yP: "Precision", yR: "Recall",
     nameA: "A (cautious)", nameB: "B (talkative)", aug: "valid findings outside the annotations counted", grd: "against the annotations only (dashed)",
     matched: "hits an annotation", valid: "outside but valid", fa: "false alarm",
     bars: "Comments per 100 pull requests", note: "{f} false alarms, {m} min",
-    illus: "Illustration: 100 pull requests, 120 annotated problems",
+    illus: "Illustration: 100 pull requests, 120 annotations",
     readP: "At v = {v}, A's precision is {ga} against the annotations and {aa} with the valid findings counted; B's is {gb} and {ab}.",
     readR: "At v = {v}, A's recall is {ga} against the annotations and {aa} with the valid findings counted (denominator {da}); B's is {gb} and {ab} (denominator {db}). The denominators differ, so the expanded recalls of A and B cannot be compared directly.",
     readR0: "At v = {v} there are no valid findings outside the annotations, so the two ways of counting agree: A's recall is {ga}, B's is {gb}, both over {da}. Above 0 each denominator grows with that agent's own valid findings.",
@@ -70,7 +70,7 @@ const params = {
       { value: "recall", label: { en: "Recall", zh: "召回率" } },
     ],
   },
-  v: { kind: "range", label: { en: "Proportion of valid findings outside the annotations v", zh: "标注之外的发现中有效的比例 v" }, min: 0, max: 1, default: 0.4, step: 0.05, percent: true },
+  v: { kind: "range", label: { en: "Share v of the findings outside the annotations that are valid", zh: "标注之外的发现中有效的比例 v" }, min: 0, max: 1, default: 0.4, step: 0.05, percent: true },
   c: { kind: "range", label: { en: "Reviewer minutes per false alarm c", zh: "每条误报耗费评审者的分钟数 c" }, min: 0, max: 10, default: 3, step: 0.5 },
 } as const;
 
@@ -145,7 +145,8 @@ function render(st: State<P>, lang: Lang): string {
   out.push(lg2.svg);
   y += lg2.height + 8;
   const nameW = narrow ? 0 : Math.max(measure(L.nameA, TYPE.body), measure(L.nameB, TYPE.body)) + 16;
-  const noteW = narrow ? 0 : 150;
+  // Wide enough for the longest note, 108 false alarms at 10 minutes each.
+  const noteW = narrow ? 0 : Math.max(150, lang === "en" ? measure(tpl(L.note, { f: "102.6", m: "1026" }), TYPE.small) + 16 : 0);
   const bx0 = 8 + nameW, bx1 = W - 8 - noteW;
   const bx = linear([0, 150], [bx0, bx1]);
   for (const a of AGENTS) {
