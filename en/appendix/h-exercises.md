@@ -15,7 +15,7 @@ Every estimate is computed by the same rule; it is an estimate of the order of m
 ::: {.table #tbl-app-h-basis title="The size of one trial used for the estimates (starter version)"}
 | Project | Tokens of one trial | Time of one trial |
 |---|---|---|
-| Coding and operations | 100,000 to 1 million tokens | a few minutes to several tens of minutes, counted as 3 to 30 minutes |
+| Coding and operations | 100,000 to 1 million tokens | a few minutes to a few dozen minutes, counted as 3 to 30 minutes |
 | Travel booking | 100,000 to 1 million tokens, the usage of the simulated user included | a few minutes, counted as 3 to 30 minutes like the coding project |
 | Long-running business | 1 million to 10 million tokens (starter version, 30 simulated days of business) | one to several hours, counted as 1 to 5 hours |
 | Open-ended research | 1 million to 10 million tokens | several hours including the compute of the experiments, counted as 1 to 5 hours; a GPU is needed as well |

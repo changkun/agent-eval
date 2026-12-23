@@ -157,7 +157,7 @@ function render(st: State<P>, lang: Lang): string {
   // chapter 2 exercise would run, with the published Vending-Bench run marked. The
   // Vending-Bench run is named in the key below: next to the bar its label would cover
   // the letters of the bars beside it.
-  const fullX = xS(need("operations", st.p.exercise).n) + 3 * gap;
+  const fullX = Math.min(xS(need("operations", st.p.exercise).n) + 3 * gap, right - 8);
   const anchorRight = fullX + 12 + labelWidth(L.full, 5.8, 11) + 4 < right;
   if (st.p.full) boxes.push(textBox(fullX, yS(FULL_OPS[1]) - 5, L.full, TYPE.small, anchorRight ? "start" : "end"));
   out.push(...axisGrid(yS, "left", [left, right], {}, boxes));

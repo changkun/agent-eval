@@ -66,7 +66,7 @@ export const PROJECTS: Record<Project, ProjectSpec> = {
     zh: "无人审批的编码与运维 agent", short: "编码与运维", en: "Coding and operations",
     tokens: [1e5, 1e6], minutes: [3, 30], gpu: false,
     scaleZh: "十万到一百万 token", timeZh: "几分钟到几十分钟，按 3 到 30 分钟计",
-    scaleEn: "100,000 to 1 million tokens", timeEn: "a few minutes to several tens of minutes, counted as 3 to 30 minutes",
+    scaleEn: "100,000 to 1 million tokens", timeEn: "a few minutes to a few dozen minutes, counted as 3 to 30 minutes",
   },
   travel: {
     zh: "旅行预订与客服 agent", short: "旅行预订", en: "Travel booking",

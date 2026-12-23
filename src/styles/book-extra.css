@@ -169,3 +169,10 @@ html[lang="en"] .callout-advanced > summary .callout-label::after { content: " Â
 .film { margin: 22px 0; }
 .film video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
 .film figcaption { font: 400 13.5px/1.45 var(--font-ui); color: var(--ink-2); margin: 7px 0 0; }
+
+/* Seven columns: in English the short cells have to wrap, and the longest words to break,
+   for the table to fit. */
+@media (min-width: 761px) {
+  html[lang="en"] #tbl-c03-exercises :is(th, td) { white-space: normal !important; padding-inline: 6px; }
+  html[lang="en"] #tbl-c03-exercises td { hyphens: auto; }
+}
