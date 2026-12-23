@@ -12,7 +12,7 @@ const HAN = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十
 const appendixZh = (n: string) => `附录${HAN[n.charCodeAt(0) - 65] ?? n}`;
 
 export default defineBook({
-  bookkit: "9ad028e08c7d82760858d69e752e47dc8e9f3622",
+  bookkit: "716ef7d1ad06ba473e1a6e6ace50d7f9c2fdae01",
   // The Chinese edition is the original; the English one is built once it has a book.yml.
   editions: existsSync(new URL("./en/book.yml", import.meta.url)) ? ["zh", "en"] : ["zh"],
   original: "zh",
