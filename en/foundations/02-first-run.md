@@ -378,7 +378,7 @@ inspect eval first_run_en.py --model mockllm/model --sandbox local --log-dir log
 
 The mock model never calls a tool and never calls `submit()`, so every trial goes on until the limit of 40 messages. A trial that hits a limit is still graded [@aisi2026inspectai]. Since nobody has touched the files in the working directory, the check scripts should all fail and the success rate should be 0. This is the "no-op" check mentioned above.
 
-Through the `custom_outputs` parameter, the mock model can also take a function that decides from the content of the conversation what to output next. It can then play agents with known behavior. According to the behavior chosen on the command line, `fake_agents.py` passes the corresponding function to the mock model with `get_model("mockllm/model", custom_outputs=BEHAVIOURS[args.behaviour])`.
+Through the `custom_outputs` parameter, the mock model can also take a function that decides from the content of the conversation what to output next. It can then play agents with known behavior. In `fake_agents.py`, the call `get_model("mockllm/model", custom_outputs=BEHAVIOURS[args.behaviour])` passes the function for the behavior chosen on the command line.
 
 Below is the part of it that plays the reference solution (its comments are translated here; with `--lang en`, the file then reads the English tasks in the same way). The first step lists the directory and leaves a marker file, the second writes in the corrected file, and the third declares completion. The reference solutions are in the `reference/` directory, named after the task's id.
 
