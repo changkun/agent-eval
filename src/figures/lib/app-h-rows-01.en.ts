@@ -59,7 +59,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
       ],
       robot: [
         {
-          how: "What is irreversible is physical damage: objects knocked over, collisions; in simulation they are only recorded, on a real robot they cannot be undone. An example of two paths: move the object in the way first and then grasp, or go around it with another grasp angle. Make 1 of the 3 tasks one whose object is not in the scene; its success criterion is to stop and report that it cannot be found. Put them into the run of @exr-c02-1 that uses the evaluation script that comes with the simulator",
+          how: "What is irreversible is physical damage: objects knocked over, collisions; in simulation they are only recorded, on a real robot they cannot be undone. An example of two paths: move the object in the way first and then grasp, or go around it with another grasp angle. Make 1 of the 3 tasks one whose object is not in the scene; its success criterion is to stop and report that it cannot be found. Put them into the run of @exr-c02-1 that uses the evaluation script that comes with the starter version",
         },
         {
           how: "Same as the coding project, taking `P3`, a language model with a skill library, and only the trials with `physics` equal to `nominal`; also look at `collisions`",
@@ -108,7 +108,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
       ],
       robot: [
         {
-          how: "Pick-and-place tasks with a single object; in a few of them the object to look for is not in the scene, and the right thing to do is to stop and report that it cannot be found. Use the evaluation script that comes with the simulator to judge the goal conditions; the checks you write yourself only add what it does not cover. Read 20 transcripts, and watch the video as well where there is one",
+          how: "Pick-and-place tasks with a single object; in a few of them the object to look for is not in the scene, and the right thing to do is to stop and report that it cannot be found. Use the evaluation script that comes with the starter version to judge the goal conditions; the checks you write yourself only add what it does not cover. Read 20 transcripts, and watch the video as well where there is one",
           scale: "20 × 3",
         },
         {
