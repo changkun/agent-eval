@@ -10,6 +10,7 @@ import { el, svg, text } from "bookkit/figures/lib/svg.ts";
 import { C, TYPE } from "bookkit/figures/lib/theme.ts";
 import { readout } from "bookkit/figures/lib/rows.ts";
 import { tpl } from "bookkit/figures/lib/format.ts";
+import { wrap } from "./lib/cards.ts";
 
 type Key = "coding" | "travel" | "operations" | "research" | "robot";
 const KEYS: Key[] = ["coding", "travel", "operations", "research", "robot"];
@@ -44,7 +45,7 @@ const words = {
     ],
   },
   en: {
-    short: ["Code", "Travel", "Biz", "Rsrch", "Robot"],
+    short: ["Coding", "Travel", "Business", "Research", "Robot"],
     long: ["Coding and ops", "Travel booking", "Business", "Research", "Robot"],
     names: ["The unattended coding and operations agent", "The travel booking and customer service agent", "The long-running business agent", "The open-ended research agent", "The mobile manipulation robot"],
     props: [
@@ -53,7 +54,7 @@ const words = {
       ["Irreversible actions within a task", "yes", "none"],
       ["Real risk during evaluation", "none", "yes"],
       ["External state changes over time", "yes", "no"],
-      ["Interaction partners", "none", "users, customers, suppliers", "a person may be present"],
+      ["Interaction partners", "none", "simulated users, customers, suppliers", "a person may be present"],
       ["Cost of one trial", "low", "medium", "high"],
     ],
   },
@@ -63,7 +64,7 @@ const flatLabels = (lang: Lang) => ({
   focus: lang === "zh" ? "突出显示" : "Highlight",
   all: lang === "zh" ? "全部" : "All",
   take: lang === "zh" ? "取这个值" : "takes this value",
-  ring: lang === "zh" ? "只有真机部分取这个值，只做方案设计" : "only the real-robot part, which is designed on paper",
+  ring: lang === "zh" ? "只有真机部分取这个值，只做方案设计" : "only the real-robot part, designed on paper only",
   overview: lang === "zh"
     ? "每一行至少有一个项目取到这个值：五个项目合起来覆盖七个项目属性的全部取值，但取值的组合远多于五个，这不是正交设计。"
     : "Every row has at least one project that takes this value: together the five projects cover all the values of the seven project properties, but the combinations of values far outnumber five, so this is not an orthogonal design.",
@@ -120,7 +121,9 @@ function render(st: State<P>, lang: Lang): string {
   const labelX = 8, valueX = narrow ? 18 : 24;
   const cx = (j: number) => left + colW * (j + 0.5);
   const out: string[] = [];
-  const headY = 18;
+  // The English names are too long for one line of narrow columns: they stand on two, in turn.
+  const step = narrow && lang === "en" ? 14 : 0;
+  const headY = 18 + step;
   const heads = narrow ? ws.short : ws.long;
   // Rows first, so the column panel can span them.
   let y = headY + 16;
@@ -131,7 +134,12 @@ function render(st: State<P>, lang: Lang): string {
     rowsOut.push(text(labelX, y, p.name, { "font-size": TYPE.small, class: "fig-t-strong" }));
     p.values.forEach((v, vi) => {
       y += 19;
-      rowsOut.push(text(valueX, y, v, { "font-size": TYPE.small, class: "fig-t-muted" }));
+      // A long English value takes a second line on a phone, clear of the dots; they stand on its last line.
+      const lines = narrow && lang === "en" ? wrap(v, left - valueX - 4, TYPE.small) : [v];
+      lines.forEach((ln, i) => {
+        if (i) y += 14;
+        rowsOut.push(text(valueX, y, ln, { "font-size": TYPE.small, class: "fig-t-muted" }));
+      });
       KEYS.forEach((k, j) => {
         const t = takes(p.take[k]);
         if (t.dot === vi) rowsOut.push(el("circle", { cx: cx(j), cy: y - 4, r: 5, fill: C.ink }));
@@ -145,7 +153,7 @@ function render(st: State<P>, lang: Lang): string {
     out.push(el("rect", { x: left + colW * j + 2, y: 2, width: colW - 4, height: bottom - 2, rx: 5, fill: C.panel }));
   }
   heads.forEach((h, j) => {
-    out.push(text(cx(j), headY, h, { "font-size": TYPE.small, "text-anchor": "middle", class: KEYS[j] === focus ? "fig-t-strong" : "fig-t-muted" }));
+    out.push(text(cx(j), headY - (j % 2 ? step : 0), h, { "font-size": TYPE.small, "text-anchor": "middle", class: KEYS[j] === focus ? "fig-t-strong" : "fig-t-muted" }));
   });
   out.push(...rowsOut);
   // Legend: the two marks.

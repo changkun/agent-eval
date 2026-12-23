@@ -71,7 +71,7 @@ const labels = {
   },
   en: {
     x: "Trials to run (log scale)", y: "Tokens per trial (log scale)",
-    total: "total {v}", data: "simulated data", full: "business, full version", vending: "one trial of the original Vending-Bench, about 25M tokens",
+    total: "total {v}", data: "simulated data", full: "full version", vending: "one original Vending-Bench trial, about 25M tokens",
     run: "{name}: {n} trials, about {lo} to {hi} tokens", useData: "{name}: simulated data; running it at the general scale would take {n} trials",
     read: "{ex}. {items}. A learned robot policy uses no tokens and is counted by simulation time.",
     describe: "The estimated range of tokens per trial times the number of trials gives the total of an exercise. {ex}. {items}.",
