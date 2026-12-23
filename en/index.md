@@ -19,6 +19,8 @@ This book treats agent evaluation as the design of a measurement. First write do
 
 Most chapters begin with a real case, marked with its date, and end with design exercises. Readers do the exercises on whichever of the five running projects they choose ([@sec-projects]). Reading the book requires being able to write code and knowing the basic structure of large language models and agents. It does not require a background in statistics or measurement theory. Derivations that use probability and statistics are in advanced sections, which are collapsed by default. The [@sec-preface] describes the structure of the book, the companion material, and several reading routes.
 
+<!--UPDATED-->
+
 </div>
 </div>
 
