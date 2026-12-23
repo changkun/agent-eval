@@ -31,7 +31,7 @@ const labels = {
   },
   en: {
     change: "Change", changeNote: "prompt, tools, harness, model snapshot",
-    smoke: "Smoke test set", smokeNote: "every commit, about ten minutes: a dozen or so graduated tasks, one trial each, plus the evaluation's self-tests",
+    smoke: "Smoke test set", smokeNote: "every commit, about 12 minutes: a dozen or so graduated tasks, one trial each, plus the evaluation's self-tests",
     nightly: "Regression set", nightlyNote: "nightly: fixed tasks, a non-inferiority gate against the anchor version",
     release: "Full and held-out sets", releaseNote: "before a release: intervals reported; the held-out score is published only when it beats the last by a step",
     loop: "Improvement loop", loopNote: "read transcripts, code failures; change the agent or the evaluation, one log row a round",
