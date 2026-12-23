@@ -14,7 +14,7 @@
 // limit. Lower panel, on the same horizontal axis: the measured success rate as the
 // time limit moves over every whole minute, at the current memory limit, counted two
 // ways (trials ended by a limit as failures, or the success rate among the trials the
-// limits did not cut), with the no-limit rate as a dashed line and the reader's time
+// limits did not cut), with the no-limit rate as a dotted line and the reader's time
 // limit marked. The second count is drawn, marked and read out only while at least
 // MIN_KEPT trials remain uncut.
 
