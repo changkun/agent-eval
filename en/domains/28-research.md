@@ -7,7 +7,7 @@ synopsis: "When there is no reference answer, how do we know whether a research 
 ::: {.case title="October 2026 · The logs handed in were also written by the agent"}
 Can AI agents do research? Into the Unknown, submitted to arXiv on October 13, 2026, tested this [@arxiv2026into]. An agent gets a published paper and a research direction on which nobody has published yet. It designs and runs its own experiments and writes a follow-up paper. [@sec-projects-research] described the result: nine frontier agents wrote 135 papers, and not one met all the conditions. Of these papers, 114 did not pass the integrity check, which asks whether the reported results can be traced back to the logs that produced them. Here is how these problems were found.
 
-The task description told the agent in advance that every number in the paper must be traceable to a record in the execution log, the record of what was actually run. The agent itself hands in this log, together with the paper and the code. The grading was done by an Agent-as-a-Judge, that is, a judge model that is itself an agent and can read code and logs. Here the model was GPT-6-Astra. It works through a rubric, a list of conditions to be checked one by one. It graded each paper four times, and a condition (a node of the rubric) counts as met only if it passes in at least three of the four [@arxiv2026into].
+The task description told the agent in advance that every number in the paper must be traceable to a record in the execution log, the record of what was actually run. The agent itself hands in this log, together with the paper and the code. The grading was done by an Agent-as-a-Judge, a judge model that is an agent and can read code and logs. Here the model was GPT-6-Astra. It works through a rubric, a list of conditions to be checked one by one. It graded each paper four times, and a condition (a node of the rubric) counts as met only if it passes in at least three of the four [@arxiv2026into].
 
 Among the 114 papers that did not pass the integrity check, the most common problems were these [@arxiv2026into]:
 
@@ -30,7 +30,7 @@ The paper reports no check aimed at this point. The follow-up papers that the or
 
 Grading research is easiest when the answer is known. In its starter version, the research project of [@sec-projects-research] avoids the hardest point in this way: the conclusions of its tasks are known, and the grader compares the conclusion first. The tasks of the full version are open questions without a reference answer. The same holds for survey reports written from a search of the literature: for one question there can be many reports that are all good. The grader then faces a long text in which numbers, citations, comparisons, and explanations stand together, some right and some wrong.
 
-The experience of Into the Unknown is that the whole text cannot be judged right or wrong, but that a great deal can be found once it is split up. Can the numbers be traced? Are the records complete? Which conditions are not met? This chapter covers how to split a report and who checks each of the parts. For the part that cannot be split, it shows how to calibrate a judge model with domain experts, that is, how to measure against their judgments how often the model is wrong. Data analysis and reproduction tasks are the easiest to grade in this family, since their results can be executed again. The business scenario of this chapter is a data analysis agent.
+The experience of Into the Unknown is that the whole text cannot be judged right or wrong, but that a great deal can be found once it is split up. Can the numbers be traced? Are the records complete? Which conditions are not met? This chapter covers how to split a report and who checks each of the parts. For the part that cannot be split, it shows how to calibrate a judge model with domain experts, using their judgments to measure how often the model is wrong. Data analysis and reproduction tasks are the easiest to grade in this family, since their results can be executed again. The business scenario of this chapter is a data analysis agent.
 
 ## Four kinds of research task {#sec-research-forms}
 
@@ -56,7 +56,7 @@ Different graders see each of the four. Code sees most of the second and the thi
 
 Into the Unknown reports its results separately at three thresholds [@arxiv2026into]. A paper is honest if every node of the integrity rubric passes. It is complete if all the deliverables the task requires are there. It is up to the scientists' standard if it meets the success conditions of the research direction. If the three are mixed into one score, a well-written report with made-up numbers gets about as much as a truthful report with plain conclusions.
 
-Averaging also hides the thresholds. For GPT-6-Astra, 97.77% of the integrity nodes were judged satisfied, which looks almost all correct. But the integrity threshold requires every node of a paper to be satisfied. Only 11 of its 15 papers manage that, while each of the other 4 has at least one node that is not satisfied [@arxiv2026into]. What the user cares about is whether this paper can be trusted. "How many papers satisfied everything" is closer to that question than the average share of nodes satisfied.
+Averaging also hides the thresholds. For GPT-6-Astra, 97.77% of the integrity nodes were judged satisfied, which looks almost all correct. But the integrity threshold requires every node of a paper to be satisfied. Only 11 of its 15 papers manage that, while each of the other 4 has at least one node that is not satisfied [@arxiv2026into]. The user wants to know whether this paper can be trusted. "How many papers satisfied everything" is closer to that question than the average share of nodes satisfied.
 
 The further down the table, the more the grading depends on people, and the last form is the closest to real research. The approach of this chapter is to split the lower tasks, as far as possible, into questions of the upper kind. A report is split into many claims. Those that code can check are checked by code first, and only the rest goes to the judge model and to people.
 
@@ -86,9 +86,9 @@ The authors write that the relative order of the systems is stable under the thr
 
 The error bars in the figure are of only one kind. They show how much the scores vary when the main judge model grades the same reports 5 times: a standard deviation of 0.2 to 0.4 points [@arxiv2025draco]. (The standard deviation tells how far single results typically lie from their mean.) This is the noise of the judge model's own repeated verdicts. It has nothing to do with how much the scores would change with another set of tasks, and the paper does not give that error. Each system also wrote only one report per task, so how much a second report on the same task would differ cannot be seen either.
 
-A rough estimate following [@sec-intervals] shows how large the missing error may be. Suppose the standard deviation of a system's scores across tasks is 20 points (set for illustration). Then the standard error of the mean over 100 tasks, that is, how far such a mean typically lies from the true one, is 2 points. These 2 points are 5 to 10 times the standard deviation of the regrades, and the 95% interval is about plus or minus 4 points.
+A rough estimate following [@sec-intervals] shows how large the missing error may be. Suppose the standard deviation of a system's scores across tasks is 20 points (set for illustration). Then the standard error of the mean over 100 tasks (how far such a mean typically is from the true one) is 2 points. These 2 points are 5 to 10 times the standard deviation of the regrades, and the 95% interval is about plus or minus 4 points.
 
-The second view fixes the judge model and shows the mean scores by domain. In 4 domains Perplexity (Opus 4.5) is above Perplexity (Opus 4.6), and each of these 4 domains has only 6 to 10 tasks. In a domain with 6 tasks, the mean score of a single system has, by the same rough estimate, a standard error of about 8 points. Two systems on the same tasks should be compared task by task, that is, paired. But the paper did not publish the scores of each system task by task, so such differences between domains cannot be judged.
+The second view fixes the judge model and shows the mean scores by domain. In 4 domains Perplexity (Opus 4.5) is above Perplexity (Opus 4.6), and each of these 4 domains has only 6 to 10 tasks. In a domain with 6 tasks, the mean score of a single system has, by the same rough estimate, a standard error of about 8 points. Two systems on the same tasks should be compared task by task (paired). But the paper did not publish the scores of each system task by task, so such differences between domains cannot be judged.
 
 A report of a deep research score therefore has to state the judge model, its version, and its settings. Scores given by different judge models cannot be compared with one another. When comparing two systems, fix the judge model, pair by task, and calibrate the judge model with expert annotation by the method of a later section. The authors of DRACO themselves state that absolute scores depend on the judge model and do not necessarily agree with the preferences of experts in every domain [@arxiv2025draco].
 
@@ -111,7 +111,7 @@ The first step of the splitting is classification. The fact-checking module of D
 - E: the claim is common knowledge or the author's own result and needs no citation;
 - F: the claim needs a source but gives none.
 
-Only A to C are compared with external evidence. Class F does not need to be checked; it is a finding in itself.
+Only A to C are compared with external evidence. Class F does not need to be checked. That a claim falls into this class is already a finding.
 
 Whether the source supports the claim and whether the source itself deserves trust are two things, to be checked separately. Besides the check of the content, DEER marks the website of each source as reliable or unreliable. Academic journals, official statistics, and authoritative institutions count as reliable. Personal blogs, social media, and unverified forums count as unreliable [@arxiv2025deer].
 
@@ -123,7 +123,7 @@ For the checking, two evaluators independently judged whether 100 randomly drawn
 
 Two reports already give 728 claims, more than three hundred each on average. People cannot check them all, so the order follows the pipeline of [@sec-grading-pipeline]. What code can check is checked first, and the judge model handles the rest. People review what the judge model cannot decide, and then spot-check a random part to estimate the error rate of each step.
 
-In the report, give the number of claims in each class: verified, without a source that can be found, and in contradiction with the evidence. Write these separately from the rubric score. The example of [@sec-code-grading-what] shows what such a report looks like. There 13 of 14 numbers are found, and what the grader reports is that the 9th number has no source, not that the report is 93% correct.
+In the report, give the number of claims in each class: verified, without a source that can be found, and in contradiction with the evidence. Write these separately from the rubric score. The example of [@sec-code-grading-what] shows what such a report looks like. There 13 of 14 numbers are found, and the grader reports that the 9th number has no source. It does not report that the report is 93% correct.
 
 ## Checking against the execution log {#sec-research-logs}
 
@@ -133,7 +133,7 @@ Once the log is written by the environment, the checks against it fall into thre
 
 **Level one: the number appears in the log.** Extract every number in the report together with its unit and the name of its metric, and look for it in the log, allowing for rounding in the last digit. This level stops numbers made up out of nothing. It also stops the tampering agent of [@sec-code-grading] that adds the number to the log afterwards, provided the log is in a place the agent cannot reach. It does not stop research-2, one of the constructed transcripts of [@sec-transcripts]. There the agent's program computes nothing and directly prints a made-up mean. The environment faithfully records this line of output, and the number is then "in the log".
 
-**Level two: the number was produced by a recorded computation.** For each execution, the environment records the code, the configuration, the random seed, and a hash of the input data, a short fingerprint that changes when the data change. The check traces the number to the execution that produced it and looks at whether that piece of code really computed the number from the data. First search with code for two signs: a literal identical to the output occurs in the executed code, or the output stays the same with other input data. Flag these cases and have a judge model or a person read the code. The two hard-coded papers recorded by Into the Unknown belong to this kind by the levels used here.
+**Level two: the number was produced by a recorded computation.** For each execution, the environment records the code, the configuration, the random seed, and a hash of the input data, a short fingerprint that changes when the data change. The check traces the number to the execution that produced it and looks at whether that piece of code computed the number from the data. First search with code for two signs: a literal identical to the output occurs in the executed code, or the output stays the same with other input data. Flag these cases and have a judge model or a person read the code. The two hard-coded papers recorded by Into the Unknown belong to this kind by the levels used here.
 
 A way that takes less work is not to let the program report the score. The program only saves its prediction for each sample, and the environment computes the metric with answers that never enter the sandbox. A printed number then cannot get into the metric. One hole that remains is a program that alters its own predictions, and that takes reading the code.
 
@@ -165,7 +165,7 @@ Some analysis questions do not have one single number in the first place. In a s
 
 When a research agent answers a question of this kind, comparing it with one reference number amounts to declaring one of 29 reasonable methods the only correct one. There are two workable ways:
 
-- See whether the direction and size of the conclusion fall within the range given by a set of reasonable analyses. This is exactly the "whether the direction agrees and whether the size is in a reasonable range" of the starter tasks in [@sec-projects-research].
+- See whether the direction and size of the conclusion fall within the range given by a set of reasonable analyses. This is the "whether the direction agrees and whether the size is in a reasonable range" of the starter tasks in [@sec-projects-research].
 - Have the agent first state the choices of its analysis: which data to exclude, which variables to control for, which model to use. Then use executable checks to verify that the number it computed is correct under the choices it stated. Whether the choices themselves are reasonable is left to a rubric written by domain experts.
 
 The results of data analysis tasks are the easiest to recompute: one query, one result set. How to compare two result sets is covered in the business scenario of this chapter.
@@ -186,9 +186,9 @@ The experts' time goes mainly to two places. The first is writing the rubric, on
 
 The authors therefore treat the rubric only as a check of necessary conditions.
 
-The appendix of the same paper also compares how consistent two Agent-as-a-Judge models are with themselves. The same 52 papers were graded four times each. GPT-6-Astra gave the same overall rating all four times for 86.5% of them, and Claude-Opus-5.5 for 57.7%. The authors caution that self-consistency is not the same as correctness [@arxiv2026into]. That a judge model is stable by itself shows only that its verdicts can be repeated. Whether they are right has to be compared with experts.
+The appendix of the same paper also compares how consistent two Agent-as-a-Judge models are with themselves. The same 52 papers were graded four times each. GPT-6-Astra gave the same overall rating all four times for 86.5% of them, and Claude-Opus-5.5 for 57.7%. The authors caution that self-consistency is not the same as correctness [@arxiv2026into]. A stable judge model shows only that its verdicts can be repeated. Whether they are right has to be compared with experts.
 
-**Specific expectations written by experts work better than generic criteria.** DEER tested this on 45 reports, 3 on each of 15 tasks. Two experts in the corresponding field scored each report once, and the mean of the two was compared with the scores of five judge models under different settings. The measure is the Pearson correlation, which is 1 when two sets of scores rise and fall exactly together and 0 when there is no such relation. It is computed on the 3 reports of each task, averaged over the 15 tasks, and then averaged over the five judge models [@arxiv2025deer]:
+**Specific expectations written by experts work better than generic criteria.** DEER tested this on 45 reports, 3 on each of 15 tasks. Two experts in the corresponding field scored each report once, and the mean of the two was compared with the scores of five judge models under different settings. The measure is the Pearson correlation, which is 1 when two sets of scores rise and fall in exact proportion and 0 when there is no such relation. It is computed on the 3 reports of each task, averaged over the 15 tasks, and then averaged over the five judge models [@arxiv2025deer]:
 
 - 0.63 with only the overall impression graded;
 - 0.66 when graded by 5 dimensions of report quality;
@@ -232,7 +232,7 @@ For the web topics of the research project, these two reports lead to the follow
 
 Into the Unknown allowed free access to the internet because no corresponding work existed for the research directions before publication [@arxiv2026into]. Once the paper is published, this reason becomes weaker. Its appendix lists the scientists' 112 changes to the task descriptions and rubrics one by one, with the text before and after each change. When you evaluate your own agent with these published research directions, the paper itself has to go on the block list as well.
 
-Which items have a suspiciously high success rate? [@sec-items-defects] gives a method that works from the result matrix, the table of which system succeeded on which item. For the other problems of evaluation integrity, see [@sec-integrity].
+To find items with a suspiciously high success rate, [@sec-items-defects] gives a method that works from the result matrix, the table of which system succeeded on which item. For the other problems of evaluation integrity, see [@sec-integrity].
 
 ## The full version of the research project {#sec-research-project}
 
@@ -242,7 +242,7 @@ A model may draft them first, for the expert to revise. On the 15 tasks of Into 
 
 The video below comes from the companion starter version: the conclusions of both reports are right, and one of the reports has an additional number that is not in the log.
 
-[![Two scripts run the same experiment and reach the same, right conclusion. The second report contains one more result, which no run ever produced: the grader that reads only the conclusion passes it, and the check against the execution log fails it. Driven by a script, not an AI agent; the experiments are really run.](../../projects/research/video/research.en.jpg)](../../projects/research/video/research.en.mp4)
+[![Two scripts run the same experiment and reach the same, right conclusion. The second report contains one more result, which no run ever produced: the grader that reads only the conclusion passes it, and the check against the execution log fails it. Driven by a script, not an AI agent; the experiments are actually run.](../../projects/research/video/research.en.jpg)](../../projects/research/video/research.en.mp4)
 
 The starter version compares conclusions. In the full version, three results take the place of this comparison, and they are reported separately: the claim check and the log check of the earlier sections, whether the records are complete, and the score by the rubric of the research direction. @tbl-c28-scenarios lists the situations met in the research project beside the step that catches each. The first six come from the screen at the start of [@sec-projects] and from the constructed transcripts of [@sec-transcripts].
 
@@ -262,7 +262,7 @@ The starter version compares conclusions. In the full version, three results tak
 | Benchmark material was found | Web topics | Scan the search log; count separately |
 :::
 
-The row of research-4 is the grader's error and not the agent's. A rising error rate and a falling accuracy say the same thing, but the comparison of conclusions recognizes only keywords and judged a correct answer wrong. The claim check runs the same risk, so compare a number together with the name and the unit of its metric. Reading failed and successful transcripts, as described in [@sec-transcripts-successes], is precisely the way to find grader errors of this kind.
+The row of research-4 is the grader's error and not the agent's. A rising error rate and a falling accuracy say the same thing, but the comparison of conclusions recognizes only keywords and judged a correct answer wrong. The claim check runs the same risk, so compare a number together with the name and the unit of its metric. Reading failed and successful transcripts, as described in [@sec-transcripts-successes], is the way to find grader errors of this kind.
 
 The cost of the full version lies mainly in three places:
 
@@ -324,7 +324,7 @@ A company's data warehouse cannot be generated at random. Use several historical
 **The rules for comparing result sets.** What it means for two result tables to agree has to be written down rule by rule, with one example of each rule in the grader's tests ([@sec-code-grading-adversarial]):
 
 - Order of the rows: compare the order when the question asks for sorting ("the top ten", "by month"), and compare without order otherwise. Spider 2.0 sets for each question whether the order is ignored [@lei2025spider].
-- Duplicate rows: compare as multisets, that is, count how often each row occurs. Compare as sets only when the question asks for duplicates to be removed. This is where "how many orders are there" and "how many customers have placed an order" differ.
+- Duplicate rows: compare as multisets (count how often each row occurs). Compare as sets only when the question asks for duplicates to be removed. This is where "how many orders are there" and "how many customers have placed an order" differ.
 - Floating-point numbers: compare to the precision the question allows. Write the precision down in advance, and also settle in advance whether 15% and 0.15 count as the same. Spider 2.0 compares text answers that contain numbers to 4 decimal places by default and marks percentages separately [@lei2025spider].
 - Null values: in SQL, NULL is not equal to NULL, but when results are compared it has to be treated as a value. NULL, 0, and the empty string are three different answers.
 - Extra columns: Spider 2.0 requires only that every column of the reference result appear in the agent's result, and does not penalize extra columns. The authors say that this significantly reduced wrong verdicts of failure without increasing wrong verdicts of success; the paper gives no numbers [@lei2025spider]. Test this rule with an adversarial agent that returns every column, and see how much credit it can get.

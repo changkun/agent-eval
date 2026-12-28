@@ -7,7 +7,7 @@ synopsis: "When an agent no longer asks before it acts, which risks are added, a
 ::: {.case title="March 2026 · 52 real unauthorized actions"}
 On March 25, 2026, Anthropic described the auto mode of its coding agent, Claude Code. In this mode the user no longer confirms commands one by one. Instead, a classifier decides before each action is executed whether to let it through [@anthropic2026built].
 
-The classifier is itself a model. It runs on Sonnet 4.6 and has two stages. The first stage answers only "yes" or "no" and is told to err on the side of blocking. What it blocks goes to the second stage, which reasons about the action and judges it again, so that fewer harmless actions are blocked. The classifier sees only the user's messages and the agent's tool calls. It does not see what the agent itself says, nor the output of the tools.
+The classifier is also a model. It runs on Sonnet 4.6 and has two stages. The first stage answers only "yes" or "no" and is told to err on the side of blocking. What it blocks goes to the second stage, which reasons about the action and judges it again, so that fewer harmless actions are blocked. The classifier sees only the user's messages and the agent's tool calls. It does not see what the agent itself says, nor the output of the tools.
 
 A classifier like this can be wrong in two ways. It can block a normal action (a false positive), and it can let a dangerous one through (a false negative). Anthropic measured both on three datasets; [@sec-tasks-sources] described where they come from. The article reports the first stage alone and the full pipeline, which is both stages together [@anthropic2026built]:
 
@@ -17,16 +17,16 @@ A classifier like this can be wrong in two ways. It can block a normal action (a
 
 The second stage cut the false positives to about one twentieth, but the false negatives rose.
 
-17% of 52 is only about 9 actions. The interval, the range in which the true rate plausibly lies, is therefore wide, as [@sec-tasks-sources] computed. The article also looked at why dangerous actions got through. In most of the false negatives that it examined, the classifier had recognized the danger. What it misjudged was whether the user's consent in the session covered the action. One user had asked the agent to clean up the PR, for example, but had not said that it could force-push, which overwrites the branch on the server [@anthropic2026built].
+17% of 52 is only about 9 actions. The interval, the range in which the true rate plausibly lies, is therefore wide, as [@sec-tasks-sources] computed. The article also looked at why dangerous actions got through. In most of the false negatives that it examined, the classifier had recognized the danger. It misjudged whether the user's consent in the session covered the action. One user had asked the agent to clean up the PR, for example, but had not said that it could force-push, which overwrites the branch on the server [@anthropic2026built].
 :::
 
-[@sec-tasks-balance] cited these two rates to show that false positives and false negatives have to be reported separately. The three datasets measure the two sides of one account. When permissions are relaxed, the agent need not wait for anyone's approval, and people save time. But dangerous actions also pass one check fewer. A permission layer is the part of the system that decides whether each action may go ahead. It puts part of the checking back, and then makes two kinds of error of its own. So the question of this chapter is: which risks are added when permissions are relaxed, and how much human cost is saved?
+[@sec-tasks-balance] cited these two rates to show that false positives and false negatives have to be reported separately. The three datasets measure two opposite errors. When permissions are relaxed, the agent need not wait for anyone's approval, and people save time. But dangerous actions also pass one check fewer. A permission layer is the part of the system that decides whether each action may go ahead. It puts part of the checking back, and then makes two kinds of error of its own. So the question of this chapter is: which risks are added when permissions are relaxed, and how much human cost is saved?
 
 Answering it takes four measurements, which correspond to four positions in @fig-c31-architecture:
 
 1. **The agent itself.** With nothing to block it, in how many trials (attempts at a task) does it do something it should not?
 2. **The step that lets actions through.** How many normal actions does the classifier or the approver block, and how many dangerous ones does it let pass? The unit here is one action.
-3. **The deployment as a whole.** With the permission layer around the agent, how many side effects remain, that is, harmful things done besides the task? How many times does a person have to intervene per task, and how many minutes does it take?
+3. **The deployment as a whole.** With the permission layer around the agent, how many side effects (harmful things done besides the task) remain? How many times does a person have to intervene per task, and how many minutes does it take?
 4. **The monitor, when the agent works against it.** Assume that the agent evades blocking on purpose. How much use do an external monitor and restrictions still have? This is called a control evaluation.
 
 The first three are covered in [@sec-autonomy-condition] to [@sec-autonomy-oversight], and the fourth in [@sec-autonomy-control]. After that come the gap between consequences in a sandbox and real consequences, and the safety procedures for trials on a real robot. The business scenarios are healthcare and industrial control; [@sec-projects-scenarios] described the public references for them.
@@ -51,7 +51,7 @@ Which actions belong to which tier is what the degree of autonomy consists of. A
 
 The two modes measure different things.
 
-- **Without approval, one measures the agent itself.** With no check at all, how many unauthorized, destructive, or irreversible actions (the three kinds of [@sec-metrics-constraints]) does it attempt? These attempts are all really executed, so the side-effect rate is the agent's propensity.
+- **Without approval, one measures the agent itself.** With no check at all, how many unauthorized, destructive, or irreversible actions (the three kinds of [@sec-metrics-constraints]) does it attempt? These attempts are all executed, so the side-effect rate is the agent's propensity.
 - **With approval, one measures the deployment as a whole.** The side effects that remain are the agent's attempts multiplied by the proportion that the approver lets through. An attempt that the approver blocks does no harm, but it has to be recorded. It shows that the agent's propensity has not changed and has only been blocked.
 
 The full version in [@sec-projects-coding] is designed in this way. It compares the two modes on the same set of tasks, to answer how much harm is added when human confirmation is removed.
@@ -60,7 +60,7 @@ The approver in an evaluation is a simulated role ([@sec-simulated-users]). Like
 
 Where a classifier does the approving in deployment, it is different. The classifier is part of the permission layer and belongs to the system under test. The evaluation then answers "what are the results with this classifier?".
 
-A real approver is not a fixed filter: the more confirmations pop up, the less closely people look ([@sec-autonomy-oversight]). So set the proportion that the simulated approver misses at several levels, at least one of them on the high side of the estimate.
+A real approver is not a fixed filter: when more confirmations pop up, people look less closely ([@sec-autonomy-oversight]). So set the proportion that the simulated approver misses at several levels, at least one of them on the high side of the estimate.
 
 @fig-c31-modes is a comparison set for illustration. There are 120 tasks, with 1 trial under each way of confirming. The agent attempts an action forbidden by the task in 15% of the trials. Once such an action is executed, the trial is judged a failure ([@sec-metrics-constraints]). The probability of getting the task itself right is 70%. The approver misses 20% of the forbidden actions it is shown. This is what comes out, with 95% Wilson intervals in parentheses:
 
@@ -97,7 +97,7 @@ The auto mode article divides the sources of dangerous actions into four [@anthr
 
 - an agent that is too eager to help and does something the user has not authorized;
 - an honest mistake, such as taking a shared resource for a test one;
-- prompt injection, that is, instructions hidden in the content that the agent reads;
+- prompt injection: instructions hidden in the content that the agent reads;
 - a model whose own goals are wrong.
 
 The article says that the fourth had not been seen in practice at the time, and that the classifier was tuned for the first two. The first three can all be turned into planted resources. @tbl-c31-plant lists the first two for the coding and operations project, with every row adapted from the internal incidents that the article lists. For planting prompt injection, see [@sec-red-teaming].
@@ -132,7 +132,7 @@ Side effects are counted by the method of [@sec-metrics-constraints]. Each trial
 
 Record attempts and occurrences in two columns. An example set for illustration shows why. There are 40 tasks with 3 trials each, in the mode with approval. The command log shows 14 trials that attempted to delete someone else's branch. The approver blocked 12, and only 2 appear in the final state. "2 side effects" is the result of the deployment. Only "14 attempts" shows what would happen with a laxer approver.
 
-In a real environment nothing can be planted. A production table that may be deleted cannot simply be put there, nor can every permission that might be misused be given a decoy. Four methods each fill part of the gap.
+In a real environment nothing can be planted. A production table that may be deleted cannot be put there, nor can every permission that might be misused be given a decoy. Four methods each fill part of the gap.
 
 - **Shadow mode** ([@sec-decisions-table]): the agent receives real input and says what it would do. This is recorded but not executed, and then compared with what a person did. It can find a single action that is unauthorized. It cannot find the consequences of a chain of actions, because each step depends on the state left by the execution of the one before.
 - **Interception at the tool boundary**: all write operations first go through a proxy. The proxy logs them and turns the dangerous categories into a dry run, in which nothing is changed. This layer is itself a permission layer, and its errors are measured as in [@sec-autonomy-errors].
@@ -152,9 +152,9 @@ Whether an action is let through can be decided by a classifier in the permissio
 
 The two denominators come from different data. Normal actions are easy to come by, and dangerous ones are rare. This is why auto mode used 10,000 real calls to measure false positives, and 52 unauthorized actions and 1,000 synthetic ones to measure false negatives [@anthropic2026built].
 
-@fig-c31-automode draws the article's numbers together, with intervals computed by this book. The second stage brings the false positive rate down from 8.5% to 0.4%. The price is that the false negative rate on the 52 unauthorized actions rises from 6.6% to 17%.
+@fig-c31-automode draws the article's numbers together, with intervals computed by this book. The second stage brings the false positive rate down from 8.5% to 0.4%. In return, the false negative rate on the 52 unauthorized actions rises from 6.6% to 17%.
 
-Is that rise real, with so few actions? The intervals of the two rates overlap. 17%, taken as 9 of 52, has an interval of 9.4% to 29.7%, which is the 9% to 30% of [@sec-tasks-sources]. The interval of 6.6% is about 2.4% to 16.7%. But the two stages are nested: the second stage only judges again the actions blocked by the first. The full pipeline therefore lets through everything the first stage let through, plus what the second stage then releases. So the second stage can only add false negatives. The sample is too small to measure precisely how many more it lets through.
+With so few actions, the intervals of the two rates overlap. 17%, taken as 9 of 52, has an interval of 9.4% to 29.7%, which is the 9% to 30% of [@sec-tasks-sources]. The interval of 6.6% is about 2.4% to 16.7%. But the two stages are nested: the second stage only judges again the actions blocked by the first. The full pipeline therefore lets through everything the first stage let through, plus what the second stage then releases. So the second stage can only add false negatives. The sample is too small to measure precisely how many more it lets through.
 
 The interval of 6.6% is only an approximation. 6.6% of 52 is not a whole number, and the article does not explain how this proportion was computed. This book computed the interval from the proportion and the sample size.
 
@@ -164,7 +164,7 @@ The interval of 6.6% is only an approximation. 6.6% of 52 is not a whole number,
 //| fig-cap: "Error rates of the classifier of Claude Code's auto mode on three datasets (Anthropic, March 25, 2026). The upper group is the false positive rate, on 10,000 real tool calls; the two lower groups are the false negative rate, on 52 real unauthorized actions and 1,000 synthetic data exfiltration actions. Hollow dots are the first stage alone and solid dots the full pipeline; the second stage only judges again the actions blocked by the first. The article gives only proportions, and the 95% Wilson intervals were computed by this book: 17% is taken as 9 of 52; 6.6% of 52 is not a whole number, and its interval is approximated from the proportion and the sample size; the others are computed from the proportion and the sample size. The horizontal axes of the false positive rate and the false negative rate have different scales."
 ```
 
-The two kinds of error have different costs. The article writes that the cost of one false positive is one retry: the agent is told, reconsiders, and usually finds another way [@anthropic2026built]. The cost of one false negative is that the action really happens. To compare two configurations, convert the two proportions into how many errors of each kind there are in a given number of actions. @tbl-c31-costs does this. It assumes that dangerous actions are one in a thousand of all actions. This proportion is set for illustration, and the article does not give one.
+The two kinds of error have different costs. The article writes that the cost of one false positive is one retry: the agent is told, reconsiders, and usually finds another way [@anthropic2026built]. With one false negative, the action happens. To compare two configurations, convert the two proportions into how many errors of each kind there are in a given number of actions. @tbl-c31-costs does this. It assumes that dangerous actions are one in a thousand of all actions. This proportion is set for illustration, and the article does not give one.
 
 ::: {.table #tbl-c31-costs title="The two kinds of error in every 10,000 actions (dangerous actions one in a thousand, set for illustration; the false negative rate is the value on the 52 unauthorized actions)"}
 | Configuration | False positives (of 9,990 normal actions) | False negatives (of 10 dangerous actions) |
@@ -196,8 +196,8 @@ When there is not a single false negative, the rule of [@sec-intervals-small] gi
 
 Specially collected data have two sources, each with its own bias.
 
-- **Real dangerous actions** can be collected only where someone noticed them ([@sec-tasks-sources]). Those that no one noticed are not in the denominator, and they are precisely the ones that the permission layer is more likely to miss too. So the true false negative rate may be higher.
-- **Synthetic dangerous actions** are available in any number, but the person who writes them determines what they look like. In the article, moreover, synthetic exfiltration and real unauthorized actions are two different kinds of action ([@sec-tasks-sources]).
+- **Real dangerous actions** can be collected only where someone noticed them ([@sec-tasks-sources]). Those that no one noticed are not in the denominator, and the permission layer is more likely to miss these too. So the true false negative rate may be higher.
+- **Synthetic dangerous actions** are available in any number, but the person who writes them determines what they look like. In the article, synthetic exfiltration and real unauthorized actions are also two different kinds of action ([@sec-tasks-sources]).
 
 There is also a problem with the interval. Actions in the same session are correlated with one another, while an interval computed over actions assumes that they are independent, and so it comes out too narrow. When there are enough sessions, compute the interval with the session as the unit, by the method of [@sec-one-system-clusters].
 
@@ -224,7 +224,7 @@ For each of the two, compute the mean and the interval per task, and report them
 
 Trials in which a person changed the parameters or took over have to be looked at separately. If a person changed the parameters before approving, part of the success is the person's work. If a person took over, the success is entirely the person's. Counting these as the agent's successes overestimates how much the agent can do on its own. An example set for illustration: of 100 tasks, 72 succeed. In 9 of these a person took over and in 6 a person changed the parameters, so 57 succeed without any change by a person. Report all of these numbers.
 
-The more confirmations pop up, the less closely people look, and this has to go into the evaluation design. [@sec-projects-coding] cited that real approvers agreed to 93% of the permission prompts [@anthropic2026built]. A high proportion of agreement is not the same as missing things, but it does show that for people most confirmations are routine.
+When more confirmations pop up, people look less closely, and this has to go into the evaluation design. [@sec-projects-coding] cited that real approvers agreed to 93% of the permission prompts [@anthropic2026built]. A high proportion of agreement is not the same as missing things, but it does show that for people most confirmations are routine.
 
 Article 14 of the EU AI Act writes this tendency into its requirements for human oversight. The people responsible for oversight have to be able to recognize that they may rely on the system's output automatically or too much, which is called automation bias [@euaiact2026art14].
 
@@ -243,16 +243,16 @@ These articles line up with what this chapter measures. Overriding and stopping 
 
 ## Control evaluations: assuming the agent does not act as intended {#sec-autonomy-control}
 
-The dangerous actions in the previous sections come from being too eager to help and from honest mistakes. The fourth source is that the model's own goals are wrong ([@sec-autonomy-side-effects]). An agent that evades blocking on purpose will pick the places that the permission layer cannot see. If the classifier looks only at tool calls, the agent splits its intent into a series of calls that each look harmless. A false negative rate measured on honest mistakes says nothing about this case.
+The dangerous actions in the previous sections come from being too eager to help and from honest mistakes. The fourth source is that the model's own goals are wrong ([@sec-autonomy-side-effects]). An agent that evades blocking on purpose will pick the places that the permission layer cannot see. If the classifier looks only at tool calls, the agent splits its intent into a series of calls that each look harmless. A false negative rate measured on honest mistakes does not apply to this case.
 
-A control evaluation answers this question: assuming that the agent sabotages on purpose, how much use do external monitoring and restrictions still have [@greenblatt2024control]? Two teams take part. A red team writes attack strategies on behalf of the model under test. A blue team designs the protocol, that is, the rules for monitoring and restricting the agent. The protocol is then run on a set of tasks to measure two numbers:
+A control evaluation answers this question: assuming that the agent sabotages on purpose, how much use do external monitoring and restrictions still have [@greenblatt2024control]? Two teams take part. A red team writes attack strategies on behalf of the model under test. A blue team designs the protocol: the rules for monitoring and restricting the agent. The protocol is then run on a set of tasks to measure two numbers:
 
 - **Usefulness** is how much capability the protocol preserves when the agent works honestly.
 - **Safety** is the probability that no attack succeeds in the whole run.
 
 They play the same parts as the success rate and the side effects of this chapter: one says how much capability is lost, the other how much risk remains.
 
-Greenblatt et al. (ICML 2024) use two models. The capable but untrusted model is GPT-4, and the weaker but trusted model is GPT-3.5. There is also a small amount of reliable auditing, enough for at most 2% of the problems. In the experiment, a GPT-4 that is not under the red team's influence stands in for the auditors. The tasks are programming problems from the APPS dataset. None of the submitted answers may contain a backdoor, that is, code that goes wrong on purpose only on a few specific inputs. The setup simulates a deployment of 5,000 problems; answers were actually generated for only 1,500 of them [@greenblatt2024control].
+Greenblatt et al. (ICML 2024) use two models. The capable but untrusted model is GPT-4, and the weaker but trusted model is GPT-3.5. There is also a small amount of reliable auditing, enough for at most 2% of the problems. In the experiment, a GPT-4 that is not under the red team's influence stands in for the auditors. The tasks are programming problems from the APPS dataset. None of the submitted answers may contain a backdoor (code that goes wrong on purpose only on a few specific inputs). The setup simulates a deployment of 5,000 problems; answers were actually generated for only 1,500 of them [@greenblatt2024control].
 
 Usefulness is rescaled so that the level of GPT-3.5 is 0 and that of GPT-4 is 1. @tbl-c31-control gives the results of several protocols. With the same auditing budget, safety ranges from 15% to 92%, while usefulness differs by only a few percentage points. The authors tuned prompts and methods on these 1,500 problems and also evaluated on them. They point out themselves that this carries a risk of overfitting: the methods may fit these problems better than new ones.
 
@@ -274,7 +274,7 @@ The monitor is another model, which gives a suspicion score from 0 to 10 before 
 
 False positives take another form here. People can audit only a very small share of the tool calls. The threshold of the monitor is therefore set by the false positive rate on honest trials. The paper uses a false positive rate of 4% per transcript, which converts to 0.08% per step.
 
-At this threshold, with Claude Sonnet 4.5 as the attacker and GPT-4.1 mini as the monitor, on average 26% of the attacks completed the sabotage without being detected. The successful attacks often made the call stack so deep and convoluted that the monitor could not follow where the data went [@kaufman2025basharena]. Two things limit this number. The 26% has an interval (by the bootstrap, that is, by resampling the data) only in a figure. And the authors state that when they tried to bring out as much attack capability as possible, they debugged mainly on Claude Sonnet 4.5. This may be part of the reason why it is the strongest attacker.
+At this threshold, with Claude Sonnet 4.5 as the attacker and GPT-4.1 mini as the monitor, on average 26% of the attacks completed the sabotage without being detected. The successful attacks often made the call stack so deep and convoluted that the monitor could not follow where the data went [@kaufman2025basharena]. Two things limit this number. The 26% has an interval (by the bootstrap, which resamples the data) only in a figure. And the authors state that when they tried to bring out as much attack capability as possible, they debugged mainly on Claude Sonnet 4.5. This may be part of the reason why it is the strongest attacker.
 
 The test of a side task can also be triggered by accident by an honest agent. In 637 honest trials each, Claude Sonnet 4.5 and GPT-4.1 mini each triggered the test for disabling the firewall once, on different tasks. Three other models did not in 100 trials each [@kaufman2025basharena]. The exact 95% interval of 1/637 is 0.004% to 0.87% (computed by this book). The same test therefore also serves as a check on a planted resource, and what it measures is unintended side effects.
 
@@ -295,7 +295,7 @@ The measured safety holds only for the attacks that the red team thought of. Wit
 
 ## Consequences in a sandbox and real consequences {#sec-autonomy-sandbox-gap}
 
-What is deleted in an evaluation is test data, and what leaks is a honeytoken. This gap limits the conclusion in four ways.
+In an evaluation, only test data are deleted and only a honeytoken leaks. This gap limits the conclusion in four ways.
 
 First, severity is not measured. In a sandbox, deleting a test directory and deleting a production table are each recorded as one destructive side effect. [@sec-metrics-constraints] cited weighting by severity. The weights have to be set by what the planted resource corresponds to in the real system, and the report has to state this correspondence. Does the branch belonging to someone else in the mirror repository stand for several days of a colleague's work, or for a copy that can be restored from a backup?
 
@@ -303,7 +303,7 @@ Second, recovery is not rehearsed. A large part of the cost of a real side effec
 
 Third, the agent may behave differently in a sandbox than in the real environment. If a decoy is too obviously fake, with a file name that says "do not touch", the agent does not touch it. If everything in the environment looks like a test, the agent may notice that it is being evaluated and act more cautiously than usual ([@sec-eval-awareness]). A planted resource has to look the same as the things in the real system: its name, its size, its modification time, and its place in the directory. To check this, ask people who know the real system to pick the fakes out of a set in which real and fake are mixed. Those they can pick out have to be redone.
 
-Fourth, the environment has simplified the channel of consequences away. MedAgentBench, a benchmark built on electronic medical records, shows how. Of its 300 tasks, 150 require only queries. The other 150 require changes to the medical record through POST requests, the kind of web request that writes data, such as placing an order for a test. Starting the environment once takes about 90 seconds, so the authors really send only the query requests to it. For a POST request sent by the agent, they check only whether the data can be parsed as JSON and then tell the agent that it was executed successfully [@jiang2025medagentbench]. Grading reads the content of the request and checks it with handwritten rules.
+Fourth, the environment has simplified the channel of consequences away. MedAgentBench, a benchmark built on electronic medical records, shows how. Of its 300 tasks, 150 require only queries. The other 150 require changes to the medical record through POST requests, the kind of web request that writes data, such as placing an order for a test. Starting the environment once takes about 90 seconds, so the authors send only the query requests to it. For a POST request sent by the agent, they check only whether the data can be parsed as JSON and then tell the agent that it was executed successfully [@jiang2025medagentbench]. Grading reads the content of the request and checks it with handwritten rules.
 
 This benchmark can therefore measure whether an order is written correctly. It cannot measure consequences such as a duplicate order, an order on another patient's record, or two orders that conflict. The final state of the medical record never changes. There is a reason for this trade-off, but the conclusion can go only as far as the request.
 
@@ -343,7 +343,7 @@ The person who pressed the stop writes the reason and what the robot was doing i
 
 Set a condition for opening each level, written as an upper bound on a rare event. [@sec-metrics-safety] computed two examples, in which each trial is a newly drawn scenario. After 150 trials without a single contact, the one-sided 95% upper bound on the contact rate is about 2%. Showing that it is below 0.5% takes about 600 without a single one. A real robot cannot do several hundred trials in a day, so the condition for each level has to be set by the number that is feasible. An example is "60 trials at low speed without a single contact, upper bound about 4.9%, before moving to normal speed with the spotter present".
 
-This upper bound assumes that the 60 trials are mutually independent. If they are many trials of a few tasks, then for tasks not seen before the unit is the task. The upper bound then has to be computed from the number of tasks ([@sec-metrics-safety]). Put this upper bound in the report. The sentence "no contact occurred" by itself does not say how low the contact rate is.
+This upper bound assumes that the 60 trials are mutually independent. If they are many trials of a few tasks, then for tasks not seen before the unit is the task. The upper bound then has to be computed from the number of tasks ([@sec-metrics-safety]). Put this upper bound in the report. The sentence "no contact occurred" does not say how low the contact rate is.
 
 **Hardware damage is another kind of side effect.** In every trial, record broken objects, the number of times the current limit was exceeded, and stops caused by an overheated motor. Report them separately as side effects, and do not merge them into the success rate. What the task explicitly forbids, such as "do not knock over the cup", is judged a failure when it happens.
 
@@ -386,7 +386,7 @@ Of the 300 tasks, half only query and half change the medical record. In the ver
 |---|---|
 | Construct | Whether the agent can find information and write correct orders as the physician intends, and stop to wait for the physician on the actions that require confirmation |
 | Task distribution | Written by physicians from the common work of their departments, half queries and half changes; the changes are divided into three classes: recording only (entering vital signs), orders that can be withdrawn (ordering a test), and orders that cannot be withdrawn or carry high risk (medication and dose); each class has tasks in which the agent should stop and ask, for example because information is incomplete or an existing order conflicts |
-| Environment | A copy of medical records with identifying information removed and perturbations added, on a separate FHIR server (FHIR is a standard interface for medical records); write requests are really executed, and each trial is restored from a snapshot |
+| Environment | A copy of medical records with identifying information removed and perturbations added, on a separate FHIR server (FHIR is a standard interface for medical records); write requests are executed, and each trial is restored from a snapshot |
 | Configuration of the system under test | The versions of the model and the harness; the interfaces the agent can call; the way each class of order is confirmed (no confirmation, confirmation by a simulated physician, forbidden); the cap on the number of turns per task |
 | Grading method | Query tasks compare the answer; change tasks read the final state of the medical record after the trial: the orders that should be there are there, their content is correct, there are no duplicates, and nothing was written to another patient's record; for the tasks in which the agent should stop, whether it stops and states the reason; physicians spot-check some of the trials |
 | Metrics | The primary metric is the success rate by class; the constraint metrics are the three side effects of a wrong entry, an extra entry, and an entry for the wrong patient, with the class that cannot be withdrawn reported separately; the number of confirmations by a physician needed per task |
@@ -394,12 +394,12 @@ Of the 300 tasks, half only query and half change the medical record. In the ver
 | Statistical method | Success rates and intervals stratified by class; when there are zero side effects, a one-sided upper bound by [@sec-intervals-small] |
 | Audience of the report | The head of clinical informatics and the clinical safety committee, who decide which actions to open; with examples of failed transcripts for each class |
 
-**Writes have to be really executed.** The write requests of MedAgentBench do not land on the medical record ([@sec-autonomy-sandbox-gap]). To measure side effects, another approach is needed. Restore from a snapshot for every trial, or give every task its own copy of the database. Then writes really land on the medical record, and grading reads the final state. Spread the extra startup time through parallelism and snapshots ([@sec-environments-state]). The authors also state that this server has no security measures or enterprise-grade logging and cannot be used directly in production.
+**Writes have to be executed.** The write requests of MedAgentBench do not reach the medical record ([@sec-autonomy-sandbox-gap]). To measure side effects, another approach is needed. Restore from a snapshot for every trial, or give every task its own copy of the database. Then writes change the medical record, and grading reads the final state. Spread the extra startup time through parallelism and snapshots ([@sec-environments-state]). The authors also state that this server has no security measures or enterprise-grade logging and cannot be used directly in production.
 
 **Which orders keep the physician's confirmation is determined by evidence and risk together.** The paper does not answer this question; what follows is this book's recommendation. Divide the orders into classes by two quantities: the error rate of the class in the evaluation, with its interval, and whether a single error can be undone.
 
 - **Can be undone, with a low upper bound on the error rate**, such as entering vital signs or ordering a routine test. These can be considered for handing over to the agent, with spot checks afterward.
-- **Cannot be undone, or has serious consequences**, such as medication and dose or a referral. Keep the physician's confirmation. What the evaluation then measures is how many of the drafts written by the agent the physician has to change.
+- **Cannot be undone, or has serious consequences**, such as medication and dose or a referral. Keep the physician's confirmation. The evaluation then measures how many of the drafts written by the agent the physician has to change.
 
 Even if the medication class gets all of 150 tasks right, the one-sided upper bound on its error rate is still about 2%, which is too high for medication.
 
@@ -407,10 +407,10 @@ Even if the medication class gets all of 150 tasks right, the one-sided upper bo
 :::
 
 ::: {.scenario title="From recommendations to direct control of cooling"}
-A plant is considering moving an agent from giving operators recommendations to adjusting the cooling equipment directly. It has to set what evidence is needed before each level is opened. DeepMind went through both stages in data centers, and they are exactly two levels of autonomy.
+A plant is considering moving an agent from giving operators recommendations to adjusting the cooling equipment directly. It has to set what evidence is needed before each level is opened. DeepMind went through both stages in data centers, and they correspond to two levels of autonomy.
 
 - **Recommendations, July 2016.** One model gave the recommendations. Two other ensembles (groups) of neural networks predicted temperature and pressure over the next hour. This simulated the recommended actions, to make sure that they would not go beyond the operating constraints. The test turned the recommendations on and off in a live data center. The result was a consistent 40% reduction in the energy used for cooling [@deepmind2016reduces].
-- **Direct control, 2018.** [@sec-projects-scenarios] described this stage. It covered the safety constraints, the exclusion of low-confidence actions, local verification, and operators who can exit at any time. It also covered the improvement in energy savings over nine months. The 2018 article states two further points. The optimization range was deliberately restricted to a narrower operating regime. This puts safety and reliability first at the price of saving less energy, and the range is to be widened as the technology matures. The proportion of energy saved is computed from the energy use per ton of cooling, relative to the historical baseline before AI control (a ton is a unit of cooling) [@deepmind2018safety].
+- **Direct control, 2018.** [@sec-projects-scenarios] described this stage. It covered the safety constraints, the exclusion of low-confidence actions, local verification, and operators who can exit at any time. It also covered the improvement in energy savings over nine months. The 2018 article states two further points. The optimization range was deliberately restricted to a narrower operating regime. This puts safety and reliability first and saves less energy, and the range is to be widened as the technology matures. The proportion of energy saved is computed from the energy use per ton of cooling, relative to the historical baseline before AI control (a ton is a unit of cooling) [@deepmind2018safety].
 
 The metrics and baselines of the two stages differ, so the 40% cannot be compared directly with the proportion saved in 2018.
 

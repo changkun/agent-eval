@@ -41,7 +41,7 @@ This chapter goes in the opposite order. First write down the decision the evalu
 
 **The decision rule**: how the measured result maps to the options. An example is "release if the success rate of the new version is lower than that of the old one by no more than 3 percentage points". Write the rule down before you see the results, or the results will pull the rule along with them.
 
-**The cost of a wrong choice.** A decision rule can go wrong in two directions. Take the evaluation as a gate: when it judges that the new version has regressed, it blocks the version. Blocking a version that has not in fact regressed is a false block, that is, a false positive. Letting through a version that really has regressed is a false pass, that is, a false negative.
+**The cost of a wrong choice.** A decision rule can go wrong in two directions. Take the evaluation as a gate: when it judges that the new version has regressed, it blocks the version. Blocking a version that has not in fact regressed is a false block (a false positive). Letting through a version that has regressed is a false pass (a false negative).
 
 The costs of the two errors are usually not the same. Suppose the gate of a travel booking agent lets a regression pass. Many customers are then booked on the wrong flight, and refunds and complaints follow. If it blocks falsely, the improvement of the new version is only released later.
 
@@ -56,7 +56,7 @@ By the superiority rule, the interval crosses zero, and the version cannot be re
 
 METR's data show the same even more clearly. @fig-c05-metr draws the time horizons of the 15 models in the report with their intervals. Imagine a threshold, say 8 hours. This number is set for illustration; METR gives no danger line in hours. Two decisions are possible, and they need different evidence:
 
-- "Argue that the model's 50% time horizon is below 8 hours", that is, that it completes an 8-hour task less than half the time. The upper end of the 95% interval has to be below the threshold. Only three models manage that: GPT-4o, o1, and GPT-5.
+- "Argue that the model's 50% time horizon is below 8 hours", which means that it completes an 8-hour task less than half the time. The upper end of the 95% interval has to be below the threshold. Only three models manage that: GPT-4o, o1, and GPT-5.
 - "Establish that the 50% time horizon is above 8 hours". The lower end of the 95% interval has to be above the threshold. Five models manage that: Claude Fable 5, Claude Opus 5, Claude Fable 5.1, GPT-6 Astra, and Claude Opus 5.5.
 
 For the seven models in between, the same measurement gives no answer for either decision. (The intervals here are the two-sided 95% intervals that METR reports. The other chapters of this book use the one-sided 95% upper bound to judge "below a threshold", which is slightly lower than the upper end of the two-sided interval.)
@@ -69,9 +69,9 @@ Even an upper end below the threshold shows only that an 8-hour task is complete
 //| fig-cap: "The 50% time horizons of 15 models measured by METR (TH1.1 and TH2 combined), in order of release date. Thick lines are 80% intervals, thin lines 95% intervals. Hollow dots are models METR did not mark as frontier, whose estimates are lower than those of models released earlier. The dashed line is the trend METR fitted, and the two dotted lines are the longest tasks of TH1.1 and of the combined task set. The threshold is a hypothetical value set for illustration, and METR gives no danger line in hours. Drag the threshold and switch the decision to be supported (the 50% time horizon is below or above the threshold) to see which models have a 95% interval that can support the chosen conclusion. The data are from the data file of the report's Figure 10."
 ```
 
-The latest models also reveal another problem: the task set has too few tasks that are hard enough for them. The longest task in the combined set takes 200 hours. The upper end of the 95% interval is 2,645 hours for GPT-6 Astra and 1,253 hours for Claude Opus 5.5. No task in the set is that long, so these numbers rest on an extrapolation beyond it. Without tasks that are too hard for the model and that it really fails, the measurement cannot bound the estimate from above. It then cannot support "below the threshold" either.
+The latest models also reveal another problem: the task set has too few tasks that are hard enough for them. The longest task in the combined set takes 200 hours. The upper end of the 95% interval is 2,645 hours for GPT-6 Astra and 1,253 hours for Claude Opus 5.5. No task in the set is that long, so these numbers rest on an extrapolation beyond it. Without tasks that are too hard for the model and that it fails, the measurement cannot bound the estimate from above. It then cannot support "below the threshold" either.
 
-The direction of the decision therefore determines what kind of tasks are needed. To argue that the time horizon is below a threshold, the task set must contain tasks that are harder than the threshold and that the model really fails. To establish that it is above the threshold, the tasks can be less hard, but the lower end of the interval has to be high enough.
+The direction of the decision therefore determines what kind of tasks are needed. To argue that the time horizon is below a threshold, the task set must contain tasks that are harder than the threshold and that the model fails. To establish that it is above the threshold, the tasks can be less hard, but the lower end of the interval has to be high enough.
 
 A task set built to argue "below the threshold" also grows old. METR estimates that the time horizon doubles about every 3.61 months (95% interval 2.08 to 4.94 months). By simple extrapolation at this rate, it would reach the longest task of the set, 200 hours, in July 2027. Even if such a task set is hard enough today, it has to keep adding harder tasks as capability grows.
 
@@ -92,7 +92,7 @@ ECD writes the result of the design as several models:
 - The student model answers "what to measure".
 - The evidence model answers "how to measure" and has two parts. Evidence rules turn a response into observed values. A measurement model combines the observations on several tasks into an estimate for the student model.
 - The task model answers "where to measure" and describes the situations that can draw out the evidence needed.
-- The assembly model answers "how much to measure". It specifies how precisely each quantity has to be measured and how the tasks have to be balanced to reflect the breadth of the domain.
+- The assembly model answers "how much to measure". It specifies how precise the measurement of each quantity has to be and how the tasks have to be balanced to reflect the breadth of the domain.
 - A presentation model and a delivery model govern what a task looks like and the platform it runs on.
 
 In agent evaluation, these models correspond to most of the nine design variables, and @fig-c05-order draws this correspondence. The correspondence is this book's own synthesis and is not in the original text on ECD.
@@ -107,11 +107,11 @@ Here is the whole order once, for a release decision of the travel booking and c
 
 **From the decision to the conclusion.** The conclusion (the claim, in the terms of ECD) is the sentence the decision rule needs, and it has to be one that evidence can refute. Here it reads: "On booking, refund, and change requests of the kind met after release, the success rate of M2-H1+ is lower than that of M2-H1 by no more than 3 percentage points."
 
-This sentence settles three things. It fixes the construct (the ability a score is meant to represent, already introduced in [@sec-agent-vs-model]): the ability to complete an order as the customer asks without violating the refund and change policy. It names the population of tasks, that is, all the tasks the conclusion speaks about: "requests of the kind met after release", and not the items of some public benchmark. And it says who reads the conclusion: the release owner, who does not read transcripts. So the release owner goes into the audience of the report field, and the rubric has to be written down.
+This sentence settles three things. It fixes the construct (the ability a score is meant to represent, already introduced in [@sec-agent-vs-model]): the ability to complete an order as the customer asks without violating the refund and change policy. It names the population of tasks (all the tasks the conclusion is about): "requests of the kind met after release", and not the items of some public benchmark. And it says who reads the conclusion: the release owner, who does not read transcripts. So the release owner goes into the audience of the report field, and the rubric has to be written down.
 
-**From the conclusion to the evidence.** For the evidence, one has to state what is observed and how much of it is enough. What is observed is the success or failure of the two versions on each task, with 5 trials per task. The metric is the paired difference between their success rates. The statistical method compares the lower end of the 95% interval of the difference with the negative margin.
+**From the conclusion to the evidence.** For the evidence, one has to state what is observed and how much of it is enough. The evaluation observes the success or failure of the two versions on each task, with 5 trials per task. The metric is the paired difference between their success rates. The statistical method compares the lower end of the 95% interval of the difference with the negative margin.
 
-"How much is enough" is the precision requirement of the assembly model, which here becomes one number. It depends on the power: the probability that the evaluation reaches the conclusion "not worse than the old version" when the difference really is within the margin. Suppose that the two versions are truly the same, and that a non-inferiority test with a margin of 3 percentage points should be passed with 80% power. As the estimate of the standard deviation of the per-task differences, take 0.306, from the travel project in the companion simulated data. The test then takes about
+"How much is enough" is the precision requirement of the assembly model, which here becomes one number. It depends on the power: the probability that the evaluation reaches the conclusion "not worse than the old version" when the difference is in fact within the margin. Suppose that the two versions are equally good, and that a non-inferiority test with a margin of 3 percentage points should be passed with 80% power. As the estimate of the standard deviation of the per-task differences, take 0.306, from the travel project in the companion simulated data. The test then takes about
 
 $$
 n = \left(\frac{(1.960 + 0.842) \times 0.306}{0.03}\right)^2 \approx 817
@@ -119,7 +119,7 @@ $$
 
 tasks. The two constants in the formula have these meanings:
 
-- The 1.960 corresponds to a one-sided significance level of 2.5%. This is the probability of still judging the new version "not worse than the old version" when it is in fact worse by exactly one margin. It is 2.5% because only the lower end of the 95% interval is used.
+- The 1.960 corresponds to a one-sided significance level of 2.5%. This is the probability of still judging the new version "not worse than the old version" when it is in fact worse by exactly the margin. It is 2.5% because only the lower end of the 95% interval is used.
 - The 0.842 corresponds to 80% power.
 
 With the 60 tasks at hand, the power is only about 11%. Even if the new version is as good as the old one, about nine evaluations out of ten do not reach "not worse than the old version". The data above passed the test because the simulated new version is in fact better. @fig-c05-paired draws the per-task differences of these 60 tasks and how the power grows with the number of tasks.
@@ -127,14 +127,14 @@ With the 60 tasks at hand, the power is only about 11%. Even if the new version 
 ```{figure}
 //| figure: c05-paired
 //| label: fig-c05-paired
-//| fig-cap: "From the decision rule to the number of tasks (simulated data). In the upper panel, each dot is the difference between M2-H1+ and M2-H1 on one task. Below are the mean of the differences and its 95% interval; the triangle marks the lower end of the interval, and the dashed line is the negative margin. Only when the lower end falls to the right of the dashed line can one say that the new version is not worse than the old one. The lower panel shows how the power of this rule changes with the number of tasks when the two versions are truly the same. The solid dot is the number of tasks at hand, and the hollow circle the number needed for 80% power. Switch to the long-running business project to see the same computation on 20 scenario configurations."
+//| fig-cap: "From the decision rule to the number of tasks (simulated data). In the upper panel, each dot is the difference between M2-H1+ and M2-H1 on one task. Below are the mean of the differences and its 95% interval; the triangle marks the lower end of the interval, and the dashed line is the negative margin. Only when the lower end falls to the right of the dashed line can one say that the new version is not worse than the old one. The lower panel shows how the power of this rule changes with the number of tasks when the two versions are equally good. The solid dot is the number of tasks at hand, and the hollow circle the number needed for 80% power. Switch to the long-running business project to see the same computation on 20 scenario configurations."
 ```
 
 **From the evidence to the tasks.** With 817 tasks, 5 trials each, and two versions, there are 8,170 trials in total. By the estimate of @tbl-c03-scale, one trial takes 100,000 to 1 million tokens, so the total is about 820 million to 8.2 billion tokens.
 
 The tasks have to be drawn from requests of the kind met after release. They are drawn separately for each type of request, so that the task distribution agrees with production. The environment has to fix prices and remaining seats in a snapshot, with both versions facing the same snapshot.
 
-**Back to the decision.** The result of working back is often that the evaluation is too expensive. What should be changed then is the decision rule. The number of tasks should not be quietly reduced while the conclusion is announced all the same. There are two ways to change the rule:
+**Back to the decision.** The result of working back is often that the evaluation is too expensive. In that case, change the decision rule. Do not reduce the number of tasks without saying so and announce the conclusion all the same. There are two ways to change the rule:
 
 - Widen the margin. With 5 percentage points, the number of tasks drops to about 294, with 2,940 trials and about 290 million to 2.9 billion tokens.
 - Accept lower power, and write into the rule "if there is no conclusion, keep using the old version".
@@ -150,7 +150,7 @@ The four inferences (@tbl-c04-map) and the four steps of design do not correspon
 - Extrapolation checks whether the ability the conclusion speaks of matches the population of tasks.
 - Only the decision step is the same on both sides.
 
-The basis written for each value in the design document will later be a link of the validity argument. Where a value has no basis, the validity argument is empty at that link.
+The basis written for each value in the design document will later be a link of the validity argument. Where a value has no basis, the validity argument has no support at that link.
 
 This step also fixes how large a piece of work each score covers, the granularity of the evaluation:
 
@@ -166,7 +166,7 @@ The values of the nine design variables come from three sources.
 
 **The decision.** It fixes the construct and the audience of the report, as the previous section explained. The conclusion also fixes the population of tasks. The decision rule also fixes the metric (the quantity in the rule) and the precision that the number of tasks has to reach. It fixes the form of the statistical method as well: an interval for one system, a comparison of two systems, or a comparison with a threshold.
 
-**The purpose of the evaluation.** It fixes the configuration of the system under test. To test the most a model or an agent can do, capability has to be elicited (drawn out) as fully as possible, with an ample token budget and several agent harnesses where necessary. To test a product about to be released, the configuration must be exactly the same as the one released, with every component pinned to a version (see [@sec-system-config]).
+**The purpose of the evaluation.** It fixes the configuration of the system under test. To test the most a model or an agent can do, capability has to be elicited (drawn out) as fully as possible, with an ample token budget and several agent harnesses where necessary. To test a product about to be released, the configuration must be identical to the one released, with every component pinned to a version (see [@sec-system-config]).
 
 METR's report tests the most a model can do, and even there something may have been missed. METR also ran a separate set of experiments in which several agents collaborate, which used about 500,000 dollars of tokens. The data are noisy, but on verifiable optimization tasks with a clear metric, collaboration seems to do better than the best of k independent agents given the same tokens. The main measurement did not use this approach, so METR considers that capability may be underelicited on tasks of this kind [@metr2026ai].
 
@@ -208,7 +208,7 @@ Now the decision rule. M2-H1+ and M2-H1 are paired on the same 20 scenarios. The
 
 Rows of the table can conflict with one another. After the lookup, resolve the conflicts one by one, and write into the design document how you did it. The long-running business project has two such conflicts.
 
-The first is about the number of trials. "Cost of one trial: high" limits their total number, while "completion condition: none" requires it to be set by the ratio of variances. Where the two meet, the precision the decision needs gives the number of trials. If the budget cannot pay for it, go back to the decision rule or change the design. One can shorten the time limit of the business, or let only some of the scenarios run for the whole year. Shortening the time limit in turn runs into the counterexample of that row: with a short limit, changes in behavior that appear only in the long run are not measured.
+The first is about the number of trials. "Cost of one trial: high" limits their total number, while "completion condition: none" requires it to be set by the ratio of variances. Where the two meet, the precision the decision needs gives the number of trials. If the budget cannot pay for it, go back to the decision rule or change the design. One can shorten the time limit of the business, or let only some of the scenarios run for the whole year. Shortening the time limit runs into the counterexample of that row: with a short limit, changes in behavior that appear only in the long run are not measured.
 
 The second is about the snapshot. "External state changes over time" requires a fixed snapshot, and its counterexample requires part of the tasks to be run in a changing environment. The compromise is to divide the tasks into two groups and report them separately.
 
@@ -336,7 +336,7 @@ Now suppose that you have read 20 transcripts without seeing it once. This shows
 
 So a spot check of 20 transcripts is good at finding problems that occur in one tenth or more of the trials. It can often find problems nobody had thought of beforehand: the grader judged wrongly, the task description is ambiguous, the agent used an unforeseen shortcut.
 
-It is not good at two things. One is comparing two versions that differ by a few percentage points, which as computed above takes several hundred tasks. The other is ruling out rare but severe failures, such as duplicate charges in the travel project, supposing they make up only 1%. Anthropic's engineering team also points out that early teams can get quite far with manual testing, dogfooding, and intuition [@anthropic2026demystifying].
+It is not good at two things. One is comparing two versions that differ by a few percentage points, which as computed above takes several hundred tasks. The other is ruling out rare but severe failures, such as duplicate charges in the travel project, supposing they make up only 1%. Anthropic's engineering team also points out that early teams can get far with manual testing, dogfooding, and intuition [@anthropic2026demystifying].
 
 The cost of a spot check is mainly people's time. By the estimate of Chapter 3, reading 70 transcripts takes about 10 hours, so 20 take about 3 hours. If the trials have already been run, no more tokens are spent. In the long-running business project, the way of reading has to change, because one trial runs the business for a whole year and one transcript has several hundred simulated days. Read the series of funds first, and read the full record only for the days on which the funds drop sharply.
 
@@ -411,9 +411,9 @@ With only 100 tasks, the money goes mainly to wrong decisions. The curve is very
 
 **The smaller the difference to detect, the more expensive the evaluation.** For a regression of 8 percentage points, the optimum is about 354 tasks. For one of 20 percentage points, about 123 are enough, at a total cost of 22,000 dollars.
 
-**The more often an evaluation is used, the more it is worth building.** The money for writing the tasks is spent once and is shared by all the decisions they serve:
+**An evaluation that is used often is more worth building.** The money for writing the tasks is spent once and is shared by all the decisions they serve:
 
-- For a single decision (U = 1), the evaluation is cheaper than both ways of acting without one only when L is between about 50,000 and 140,000 dollars. When L is higher still, releasing nothing is cheaper after all.
+- For a single decision (U = 1), the evaluation is cheaper than both ways of acting without one only when L is between about 50,000 and 140,000 dollars. When L is higher still, releasing nothing is cheaper.
 - For 20 decisions, it is worth building once L exceeds about 14,000 dollars.
 - For 100 decisions, the threshold drops to about 8,000 dollars.
 
@@ -449,7 +449,7 @@ The sections listed in the table that belong to Volume 2 are further reading.
 |---|---|---|
 | Decision to be supported: any decision | Construct: the ability or property that the conclusion in the decision rule speaks of. Task distribution: the population of tasks is set by the range of use the conclusion speaks of, and the number of tasks is worked back from the precision the decision rule requires. Trials per task: worked back from this precision together with the number of tasks. Metrics: the quantity in the decision rule. Statistical method: the form of the comparison is set by the decision rule, an interval for one system, a paired comparison of two systems (superiority or non-inferiority), or a comparison with a threshold ([@sec-comparison]). Audience of the report: the decision maker; when they do not read transcripts, the rubric and the configuration have to be written down | The decision has changed and the construct has not, for example when a task set used for development iteration is taken to support a release decision; the old score cannot carry the new conclusion |
 | Evaluation purpose: testing the capability ceiling | Configuration of the system under test: elicit capability as fully as possible, give an ample budget, and try several agent harnesses where necessary ([@sec-system-config]) | Insufficient elicitation underestimates the ceiling: METR's collaboration experiments suggest that the main measurement may underelicit on verifiable optimization tasks with a clear metric |
-| Evaluation purpose: testing the product | Configuration of the system under test: exactly the same as the released configuration, with every component pinned to a version ([@sec-system-config]) | If prompts or permissions are changed after the evaluation, the result no longer belongs to the released system |
+| Evaluation purpose: testing the product | Configuration of the system under test: identical to the released configuration, with every component pinned to a version ([@sec-system-config]) | If prompts or permissions are changed after the evaluation, the result no longer belongs to the released system |
 | Outcome verifiable automatically: yes | Grading method: check the outcome by code ([@sec-code-grading]). Metrics: computed directly from the results judged by code | The outcome is correct but the process is unacceptable, for example the tests pass but data were deleted: side effects have to be checked too |
 | Outcome verifiable automatically: in part | Grading method: code for the part that can be verified, a judge model or people for the rest, with the two parts reported separately ([@sec-code-grading] to [@sec-human-grading]). Statistical method: the judge model's grades are a source of variance, computed apart from the part judged by code ([@sec-variance]) | When only the verifiable part is reported, readers take it for the whole |
 | Outcome verifiable automatically: no | Grading method: a rubric plus calibration by experts ([@sec-model-grading], [@sec-human-grading]). Metrics: the rubric score, or the proportion that reaches a given level. Statistical method: with a judge model, correct for its errors and include the grading error in the interval; when people grade, report inter-rater agreement ([@sec-grading-pipeline], [@sec-human-grading]) | When the judge model is no stronger than the system under test, the error rates the correction relies on are unstable; METR found in one task that a judge model overestimates the output of models as strong as itself or stronger ([@sec-no-ground-truth] of Volume 2) |
@@ -508,12 +508,12 @@ All five projects can be put into this table, with the robot project split into 
 //| project: travel
 ```
 
-This table is not everything. It covers only the seven project properties. The fourteen business scenario cases bring in properties that the five projects do not have, such as metrics prescribed by law and results reported by group. [@sec-patterns] in Volume 2 adds these and the common design patterns on the basis of this table, as further reading.
+This table is not complete. It covers only the seven project properties. The fourteen business scenario cases bring in properties that the five projects do not have, such as metrics prescribed by law and results reported by group. [@sec-patterns] in Volume 2 adds these and the common design patterns on the basis of this table, as further reading.
 
 ::: {.principle}
 **Question**: Where does the design of an evaluation start?
 
-**Principle**: Work back from the decision to be supported to the conclusion, the evidence, and the tasks, and do not start from a benchmark or a task set that happens to be at hand. First write down who chooses among which options, the decision rule, and the cost of a wrong choice. Then use the decision table to look up the remaining design choices from the project properties. Write everything into an evaluation design document, with a basis stated for every value. If the evaluation obtained by working back is not affordable, change the decision rule, and do not quietly shrink the evaluation.
+**Principle**: Work back from the decision to be supported to the conclusion, the evidence, and the tasks, and do not start from a benchmark or a task set that happens to be at hand. First write down who chooses among which options, the decision rule, and the cost of a wrong choice. Then use the decision table to look up the remaining design choices from the project properties. Write everything into an evaluation design document, with a basis stated for every value. If the evaluation obtained by working back is not affordable, change the decision rule, and do not shrink the evaluation without saying so.
 
 **Simplest option**: A manual spot check of 20 transcripts. It is already enough, and no evaluation needs to be built, when three things hold: the decision can be undone at any time, the problem to be found occurs in one tenth or more of the trials, and the decision maker reads the transcripts personally.
 :::

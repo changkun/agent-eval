@@ -11,7 +11,7 @@ People outside the team are asking too. A corporate customer wants to buy the ag
 
 The first six parts assume by default that an evaluation is finished before release, on the team's own task set. The tasks are written, the graders are calibrated, and the team itself reads the scores. After release this is no longer so. Real users start the sessions, there are no reference answers, and the graders face inputs they have not seen. The scores are also shown to people outside the team. This part asks how evaluation continues into deployment, who does it, and to whom they answer.
 
-[@sec-tracing] is about recording and grading sessions after release (tracing and online grading). It covers what to record in a session, what can be graded in production, and which sessions to sample for grading. It explains why a grader calibrated offline has to be recalibrated in production, and what the signals from users can say.
+[@sec-tracing] is about recording and grading sessions after release (tracing and online grading). It covers what to record in a session, what can be graded in production, and which sessions to sample for grading. It explains why a grader calibrated offline has to be recalibrated in production, and what the signals from users can show.
 
 When the success rate changes, the chapter separates three causes: a change in the agent, in the users, or in the grader. Alarms look at the share of sessions that the judge model, the language model that does the grading, calls a problem. Their limits have to allow for the true problem rate itself going up and down from day to day. The chapter also covers who may read transcripts, where they are stored and for how long, and how failures in production go back into the offline task set.
 

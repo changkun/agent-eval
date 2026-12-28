@@ -72,7 +72,7 @@ The lower bound mirrors the upper bound. With k successes, it is 1 minus the upp
 
 Explained in [@sec-safety-rare], [@sec-metrics-safety]. Compute: the last two rows of the table printed by `python3 code/stats/sizes.py interval 8 58 --lang en`. For the number of trials needed, see @tbl-app-c-zero and @tbl-app-c-stable.
 
-@tbl-c15-few in [@sec-one-system-expensive] uses exactly this lower bound. The interim looks in the same section use the exact lower bound for every number of successes.
+@tbl-c15-few in [@sec-one-system-expensive] uses this lower bound. The interim looks in the same section use the exact lower bound for every number of successes.
 
 ### Upper bounds with zero events
 
@@ -84,7 +84,7 @@ The expression on the left is the one-sided 95% upper bound of the rate of occur
 
 | Use for | Do not use for |
 |---|---|
-| n mutually independent units: tasks, test cases, scenarios. The upper bound holds for the population they represent. Trials count as units only when each one is a newly drawn scenario or instance ([@sec-intervals-binomial]) | Saying something about new test cases after several trials of the same ones: n is the number of test cases. With 20 test cases, 3 trials each, and no hit, the upper bound for new test cases is 13.9%. The 4.9% computed from 60 trials holds only for the average hit rate on these 20 test cases ([@sec-intervals-binomial], [@sec-red-teaming-exfiltration]). Test cases formed by crossing two factors: to be on the safe side, take as n the number of levels of the factor that has fewer ([@sec-red-teaming-joint]). An attacker who has seen the defense and works to get around it: about them, this upper bound says nothing |
+| n mutually independent units: tasks, test cases, scenarios. The upper bound holds for the population they represent. Trials count as units only when each one is a newly drawn scenario or instance ([@sec-intervals-binomial]) | Saying something about new test cases after several trials of the same ones: n is the number of test cases. With 20 test cases, 3 trials each, and no hit, the upper bound for new test cases is 13.9%. The 4.9% computed from 60 trials holds only for the average hit rate on these 20 test cases ([@sec-intervals-binomial], [@sec-red-teaming-exfiltration]). Test cases formed by crossing two factors: to be on the safe side, take as n the number of levels of the factor that has fewer ([@sec-red-teaming-joint]). An attacker who has seen the defense and works to get around it: this upper bound does not cover them |
 
 Explained in [@sec-metrics-safety], [@sec-intervals-small]. Compute: `python3 code/stats/sizes.py zero --lang en`.
 
@@ -130,7 +130,7 @@ Explained in [@sec-intervals-unit], @eq-c14-var, [@sec-intervals-adv-twolevel]. 
 | Wilson interval by task | $\hat p$ is the average of the tasks' success rates and n the number of tasks; use the exact interval instead when $n\hat p$ or $n(1-\hat p)$ is at most 2 | The default; needed all the more when there are few tasks or the success rate is close to 0 or 1 |
 | t interval | $\hat p \pm t_{n-1}\,s/\sqrt n$, where s is the sample standard deviation of the tasks' success rates | Fairly many tasks, and a success rate not close to 0 or 1 |
 | Wilson interval with the effective number of tasks | The sample size is replaced by $n_{\text{eff}}$ from @eq-c14-neff, which `intervals.py` keeps between the number of tasks and the total number of trials | As above |
-| Beta interval | The 2.5% and 97.5% quantiles of the posterior Beta(a + x, b + n − x), with $x = n\hat p$ and the uniform prior a = b = 1 | When you want to state "the probability that the true value lies in it"; state the prior, that is, what was assumed before the data |
+| Beta interval | The 2.5% and 97.5% quantiles of the posterior Beta(a + x, b + n − x), with $x = n\hat p$ and the uniform prior a = b = 1 | When you want to state "the probability that the true value lies in it"; state the prior (what was assumed before the data) |
 | Bootstrap over tasks | Resample the tasks with replacement, taking all trials of a task along as a group, and take the 2.5% and 97.5% quantiles of the resampled results | The statistic has no formula, or the data have several levels |
 
 When not to use them, and what to use instead:
@@ -174,7 +174,7 @@ There are G groups and n tasks, $x_t$ is the success rate of task t, and $\hat p
 
 | Use for | Do not use for |
 |---|---|
-| The interval when tasks are grouped by repository, domain, or scene | With very few groups it is itself unstable. With 6 groups, the standard deviation of the variance estimate is about 0.63 times its mean (the coefficient of variation), and an estimated design effect that is off by a factor of two is nothing unusual. When the estimate is below 1, read the intraclass correlation as 0. With few groups of unequal size, neither $G/(G-1)$ nor $t_{G-1}$ is enough; see the two corrections CR2 and the wild cluster bootstrap |
+| The interval when tasks are grouped by repository, domain, or scene | With very few groups it is unstable. With 6 groups, the standard deviation of the variance estimate is about 0.63 times its mean (the coefficient of variation), and an estimated design effect that is off by a factor of two is nothing unusual. When the estimate is below 1, read the intraclass correlation as 0. With few groups of unequal size, neither $G/(G-1)$ nor $t_{G-1}$ is enough; see the two corrections CR2 and the wild cluster bootstrap |
 
 Explained in [@sec-one-system-clusters], [@sec-one-system-adv-cluster]. Compute: `python3 code/stats/allocation.py data/coding --lang en`.
 
@@ -229,7 +229,7 @@ where $k_0$ and $k_1$ are the numbers of trials in the calibration sample that p
 
 | Use for | Do not use for |
 |---|---|
-| A judge model or code-based grader whose error rates have been estimated from a calibration sample | J close to 0, that is, two error rates that add up to nearly 100%. The error is then magnified until the corrected value says almost nothing; change the rubric and the judge model instead. Sharing one pair of error rates between two systems also has conditions. Calibrate each system separately when they come from different model families, or one is from the same family as the judge model; when their output styles are clearly different; when the change is aimed at something the judge model can see; or when the result is to support a release or procurement decision |
+| A judge model or code-based grader whose error rates have been estimated from a calibration sample | J close to 0: the two error rates add up to nearly 100%. The error is then magnified until the corrected value says almost nothing; change the rubric and the judge model instead. Sharing one pair of error rates between two systems also has conditions. Calibrate each system separately when they come from different model families, or one is from the same family as the judge model; when their output styles are clearly different; when the change is aimed at something the judge model can see; or when the result is to support a release or procurement decision |
 
 Explained in [@sec-model-grading-correction], @eq-c11-rg, @eq-c11-var, [@sec-model-grading-systems]. Compute with the command of the previous entry, which gives both the bootstrap interval and the delta method interval.
 
@@ -309,7 +309,7 @@ With m comparisons, the family-wise error rate is the probability of at least on
 | Holm | Sort the p-values from small to large, compare the j-th with $\alpha/(m - j + 1)$, and stop at the first that is not significant | The family-wise error rate, with power no lower than Bonferroni |
 | Benjamini-Hochberg | Find the largest j with $p_{(j)} \le j\alpha/m$ and call the first j different | The false discovery rate |
 
-Comparing k systems pairwise gives k(k − 1)/2 pairs. Use Holm for release gates, public claims, and the main conclusions of a paper. Use Benjamini-Hochberg for screening many candidates, and the Bradley-Terry model for a complete ranking ([@sec-app-stats-agreement]). A comparison picked after seeing the results is corrected for all those it was picked from. When every one of several constraints has to be shown to hold, no correction is needed; the price is lower power.
+Comparing k systems pairwise gives k(k − 1)/2 pairs. Use Holm for release gates, public claims, and the main conclusions of a paper. Use Benjamini-Hochberg for screening many candidates, and the Bradley-Terry model for a complete ranking ([@sec-app-stats-agreement]). A comparison picked after seeing the results is corrected for all those it was picked from. When every one of several constraints has to be shown to hold, no correction is needed, but the power is lower.
 
 Explained in [@sec-comparison-multiple], [@sec-comparison-adv-multiple]. Compute: `python3 code/stats/compare.py data/coding --pairs --lang en`.
 
@@ -324,7 +324,7 @@ n &= \left(\frac{(z_{0.975} + z_{0.8})\,s_d}{\delta}\right)^2, \\
 \end{aligned}
 $$
 
-$z_{0.975} = 1.960$ and $z_{0.8} = 0.842$, and Φ in the second line is the cumulative distribution function of the standard normal distribution. The minimum detectable difference with n tasks at 80% power is $(z_{0.975} + z_{0.8})\,s_d/\sqrt n$. With K trials per task, replace $s_d$ by $\sqrt{\sigma^2_{\Delta} + \sigma^2_{\varepsilon}/K}$. For a non-inferiority test, replace δ by the margin; this gives the number of tasks that pass with 80% power when the two versions are truly the same.
+$z_{0.975} = 1.960$ and $z_{0.8} = 0.842$, and Φ in the second line is the cumulative distribution function of the standard normal distribution. The minimum detectable difference with n tasks at 80% power is $(z_{0.975} + z_{0.8})\,s_d/\sqrt n$. With K trials per task, replace $s_d$ by $\sqrt{\sigma^2_{\Delta} + \sigma^2_{\varepsilon}/K}$. For a non-inferiority test, replace δ by the margin; this gives the number of tasks that pass with 80% power when the two versions are in fact the same.
 
 | Use for | Do not use for |
 |---|---|
@@ -411,7 +411,7 @@ Explained in [@sec-one-system-expensive]. Compute: `python3 code/stats/sizes.py 
 | Procedure | Rule | Use for |
 |---|---|---|
 | Look only once, at the end | The interval does not contain 0, or the lower bound is above the threshold | Trials are cheap and the sample size is fixed in advance |
-| Three looks fixed in advance | Look once at one third, at two thirds, and at the end. Compare the z statistic (how many standard errors the result is from 0 or from the threshold) with three boundaries in turn, and stop once one is crossed. For a paired difference, 2.5% on each side, with 3.471, 2.454, 2.004; for one system against a threshold, one-sided 5%, with 2.961, 2.094, 1.710 | One system against a threshold, or the paired difference of two systems; when both sides of a paired difference are checked, the other side uses the same boundaries |
+| Three looks fixed in advance | Look once at one third, at two thirds, and at the end. Compare the z statistic (how many standard errors the result is from 0 or from the threshold) with three boundaries, one after another, and stop once one is crossed. For a paired difference, 2.5% on each side, with 3.471, 2.454, 2.004; for one system against a threshold, one-sided 5%, with 2.961, 2.094, 1.710 | One system against a threshold, or the paired difference of two systems; when both sides of a paired difference are checked, the other side uses the same boundaries |
 | Confidence sequence | An interval constructed by betting: it is updated after every pair of results and holds whenever one stops | When you want to be able to stop at any time; it saves the most when the true difference is larger than the design assumed |
 | Stop when the goal is out of reach | Stop when the threshold could not be reached even if all remaining trials succeeded | Does not change the conclusion, only saves trials |
 
@@ -508,7 +508,7 @@ Explained in [@sec-variance-dstudy]. Compute: `python3 code/stats/variance.py da
 
 For the flagging rules, see @tbl-c18-defects: pooled success rate ≤ 5%; success rate ≥ 95%; correlation ≤ −0.5 and a < 0; poor fit or large rater disagreement; 30% or more interrupted. The output of the rules is a list of items to read, and no conclusion is drawn about any of them before its transcripts have been read. With only a few systems, what can be read is the order of the difficulties and of the abilities. The size of discrimination cannot be estimated well. It serves as a reason to read transcripts only when its sign is reversed and the correlation and a point the same way.
 
-**Differential item functioning.** An item has it when systems of equal ability find it easier under one condition than under another. The model is $\operatorname{logit} P_{sci} = \theta_{sc} - b_i - \gamma_i x_c$. Here $x_c$ equals 1 for the focal group, that is, under the condition being examined, and $\gamma_i$ says how much harder the item is there. $\operatorname{Var}(\hat\gamma_i) = 1/W_F + 1/W_R$, where the $W$ are the sums of $w_{sci}$ for this item under the two conditions, and $w_{sci}$ is the number of trials times P(1 − P). The Wald statistic is $z_i = \hat\gamma_i/\text{SE}$. When I items are tested at the same time, the Bonferroni threshold is $|z| > z_{1 - 0.025/I}$, which is 3.14 for 30 items.
+**Differential item functioning.** An item has it when systems of equal ability find it easier under one condition than under another. The model is $\operatorname{logit} P_{sci} = \theta_{sc} - b_i - \gamma_i x_c$. Here $x_c$ equals 1 for the focal group (the condition being examined), and $\gamma_i$ says how much harder the item is there. $\operatorname{Var}(\hat\gamma_i) = 1/W_F + 1/W_R$, where the $W$ are the sums of $w_{sci}$ for this item under the two conditions, and $w_{sci}$ is the number of trials times P(1 − P). The Wald statistic is $z_i = \hat\gamma_i/\text{SE}$. When I items are tested at the same time, the Bonferroni threshold is $|z| > z_{1 - 0.025/I}$, which is 3.14 for 30 items.
 
 **Linking.** Two versions of an item set are put on one scale through the items they share, the anchor items. The mean-sigma method: $A = \operatorname{sd}(b^{\text{reference}})/\operatorname{sd}(b^{\text{new}})$, $B = \overline{b^{\text{reference}}} - A\,\overline{b^{\text{new}}}$, with the means and standard deviations computed over the anchor items. For 1PL, A = 1 and B is the average difference of the anchor items' difficulties. Anchor items stay unchanged across versions and are run every time. They have no defects themselves, their distribution of difficulty is close to that of the whole item set, and there are enough of them. In the simulation of [@sec-items-adv-linking], the standard error of linking with 20 anchor items is about 0.2 units of ability. Before linking, check each anchor item for differential item functioning of its own. Remove those whose change in difficulty is clearly out of line with the others ([@sec-integrity-prevention]).
 

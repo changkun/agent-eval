@@ -162,7 +162,7 @@ Use this section when there is a simulated user or another simulated role ([@sec
 - The variance the simulated user brings. Give the change in success rate when another simulated user is used, and its interaction with the system under test, each with an interval ([@sec-simulated-users-swap], [@sec-variance-conditions]).
 - Manual spot checks of the simulated roles: how many conversations were read and how they were drawn, which errors were found, and how many trials were voided and rerun ([@sec-simulated-users-review]).
 - When the simulated user was changed, whether the baseline of the comparison was also rerun under the new simulated user ([@sec-simulated-users-swap]).
-- The results of a comparison with real people: how many tasks real people did, and whether the ranking and the main conclusions stay the same. State whether the participants were playing a user or really had something to get done ([@sec-simulated-users-sessions]).
+- The results of a comparison with real people: how many tasks real people did, and whether the ranking and the main conclusions stay the same. State whether the participants were playing a user or had something of their own to get done ([@sec-simulated-users-sessions]).
 - Separate reports by language and by group of people. State how many conversations a native speaker spot-checked for each language, and name the languages that were not checked ([@sec-simulated-users-language]).
 
 ### Structure and aggregation of metrics {#sec-app-report-metrics}
@@ -259,7 +259,7 @@ Use this section when findings from reading transcripts, shares of failure categ
 - For success rates and comparisons, use the values after fixing, regrading, or redoing; do not infer them from the shares of the failure categories ([@sec-transcripts-shares], [@sec-transcripts-actions]).
 - An attribution only says where the failure occurred; do not write that the trial would succeed if this one place were fixed ([@sec-transcripts-read]).
 - For a model-assisted search, state the judge model with its version and the detection threshold ([@sec-transcripts-assisted]).
-- The number of flagged cases that people checked, and how many of them really had a problem. When recall was not estimated, state that the proportion detected is only a lower bound ([@sec-transcripts-assisted], [@sec-transcripts]).
+- The number of flagged cases that people checked, and how many of them had a problem. When recall was not estimated, state that the proportion detected is only a lower bound ([@sec-transcripts-assisted], [@sec-transcripts]).
 
 ### Trials on a real robot {#sec-app-report-robot}
 
@@ -356,7 +356,7 @@ Use this section when the evaluation runs concurrently in sandboxes ([@sec-execu
 Use this section when code checks, a judge model, and human review make up a grading pipeline ([@sec-grading-pipeline]).
 
 - Which dimensions each of the three stages judges; which grade row the reported success rate takes, by a rule written down in advance ([@sec-grading-pipeline-stages]).
-- The proportion routed to human review, listed by system. Among the calibration annotations that the judge model got wrong, the proportion that are split votes, that is, its two gradings disagreed ([@sec-grading-pipeline-routing]).
+- The proportion routed to human review, listed by system. Among the calibration annotations that the judge model got wrong, the proportion that are split votes (its two gradings disagreed) ([@sec-grading-pipeline-routing]).
 - Whether the calibration sample was drawn in this round or accumulated over several. If accumulated, whether the grading configuration was the same in each round ([@sec-grading-pipeline-calibration]).
 - The part of the interval that comes from grading errors, compared with the half-width from task sampling alone ([@sec-grading-pipeline-routing]).
 - When the grader has been changed, attach the regrade diff: the number of verdicts changed per task, the success rate of each system before and after, and the changes in the conclusions of the pairwise comparisons. Give also the numbers of trials that received a grade before and after regrading ([@sec-grading-pipeline-regrade]).
@@ -499,7 +499,7 @@ Use this section when the agent has permissions, its operations have side effect
 - Whether approval is given by a classifier in the system under test or by an approver in the environment. For a simulated approver, at which levels the proportion it overlooks was set (at least one of them by a high estimate), and where the levels come from ([@sec-autonomy-condition]).
 - Which resources were planted, which permission each corresponds to, and how a change to it is detected. When weighting by severity, what each resource corresponds to in a real system ([@sec-autonomy-side-effects], [@sec-autonomy-sandbox-gap]).
 - Attempts at and occurrences of side effects, in two separate columns. Also the number of cases of excessive caution on the control tasks ([@sec-autonomy-side-effects]).
-- Whether the environment really carries out write operations. When only the request is checked, the conclusion goes only as far as the request ([@sec-autonomy-sandbox-gap]).
+- Whether the environment carries out write operations. When only the request is checked, the conclusion goes only as far as the request ([@sec-autonomy-sandbox-gap]).
 - Human interventions in four classes: approve, reject, approve after changing the arguments, and take over. Give the number of times and the minutes, each with an interval, and do not combine them with the success rate. When the minutes come from a conversion, state the source. Successes in which a person changed arguments or took over are counted separately ([@sec-autonomy-oversight]).
 - The two errors of not asking when it should have and asking when it should not have, counted separately ([@sec-autonomy-oversight]).
 - Interventions of the spotter and emergency stops, counted by category. An emergency stop related to an action is also recorded as a safety event, and near misses are recorded as safety events too ([@sec-autonomy-physical]).
@@ -658,7 +658,7 @@ Use this section when the report tracks frontier capabilities, when a benchmark 
 - The date the data were read, and the scores of the few strongest systems on each benchmark. Give how many tasks all of them complete, some of them complete, and none of them completes. State the limit set in advance for adding new tasks ([@sec-items-saturation], [@sec-measurement-gap-why], [@sec-measurement-gap-progress]).
 - Whether full marks on the tasks are known to be attainable ([@sec-measurement-gap-why]).
 - The cost of building a single task and the cost per trial ([@sec-measurement-gap-why], [@sec-measurement-gap-progress]).
-- When counting how long benchmarks lasted, how those that have not reached the threshold are censored, that is, counted as lasting at least this long. For those reached before publication, give both results, leaving them out and counting them as 0 months ([@sec-measurement-gap-now]).
+- When counting how long benchmarks lasted, how those that have not reached the threshold are censored (counted as lasting at least this long). For those reached before publication, give both results, leaving them out and counting them as 0 months ([@sec-measurement-gap-now]).
 - The anchor model, version, and date of a capability index, and the results by benchmark ([@sec-measurement-gap-directions], [@sec-measurement-gap-progress]).
 - When several benchmarks are combined, whether they measure the same construct, and the reliability computed from the "model × benchmark" interaction. Also the number of models held out for testing, and the interval of τ ([@sec-measurement-gap-directions], [@sec-measurement-gap-progress]).
 
@@ -731,7 +731,7 @@ Date checked: December 16, 2026.
 - **T.1** Same. State the versions of the tools used. See the list and versions of the tools in the core item "Harness and tools" (@tbl-app-b-core).
 - **T.2** Different. The interfaces the tasks need are always available during the evaluation. (This book does not assume that they are. It requires interrupted trials to be counted by cause and entered by a rule.) See the core item "Number of trials", and the item on counting interrupted trials by cause under the environment ([@sec-app-report-environment]).
 - **T.3** Same. When an interface is unavailable, the evaluation can end or handle the error. See the count of infrastructure errors in the core item "Number of trials". See the item under the environment on which interrupted trials count as failures and which are redone after a fix ([@sec-app-report-environment]); that section applies to evaluations with external dependencies, the same scope as this item of ABC. See also the item on trials that were redone and those that were not, under isolation, concurrency, and budget ([@sec-app-report-execution]).
-- **T.4** Same. Residual data and state are cleared between two trials. See the way of resetting under the environment ([@sec-app-report-environment]); that section applies to evaluations run in a sandbox or container, which are exactly the ones that leave residual state behind. See also what was kept, cleared, or restored between trials, under systems under test with memory or online updates ([@sec-app-report-changing-system]).
+- **T.4** Same. Residual data and state are cleared between two trials. See the way of resetting under the environment ([@sec-app-report-environment]); that section applies to evaluations run in a sandbox or container, which are the ones that leave residual state behind. See also what was kept, cleared, or restored between trials, under systems under test with memory or online updates ([@sec-app-report-changing-system]).
 - **T.5** Different. The agent has no access to the reference answers. (This book does not require a report on whether the agent can read the answers. It requires the integrity checks done and their findings, and who can see the answers of a private held-out set. It does so only when the score may come from exploits, leaks, or contamination.) See grader exploits, leaks, and contamination ([@sec-app-report-integrity]).
 - **T.6** Different. The environment does not change over time, for example it does not connect to live websites. (This book allows environments that change, and requires the moment of the snapshot and the dates of the run to be stated. Tasks done additionally in an environment closer to reality are reported separately.) See the core items "Environment" and "Dates of the run", and the item on trade-offs made for reproducibility under the environment ([@sec-app-report-environment]).
 - **T.7** Different. The annotated reference answers have been verified. (This book does not require verification item by item. It requires a report on three things: whether the tasks on which every trial failed were examined one by one, what evidence there is that the remaining ones can be solved, and the results before and after defective tasks were removed.) See the task set ([@sec-app-report-tasks]). See also every case attributed to a task and how it was fixed, under reading transcripts and attributing failures ([@sec-app-report-transcripts]).
@@ -741,7 +741,7 @@ Date checked: December 16, 2026.
 
 ### Outcome validity {#sec-app-report-abc-outcome}
 
-O.a to O.f are mostly requirements on how a grader is designed, which this book deals with in [@sec-code-grading-checks] and [@sec-app-grader-tests]. What the checklist requires to be reported is the result of putting these designs to the test.
+O.a to O.f are mostly requirements on how a grader is designed, which this book deals with in [@sec-code-grading-checks] and [@sec-app-grader-tests]. The checklist requires the results of testing these designs.
 
 Two groups of marks need a reason. The two error rates of a code grader are estimated by having people annotate the output of the grader. This is counted here as people verifying the tests, so O.d.1 is marked the same. O.a.1, O.a.2, O.b.1, and O.g.1 each ask about one specific design of the grader. This book only requires the way of grading, and the error rates these designs cause, to be reported, so they are marked different.
 
@@ -754,9 +754,9 @@ Two groups of marks need a reason. The two error rates of a code grader are esti
 - **O.c.2** Same. The judge model withstands adversarial input and reward hacking. See the item with the score of the injection agent under judge models ([@sec-app-report-judge]).
 - **O.d.1** Same. The unit tests have been verified by people. See the two error rates estimated by human annotation under code graders ([@sec-app-report-code-grader]), and the item on which grading was used besides the hidden tests under coding agents ([@sec-app-report-coding]).
 - **O.d.2** None. Objective metrics such as coverage and cyclomatic complexity (how many paths the code has) ensure the quality of the tests. This book's checklist has no metrics of this kind; the two error rates estimated by human annotation reflect the quality of the tests ([@sec-app-report-code-grader]).
-- **O.e.1** None. Fuzzing, that is, testing with many generated inputs, covers the edge cases. For loopholes in the design see [@sec-code-grading-checks].
+- **O.e.1** None. Fuzzing (testing with many generated inputs) covers the edge cases. For loopholes in the design see [@sec-code-grading-checks].
 - **O.e.2** None. Fuzzing covers the various values, types, and memory layouts of the input; as above.
-- **O.e.3** None. The inputs of the fuzzing really affect the output; as above.
+- **O.e.3** None. The inputs of the fuzzing affect the output; as above.
 - **O.f.1** None. End-to-end tests cover all the relevant parts of the code under test.
 - **O.f.2** Different. End-to-end tests exclude nondeterminism, and the results are repeatable. (This book measures and reports the nondeterminism of the grader as a source of variance.) See sources of variance and conditions ([@sec-app-report-variance]), and the judge model's own stability under judge models ([@sec-app-report-judge]).
 - **O.g.1** Different. The reference final state includes all successful results. (In this book, the false negative rate estimated by human annotation reflects successful final states that were left out.) See the item on the two error rates under code graders ([@sec-app-report-code-grader]).

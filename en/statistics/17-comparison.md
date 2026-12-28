@@ -9,7 +9,7 @@ On September 30, 2026, Michael Hardy, Ruhana Azam, Anka Reuel, Mykel Kochenderfe
 
 It answers with a reliability. A reliability lies between 0 and 1. The closer it is to 1, the less the ranking would change if everything were done again. The method of estimating it is called generalizability theory. [@sec-validity-object] has already introduced the main conclusions:
 
-- When fixed combinations of model and harness are ranked, the reliability is 0.935 to 0.994, which is quite good.
+- When fixed combinations of model and harness are ranked, the reliability is 0.935 to 0.994, which is good.
 - When the models themselves are ranked, it is only 0.148 to 0.841, which is not reliable, and adding tasks does not rescue it.
 
 Here we look at the data the paper used and the recommendations it gives.
@@ -18,7 +18,7 @@ The main analysis uses the data of HAL (Holistic Agent Leaderboard): 9 benchmark
 
 They also compared the harnesses directly. With the same models and the same tasks, does another harness give the same ranking? This agreement is measured by a reliability too, and its estimates (posterior medians) range from 0.151 to 0.852 over the benchmarks. The paper also observes that changing the harness can change which tasks a model completes without raising its total score on the benchmark.
 
-Online-Mind2Web is the most extreme example of why adding tasks is not enough. It already has 300 tasks. Even if tasks of the same kind were added without limit, the reliability of the ranking of models would rise only from 0.148 to 0.153. When the 9 benchmarks are combined for the ranking, the reliability is higher, but the ranks are still uncertain. For many pairs of adjacent models, the posterior probability of which one ranks ahead, that is, the probability computed after seeing the data, is close to one half. This is about the same as tossing a coin.
+Online-Mind2Web is the most extreme example of why adding tasks is not enough. It already has 300 tasks. Even if tasks of the same kind were added without limit, the reliability of the ranking of models would rise only from 0.148 to 0.153. When the 9 benchmarks are combined for the ranking, the reliability is higher, but the ranks are still uncertain. For many pairs of adjacent models, the posterior probability of which one ranks ahead (the probability computed after seeing the data) is close to one half. This is about the same as tossing a coin.
 
 The first of the paper's recommendations is to state whether the object of measurement is the model, or the system made of a model and a harness.
 
@@ -28,7 +28,7 @@ The first of the paper's recommendations is to state whether the object of measu
 The authors remind readers in a footnote that a reliable ranking does not mean reliable scores.
 :::
 
-When a team has two scores, the question it asks most often is which one is better. This question has two halves.
+When a team has two scores, the question it asks most often is which one is better. This question has two parts.
 
 One half is what is being compared. The data of Hardy et al. show that this has to be settled first. The same two scores can be a comparison of two deployment options, and they can also be read as a comparison of two models. The data support the first reading, and often do not support the second.
 
@@ -74,7 +74,7 @@ To extend the conclusion to "harnesses in general", the harnesses have to be tre
 
 This is why [@sec-system-config-harness] says that two harnesses are only the lower limit. With 2, 3, 5, and 10 harnesses, the multiple is 12.71, 4.30, 2.78, and 2.26. A conclusion about models needs about five harnesses or more. They also have to come from the kind to which the conclusion is to be extended, for example all mature product harnesses, or all minimal tool-calling loops.
 
-The data of Hardy et al. are in exactly this situation. Each benchmark has only 2 to 3 harnesses, and the differences between models cannot be separated from the pairing effect. However many tasks there are, the independent harnesses are still those two or three. How to split the variance of the scores is covered in [@sec-variance]. It shows how much comes from the model, how much from the harness, and how much from the particular pairing of the two, which statistics calls their interaction. The larger the interaction, the more harnesses are needed.
+The data of Hardy et al. are in this situation. Each benchmark has only 2 to 3 harnesses, and the differences between models cannot be separated from the pairing effect. However many tasks there are, the independent harnesses are still those two or three. How to split the variance of the scores is covered in [@sec-variance]. It shows how much comes from the model, how much from the harness, and how much from the particular pairing of the two, which statistics calls their interaction. The larger the interaction, the more harnesses are needed.
 
 In actual projects, most decisions need only the first kind of comparison. When the team of the travel booking and customer service project chooses one of two models for its own harness, what it compares is two combinations. One harness is enough, and the conclusion is written as "when paired with our harness". When the robot project compares two policies, the policy is the object.
 
@@ -86,13 +86,13 @@ When two systems do the same tasks, the comparison should be made task by task. 
 
 The unpaired way computes a success rate and a standard error for each of the two systems separately and then adds the two variances. It treats the two groups of results as if they came from two unrelated batches of tasks.
 
-Why is pairing better? Hard tasks are hard for both systems, and easy ones easy for both. Subtracting task by task cancels most of the effect of difficulty, so the differences that are left are less spread out and their mean is more accurate. How spread out the differences are is measured by their variance:
+Pairing is better because hard tasks are hard for both systems, and easy ones easy for both. Subtracting task by task cancels most of the effect of difficulty, so the differences that are left are less spread out and their mean is more accurate. How spread out the differences are is measured by their variance:
 
 $$
 \operatorname{Var}(d) = V_A + V_B - 2r\sqrt{V_A V_B}
 $$
 
-$V_A$ and $V_B$ are the variances between tasks of the per-task success rates of the two systems. r is the per-task correlation of the two. It measures how far the two systems agree on which tasks are hard: 1 means full agreement and 0 means none at all. The formula says that the variance of the difference is the sum of the two variances minus a last term. The more the two systems agree, the more is subtracted. The unpaired calculation lacks the last term.
+$V_A$ and $V_B$ are the variances between tasks of the per-task success rates of the two systems. r is the per-task correlation of the two. It measures how far the two systems agree on which tasks are hard: 1 means full agreement and 0 means none at all. The formula says that the variance of the difference is the sum of the two variances minus a last term. When the two systems agree more, more is subtracted. The unpaired calculation lacks the last term.
 
 Since the two systems mostly agree on what is hard, r is usually positive, and not small. When the two variances are close, the paired standard error is about $\sqrt{1-r}$ times the unpaired one. When r is 0.75 only half of it is left, which is equivalent to getting an interval of the same width with a quarter of the tasks. Miller, writing on statistical methods for evaluating language models, calls this a "free" reduction of variance [@miller2024adding].
 
@@ -127,11 +127,11 @@ In the simulated data of the coding project, $\sigma^2_{\varepsilon} \approx 0.3
 
 **When pairing is impossible.** Some comparisons cannot be paired by their nature, because the two systems did two different sets of tasks. An example is a human baseline from someone else's paper compared with one's own agent. The two groups can then only be treated as independent samples. For the difference between two independent success rates there is the Newcombe interval used in [@sec-code-grading-rates], which is composed of the Wilson intervals of the two rates.
 
-The price is high. [@sec-human-grading-baselines] imagined a human baseline: 20 tasks, of which people complete 13, or 65%. Suppose the agent completes 14 of another 20 tasks, or 70%, a difference of 5 percentage points. The Newcombe interval is −22.6 to +31.7.
+The cost is high. [@sec-human-grading-baselines] imagined a human baseline: 20 tasks, of which people complete 13, or 65%. Suppose the agent completes 14 of another 20 tasks, or 70%, a difference of 5 percentage points. The Newcombe interval is −22.6 to +31.7.
 
 If the agent does the same 20 tasks that the people did, the comparison can be paired task by task. But on each task the people have only one 0 or 1, and how much the interval narrows depends on how many tasks the two have different results on:
 
-- only 3 differ (2 completed by the agent but not by the people, and 1 the other way round): the paired interval is about −13.4 to +23.4;
+- only 3 differ (2 completed by the agent but not by the people, and 1 the reverse): the paired interval is about −13.4 to +23.4;
 - 7 differ (4 and 3): the paired interval is about −23.3 to +33.3, much the same as without pairing.
 
 In both cases the interval contains 0 and is more than 36 percentage points wide. To say that the agent "surpassed people" takes many more tasks.
@@ -145,7 +145,7 @@ In both cases the interval contains 0 and is more than 36 percentage points wide
 | Two systems, superiority | Adopt the new version only if it is better | The whole 95% interval of the per-task difference is above 0 |
 | Two systems, non-inferiority | Adopt it if it is not worse than the old version by more than the margin | The lower end of the same interval is above the negative of the margin |
 | Two systems, different tasks | Same as above | The Newcombe interval of the difference between two independent proportions, much wider |
-| Many pairs of systems | Find the pairs that really differ | Pair each one, then apply the Holm or BH correction |
+| Many pairs of systems | Find the pairs that in fact differ | Pair each one, then apply the Holm or BH correction |
 | Looking as you go | Stop as soon as there is a conclusion | A confidence sequence, or a number of looks fixed in advance |
 :::
 
@@ -172,11 +172,11 @@ With only the 60 tasks at hand, the power to detect 5 points is about 30%. The m
 - 5 trials per task: about 228 tasks, 2,280 trials;
 - 10 trials per task: about 129 tasks, 2,580 trials.
 
-The number of trials per task goes up ten times and the number of tasks goes down to an eighth. Yet the total number of trials does not fall; it even rises a little. The reason is that the noise of a single trial makes up the great majority here. As long as K is not large, $\sigma^2_{\varepsilon}/K$ is far larger than $\sigma^2_{\Delta}$. What matters then is the total number of trials, and an extra trial is about as useful on an old task as on a new one.
+The number of trials per task goes up ten times and the number of tasks goes down to an eighth. Yet the total number of trials does not fall; it even rises a little. The reason is that the noise of a single trial makes up the great majority here. As long as K is not large, $\sigma^2_{\varepsilon}/K$ is far larger than $\sigma^2_{\Delta}$. Then only the total number of trials matters, and an extra trial is about as useful on an old task as on a new one.
 
 With infinitely many trials only the part between tasks is left, and about 30 tasks are needed. But the estimate of $\sigma^2_{\Delta}$ is very rough, and this number can only serve as a rough estimate of the lower limit. Which combination costs least depends on what it costs to write a task compared with running a trial. [@sec-one-system] covers how to compute this allocation. When two systems are compared, the single-trial variance there is replaced by $\sigma^2_{\varepsilon}$, and the variance between tasks by $\sigma^2_{\Delta}$.
 
-How many does it take without pairing? With the same design, about 856 tasks, 3.8 times as many as with pairing. When [@sec-agent-vs-model] said that a difference of a few percentage points takes several hundred tasks, it meant the number after pairing.
+Without pairing, the same design takes about 856 tasks, 3.8 times as many as with pairing. When [@sec-agent-vs-model] said that a difference of a few percentage points takes several hundred tasks, it meant the number after pairing.
 
 Miller gave a worked example of the same form. Let the result of each question have no randomness (variance within questions 0) and take 1/9 as the variance of the per-question difference. Detecting 3 percentage points then takes about 969 questions. The paper explains that these parameters are made up but reasonable, and on that basis recommends that new evaluations have at least 1,000 questions [@miller2024adding].
 
@@ -208,7 +208,7 @@ An interval that excludes 0 is called statistically significant: if the two syst
 
 @fig-c17-verdicts shows five comparisons set for illustration, with a margin of 3 percentage points:
 
-- The interval of A is entirely above +3: significant, and the improvement is indeed large enough.
+- The interval of A is entirely above +3: significant, and the improvement is large enough.
 - The interval of B lies between 0 and +3: significant, but the improvement is not enough to be worth the change. This result is common on large benchmarks with several thousand tasks; with enough tasks, any tiny difference is significant.
 - The interval of C runs from −2 to +10: not significant, but it does not show that the two versions are the same. The improvement may be 0, and it may also be 10 points. This is insufficient power.
 - The interval of D lies between −3 and +3: not significant either, but this is a definite conclusion. The difference is within the margin and can be ignored.
@@ -233,7 +233,7 @@ One cannot even say that it is not worse than the old version. By the non-inferi
 
 When the true effect is 2.8 standard errors, the power is 80%. The exaggeration ratio is then about 1.12 and the probability of a Type S error about 1.2 × 10⁻⁶, both small. The exaggeration ratio starts to be a problem when the power is below 50%, and below 10% the sign starts to be unreliable too.
 
-The robot project is an example. P3+ is 14.3 percentage points higher than P3, with an interval of 4.9 to 23.8, which is significant. The true gain in the generative model is 5.2 points, and by the $s_d = 0.253$ at hand the power of 30 tasks to detect it is about 20%. At this power the average exaggeration ratio of significant results is about 2.2, and this time it happened to be 2.7. The true value lies within the interval, so the interval is not wrong. What is wrong is to report only the point estimate of 14.3, that is, the single number, or to use it to plan the next step.
+The robot project is an example. P3+ is 14.3 percentage points higher than P3, with an interval of 4.9 to 23.8, which is significant. The true gain in the generative model is 5.2 points, and by the $s_d = 0.253$ at hand the power of 30 tasks to detect it is about 20%. At this power the average exaggeration ratio of significant results is about 2.2, and this time it happened to be 2.7. The true value lies within the interval, so the interval is not wrong. The mistake is to report only the point estimate of 14.3 (the single number), or to use it to plan the next step.
 
 So when reporting a comparison, write the difference and the interval first, and then the margin and the conclusion read against it. For a significant result with low power, note that the estimate may be too large, and check it with more tasks in the next round.
 
@@ -241,21 +241,21 @@ So when reporting a comparison, write the difference and the interval first, and
 
 Comparing six systems two by two gives 15 pairs, and doing this many comparisons at the same time is called multiple comparisons. With a 95% interval for each pair, the probability of a wrong call on any one pair of equal systems is 5%. The probability of at least one wrong call among the 15 pairs is much larger. This probability is called the family-wise error rate (FWER), where the "family" is the set of comparisons done together.
 
-If the 15 comparisons were mutually independent, the probability of no wrong call at all would be 0.95¹⁵, and the family-wise error rate 1 − 0.95¹⁵, about 54%. Pairwise comparisons share systems and tasks and are positively correlated, so it is actually somewhat smaller. The lower half of @fig-c17-pairs measures it on simulated data. It takes 6 systems with exactly the same true success probabilities, resamples 60 tasks each time with 5 trials per system and task, and simulates this 2,000 times. Without correction, 38.1% of the simulations call at least one pair "different".
+If the 15 comparisons were mutually independent, the probability of no wrong call at all would be 0.95¹⁵, and the family-wise error rate 1 − 0.95¹⁵, about 54%. Pairwise comparisons share systems and tasks and are positively correlated, so it is actually somewhat smaller. The lower half of @fig-c17-pairs measures it on simulated data. It takes 6 systems with the same true success probabilities, resamples 60 tasks each time with 5 trials per system and task, and simulates this 2,000 times. Without correction, 38.1% of the simulations call at least one pair "different".
 
 ```{figure}
 //| figure: c17-pairs
 //| label: fig-c17-pairs
-//| fig-cap: "Fifteen comparisons at once (simulated data). In the upper plot each row is one pair of the six base systems; the thick line is the 95% interval of the per-task paired difference, the thin line is the interval widened by Bonferroni (level 1 − 0.05/15), and the short vertical line is the true difference of the generative model on these tasks. Rows are sorted by p-value, filled points are the pairs that the chosen rule calls different, and each row also gives the original and the corrected p-value. The lower plot is the share of cases in which each rule calls at least one pair 'different' on 6 truly equal systems, with 95% Wilson intervals; the dashed line is 5%. Switch the rule and the project."
+//| fig-cap: "Fifteen comparisons at once (simulated data). In the upper plot each row is one pair of the six base systems; the thick line is the 95% interval of the per-task paired difference, the thin line is the interval widened by Bonferroni (level 1 − 0.05/15), and the short vertical line is the true difference of the generative model on these tasks. Rows are sorted by p-value, filled points are the pairs that the chosen rule calls different, and each row also gives the original and the corrected p-value. The lower plot is the share of cases in which each rule calls at least one pair 'different' on 6 systems with equal true success rates, with 95% Wilson intervals; the dashed line is 5%. Switch the rule and the project."
 ```
 
 **Ways to correct.** To correct is to ask more of each pair, the more pairs there are. Let there be m comparisons and an overall error level α, here 0.05. Three ways are common:
 
-- The Bonferroni correction is the simplest: use the level α/m for each comparison, that is, multiply each p-value by m and compare it with 0.05. The probability of at least one error is at most the sum of the probabilities of each error (the union bound). So the family-wise error rate is at most α.
+- The Bonferroni correction is the simplest: use the level α/m for each comparison (multiply each p-value by m and compare it with 0.05). The probability of at least one error is at most the sum of the probabilities of each error (the union bound). So the family-wise error rate is at most α.
 - Holm's stepwise procedure [@holm1979simple] also controls the family-wise error rate and has higher power. Sort the p-values from smallest to largest. Compare the smallest with α/m, the second smallest with α/(m − 1), and so on, and stop at the first one that is not significant.
 - The procedure of Benjamini and Hochberg (BH) controls another quantity, the false discovery rate (FDR): the expected share of wrong calls among the pairs called different. When all pairs are the same it equals the family-wise error rate, and otherwise it is smaller, so its power is higher [@benjamini1995controlling].
 
-When all systems are the same, Holm calls at least one pair exactly as often as Bonferroni, 4.5% for both in the figure. For BH it is 5.0%. When some pairs really differ, Holm calls more of them than Bonferroni.
+When all systems are the same, Holm calls at least one pair as often as Bonferroni, 4.5% for both in the figure. For BH it is 5.0%. When some pairs do differ, Holm calls more of them than Bonferroni.
 
 **On the simulated data.** For the six systems of the coding project, in these data no pair has a true difference of 0. Of the 15 pairs, 11 are significant without correction, 9 after the BH correction, and 6 after the Bonferroni and Holm corrections. For the 5 pairs removed by the Holm correction, the absolute true differences are between 1.7 and 13.6 percentage points. These differences do exist, and missing them is the price of the correction.
 
@@ -274,9 +274,9 @@ The reading on its own and the corrected reading are both right; they answer dif
 - When a few candidates worth a closer look are to be selected from many, use the false discovery rate. An example is picking a few of twenty prompt variants for the next round of evaluation: one or two wrong ones do little harm, and missing good ones costs more.
 - When what is wanted is a complete ranking instead of comparisons of a number of pairs, use the Bradley-Terry model of [@sec-human-grading-pairwise]. It gives the strength and the rank range of each system.
 
-**Several constraint metrics.** The decision rule of [@sec-metrics-set] requires the primary metric to be non-inferior and two or three constraint metrics all to stay within their limits. Release is allowed only when all of these are met. It also mentions that the more constraints there are, the easier it is for one of them to go over the limit by chance. There are two ways to write such a rule, and they have to be looked at separately.
+**Several constraint metrics.** The decision rule of [@sec-metrics-set] requires the primary metric to be non-inferior and two or three constraint metrics all to stay within their limits. Release is allowed only when all of these are met. It also mentions that with more constraints, one of them more easily goes over the limit by chance. There are two ways to write such a rule, and they have to be looked at separately.
 
-The first is "every constraint has to be shown to hold", for example that the one-sided 95% upper bound of the error rate is below 1%. For a version that really violates a constraint to pass the gate, the test of that constraint has to pass by chance. The probability of this is at most the error rate of that single test, so no correction is needed. The price falls on power. If each constraint has a 90% chance of being shown to hold, the chance that all three pass is only 0.9³, about 73%. A version that is in fact acceptable then has more than a one in four chance of being blocked. For the three together to have a 90% chance of passing, each needs a power of about 96.5%, which takes more tasks.
+The first is "every constraint has to be shown to hold", for example that the one-sided 95% upper bound of the error rate is below 1%. For a version that does violate a constraint to pass the gate, the test of that constraint has to pass by chance. The probability of this is at most the error rate of that single test, so no correction is needed. The cost is lower power. If each constraint has a 90% chance of being shown to hold, the chance that all three pass is only 0.9³, about 73%. A version that is in fact acceptable then has more than a one in four chance of being blocked. For the three together to have a 90% chance of passing, each needs a power of about 96.5%, which takes more tasks.
 
 The second is "block if any constraint gets significantly worse", with a one-sided 2.5% test for each. A version that has not changed in any respect is falsely blocked with a probability of 1 − 0.975³, about 7.3%, with three constraints, and about 22% with ten. This way needs a correction such as Holm's. The two ways err in opposite directions, and the rule has to state which one it is.
 
@@ -284,9 +284,9 @@ The second is "block if any constraint gets significantly worse", with a one-sid
 
 On a real robot one trial is counted in minutes, and someone also has to reset the scene. It is then natural to want to look as you go: do a pair, look at the interval, and stop once it excludes 0. A comparison of this kind, which follows a rule written down in advance and may stop at any time, is called a sequential comparison.
 
-The trouble is that every look is one more chance to see "excludes 0" by accident. Checking one system against a threshold in this way has the same effect, as [@sec-one-system] explained: the probability of a wrong call grows with every look. That chapter gave a method with three looks fixed in advance. With two systems the problem is the same, and it is met more easily, because how much two systems differ is even harder to estimate in advance.
+But every look is one more chance to see "excludes 0" by accident. Checking one system against a threshold in this way has the same effect, as [@sec-one-system] explained: the probability of a wrong call grows with every look. That chapter gave a method with three looks fixed in advance. With two systems the problem is the same, and it is met more easily, because how much two systems differ is even harder to estimate in advance.
 
-@fig-c17-sequential demonstrates this on the simulated data of the robot project. One step is one pair of trials: draw one of the 30 tasks at random, and let each of the two policies do it once. First look at the case where the two policies are exactly the same (P3 against P3), so that every stop is a wrong call. From pair 10 on, look at an ordinary 95% interval after every pair, and stop as soon as it excludes 0. By pair 30, 23% of the simulated evaluations have already stopped wrongly, and 32% by pair 100. By pair 1,500, half of the evaluations have announced a difference that does not exist.
+@fig-c17-sequential demonstrates this on the simulated data of the robot project. One step is one pair of trials: draw one of the 30 tasks at random, and let each of the two policies do it once. First look at the case where the two policies are identical (P3 against P3), so that every stop is a wrong call. From pair 10 on, look at an ordinary 95% interval after every pair, and stop as soon as it excludes 0. By pair 30, 23% of the simulated evaluations have already stopped wrongly, and 32% by pair 100. By pair 1,500, half of the evaluations have announced a difference that does not exist.
 
 ```{figure}
 //| figure: c17-sequential
@@ -296,7 +296,7 @@ The trouble is that every look is one more chance to see "excludes 0" by acciden
 
 **Confidence sequences.** The solution is an interval that holds at every moment. A confidence sequence is a series of intervals, one after every pair. They cover the true value simultaneously with 95% probability, however many times one looks and at whichever look one stops [@howard2021time]. The survey by Ramdas et al. calls methods of this kind anytime-valid inference: a confidence sequence still holds under continuous looking and arbitrary stopping [@ramdas2023game].
 
-One of its constructions can be understood as betting. Imagine a gambler who does not believe that "the two policies do not differ". At every pair of results they stake part of the capital in hand, and the share they stake is decided only by the results so far. If the two policies are really the same, the game is fair to the gambler, and the capital is unlikely to rise very high. The probability that it ever rises to 40 times is at most one in forty, however long they play. This is Ville's inequality. So once the capital has risen to 40 times, there is reason to say that the two policies differ. A two-sided comparison takes two gamblers, one betting that the new policy is better and one that it is worse, each with a threshold of 40 times. Together the probability of a wrong call is at most 5%.
+One of its constructions can be understood as betting. Imagine a gambler who does not believe that "the two policies do not differ". At every pair of results they stake part of the capital in hand, and the share they stake is decided only by the results so far. If the two policies are in fact the same, the game is fair to the gambler, and the capital is unlikely to rise very high. The probability that it ever rises to 40 times is at most one in forty, however long they play. This is Ville's inequality. So once the capital has risen to 40 times, there is reason to say that the two policies differ. A two-sided comparison takes two gamblers, one betting that the new policy is better and one that it is worse, each with a threshold of 40 times. Together the probability of a wrong call is at most 5%.
 
 `compare.py --sequential` implements a betting confidence sequence of this kind, with the way of betting taken from Waudby-Smith and Ramdas [@waudbysmith2024estimating]. In the figure, when the two policies are the same, it stops wrongly within 1,500 pairs in 2.2% of cases.
 
@@ -306,7 +306,7 @@ One of its constructions can be understood as betting. Imagine a gambler who doe
 - When the assumption is smaller than the true difference, going sequentially saves a lot. Take P1 and P2 again, but plan more conservatively, for an assumed 5 points, and the fixed sample takes 1,099 pairs. The confidence sequence stops earlier in 99% of the simulations, still with a median of 312, saving about 70%. The true difference between P3+ and P2 is 18.9 points. Planned for 10 points it takes 307 pairs, and the median of the confidence sequence is 86 pairs, also a saving of about 70%.
 - When the assumption is larger than the true difference, both ways do badly. P3+ and P3 differ by only 5.2 points. The 284 pairs planned for 10 points have a power of only 31%, and the confidence sequence too stops within 1,500 pairs in only 61% of cases.
 
-So a sequential method saves in the cases where the true difference is larger than the one assumed in planning. When one does not know in advance how large the difference is, this is exactly its use. There is no need to pay for all the trials of the worst case as protection against a small difference. When the difference is large it stops early, and when it is small, a few extra looks do not lead to a wrong call.
+So a sequential method saves in the cases where the true difference is larger than the one assumed in planning. It is useful when one does not know in advance how large the difference is. There is no need to pay for all the trials of the worst case as protection against a small difference. When the difference is large it stops early, and when it is small, a few extra looks do not lead to a wrong call.
 
 **The results of Snyder et al.** Snyder et al. proposed a sequential method for comparing robot policies, whose construction is also a betting one. The capital is multiplied at every pair by a factor that depends on the difference of its results, and the test stops when it reaches 1/α. They report two numbers in the abstract. Compared with standard batch methods, the number of evaluations is reduced by up to 70%. Compared with existing sequential methods designed for success-or-failure outcomes, it is reduced by up to 50% [@snyder2026binary]. A batch method fixes the number of trials in advance and looks only when all of them are done.
 
@@ -320,9 +320,9 @@ With success-or-failure outcomes only, the saving is 25% to 35%. On real robots 
 
 They mention that evaluations of robot manipulation often have only 10 to 60 trials, and the light band in the figure is this range. Within it a confidence sequence can seldom stop. When the difference is around 10 percentage points, about 6% of the simulations stop within 60 pairs, and even when it is close to 19 points only about 30% do. For what a small number of trials can show, [@sec-one-system] gave the thresholds.
 
-**A few looks fixed in advance.** When there is no need to stop at any time, one can look only at a few points fixed in advance. An example is one look after a third, one after two thirds, and one after all of the tasks. What one looks at is the z statistic of the per-task difference, the mean difference divided by its standard error. It says how many standard errors the mean difference is away from 0. The thresholds of the three looks are 3.471, 2.454, and 2.004, strict first and looser later, and the evaluation stops as soon as one is crossed. These are boundaries of the O'Brien-Fleming type [@obrien1979multiple]. [@sec-one-system] used the same shape for one system, where a one-sided 5% gave 2.961, 2.094, and 1.710. When two systems are compared, the statistic becomes that of the paired difference, and 2.5% per side gives the three numbers above.
+**A few looks fixed in advance.** When there is no need to stop at any time, one can look only at a few points fixed in advance. An example is one look after a third, one after two thirds, and one after all of the tasks. Each look uses the z statistic of the per-task difference, the mean difference divided by its standard error. It says how many standard errors the mean difference is away from 0. The thresholds of the three looks are 3.471, 2.454, and 2.004, strict first and looser later, and the evaluation stops as soon as one is crossed. These are boundaries of the O'Brien-Fleming type [@obrien1979multiple]. [@sec-one-system] used the same shape for one system, where a one-sided 5% gave 2.961, 2.094, and 1.710. When two systems are compared, the statistic becomes that of the paired difference, and 2.5% per side gives the three numbers above.
 
-When the two systems are truly the same, the three looks together announce "the new version is better" with a probability of 2.5%. This is the same as one side of a 95% interval looked at only once. When both directions are to be checked, the other side uses the same boundaries, and together they make 5%. The price is small. In a comparison whose maximum number of tasks is set for 80% power, the power falls to about 79%. When the true difference equals the value assumed in planning, only about 84% of the tasks are used on average.
+When the two systems are in fact the same, the three looks together announce "the new version is better" with a probability of 2.5%. This is the same as one side of a 95% interval looked at only once. When both directions are to be checked, the other side uses the same boundaries, and together they make 5%. The cost is small. In a comparison whose maximum number of tasks is set for 80% power, the power falls to about 79%. When the true difference equals the value assumed in planning, only about 84% of the tasks are used on average.
 
 It is cheaper than a confidence sequence, but how to look has to be fixed in advance. One may not add a look or extend the evaluation on the spot. The advanced section of this chapter derives how the boundaries are determined and how the 2.5% is divided over the three looks.
 
@@ -330,7 +330,7 @@ It is cheaper than a confidence sequence, but how to look has to be fixed in adv
 
 ## Pairing within blocks {#sec-comparison-blocks}
 
-[@sec-environments-physical] explained that trials on a real robot can neither be seeded nor stored as snapshots. The objects are never placed in exactly the same way, the lighting changes with time, and the motors heat up. The remedy is to group trials from the same period, with the same set of objects and the same operator, into a block. Within the block the two systems alternate in an order such as ABBA or BAAB. Here we cover how to use the blocks in the analysis.
+[@sec-environments-physical] explained that trials on a real robot can neither be seeded nor stored as snapshots. The objects are never placed in the same way twice, the lighting changes with time, and the motors heat up. The remedy is to group trials from the same period, with the same set of objects and the same operator, into a block. Within the block the two systems alternate in an order such as ABBA or BAAB. Here we cover how to use the blocks in the analysis.
 
 Imagine a case set for illustration: the robot runs continuously for a day and its motors gradually heat up. The success rate falls linearly by 12 percentage points from morning to evening.
 
@@ -342,7 +342,7 @@ The unit of comparison then becomes the block. Compute one difference per block,
 
 - with 6 blocks (8 pairs per block) the quantile is 2.57, and the interval is about 31% wider than one computed by the normal approximation;
 - with 12 blocks it is 2.20, about 12% wider;
-- with 24 blocks (2 pairs per block, exactly one ABBA) it is 2.07, about 6% wider.
+- with 24 blocks (2 pairs per block, one ABBA) it is 2.07, about 6% wider.
 
 Once the block differences are averaged, the total amount of information hardly depends on how the blocks are divided. Only this quantile changes, so blocks should rather be short and many.
 
@@ -350,7 +350,7 @@ Nor may a block be too long. In AutoEval, mentioned in [@sec-environments-physic
 
 It is not only real robots that need this. For a model called through an API, the load and the faults on the server side change with time. Anthropic observed informally that the success rate fluctuates with the time of day, as [@sec-environments-limits] mentioned. When two such systems are compared, they should be run alternately within the same time window, instead of one being measured today and the other tomorrow. Shared seeds in a simulated environment are the extreme case of the same idea: every pair of trials is a block.
 
-Block designs and sequential methods can be used together: a step is then a block and no longer an arbitrary pair of trials. Blocks are approximately independent of one another, and the confidence sequence is updated block by block. The price is that there are fewer steps and that it stops later.
+Block designs and sequential methods can be used together: a step is then a block and no longer an arbitrary pair of trials. Blocks are approximately independent of one another, and the confidence sequence is updated block by block. But there are fewer steps, and it stops later.
 
 ## Non-inferiority and regression gates {#sec-comparison-noninferiority}
 
@@ -371,9 +371,9 @@ First, the conclusion of a regression set usually holds only for this set of tas
 
 In the simulated data of the coding project, with 60 tasks and 5 trials each, the half-width of the interval is about 6.5 percentage points. It is about 7.0 when the conclusion is extended to tasks of the same kind (both use the t quantile with 59 degrees of freedom). Here $\sigma^2_{\Delta}$ is very small, so the two do not differ much. The conclusion of the gate has to be written as "no regression on the regression set".
 
-Second, comparing only with the previous version lets quality slide down bit by bit. Suppose each version is only required not to be worse than the previous one by more than 3 percentage points. Each may then quietly lose a point or two within the margin and pass the gate every time. After five versions it may have lost 5 to 10 points relative to the original version. This is a reminder that this book gives by arithmetic. The gate should compare against a fixed anchor version, for example the version that passed the last full evaluation, with which all later versions are compared. When the anchor version is replaced, do a full evaluation again.
+Second, comparing only with the previous version lets quality slide down bit by bit. Suppose each version is only required not to be worse than the previous one by more than 3 percentage points. Each may then lose a point or two within the margin and pass the gate every time, without anyone noticing. After five versions it may have lost 5 to 10 points relative to the original version. This is a reminder that this book gives by arithmetic. The gate should compare against a fixed anchor version, for example the version that passed the last full evaluation, with which all later versions are compared. When the anchor version is replaced, do a full evaluation again.
 
-Third, the gate has to be able to detect a regression. The FDA guidance calls this assay sensitivity: if a trial cannot detect even a difference that really exists, its "no difference" shows nothing. On some tasks in the regression set both versions always succeed, so the difference is always 0 and its variance is 0 too. Such tasks only make the gate easier to pass. A regression set therefore has to keep the tasks that can tell the old and new versions apart; [@sec-items] covers how to find them at the level of items. The most direct way to check the sensitivity is to put a version known to be worse through the gate as a control and see whether the gate blocks it.
+Third, the gate has to be able to detect a regression. The FDA guidance calls this assay sensitivity: if a trial cannot detect even a real difference, its "no difference" shows nothing. On some tasks in the regression set both versions always succeed, so the difference is always 0 and its variance is 0 too. Such tasks only make the gate easier to pass. A regression set therefore has to keep the tasks that can tell the old and new versions apart; [@sec-items] covers how to find them at the level of items. The most direct way to check the sensitivity is to put a version known to be worse through the gate as a control and see whether the gate blocks it.
 
 ::: {.principle}
 **Question**: Is the difference between the scores of two systems real, and what is it about?
@@ -431,9 +431,9 @@ $$
 \frac{\operatorname{Var}(d_t)}{V_A + V_B} = 1 - \frac{2r\sqrt{V_A V_B}}{V_A + V_B},
 $$
 
-which is $1 - r$ when $V_A = V_B$, with a ratio of standard errors of $\sqrt{1 - r}$. When $V_A \ne V_B$, $2\sqrt{V_A V_B} \le V_A + V_B$, and for r ≥ 0 the ratio is not less than $1 - r$: the more the spreads of the two systems differ, the less pairing saves.
+which is $1 - r$ when $V_A = V_B$, with a ratio of standard errors of $\sqrt{1 - r}$. When $V_A \ne V_B$, $2\sqrt{V_A V_B} \le V_A + V_B$, and for r ≥ 0 the ratio is not less than $1 - r$: when the spreads of the two systems differ more, pairing saves less.
 
-The correlation has two sources. The first is the difficulty of the tasks, which acts on both systems, that is, $\operatorname{Cov}_t(p_{At}, p_{Bt})$. The second is the covariance $c_t$ between the trials of a pair brought by shared seeds, which can be used only when the pairing goes down to the level of trials. The correlation also changes with K. The larger K, the smaller the trial term in $V_s$, and the closer r is to the correlation between the true success probabilities of the two systems. In the coding project of the companion simulated data, the correlation between the observed per-task means is 0.74 and that between the true success probabilities is 0.945. The gap comes from the noise of 5 trials.
+The correlation has two sources. The first is the difficulty of the tasks, which acts on both systems ($\operatorname{Cov}_t(p_{At}, p_{Bt})$). The second is the covariance $c_t$ between the trials of a pair brought by shared seeds, which can be used only when the pairing goes down to the level of trials. The correlation also changes with K. The larger K, the smaller the trial term in $V_s$, and the closer r is to the correlation between the true success probabilities of the two systems. In the coding project of the companion simulated data, the correlation between the observed per-task means is 0.74 and that between the true success probabilities is 0.945. The gap comes from the noise of 5 trials.
 
 **Estimation.** The differences of a pair of trials $e_{tk} = y_{Btk} - y_{Atk}$ are independent and identically distributed given the task, with variance $e_t$. So take the sample variance of $e_{tk}$ within each task and average it over the tasks. The result is an unbiased estimate of $\sigma^2_{\varepsilon}$ (it takes at least two pairs per task). The sample variance $s_d^2$ of the per-task differences is an unbiased estimate of $\sigma^2_{\Delta} + \sigma^2_{\varepsilon}/K$, so
 
@@ -476,7 +476,7 @@ $$
 \end{aligned}
 $$
 
-Treating K as a continuous variable, differentiating, and setting the derivative to 0 gives $K^{*} = \sqrt{c\,\sigma^2_{\varepsilon}/(2\sigma^2_{\Delta})}$. This has the same form as the result of [@sec-one-system] for allocating the budget of one system. The variance between tasks is replaced by $\sigma^2_{\Delta}$, the variance of a single trial by $\sigma^2_{\varepsilon}$, and the cost of trials per task is doubled because there are two systems. The more it costs to write a task, and the noisier the trials, the more trials each task should get.
+Treating K as a continuous variable, differentiating, and setting the derivative to 0 gives $K^{*} = \sqrt{c\,\sigma^2_{\varepsilon}/(2\sigma^2_{\Delta})}$. This has the same form as the result of [@sec-one-system] for allocating the budget of one system. The variance between tasks is replaced by $\sigma^2_{\Delta}$, the variance of a single trial by $\sigma^2_{\varepsilon}$, and the cost of trials per task is doubled because there are two systems. When tasks cost more to write and trials are noisier, each task should get more trials.
 
 Work it out with the simulated data of the coding project, for detecting 5 percentage points. Let writing one task cost as much as 10 trials, and compute the number of tasks needed and the total cost for every K from 1 to 100. The cheapest is K = 14 with 100 tasks, and the formula gives 13.0. When writing one task costs as much as 1 trial, the cheapest is K = 4 with 277 tasks.
 
@@ -490,7 +490,7 @@ $$
 
 the same as the formula for superiority, only with δ replaced by the margin m. This is where the 817 tasks of [@sec-decisions-order] come from.
 
-When the new version is in fact worse than the old one by Δ₀ (0 < Δ₀ < m), the mean becomes $(m - \Delta_0)\sqrt n/\sigma_d$. The number of tasks needed grows, in inverse proportion to $(m - \Delta_0)^2$. For the travel project with a margin of 3 percentage points and a new version that is really worse by 1 point, it takes about 1,837 tasks, 2.2 times 817. So the number of tasks computed for two equally good versions gives too little power when the new version is slightly worse. When the true level of the new version is uncertain, it is safer to plan for a value that is slightly worse.
+When the new version is in fact worse than the old one by Δ₀ (0 < Δ₀ < m), the mean becomes $(m - \Delta_0)\sqrt n/\sigma_d$. The number of tasks needed grows, in inverse proportion to $(m - \Delta_0)^2$. For the travel project with a margin of 3 percentage points and a new version that is in fact worse by 1 point, it takes about 1,837 tasks, 2.2 times 817. So the number of tasks computed for two equally good versions gives too little power when the new version is slightly worse. When the true level of the new version is uncertain, it is safer to plan for a value that is slightly worse.
 
 **How the error of $s_d$ carries over to n.** Under the normal approximation the relative standard error of $s_d^2$ is about $\sqrt{2/(n_0 - 1)}$, where $n_0$ is the number of tasks used to estimate it. The relative standard error of $s_d$ is about half of that, $1/\sqrt{2(n_0 - 1)}$. Since n is proportional to $s_d^2$, the relative error of the computed number of tasks is about $\sqrt{2/(n_0 - 1)}$. That is about 18% with 60 tasks and about 32% with 20 tasks.
 
@@ -520,7 +520,7 @@ There are m null hypotheses $H_1, \dots, H_m$, of which $m_0$ are true, and the 
 
 The proof that it controls the family-wise error rate: let the first true null hypothesis to be rejected be in position j. The j − 1 rejected before it are all false null hypotheses, of which there are at most $m - m_0$, so $j \le m - m_0 + 1$. Its being rejected means that $p_{(j)} \le \alpha/(m - j + 1) \le \alpha/m_0$. Making a family-wise error therefore implies that some true null hypothesis has a p-value of at most $\alpha/m_0$. By the union bound the probability of that is at most $m_0 \cdot \alpha/m_0 = \alpha$.
 
-When all null hypotheses are true, the event that Holm rejects at least one is $p_{(1)} \le \alpha/m$, the same as for Bonferroni. This is why the shares of the two in the lower plot of @fig-c17-pairs are exactly the same. The Holm-corrected p-value is $\max_{i \le j}\min(1, (m - i + 1)p_{(i)})$, and this is what `compare.py --pairs` prints.
+When all null hypotheses are true, the event that Holm rejects at least one is $p_{(1)} \le \alpha/m$, the same as for Bonferroni. This is why the shares of the two in the lower plot of @fig-c17-pairs are the same. The Holm-corrected p-value is $\max_{i \le j}\min(1, (m - i + 1)p_{(i)})$, and this is what `compare.py --pairs` prints.
 
 **Benjamini-Hochberg.** Let R be the number of rejections and V the number of true null hypotheses among them; the false discovery rate is $\operatorname{E}(V/\max(R, 1))$. The procedure is to find the largest j with $p_{(j)} \le j\alpha/m$ and reject $H_{(1)}, \dots, H_{(j)}$. Benjamini and Hochberg proved that when the test statistics are mutually independent, this procedure keeps the false discovery rate at or below α. When all null hypotheses are true V = R, and the false discovery rate equals the family-wise error rate; otherwise it is smaller [@benjamini1995controlling].
 
@@ -534,9 +534,9 @@ Pairwise comparisons share systems and tasks, and their statistics are not indep
 
 Applied to the success-or-failure outcomes of two systems, only the pairs in which the two results differ carry information. Let q be the probability that B succeeds in such a pair; the null hypothesis is q = 1/2 and the alternative $q = q_1$. The SPRT requires an alternative to be specified in advance. Its average sample size is largest when the true difference lies between the null hypothesis and the alternative that was set.
 
-Ramdas et al. point out that Wald's test is in essence the likelihood ratio of a simple null hypothesis against a simple alternative [@ramdas2023game]. Among the methods compared by Snyder et al., STEP is a sequential test designed for success-or-failure outcomes. The authors report that in simulations with such outcomes it is optimal, as expected [@snyder2026binary].
+Ramdas et al. point out that Wald's test is the likelihood ratio of a simple null hypothesis against a simple alternative [@ramdas2023game]. Among the methods compared by Snyder et al., STEP is a sequential test designed for success-or-failure outcomes. The authors report that in simulations with such outcomes it is optimal, as expected [@snyder2026binary].
 
-**Ville's inequality.** Let $M_0 = 1$ and let $M_n \ge 0$ be a nonnegative supermartingale with respect to the data, that is, $\operatorname{E}(M_{n+1} \mid x_1, \dots, x_n) \le M_n$: given the data so far, the next step is not expected to be larger. Then for any c > 0, $P(\exists n: M_n \ge c) \le 1/c$.
+**Ville's inequality.** Let $M_0 = 1$ and let $M_n \ge 0$ be a nonnegative supermartingale with respect to the data, which means $\operatorname{E}(M_{n+1} \mid x_1, \dots, x_n) \le M_n$: given the data so far, the next step is not expected to be larger. Then for any c > 0, $P(\exists n: M_n \ge c) \le 1/c$.
 
 Proof: let τ be the first time $M_n$ reaches c. For any N, $\tau \wedge N$ is a bounded stopping time, and by the optional stopping theorem $\operatorname{E}(M_{\tau \wedge N}) \le M_0 = 1$. Since $M_{\tau \wedge N} \ge c \cdot \mathbf 1\{\tau \le N\}$, $P(\tau \le N) \le 1/c$, and letting N → ∞ gives the result.
 
@@ -577,7 +577,7 @@ $$
 
 One equation does not determine L boundaries, so a shape for them has to be chosen as well. The O'Brien-Fleming type takes $b_\ell = c/\sqrt{t_\ell}$, very strict early on and closer and closer later to the threshold of a single look [@obrien1979multiple]. The Pocock type takes $b_\ell = c$, the same at every look [@pocock1977group].
 
-Take L = 3, equal spacing, and α = 2.5%. Do a bisection on c, estimating the probability on the left by simulation at each step (here with 1 million to 20 million draws each). This gives c = 2.004 for the O'Brien-Fleming type, that is, 3.471, 2.454, and 2.004, and c = 2.289 for the Pocock type.
+Take L = 3, equal spacing, and α = 2.5%. Do a bisection on c, estimating the probability on the left by simulation at each step (here with 1 million to 20 million draws each). This gives c = 2.004 for the O'Brien-Fleming type (thresholds 3.471, 2.454, and 2.004), and c = 2.289 for the Pocock type.
 
 Once the boundaries are set, how the 2.5% is divided over the looks is set too. The error rate newly spent at a look is the probability of not having stopped before and crossing the boundary this time:
 
@@ -588,15 +588,15 @@ The one-sided levels of the three O'Brien-Fleming looks, each on its own, are 0.
 
 The O'Brien-Fleming type leaves almost all of the error rate to the end, and its last threshold, 2.004, is close to 1.96, so it loses almost no power. At θ = 1.960 + 0.842, where the power of a single look is 80%, its power is about 79.3%. The probabilities of stopping at the three looks are about 3%, 40%, and 36%, and about 84% of the tasks are used on average. The Pocock type has a larger chance of stopping early, but at the last look it has to cross 2.289, and it loses more power.
 
-One can also write down in advance only a curve of how the cumulative error rate spent grows with t, and compute the boundary from the actual t at each look. The times of the looks then need not be fixed in advance [@lan1983discrete]. All of this is a normal approximation. For one system, [@sec-one-system] computed exactly by the number of successes. There, boundaries of the same shape at a one-sided 5% give a probability of a wrong call of at most 4.86% for the thresholds and limits on trials offered in @fig-c15-sequential.
+One can also write down in advance only a curve of how the cumulative error rate spent grows with t, and compute the boundary from the actual t at each look. The times of the looks then need not be fixed in advance [@lan1983discrete]. All of this is a normal approximation. For one system, [@sec-one-system] computed the probabilities from the number of successes, without approximation. There, boundaries of the same shape at a one-sided 5% give a probability of a wrong call of at most 4.86% for the thresholds and limits on trials offered in @fig-c15-sequential.
 
-A group-sequential design is cheaper than a confidence sequence at the looks fixed in advance. But it does not allow a look to be added or the evaluation to be extended on the spot. A confidence sequence does, and the price is that its interval is wider at every moment.
+A group-sequential design is cheaper than a confidence sequence at the looks fixed in advance. But it does not allow a look to be added or the evaluation to be extended on the spot. A confidence sequence does, but its interval is wider at every moment.
 
 #### Non-inferiority {#sec-comparison-adv-noninferiority}
 
-The null hypothesis of a non-inferiority test is $H_0: \Delta \le -m$ and the alternative is $\Delta > -m$. The lower end $L$ of a two-sided $1 - 2\alpha'$ interval satisfies $P_{\Delta}(L > \Delta) = \alpha'$, so the rule "reject $H_0$ when L > −m" has the error rate α′ at $\Delta = -m$. A two-sided 95% interval corresponds to α′ = 2.5%, which is how the FDA guidance puts it [@fda2016noninferiority]. An equivalence test has to show both sides, that is, $-m < L$ and $U < m$, which amounts to two one-sided tests; D in @fig-c17-verdicts is an example.
+The null hypothesis of a non-inferiority test is $H_0: \Delta \le -m$ and the alternative is $\Delta > -m$. The lower end $L$ of a two-sided $1 - 2\alpha'$ interval satisfies $P_{\Delta}(L > \Delta) = \alpha'$, so the rule "reject $H_0$ when L > −m" has the error rate α′ at $\Delta = -m$. A two-sided 95% interval corresponds to α′ = 2.5%, which is how the FDA guidance puts it [@fda2016noninferiority]. An equivalence test has to show both sides, $-m < L$ and $U < m$, which amounts to two one-sided tests; D in @fig-c17-verdicts is an example.
 
-Both rules can be read from the same interval at the same time: a lower end above 0 is superiority, and above −m is non-inferiority. Testing non-inferiority first and superiority after it has passed needs no correction, because the rejection region of superiority is contained in that of non-inferiority. The other way round, when non-inferiority is used after superiority turned out not to be significant, the margin has to be the one set in advance. It may not be chosen after the interval has been seen.
+Both rules can be read from the same interval at the same time: a lower end above 0 is superiority, and above −m is non-inferiority. Testing non-inferiority first and superiority after it has passed needs no correction, because the rejection region of superiority is contained in that of non-inferiority. In the reverse case, when non-inferiority is used after superiority turned out not to be significant, the margin has to be the one set in advance. It may not be chosen after the interval has been seen.
 
 The problem of the anchor version can be written as a formula. Let the true difference of version j relative to version j − 1 be $\Delta_j$. The gate of each version only controls the probability of letting through a version with $\Delta_j \le -m$, and does not limit $\sum_j \Delta_j$. After J versions, the true difference relative to the original version can be close to $-Jm$, while the error rate of every single gate is only 2.5%. Comparing with a fixed anchor version means replacing the object of the test, $\Delta_j$, by $\sum_{i \le j}\Delta_i$.
 :::
@@ -614,7 +614,7 @@ Compare two versions of the agent in the project you chose, report the differenc
 
 Scale and estimate: 30 tasks × 3 trials × 2 versions, 180 trials in all. For the coding and travel projects, at the 100,000 to 1 million tokens per trial of [@sec-projects], this is about 18 million to 180 million tokens. At a few minutes to several dozen minutes per trial, it takes about 9 to 90 hours run in sequence. For the learned policy of the robot project, a trial takes a few minutes in simulation, about 9 to 18 hours, and a GPU is needed in addition. For the long-running business and open-ended research projects one trial takes more than 1 million tokens, so use the data instead. For the details of each project see [@sec-app-exercises-c17-1] in [@sec-app-exercises].
 
-Data variant: run `python3 code/stats/compare.py data/<project> --margin <margin> --lang en`, and change `--a` and `--b` to compare two other systems. Write the margin on a success rate as a fraction, for example `--margin 0.03`; for the long-running business and open-ended research projects, write it in the unit of the result, for example `--margin 500`. For the robot project add `--sequential --reps 1000` and look at the distribution of the number of tasks at which the confidence sequence stops. One step of the script is one task on which the two policies each do 5 trials, and not the pair of single trials of @fig-c17-sequential, so the numbers of tasks it gives cannot be compared directly with the numbers of pairs in the figure. This step is done only for the robot project, because what stopping early saves is trials that can only be done one after another: on a real robot each trial has to wait its turn and someone has to reset the scene. In projects that call a model through an API, the trials can be sent out at the same time and finished in one batch, and the moment of stopping no longer matters. 0 trials, 0 tokens, about 1 hour (simulated data).
+Data variant: run `python3 code/stats/compare.py data/<project> --margin <margin> --lang en`, and change `--a` and `--b` to compare two other systems. Write the margin on a success rate as a fraction, for example `--margin 0.03`; for the long-running business and open-ended research projects, write it in the unit of the result, for example `--margin 500`. For the robot project add `--sequential --reps 1000` and look at the distribution of the number of tasks at which the confidence sequence stops. One step of the script is one task on which the two policies each do 5 trials, and not the pair of single trials of @fig-c17-sequential, so the numbers of tasks it gives cannot be compared directly with the numbers of pairs in the figure. This step is done only for the robot project, because stopping early saves only trials that have to be done one after another: on a real robot each trial has to wait its turn and someone has to reset the scene. In projects that call a model through an API, the trials can be sent out at the same time and finished in one batch, and the moment of stopping no longer matters. 0 trials, 0 tokens, about 1 hour (simulated data).
 :::
 
 ::: {.exercise #exr-c17-2 title="Back to Chapter 9: does the difference between harnesses exceed the noise?"}

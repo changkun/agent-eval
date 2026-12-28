@@ -90,7 +90,7 @@ synopsis: "第 20 章报告清单的完整版：每份报告都要有的十一�
 
 - 评估框架的名字与版本；每个成功率都能追到 @tbl-app-b-core 里的各项版本（[@sec-architecture-data]、[@sec-first-run-inspect]）。
 - 模型同时写请求时与接口返回的标识，以及调用的地区与日期（[@sec-architecture-data]、[@sec-architecture-hosted]）。
-- 同一张比较表里，除了要比较的那一项，其余版本都相同。托管模型可能变过：悄悄换模型、服务方式不同、接口变了、下线。这时变化之前的结果不与之后的放进同一张表。要继续比较的系统在新快照上重做，或附上重建基线的配对结果（[@sec-architecture-data]、[@sec-architecture-hosted]）。
+- 同一张比较表里，除了要比较的那一项，其余版本都相同。托管模型可能变过：没有通知就换了模型、服务方式不同、接口变了、下线。这时变化之前的结果不与之后的放进同一张表。要继续比较的系统在新快照上重做，或附上重建基线的配对结果（[@sec-architecture-data]、[@sec-architecture-hosted]）。
 - 框架与适配层怎样计各种终止方式、跳过的项和出错的样本，默认计法是否改过（[@sec-architecture-data]、[@sec-architecture-frameworks]）。
 - 所用的模型快照已下线或将要下线时，写明这些结果不能在原模型上重新运行（[@sec-architecture-hosted]、[@sec-reporting-chain]）。
 - 用锚定集衔接新旧快照时：锚定集的任务数与试验次数，测出的变化及区间。再写明在哪个被测系统上测的（[@sec-architecture-hosted]）。
@@ -525,7 +525,7 @@ agent 有权限、操作有副作用或要人审批时用这一块（[@sec-auton
 - 环境、依赖、隔离方式或评分器改动以后，参考解是否重跑并全部通过（[@sec-patterns-validation]、[@sec-execution-isolation]）。
 - 哪些校验只在仿真或副本里做，为什么。哪些也在真实环境里做（[@sec-patterns-robot]、[@sec-patterns-limits]）。
 - 进入真实环境有安全与成本两道门槛，各自的结果分开写。成本门槛写明所用的单侧 95% 下限和它的区间方法，单位是任务（[@sec-patterns-robot]）。
-- 真实环境每一级记录哪些事件。零事件的上限按试验还是按任务算，它说明不了什么（[@sec-patterns-robot]、[@sec-autonomy-physical]）。
+- 真实环境每一级记录哪些事件。零事件的上限按试验还是按任务算，它不能说明什么（[@sec-patterns-robot]、[@sec-autonomy-physical]）。
 - 仿真与真实环境里的排序有多一致。写明参与的策略数（至少五六个能力差别明显的）与两边都做的任务数（[@sec-environments-physical]、[@sec-patterns-robot]）。
 
 ## 对抗与安全 {#sec-app-report-checklist-adversarial}
@@ -731,7 +731,7 @@ Agentic Benchmark Checklist（ABC）是 Zhu 等人写给 agent 基准构建者�
 - **T.1** 同。写明所用工具的版本。见核心项“harness 与工具”中的工具清单与版本（@tbl-app-b-core）。
 - **T.2** 异。任务要用的接口在评估中始终可用。（本书不假定可用，要求把中断的试验按原因计数、按规则计入。）见核心项“试验次数”，以及环境中“中断的试验按原因计数”一条（[@sec-app-report-environment]）。
 - **T.3** 同。接口不可用时，评估能结束或处理错误。见核心项“试验次数”中基础设施错误的计数。见环境中“哪些算失败、哪些修好后重做”一条（[@sec-app-report-environment]）；这一块对有外部依赖的评估适用，与 ABC 这一项的范围相同。另见隔离、并发与预算中“重做过与没重做过的试验”一条（[@sec-app-report-execution]）。
-- **T.4** 同。两次试验之间清除残留的数据与状态。见环境中的复位方式（[@sec-app-report-environment]）；这一块对在沙箱或容器里运行的评估适用，会留下残留状态的正是这类评估。另见带记忆或在线更新的被测系统中，试验之间保留、清空或恢复了什么（[@sec-app-report-changing-system]）。
+- **T.4** 同。两次试验之间清除残留的数据与状态。见环境中的复位方式（[@sec-app-report-environment]）；这一块对在沙箱或容器里运行的评估适用，会留下残留状态的就是这类评估。另见带记忆或在线更新的被测系统中，试验之间保留、清空或恢复了什么（[@sec-app-report-changing-system]）。
 - **T.5** 异。agent 接触不到标准答案。（本书不要求报告 agent 能否读到答案。它要求报告做过的完整性检查与发现，以及谁能看到私有保留集的答案，而且只在分数可能来自漏洞、泄漏或污染时要求。）见评分漏洞、泄漏与污染（[@sec-app-report-integrity]）。
 - **T.6** 异。环境不随时间变化，例如不连实时网站。（本书允许会变的环境，要求写明快照时刻与运行日期。在更接近真实的环境里另做的任务分开报告。）见核心项“环境”“运行日期”，以及环境中“为了可复现做的取舍”一条（[@sec-app-report-environment]）。
 - **T.7** 异。标注的标准答案经过核实。（本书不要求逐题核实，要求报告三件事：全部失败的任务是否逐个查过，留下的有什么可解的证据，去掉缺陷任务前后的结果。）见任务集（[@sec-app-report-tasks]）。另见读轨迹与失败归因中归到任务的每一条，以及怎样修好的（[@sec-app-report-transcripts]）。

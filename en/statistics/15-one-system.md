@@ -5,11 +5,11 @@ synopsis: "How certain a system's success rate is depends on whom the conclusion
 # One System: How Certain Is the Result? {#sec-one-system}
 
 ::: {.case title="January 2026 · METR's time horizon: 4 hours 49 minutes, with an interval up to 20 hours"}
-On January 22, 2026, METR published a note on the limitations of its time horizon metric [@metr2026clarifying]. The metric asks how long a task may take human experts for the agent still to have a 50% chance of completing it; [@sec-metrics] gives the definition. The example in the note is Claude Opus 4.5. Its 50% time horizon is about 4 hours 49 minutes, with a 95% confidence interval from 1 hour 49 minutes to 20 hours 25 minutes. The interval comes from the bootstrap. Tasks are resampled at random, and when more of the hard ones happen to be drawn, the result is lower. The program has a 2.5% chance of giving one below 1 hour 49 minutes. The author writes that they really do not know whether Claude's "true" time horizon is 3.5 hours or 6.5 hours.
+On January 22, 2026, METR published a note on the limitations of its time horizon metric [@metr2026clarifying]. The metric asks how long a task may take human experts for the agent still to have a 50% chance of completing it; [@sec-metrics] gives the definition. The example in the note is Claude Opus 4.5. Its 50% time horizon is about 4 hours 49 minutes, with a 95% confidence interval from 1 hour 49 minutes to 20 hours 25 minutes. The interval comes from the bootstrap. Tasks are resampled at random, and when more of the hard ones happen to be drawn, the result is lower. The program has a 2.5% chance of giving one below 1 hour 49 minutes. The author writes that they do not know whether Claude's "true" time horizon is 3.5 hours or 6.5 hours.
 
 The note gives several clues to why the interval is so wide:
 
-- The paper has only about 170 tasks, because METR put quality before quantity. That number used to be enough. It has now become a problem, because long-horizon tasks that take people more than 2 hours are lacking.
+- The paper has only about 170 tasks, because METR put quality before quantity. That number used to be treated as enough. It has now become a problem, because long-horizon tasks that take people more than 2 hours are lacking.
 - The results of each model are fitted with a logistic curve of two parameters, an S-shaped curve that describes how the success rate falls as tasks get longer. With so few tasks, at most one or two more parameters could be added. The whole analysis fits about 300,000 curves, most of them for the bootstrap intervals.
 - Like the authors of most benchmarks, METR mainly writes tasks that models cannot do yet, and there may be a selection bias here.
 
@@ -21,7 +21,7 @@ One week later, on January 29, METR released a new version of its task set, TH1.
 METR writes that these intervals are still wide and that it is still adding long-horizon tasks. Of the 31 long-horizon tasks, only 5 have a measured human completion time.
 :::
 
-The number 4 hours 49 minutes says little by itself. What is useful is its interval, and why the interval is wide. METR's later report states that the interval comes from a hierarchical bootstrap over two levels, task families and trials [@metr2026ai]. It resamples "which tasks happened to be used this time", and also "what results each task happened to give". TH1.1 narrowed the interval by adding tasks, above all long-horizon tasks close to the limit of what the models can do, and not by running the existing tasks more times.
+The number 4 hours 49 minutes alone says little. More useful are its interval and the reasons why the interval is wide. METR's later report states that the interval comes from a hierarchical bootstrap over two levels, task families and trials [@metr2026ai]. It resamples "which tasks happened to be used this time", and also "what results each task happened to give". TH1.1 narrowed the interval by adding tasks, above all long-horizon tasks close to the limit of what the models can do, and not by running the existing tasks more times.
 
 Any team that reports the success rate of its own system faces the same two layers of randomness. This chapter answers two questions. How certain is the number at hand? And should the next budget go to writing more tasks or to running more trials on each task? The answer depends on four things: whom the conclusion holds for, which layer of variation is larger, the ratio of the two costs, and whether the tasks are independent. How to compute an interval for one success rate was covered in [@sec-intervals]. This chapter covers what determines the interval, and how to use it to allocate a budget before an evaluation.
 
@@ -49,7 +49,7 @@ The widths here use the normal approximation, for planning. The t interval that 
 //| fig-cap: "The layers of randomness behind one success rate. Top row: the population of tasks of the same kind, divided into groups (repositories, domains, or scenes). Middle row: the tasks in the evaluation. Bottom row: the trials of each task, filled for a success. Choose what the conclusion is about to see which layers are random and which term each adds to the variance. The widths in the readout come from M1-H1 in the coding project of the companion simulated data (`code/stats/allocation.py`); the clustered case uses the t distribution with 11 degrees of freedom."
 ```
 
-Drawing a conclusion about this batch of tasks only is not always laziness. In several situations it is exactly the question to be answered:
+Drawing a conclusion about this batch of tasks only is not always laziness. In several situations it is the question to be answered:
 
 - a fixed set of regression tests, where every release uses the same tasks and the question is whether this release does worse on them than the last;
 - the acceptance tasks written into a contract;
@@ -57,7 +57,7 @@ Drawing a conclusion about this batch of tasks only is not always laziness. In s
 
 Conversely, the result of an evaluation may have to predict how the system will do on new tasks after release. Then the conclusion has to extend, and the variance between tasks has to be included. The report has to state which of the two it is.
 
-Extending to tasks of the same kind also hides an assumption. Statistical generalization requires that the tasks were drawn at random from the population, while most task sets are picked and written by people. Those who pick have preferences, those who write have habits, and METR itself mentions that it tends to write tasks that models cannot do yet. Treating such a task set as a random sample is a modeling assumption, not a fact. The "tasks of the same kind" to which the interval extends are really "tasks picked and written by the same people in the same way". They are not necessarily the tasks actually met in production.
+Extending to tasks of the same kind also hides an assumption. Statistical generalization requires that the tasks were drawn at random from the population, while most task sets are picked and written by people. Those who pick have preferences, those who write have habits, and METR itself mentions that it tends to write tasks that models cannot do yet. Treating such a task set as a random sample is a modeling assumption, not a fact. The "tasks of the same kind" to which the interval extends are in fact "tasks picked and written by the same people in the same way". They are not necessarily the tasks actually met in production.
 
 Going from such tasks to production is the extrapolation inference of [@sec-validity]. It rests on the design of the task distribution ([@sec-tasks]), and the interval cannot help with it. One sentence in the report, "we treat these tasks as a random draw from such and such a source", tells the reader what the interval presupposes.
 
@@ -67,7 +67,7 @@ The third layer in the figure is the groups of tasks. The 60 tasks of the coding
 
 ## How many trials per task {#sec-one-system-trials}
 
-When the conclusion is to extend to tasks of the same kind, more trials help only so far, because they shrink only the second term of the variance. As the number of trials goes from 1 to infinity, the second term falls from $\sigma^2_{\text{within}}/n$ to 0, and the first term, $\sigma^2_{\text{task}}/n$, stays exactly as it was. The interval therefore has a floor, set by the differences between tasks and the number of tasks. No number of trials gets below it.
+When the conclusion is to extend to tasks of the same kind, more trials help only so far, because they shrink only the second term of the variance. As the number of trials goes from 1 to infinity, the second term falls from $\sigma^2_{\text{within}}/n$ to 0, and the first term, $\sigma^2_{\text{task}}/n$, stays as it was. The interval therefore has a floor, set by the differences between tasks and the number of tasks. No number of trials gets below it.
 
 Take the 60 tasks of M1-H1 in the companion simulated data. By the normal approximation, the half-width of the 95% interval changes with the number of trials per task as follows:
 
@@ -77,7 +77,7 @@ Take the 60 tasks of M1-H1 in the companion simulated data. By the normal approx
 - 10 trials: 7.8;
 - infinitely many: 7.1.
 
-Going from 1 to 3 narrows it by 3 points, going from 5 to 10 by only 0.6, and from 10 to infinitely many only 0.7 is left in all. Halving the interval, to plus or minus 4.2, cannot be done by adding trials alone, because the floor is 7.1. Staying at 5 trials, the number of tasks has to rise to 240, that is, 4 times as many. The half-width of the interval is inversely proportional to the square root of the number of tasks, so halving the width always takes four times the tasks.
+Going from 1 to 3 narrows it by 3 points, going from 5 to 10 by only 0.6, and from 10 to infinitely many only 0.7 is left in all. Halving the interval, to plus or minus 4.2, cannot be done by adding trials alone, because the floor is 7.1. Staying at 5 trials, the number of tasks has to rise to 240, 4 times as many. The half-width of the interval is inversely proportional to the square root of the number of tasks, so halving the width always takes four times the tasks.
 
 ```{figure}
 //| figure: c15-width
@@ -85,7 +85,7 @@ Going from 1 to 3 narrows it by 3 points, going from 5 to 10 by only 0.6, and fr
 //| fig-cap: "The half-width of the interval against the number of tasks (log scale) and the number of trials per task, with the two variances estimated from the trials of each project's first system. The shaded band is the 95% range of the 5-trial curve under a bootstrap over tasks. The hollow points come from resampling tasks with replacement from the data at hand and taking the first k trials of each, and exist only up to the number of tasks at hand. The dashed line is the floor with infinitely many trials. Companion simulated data."
 ```
 
-When can adding trials alone halve the interval? A condition can be worked out: with the number of tasks fixed and k trials per task at present, it can if and only if $\rho < 1/(3k+1)$. Here $\rho = \sigma^2_{\text{task}}/(\sigma^2_{\text{task}} + \sigma^2_{\text{within}})$ is the correlation between two trials of the same task introduced in [@sec-intervals]. It is called the intraclass correlation, and it is also the share of the variance of a single trial that comes from differences between tasks. With 1 trial per task at present, the condition is $\rho < 0.25$; with 3 it is 0.1, and with 5 it is 0.0625.
+Adding trials alone can halve the interval only under a condition: with the number of tasks fixed and k trials per task at present, it can if and only if $\rho < 1/(3k+1)$. Here $\rho = \sigma^2_{\text{task}}/(\sigma^2_{\text{task}} + \sigma^2_{\text{within}})$ is the correlation between two trials of the same task introduced in [@sec-intervals]. It is called the intraclass correlation, and it is also the share of the variance of a single trial that comes from differences between tasks. With 1 trial per task at present, the condition is $\rho < 0.25$; with 3 it is 0.1, and with 5 it is 0.0625.
 
 This condition is hard to meet. In the companion simulated data, counting the improved versions too, the values of $\rho$ for the systems of each project are:
 
@@ -97,13 +97,13 @@ This condition is hard to meet. In the companion simulated data, counting the im
 
 None meets the condition for 3 or 5 trials per task. Only the 0.24 of the robot's improved version P3+ (standard error 0.09) is just below the 0.25 for 1 trial. This is not a peculiarity of simulated data. As long as tasks differ clearly in difficulty, so that some can almost always be done and some almost never, $\rho$ will not be small.
 
-Why, then, run several trials per task at all? There are three reasons, all with little or nothing to do with the width of the interval:
+There are three reasons to run several trials per task all the same, and they have little or nothing to do with the width of the interval:
 
 1. With only one trial the differences between tasks cannot be separated from the variation between trials. Then $\rho$ cannot be estimated, and there is nothing to plan the next evaluation with. At least some of the tasks need two or more trials, which the decision table in [@sec-decisions] also requires.
 2. The consistency metrics of [@sec-metrics], such as the proportion of tasks on which all k trials succeed, must have several trials per task to be computed at all.
 3. The pattern of successes and failures over the trials of each task is a clue for finding bad tasks. When one task fails all five times, and the other systems fail it every time too, the problem is most likely in the task itself ([@sec-tasks]).
 
-The two variances are themselves estimates, and not very precise ones. The script `allocation.py` uses a one-way random-effects analysis of variance. This method splits the total variation into a part between tasks and a part within tasks, and allows the tasks to have different numbers of valid trials. The standard errors come from a bootstrap over tasks: tasks are drawn with replacement, and the trials of a task come along as a whole.
+The two variances are also estimates, and not very precise ones. The script `allocation.py` uses a one-way random-effects analysis of variance. This method splits the total variation into a part between tasks and a part within tasks, and allows the tasks to have different numbers of valid trials. The standard errors come from a bootstrap over tasks: tasks are drawn with replacement, and the trials of a task come along as a whole.
 
 For M1-H1, $\sigma^2_{\text{task}}$ is 0.079, with a 95% range of about 0.05 to 0.11 from the bootstrap of `allocation.py`; $\rho$ is 0.34, with a standard error of 0.06. Open-ended research has only 20 questions, and the variance between questions for M1-H1 is 0.40 with a standard error of 0.18, almost half of the estimate. Whether estimates this rough are good enough to allocate a budget is a question for the next section.
 
@@ -124,7 +124,7 @@ $$
 k^\ast = \sqrt{\frac{c\,\sigma^2_{\text{within}}}{\sigma^2_{\text{task}}}} = \sqrt{\frac{c\,(1-\rho)}{\rho}}.
 $$ {#eq-c15-kopt}
 
-Here c is the cost ratio described above, $\sigma^2_{\text{within}}$ is the variance between trials, and $\sigma^2_{\text{task}}$ is the variance between tasks. The second equality writes the ratio of the two variances with $\rho$. What it says is intuitive. The more expensive a task (large c), the more trials should be run on each. The more the tasks differ (large $\rho$), the more of the money should go to writing tasks. The budget is not in the formula: it decides only the number of tasks and does not change how many trials each task should get.
+Here c is the cost ratio described above, $\sigma^2_{\text{within}}$ is the variance between trials, and $\sigma^2_{\text{task}}$ is the variance between tasks. The second equality writes the ratio of the two variances with $\rho$. The result is intuitive. When tasks are expensive (large c), run more trials on each. When the tasks differ more (large $\rho$), put more of the money into writing tasks. The budget is not in the formula: it decides only the number of tasks and does not change how many trials each task should get.
 
 This result has long been in textbooks on two-stage sampling. Snijders writes it for multilevel designs and points out that the optimal sample size within a group does not depend on the budget [@snijders2001sampling].
 
@@ -150,15 +150,15 @@ The 1,800 trials of [@sec-agent-vs-model] are 3 models, 2 harnesses, and 60 task
 
 Conversely, when tasks are expensive, each should get more trials. With c = 40 and a budget of 2,500, the optimum is 9 trials per task on 51 tasks.
 
-Will inaccurate variance estimates lead the allocation astray? Only slightly. The tasks of M1-H1 were resampled 1,000 times by the bootstrap, and each time the two variances were estimated again and the optimal integer k was found again. With c = 10 and a budget of 900, more than nine in ten resamples give 4 or 5. More important, the width is not sensitive to k. If 4 trials are used whatever the resample, the interval is on average only 0.4% wider than that resample's own optimal design. With 3 trials it is 2.0% wider, and with 2 trials 7.2% wider. The curve is flat near the optimum (lower chart of @fig-c15-alloc), so rough variance estimates are good enough for choosing the number of trials.
+Inaccurate variance estimates affect the allocation only slightly. The tasks of M1-H1 were resampled 1,000 times by the bootstrap, and each time the two variances were estimated again and the optimal integer k was found again. With c = 10 and a budget of 900, more than nine in ten resamples give 4 or 5. More important, the width is not sensitive to k. If 4 trials are used whatever the resample, the interval is on average only 0.4% wider than that resample's own optimal design. With 3 trials it is 2.0% wider, and with 2 trials 7.2% wider. The curve is flat near the optimum (lower chart of @fig-c15-alloc), so rough variance estimates are good enough for choosing the number of trials.
 
 By the same calculation, the optimum is 2 or 3 trials when a task costs only 3 trials, and 6 to 9 when it costs 30. The widths of these designs are almost the same. Now take a wider range, with $\rho$ between 0.3 and 0.45 and the budget still 900. With c between 5 and 10, the optimum falls at 3 to 5 trials; at c = 20 it can reach 8. For every whole number c from 5 to 20, the best choice among 3 to 5 trials is at most 1.5% wider than the optimum. This is where the simplest option of this chapter comes from.
 
-The long-running business project is exactly the opposite case: scenarios are cheap, trials are expensive, and the scenarios differ a lot. In the companion simulated data, M2-H1 has a between-scenario variance of about 2.08 million and a between-seed variance of about 1.62 million (figures already used in [@sec-decisions]). This gives $\rho = 0.56$; for M1-H1 it reaches 0.86. A new scenario is only a set of configuration parameters and costs almost nothing to generate. One trial, on the other hand, takes 1 to 10 million tokens, and 10 million to more than 100 million in the full version. So c is far below 1.
+The long-running business project is the opposite case: scenarios are cheap, trials are expensive, and the scenarios differ a lot. In the companion simulated data, M2-H1 has a between-scenario variance of about 2.08 million and a between-seed variance of about 1.62 million (figures already used in [@sec-decisions]). This gives $\rho = 0.56$; for M1-H1 it reaches 0.86. A new scenario is only a set of configuration parameters and costs almost nothing to generate. One trial, on the other hand, takes 1 to 10 million tokens, and 10 million to more than 100 million in the full version. So c is far below 1.
 
 Take c = 0.5 (set for illustration): the optimum is 1 seed per scenario. The budget of 20 scenarios with 3 seeds each can instead pay for 46 scenarios with 1 seed each. The full width of the 95% interval for the final funds of M2-H1 then falls from about 1,420 to about 1,110. The full width is the difference between the two ends, not the half-width after the plus or minus sign. Some of the scenarios still need two or more seeds, for the reason given in the previous section. When two versions are compared, the seeds also have to be shared between the systems; [@sec-comparison] covers paired designs.
 
-Finally, how much budget does it take to halve the interval? Under the optimal allocation, four times as much. The variance is inversely proportional to the budget, and the optimal k does not change with it. So the way to do it is to multiply the number of tasks by 4 at the same k.
+Finally, under the optimal allocation it takes four times the budget to halve the interval. The variance is inversely proportional to the budget, and the optimal k does not change with it. So the way to do it is to multiply the number of tasks by 4 at the same k.
 
 Whether adding trials alone can do it depends on the optimum itself. It can be shown that under the optimal allocation, adding trials alone can halve the interval if and only if $\sigma^2_{\text{within}}/\sigma^2_{\text{task}} > 9c$. That happens when a task costs hardly more than a trial and the tasks hardly differ. In @fig-c15-alloc, drag the between-task variance to 0.01, the variance of a single trial to 0.2, and the cost of a task to 1. The optimum is then 4 trials per task on 180 tasks. Adding trials alone would take 40 trials per task and 8.2 times the original budget, against 4 times for adding tasks alone. Even where it is possible, adding trials alone costs more.
 
@@ -200,7 +200,7 @@ For M2-H1 in the travel project, the 95% interval is 34.9% to 52.5% with tasks a
 //| fig-cap: "The 95% interval of each system's success rate, computed in two ways: gray treats the tasks as mutually independent (t distribution, degrees of freedom the number of tasks minus one), teal clusters by group (t distribution, degrees of freedom the number of groups minus one). Each row gives the estimated design effect. Within one project the design effect jumps from system to system, partly because there are too few groups and the cluster-robust standard error itself is poorly estimated. Companion simulated data."
 ```
 
-Within one project and one grouping, the design effect jumps between 0.9 and 2, which is itself a warning. With only 6 or 12 groups, the cluster-robust standard error is estimated from only 6 or 12 numbers, and is very unstable itself.
+Within one project and one grouping, the design effect jumps between 0.9 and 2, which is itself a warning. With only 6 or 12 groups, the cluster-robust standard error is estimated from only 6 or 12 numbers, and is very unstable.
 
 The survey by Cameron and Miller says that with few groups, tests based on cluster-robust standard errors reject too often and the intervals are too narrow. A nominal 5% test may in fact reject up to 10% of the time. There is no clear line for how many groups count as few, and the more the better. For the panel data they discuss (the same units observed at several points in time), the current consensus is that 50 groups are enough [@cameron2015practitioner].
 
@@ -214,7 +214,7 @@ In this example the groups are of equal size and only one mean has to be estimat
 ```{figure}
 //| figure: c15-groups
 //| label: fig-c15-groups
-//| fig-cap: "The cluster-robust standard error with few groups, a constructed example: 60 tasks divided evenly into groups, with standard deviations of 1.2 for the group effect and 1.3 for the task effect on the logit scale, 5 trials per task, and 2,000 simulations. The two histograms are the distributions of the two standard errors divided by the true standard error; 1 means the estimate is exactly right. Switch the number of groups to see how much too small the independent standard error is and how widely the cluster-robust one is spread."
+//| fig-cap: "The cluster-robust standard error with few groups, a constructed example: 60 tasks divided evenly into groups, with standard deviations of 1.2 for the group effect and 1.3 for the task effect on the logit scale, 5 trials per task, and 2,000 simulations. The two histograms are the distributions of the two standard errors divided by the true standard error; 1 means the estimate is right. Switch the number of groups to see how much too small the independent standard error is and how widely the cluster-robust one is spread."
 ```
 
 Whether to cluster goes back to the question of [@sec-one-system-layers]: are the groups random?
@@ -240,7 +240,7 @@ The numbers of successes crowd toward the two ends and are much more spread out 
 //| fig-cap: "Tasks with all 5 trials done, counted by number of successes (gray bars), against the expectations of two models: the binomial model (hollow dots, all tasks have the same success probability) and the beta-binomial model (solid dots, the success probabilities of the tasks follow a beta distribution, fitted by maximum likelihood). The vertical lines are the 95% range of each count when data of the same size are generated from the fitted model. Companion simulated data."
 ```
 
-The standard model for this is the beta-binomial distribution. It has two steps. First, each task draws a success probability $p_t$ from a beta distribution, a distribution of adjustable shape over the values from 0 to 1. Then k trials are done with this $p_t$, and the number of successes follows a binomial distribution. The beta distribution has two parameters, $\alpha$ and $\beta$, which can be rewritten as the mean $\mu$ and $\rho = 1/(\alpha + \beta + 1)$. This $\rho$ is exactly the correlation between two trials of the same task, and the variance of the number of successes is $1 + (k-1)\rho$ times that of the binomial distribution.
+The standard model for this is the beta-binomial distribution. It has two steps. First, each task draws a success probability $p_t$ from a beta distribution, a distribution of adjustable shape over the values from 0 to 1. Then k trials are done with this $p_t$, and the number of successes follows a binomial distribution. The beta distribution has two parameters, $\alpha$ and $\beta$, which can be rewritten as the mean $\mu$ and $\rho = 1/(\alpha + \beta + 1)$. This $\rho$ is the correlation between two trials of the same task, and the variance of the number of successes is $1 + (k-1)\rho$ times that of the binomial distribution.
 
 Fitting by maximum likelihood means finding the parameters under which these data are most likely to appear. The data of M1-H1 give Beta(1.32, 0.74), with a mean of 64.1% and $\rho = 0.33$, almost the same as the 0.34 from the analysis of variance. The variance of the number of successes is about 2.3 times that of the binomial distribution. The model predicts 15.5 tasks with 5 successes in 5 and 4.1 with none, in agreement with the actual 15 and 3.
 
@@ -248,11 +248,11 @@ The other two projects look the same. For M1-H1 in the travel project, 10 tasks 
 
 This model has three uses:
 
-1. It checks the variance estimates. Under the beta-binomial model the variance of the average success rate is exactly @eq-c14-var, only with the shape of a distribution added. The analysis of variance in `allocation.py` and the beta-binomial fit should therefore give similar values of $\rho$. When the two are far apart, it is worth checking the data for unusual tasks.
+1. It checks the variance estimates. Under the beta-binomial model the variance of the average success rate is the same as @eq-c14-var, only with the shape of a distribution added. The analysis of variance in `allocation.py` and the beta-binomial fit should therefore give similar values of $\rho$. When the two are far apart, it is worth checking the data for unusual tasks.
 2. It links the proportion of tasks on which all k trials succeed, from [@sec-metrics], to the success rate. The binomial model puts the probability of 5 successes in 5 at $0.641^5$, about 11%. The beta-binomial model puts it at the average of $p_t^5$ over the beta distribution, about 30%. The actual value is 29%. Working out the proportion of all k successes from the average success rate understates consistency by a wide margin.
 3. It is the basis for modeling groups in small samples. Bowyer et al. argue against intervals based on the central limit theorem when tasks are few. In their simulations, only the Bayesian method based on a grouped beta-binomial model reached the nominal coverage [@bowyer2025position].
 
-The tasks most worth looking at in the figure are often those at the two ends. For M1-H1 in the travel project, 13 tasks fail all 5 times, where the binomial model predicts only 3.7 and the beta-binomial model 14.0. The good fit means that this many complete failures is not abnormal, because the difficulty of the tasks is spread this widely to begin with.
+The tasks most worth looking at in the figure are often those at the two ends. For M1-H1 in the travel project, 13 tasks fail all 5 times, where the binomial model predicts only 3.7 and the beta-binomial model 14.0. The good fit means that this many complete failures is not abnormal, because the difficulty of the tasks is spread this widely.
 
 Even so, every task that fails completely is worth opening its transcripts for. It may be that the system cannot do it, or the task itself may be defective. A defective task has to be repaired or removed from the task set, and cannot be counted in the success rate ([@sec-tasks]; for the analysis of single tasks see [@sec-items]). Conversely, some counts cannot be explained even by the beta-binomial model, for example far more complete failures than it predicts. This often means that a small batch of bad tasks is mixed in.
 
@@ -269,7 +269,7 @@ The table below gives the thresholds for several common statements after a few t
 ::: {.table #tbl-c15-few title="What a few trials can support (mutually independent trials, one-sided 95% exact lower bound)"}
 | The statement | What it takes |
 |---|---|
-| The system can sometimes complete tasks of this kind | One success is enough, but it says nothing about the success rate |
+| The system can sometimes complete tasks of this kind | One success is enough, but it does not show the success rate |
 | The success rate is at least 80% | 10 successes in 10 are not enough (lower bound 74.1%); 14 in 14 (lower bound 80.7%); at most 2 failures in 30 (lower bound 80.5%) |
 | The success rate is at least 90% | 28 successes in 28 are not enough (lower bound 89.9%); 29 in 29 (lower bound 90.2%); with 1 failure it takes 46 trials (lower bound 90.1%) |
 | The success rate is near some value, with an error of plus or minus 10 percentage points | About 100 independent trials when the success rate is near 50%; several trials of one task are not independent, so convert to a number of tasks by @eq-c14-var |
@@ -278,9 +278,9 @@ The table below gives the thresholds for several common statements after a few t
 
 In an expensive project, the "mutually independent trials" of the table can sometimes be achieved by design, depending on whether a new task can be generated each time.
 
-The long-running business can do it. When every trial generates a new scenario, every trial is an instance newly drawn from the task distribution. This corresponds to c close to 0 in [@sec-one-system-budget]: with 1 trial per instance the interval is narrowest. Over the population, the number of successes follows a binomial distribution, and a binomial interval can take the number of trials directly as its sample size. The price is that consistency on the same instance cannot be seen, so a few instances still have to be repeated several times.
+The long-running business can do it. When every trial generates a new scenario, every trial is an instance newly drawn from the task distribution. This corresponds to c close to 0 in [@sec-one-system-budget]: with 1 trial per instance the interval is narrowest. Over the population, the number of successes follows a binomial distribution, and a binomial interval can take the number of trials directly as its sample size. But consistency on the same instance cannot be seen, so a few instances still have to be repeated several times.
 
-The robot project is different: its task configurations are a fixed batch. Each trial only randomizes the placement of the objects and the starting position of the robot within a configuration. This removes only part of the correlation. The trials of one task are still correlated through the task itself, and in the companion simulated data $\rho$ is still 0.34 for P1. The interval still has to be computed by task, or the share of the variance between tasks has to be checked first. Trials on a real robot can neither be seeded nor saved as snapshots, so only randomizing and blocking are left. Test the different policies in turn within the same period, and record conditions such as the lighting and the battery level ([@sec-environments]).
+The robot project is different: its task configurations are a fixed batch. Each trial only randomizes the placement of the objects and the starting position of the robot within a configuration. This removes only part of the correlation. The trials of one task are still correlated through the task itself, and in the companion simulated data $\rho$ is still 0.34 for P1. The interval still has to be computed by task, or the share of the variance between tasks has to be checked first. Trials on a real robot can neither be seeded nor saved as snapshots, so only randomizing and blocking are left. Alternate between the different policies within the same period, and record conditions such as the lighting and the battery level ([@sec-environments]).
 
 **When results are close to 0 or 100%.** The interval cannot use the normal approximation, as [@sec-intervals-binomial] explained. Follow the rule of [@sec-intervals]:
 
@@ -291,9 +291,9 @@ What has to be added here concerns the estimates of the two variances. When the 
 
 Being close to the ceiling has a further meaning. METR's note mentions that as the benchmark begins to saturate, models such as Opus 4.5 have wider error ranges [@metr2026clarifying]. Only the tasks close to the limit of ability can tell abilities apart. When tasks are added for a system close to the ceiling, they should be hard ones. After another batch of tasks that it can do every time, the interval will hardly be narrower.
 
-**Looking while running.** When trials are expensive, it is natural to want to look at the results along the way and stop once there are enough. This has a price: the more often one looks, the more chances there are to hit a run of good luck, and the more wrong calls there are.
+**Looking while running.** When trials are expensive, it is natural to want to look at the results along the way and stop once there are enough. This has a cost: every extra look is another chance to hit a run of good luck, so there are more wrong calls.
 
-Suppose the success rate of a policy is to be confirmed as at least 80% on a real robot. There are at most 30 mutually independent trials (a new task configuration each time), and the rule for the conclusion is a one-sided 95% exact lower bound above 80%. When the true success rate is exactly 80%, making the claim is a wrong call, and its probability is:
+Suppose the success rate of a policy is to be confirmed as at least 80% on a real robot. There are at most 30 mutually independent trials (a new task configuration each time), and the rule for the conclusion is a one-sided 95% exact lower bound above 80%. When the true success rate is 80%, making the claim is a wrong call, and its probability is:
 
 - 4.42% when looking only once, at the end (which takes 28 or more successes in 30);
 - 8.55% when looking after every trial and stopping as soon as the condition is met, above the nominal one-sided 5%;
@@ -302,12 +302,12 @@ Suppose the success rate of a policy is to be confirmed as at least 80% on a rea
 ```{figure}
 //| figure: c15-sequential
 //| label: fig-c15-sequential
-//| fig-cap: "The price of looking at the results along the way when one system is checked against a threshold, computed exactly, trial by trial, from the distribution of the number of successes. The upper chart is the probability of claiming 'at least the threshold' at different true success rates; at the threshold it is the probability of a wrong call. The lower chart is the average number of trials used by the chosen plan. The three plans have the same limit on trials, and all stop early once the claim can no longer be made. Drag the threshold and the limit on trials, and switch the plan."
+//| fig-cap: "The cost of looking at the results along the way when one system is checked against a threshold, computed exactly, trial by trial, from the distribution of the number of successes. The upper chart is the probability of claiming 'at least the threshold' at different true success rates; at the threshold it is the probability of a wrong call. The lower chart is the average number of trials used by the chosen plan. The three plans have the same limit on trials, and all stop early once the claim can no longer be made. Drag the threshold and the limit on trials, and switch the plan."
 ```
 
-To keep the possibility of stopping early, fix the times of the looks and the criteria in advance. The third plan in @fig-c15-sequential looks once at one third, once at two thirds, and once at the end. Its boundaries are of the O'Brien-Fleming type, a set of criteria that starts strict and relaxes later. The criteria of the first two looks are very strict: in quantiles of the normal distribution they are 2.961 and 2.094, where a single look uses 1.645. The last uses 1.710. How such boundaries are derived is covered in [@sec-comparison]. There each side gets 2.5%, which gives 3.471, 2.454, and 2.004; here the same equation is solved for a one-sided 5%. The figure computes the probability of a wrong call exactly from the number of successes. For every combination of threshold and limit on trials that the figure offers, it is no more than 4.86%.
+To keep the possibility of stopping early, fix the times of the looks and the criteria in advance. The third plan in @fig-c15-sequential looks once at one third, once at two thirds, and once at the end. Its boundaries are of the O'Brien-Fleming type, a set of criteria that starts strict and relaxes later. The criteria of the first two looks are very strict: in quantiles of the normal distribution they are 2.961 and 2.094, where a single look uses 1.645. The last uses 1.710. How such boundaries are derived is covered in [@sec-comparison]. There each side gets 2.5%, which gives 3.471, 2.454, and 2.004; here the same equation is solved for a one-sided 5%. The figure computes the probability of a wrong call from the number of successes, without approximation. For every combination of threshold and limit on trials that the figure offers, it is no more than 4.86%.
 
-The price is power, the probability of making the claim when the policy really is good enough. With a threshold of 80% and at most 30 trials, the second look requires 20 successes in 20. The last one requires 29, which is 1 more than with a single look, and the probability of a wrong call is 1.77%. At a true success rate of 95%, the probability of making the claim is 58.4%, against 81.2% with a single look. With the limit relaxed to 60 trials, both make the claim with a probability of about 97% at a true success rate of 95%. The third plan then uses 46.2 trials on average, against 59.7 for a single look.
+The cost is lower power, the probability of making the claim when the policy is in fact good enough. With a threshold of 80% and at most 30 trials, the second look requires 20 successes in 20. The last one requires 29, which is 1 more than with a single look, and the probability of a wrong call is 1.77%. At a true success rate of 95%, the probability of making the claim is 58.4%, against 81.2% with a single look. With the limit relaxed to 60 trials, both make the claim with a probability of about 97% at a true success rate of 95%. The third plan then uses 46.2 trials on average, against 59.7 for a single look.
 
 Another kind of early stopping needs no correction at all: stop as soon as the threshold could not be reached even if all the remaining trials succeeded. It does not change the conclusion and only saves time. With at most 30 trials and a true success rate of only 80%, it stops after about 15 trials on average. For sequential designs that compare two systems, see [@sec-comparison].
 
@@ -317,9 +317,9 @@ Up to here this chapter has assumed that the trials of one task are mutually ind
 
 The independent unit is then no longer the trial, nor the task, but a complete sequence: starting from a clean initial state and doing all the tasks in some order. The design is to run R mutually independent sequences, each in its own random order. The success rate of each sequence is one observation, and the interval is computed over R observations with R − 1 degrees of freedom.
 
-The price is visible at once. With few sequences the 97.5% quantile of the t distribution is large, and so the interval is wide. With 3 sequences there are only 2 degrees of freedom, and the quantile is 4.30, more than twice 1.96. With 5 sequences it is 2.78, and with 10 it is 2.26. The information within a sequence is not wasted. It can be used to look at the learning curve, for example by comparing the success rates of the first and second halves of a sequence. An interval for the average level, however, can come only from between sequences.
+The cost is visible at once. With few sequences the 97.5% quantile of the t distribution is large, and so the interval is wide. With 3 sequences there are only 2 degrees of freedom, and the quantile is 4.30, more than twice 1.96. With 5 sequences it is 2.78, and with 10 it is 2.26. The information within a sequence is not wasted. It can be used to look at the learning curve, for example by comparing the success rates of the first and second halves of a sequence. An interval for the average level, however, can come only from between sequences.
 
-Conversely, if the product does come with memory and the evaluation clears the memory between trials, what is measured is another system. The problem then lies in the configuration of the system under test ([@sec-system-config]). For the sake of statistical independence, the evaluation no longer measures what it was meant to measure, and its validity is biased. How to evaluate long-horizon and continually learning agents is the subject of [@sec-long-horizon] in Volume 2.
+Conversely, if the product does come with memory and the evaluation clears the memory between trials, what is measured is another system. The problem is then in the configuration of the system under test ([@sec-system-config]). For the sake of statistical independence, the evaluation no longer measures what it was meant to measure, and its validity is biased. How to evaluate long-horizon and continually learning agents is the subject of [@sec-long-horizon] in Volume 2.
 
 ::: {.principle}
 **Question**: How certain is the success rate at hand, and should the next budget go to tasks or to trials?
@@ -369,7 +369,7 @@ $$
 
 The first term is the variance of the sample mean $\bar p_S$ under simple random sampling without replacement, where $S^2_{\text{task}}$ is the variance of the $N$ values $p_t$ with divisor $N - 1$. In the second term, taking the expectation over $S$ turns the average of $p_t(1-p_t)$ into the population average. When $n = N$ the first term is 0, which is the case of fixed tasks again; as $N \to \infty$ it returns to the infinite population. In an actual calculation, $S^2_{\text{task}}$ is replaced by $\hat\sigma^2_{\text{task}}$ from the analysis of variance, and $\bar\sigma^2_{\text{within},N}$ by the within-group mean square.
 
-The size of the correction depends on the share drawn. When 100 tasks are drawn from a library of 500, the correction factor is 0.8 and the standard error of the task term is multiplied by $\sqrt{0.8} = 0.89$. When half are drawn, it is multiplied by 0.71. The correction is noticeable only when the share drawn is large; when less than a tenth is drawn, the population can simply be treated as infinite.
+The size of the correction depends on the share drawn. When 100 tasks are drawn from a library of 500, the correction factor is 0.8 and the standard error of the task term is multiplied by $\sqrt{0.8} = 0.89$. When half are drawn, it is multiplied by 0.71. The correction is noticeable only when the share drawn is large; when less than a tenth is drawn, the population can be treated as infinite.
 
 For success-or-failure outcomes there is also an identity. Write $\mu = \mathbb{E}[p_t]$. The total variance of a single trial is $\mu(1-\mu)$, and
 
@@ -426,24 +426,24 @@ $$
 
 which is inversely proportional to the budget. When the allocation follows $k^\ast$, halving the width takes four times the budget.
 
-What does departing from the optimum cost? Let $k = rk^\ast$ and write $A = c\sigma^2_{\text{task}} + \sigma^2_{\text{within}}$ and $C = \sqrt{c\,\sigma^2_{\text{task}}\sigma^2_{\text{within}}}$; then $V(rk^\ast)/V^\ast = \big(A + C(r + 1/r)\big)/(A + 2C)$. Near $r = 1$, $r + 1/r$ changes only to second order, so the curve is flat.
+The cost of departing from the optimum can be derived. Let $k = rk^\ast$ and write $A = c\sigma^2_{\text{task}} + \sigma^2_{\text{within}}$ and $C = \sqrt{c\,\sigma^2_{\text{task}}\sigma^2_{\text{within}}}$; then $V(rk^\ast)/V^\ast = \big(A + C(r + 1/r)\big)/(A + 2C)$. Near $r = 1$, $r + 1/r$ changes only to second order, so the curve is flat.
 
 For M1-H1 with $c = 10$, $A = 0.945$, $C = 0.348$, and $k^\ast = 4.40$. With 3 trials ($r = 0.68$) the variance ratio is 1.031 and the width grows by only 1.6%. After rounding to integers at the point estimates, 69 tasks with 3 trials each are 1.55% wider than 60 tasks with 5 each. The 2.0% of the main text is another quantity: the average over 1,000 bootstrap resamples, each compared with that resample's own optimum.
 
 The integer solution has to be found by checking every value. $V(k)$ is convex on $k > 0$, so with a continuous budget the optimal integer is either $\lfloor k^\ast\rfloor$ or $\lceil k^\ast\rceil$. But the rounding in $n = \lfloor B/(c+k)\rfloor$ makes $V$ jump like a sawtooth over the integers, and a comparison of the two neighboring integers does not always stand for the whole range. This is why `best_allocation()` in `allocation.py` and @fig-c15-alloc compute every integer $k$.
 
-The two extremes are worth remembering:
+Remember the two extremes:
 
 - When $c = 0$, $k^\ast = 0$ and the integer optimum is 1, which is simple random sampling. Snijders also points out that a simple random sample is optimal when the cost depends only on the total sample size [@snijders2001sampling].
 - When $\sigma^2_{\text{task}} \to 0$, $k^\ast \to \infty$. Then only the total number of trials matters, and fewer tasks cost less.
 
-Halving the interval needs a condition. With the number of tasks $n$ unchanged, going from $k$ to $k'$ trials requires $\sigma^2_{\text{task}}/n + \sigma^2_{\text{within}}/(nk') = \tfrac14\big(\sigma^2_{\text{task}}/n + \sigma^2_{\text{within}}/(nk)\big)$, that is,
+Halving the interval needs a condition. With the number of tasks $n$ unchanged, going from $k$ to $k'$ trials requires $\sigma^2_{\text{task}}/n + \sigma^2_{\text{within}}/(nk') = \tfrac14\big(\sigma^2_{\text{task}}/n + \sigma^2_{\text{within}}/(nk)\big)$, which gives
 
 $$
 \frac{\sigma^2_{\text{within}}}{k'} = \frac14\Big(\frac{\sigma^2_{\text{within}}}{k} - 3\sigma^2_{\text{task}}\Big).
 $$
 
-A solution exists only if the right-hand side is positive: $\sigma^2_{\text{within}}/\sigma^2_{\text{task}} > 3k$, that is, $(1-\rho)/\rho > 3k$, or $\rho < 1/(3k+1)$. At the optimum $k = k^\ast$, $\sigma^2_{\text{within}}/\sigma^2_{\text{task}} = k^{\ast 2}/c$, and the condition becomes $k^\ast > 3c$, that is, $\sigma^2_{\text{within}}/\sigma^2_{\text{task}} > 9c$.
+A solution exists only if the right-hand side is positive: $\sigma^2_{\text{within}}/\sigma^2_{\text{task}} > 3k$, which is the same as $(1-\rho)/\rho > 3k$, or $\rho < 1/(3k+1)$. At the optimum $k = k^\ast$, $\sigma^2_{\text{within}}/\sigma^2_{\text{task}} = k^{\ast 2}/c$, and the condition becomes $k^\ast > 3c$, or $\sigma^2_{\text{within}}/\sigma^2_{\text{task}} > 9c$.
 
 #### Should every task get the same number of trials? {#sec-one-system-adv-uneven}
 
@@ -489,9 +489,9 @@ $$
 \end{aligned}
 $$
 
-where $\bar m$ and $V_m$ are the mean and the variance of the group sizes (with divisor $G$). For groups of equal size $V_m = 0$, which gives @eq-c15-deff. For unequal sizes it is the form that the Moulton formula cited by Cameron and Miller takes when a mean is estimated [@cameron2015practitioner]. Note that the denominator of $\rho_{\text{group}}$ contains the trial noise $\sigma^2_{\text{within}}/k$. The more trials per task, the more precise the success rates of the tasks, and the stronger the correlation of tasks in one group appears.
+where $\bar m$ and $V_m$ are the mean and the variance of the group sizes (with divisor $G$). For groups of equal size $V_m = 0$, which gives @eq-c15-deff. For unequal sizes it is the form that the Moulton formula cited by Cameron and Miller takes when a mean is estimated [@cameron2015practitioner]. Note that the denominator of $\rho_{\text{group}}$ contains the trial noise $\sigma^2_{\text{within}}/k$. With more trials per task, the success rates of the tasks are more precise, and the correlation of tasks in one group appears stronger.
 
-The cluster-robust variance estimate is $\hat V_{\text{CR}} = \frac{G}{G-1}\cdot\frac{1}{n^2}\sum_g\Big(\sum_{t\in g}(x_t - \hat p)\Big)^2$. If the true value $\mu$ is used in place of $\hat p$, $\mathbb{E}\big[(\sum_{t\in g}(x_t-\mu))^2\big] = m_g^2\sigma^2_{\text{group}} + m_g\tau^2$, and the sum divided by $n^2$ is exactly $\operatorname{Var}(\hat p)$. Using $\hat p$ in place of $\mu$ brings a downward bias of order $1/G$, which $G/(G-1)$ makes up exactly when the groups are of equal size.
+The cluster-robust variance estimate is $\hat V_{\text{CR}} = \frac{G}{G-1}\cdot\frac{1}{n^2}\sum_g\Big(\sum_{t\in g}(x_t - \hat p)\Big)^2$. If the true value $\mu$ is used in place of $\hat p$, $\mathbb{E}\big[(\sum_{t\in g}(x_t-\mu))^2\big] = m_g^2\sigma^2_{\text{group}} + m_g\tau^2$, and the sum divided by $n^2$ is $\operatorname{Var}(\hat p)$. Using $\hat p$ in place of $\mu$ brings a downward bias of order $1/G$, which $G/(G-1)$ makes up exactly when the groups are of equal size.
 
 The estimate $\hat V_{\text{CR}}$ is an average of the squares of $G$ group sums. When the group sums are approximately normal it is approximately $\operatorname{Var}(\hat p)\cdot\chi^2_{G-1}/(G-1)$, so $(\hat p - \mu)/\sqrt{\hat V_{\text{CR}}}$ approximately follows $t_{G-1}$.
 
@@ -561,7 +561,7 @@ The fitted Beta(1.32, 0.74) of M1-H1 gives about 0.30 at $k = 5$. When $k$ is la
 
 Suppose one system is checked against a threshold $p_0$ with at most $N$ mutually independent trials, and the looks come after trials $j_1 < j_2 < \dots < j_L = N$. At look $\ell$, if the number of successes $X_{j_\ell} \ge a_\ell$, the threshold is declared reached and the run stops. Here $a_\ell$ is the smallest number of successes for which the exact lower bound at one-sided level $1 - \Phi(z_\ell)$ is above $p_0$, and $\Phi$ is the standard normal distribution function.
 
-The probability of a declaration can be computed exactly by recursion over $(j, X_j)$, trial by trial. At each step, split the states still in progress to $X_j + 1$ and $X_j$ with probabilities $p$ and $1-p$, and at each look remove the part that has crossed $a_\ell$. At $p = p_0$ this probability is the probability of a wrong call. When every $z_\ell$ is 1.645 and there is a look after every trial, it is the probability of a union of correlated events and grows with the number of looks. The values are given in @fig-c15-sequential.
+The probability of a declaration can be computed, without approximation, by recursion over $(j, X_j)$, trial by trial. At each step, split the states still in progress to $X_j + 1$ and $X_j$ with probabilities $p$ and $1-p$, and at each look remove the part that has crossed $a_\ell$. At $p = p_0$ this probability is the probability of a wrong call. When every $z_\ell$ is 1.645 and there is a look after every trial, it is the probability of a union of correlated events and grows with the number of looks. The values are given in @fig-c15-sequential.
 
 The three equally spaced looks take $z = (2.961, 2.094, 1.710)$, which is $1.7096/\sqrt{t_\ell}$ (with $t_\ell = j_\ell / N$) rounded to three decimals. The constant 1.7096 comes from numerical integration over the partial sums of standard normals. It makes the probability of crossing at any look 5%, equal to the one-sided level of a single look. A simulation of 4 million runs with the three rounded values gives 4.995%.
 

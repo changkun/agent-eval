@@ -14,11 +14,11 @@ The first five parts assume by default that the system under test only falls sho
 
 [@sec-integrity] is about the system under test scoring by exploiting holes in the evaluation: gaming the grading, getting hold of the answers during the evaluation, or having seen the tasks in training. Earlier parts treated a hole in the grading as a measurement error. Here a system under test that comes upon the hole may use it to score. The chapter explains what isolation, secrecy, and changing the items each fail to stop, and how to detect the problem and correct the score.
 
-[@sec-eval-awareness] is about the system under test recognizing that it is being tested, which is evaluation awareness. Up to that point the default is that it will act after deployment as it acts in the evaluation. Once it recognizes the evaluation, the score of a safety evaluation may be too high. In a capability eval it may engage in sandbagging, that is, strategically perform below its ability.
+[@sec-eval-awareness] is about the system under test recognizing that it is being tested, which is evaluation awareness. Up to that point the default is that it will act after deployment as it acts in the evaluation. Once it recognizes the evaluation, the score of a safety evaluation may be too high. In a capability eval it may engage in sandbagging, which means strategically performing below its ability.
 
 [@sec-safety] asks whether deploying the system would cause severe harm. If nothing bad happens in an evaluation, there are three possible reasons: the system cannot do it, it can and did not, or the evaluation gave it no opportunity. A low score no longer means that it does not know how. The chapter separates two questions:
 
-- **Dangerous capability** is what the system can do under full elicitation, that is, when it is given ample budget, tools, and prompting to bring out all it can do. The measured score is only a lower bound.
+- **Dangerous capability** is what the system can do under full elicitation, when it is given ample budget, tools, and prompting to bring out all it can do. The measured score is only a lower bound.
 - **Propensity** is whether it will do such a thing when nobody asks. The rate depends to a large extent on the scenarios set for the model.
 
 To say that a rate is below a threshold, use the one-sided 95% upper bound, the highest rate that the data still leave plausible. Estimate in advance how many scenarios are needed.

@@ -5,20 +5,20 @@ synopsis: "Measure the same system again and the score changes; change the set o
 # Sources of Variance {#sec-variance}
 
 ::: {.case title="February 2026 · Anthropic measures infrastructure noise: one model, only the resource configuration changed, success rates 6 percentage points apart"}
-With one and the same model, changing only the resources of the environment moved the success rate on a coding benchmark by 6 percentage points. That is the finding of an article by Gian Segato, published on Anthropic's engineering blog on February 5, 2026 [@anthropic2026quantifying]. They ran the same Claude model on Terminal-Bench 2.0 under six resource configurations, with everything else unchanged. The strictest is 1 times: the resources guaranteed to the container are exactly the limit at which it is forcibly terminated, namely the value the task specifies. From there they relaxed the resources step by step, up to no limit. Between the configurations with the most and the least resources, the success rates differ by 6 percentage points (p < 0.01).
+With one and the same model, changing only the resources of the environment moved the success rate on a coding benchmark by 6 percentage points. That is the finding of an article by Gian Segato, published on Anthropic's engineering blog on February 5, 2026 [@anthropic2026quantifying]. They ran the same Claude model on Terminal-Bench 2.0 under six resource configurations, with everything else unchanged. The strictest is 1 times: the resources guaranteed to the container equal the limit at which it is forcibly terminated, and both are the value the task specifies. From there they relaxed the resources step by step, up to no limit. Between the configurations with the most and the least resources, the success rates differ by 6 percentage points (p < 0.01).
 
 The article uses one task to show where the gap comes from. The task is called bn-fit-modify and asks for a Bayesian network to be fitted. For some models the first step is to install a whole set of libraries such as pandas, networkx, and scikit-learn. With generous resources this path works. With tight ones the container is killed for running out of memory during the installation, before the agent has written a single line of code for the solution. The task also has a lean solution that implements the mathematics with only the standard library; some models do this by default and some do not.
 
 The author concludes that different models have different default approaches, and the resource configuration determines which of them happens to succeed. Tight limits reward economical strategies; generous limits reward agents that make good use of resources.
 
-These conclusions each have their bounds. The article does not say how many trials were run under each configuration. The main measurements use one Claude model. The author says that the core result was repeated on other Anthropic models, with the same direction and different magnitudes, and that models from other companies were not rigorously tested. The task bn-fit-modify is an example that explains the mechanism, not a statistic.
+Each of these conclusions has its limits. The article does not say how many trials were run under each configuration. The main measurements use one Claude model. The author says that the core result was repeated on other Anthropic models, with the same direction and different magnitudes, and that models from other companies were not rigorously tested. The task bn-fit-modify is an example that explains the mechanism, not a statistic.
 :::
 
 In this case the 6 percentage points come from the conditions of measurement; they are not a difference in ability. Nor are they entirely noise, because the resources changed the paths the agent could take. One score mixes several things: some change at random when the measurement is repeated, some drift slowly with time, and some are conditions the evaluator chose. Mixing them up leads to two kinds of mistake: taking a difference caused by the conditions for a difference in ability, or taking noise for signal.
 
-The question of this chapter is where the fluctuation of a score comes from, and which source is most worth paying to reduce. The size of a fluctuation is measured by the variance, the average squared distance of the results from their mean. The variances of sources that are unrelated to one another simply add up, so they can be taken apart one by one.
+The question of this chapter is where the fluctuation of a score comes from, and which source is most worth paying to reduce. The size of a fluctuation is measured by the variance, the average squared distance of the results from their mean. The variances of sources that are unrelated to one another add up, so they can be separated one by one.
 
-The chapter first divides the sources into three kinds, then gives the simplest check and the full decomposition. It then discusses in turn infrastructure errors, environment conditions, graders, the physical environment, and drift over time, and finally how to allocate a budget by the results of the decomposition. How to compute an interval for one success rate was covered in [@sec-intervals], and how many tasks and trials the evaluation of one system needs in [@sec-one-system]. This chapter is about which parts make up the variance behind those intervals.
+The chapter first divides the sources into three kinds, then gives the simplest check and the full decomposition. It then discusses infrastructure errors, environment conditions, graders, the physical environment, and drift over time, and finally how to allocate a budget by the results of the decomposition. How to compute an interval for one success rate was covered in [@sec-intervals], and how many tasks and trials the evaluation of one system needs in [@sec-one-system]. This chapter is about which parts make up the variance behind those intervals.
 
 Apart from the cited cases, the numbers in this chapter all come from the companion simulated data ([@sec-projects]) and are computed with `code/stats/variance.py`. Whatever comes from simulated data is marked as such.
 
@@ -28,10 +28,10 @@ Apart from the cited cases, the numbers in this chapter all come from the compan
 
 - The tasks are drawn from tasks of the same kind, and with another set of the same kind the score changes.
 - When the same task is done again, the agent takes a different path and the result may differ.
-- The environment's seed, the simulated user's replies, and the initial positions of a robot's objects are not exactly the same each time.
+- The environment's seed, the simulated user's replies, and the initial positions of a robot's objects are not identical each time.
 - When a judge model grades the same transcript twice, the results may differ; another expert is more or less severe.
 
-What these sources have in common is that the conclusion we care about is not about any one particular value of them. Nobody wants to know "the success rate of this system on these 60 tasks". What they want to know is its success rate on tasks of this kind, and these 60 tasks are only a sample.
+These sources have one thing in common: the conclusion we care about is not about any one particular value of them. Nobody wants to know "the success rate of this system on these 60 tasks". What they want to know is its success rate on tasks of this kind, and these 60 tasks are only a sample.
 
 **Drift** is the part that changes with time, in one direction or slowly. The model provider updates its serving stack, and the behavior under the same model name changes. An external website is redesigned, the format an interface returns changes, the price of an air ticket changes. Drift is not a random fluctuation that shows up in every repeated measurement. It means that today's score and next month's score no longer measure the same thing. How snapshots and record and replay fix external dependencies was covered in [@sec-environments]; later in this chapter we discuss how to detect drift on the side of model serving.
 
@@ -61,13 +61,13 @@ Before any decomposition, do one cheap thing. With the same configuration and th
 The coding project of the companion simulated data shows that two runs that differ by 10 points are nothing unusual. Treat trials 1, 2, and 3 of M1-H1 on the 60 tasks as three evaluation runs of 60 trials each (simulated data). The `run` design of `variance.py` decomposes them:
 
 - The variance between runs is estimated as 0 (95% interval 0 to 0.0003). There is no overall drift among these three runs, and all the fluctuation comes from the randomness of each trial of each task.
-- The interaction of task and run, that is, the same task giving different results in different runs, is estimated as 0.159.
+- The interaction of task and run (the same task giving different results in different runs) is estimated as 0.159.
 
 By these components, the success rate of one run has a standard deviation of about 5.1 percentage points between repeated measurements. For the difference between two runs it is about 7.3 points. A standard deviation is the square root of a variance. It has the same unit as the success rate and can be read as "how far off it usually is".
 
-The value of this check lies in the opposite case. The three runs may differ far more than the randomness of the trials would lead one to expect. Then the variance of the run term is not 0, and something changes between runs. It may be model serving, the degree of rate limiting, some external dependency, or the time of day. (Anthropic's informal observation that the success rate fluctuates with the time of day was cited in [@sec-environments].) In that case do not rush to compare systems; first find out what is changing.
+This check is useful in the opposite case. The three runs may differ far more than the randomness of the trials would lead one to expect. Then the variance of the run term is not 0, and something changes between runs. It may be model serving, the degree of rate limiting, some external dependency, or the time of day. (Anthropic's informal observation that the success rate fluctuates with the time of day was cited in [@sec-environments].) In that case do not rush to compare systems; first find out what is changing.
 
-What three runs can say is also limited. They only measure the same set of tasks again, and the fluctuation that another set of tasks would bring is not in them. Nor can they tell how much comes from the randomness of the trials and how much from the other sources. Telling the sources apart takes a design in which each source varies on its own.
+Three runs also show only a limited amount. They only measure the same set of tasks again, and the fluctuation that another set of tasks would bring is not in them. Nor can they tell how much comes from the randomness of the trials and how much from the other sources. Telling the sources apart takes a design in which each source varies on its own.
 
 ## Splitting the total variance among its sources {#sec-variance-decompose}
 
@@ -88,7 +88,7 @@ Apart from the average, the variance of each part between trials is called a var
 - Interaction of system and task: 0.0128, a standard deviation of about 11 percentage points. A system does better or worse than usual on certain tasks.
 - System: 0.0088, a standard deviation of about 9 percentage points. This is what is to be measured, and it is also the smallest of the four.
 
-Of the total variance, trials account for 61%, tasks for 31%, the interaction for 5%, and systems for only 3.5%. This does not mean that the evaluation was badly done. The result of a single trial is mostly noise to begin with, and only after averaging over 60 tasks with 5 trials each does the noise shrink enough. How far it shrinks depends on which question is to be answered.
+Of the total variance, trials account for 61%, tasks for 31%, the interaction for 5%, and systems for only 3.5%. This does not mean that the evaluation was badly done. The result of a single trial is mostly noise, and only after averaging over 60 tasks with 5 trials each does the noise shrink enough. How far it shrinks depends on which question is to be answered.
 
 **The ranking and the score itself.** There are two kinds of question, and the error differs in size between them.
 
@@ -126,7 +126,7 @@ Switching between the designs in the figure shows how wide many of the intervals
 - The robot project has only 3 systems. The upper end of the interval of the system term reaches 0.49, and the interval of Eρ² is 0.42 to 1.00.
 - In the design with two experts in the research project, the interval of the rater severity term is too wide to draw. Two experts give only 1 degree of freedom.
 
-These wide intervals say the same thing: when a facet has only two or three values, the data can say almost nothing about how large its variance is.
+These wide intervals say the same thing: when a facet has only two or three values, the data show almost nothing about how large its variance is.
 
 ## Infrastructure errors are another source {#sec-variance-infra}
 
@@ -156,7 +156,7 @@ The reason is that timeouts and out-of-memory kills are spread fairly evenly ove
 
 Leaving trials out is not neutral either. Once the killed trials are left out, the remaining ones are no longer a sample of the original set of tasks. The killed ones often belong to a certain kind of task or a certain approach, and what remains leans toward easy tasks or lean approaches. The rule says fix and redo, not leave out. Only when the redone trials give results under the same conditions does the denominator return to what it was.
 
-With the companion data nothing can be redone, only left out. Under both ways of counting, the trials left out therefore have to be corrected for, by the method of unweighted means (advanced section). Simply filling the missing cells with the average and computing as usual would make the interaction term too large by about 30%.
+With the companion data nothing can be redone, only left out. Under both ways of counting, the trials left out therefore have to be corrected for, by the method of unweighted means (advanced section). Filling the missing cells with the average and computing as usual would make the interaction term too large by about 30%.
 
 Infrastructure errors also have to be reported on their own: how many each system had, separated by cause. A clear difference between the infrastructure error rates of two systems is itself a clue. Either the environment is unfair to one of them, or some limit is selecting among approaches. In that case go back to the environment specification first ([@sec-environments-spec]) instead of comparing success rates.
 
@@ -177,7 +177,7 @@ In the case, Anthropic cares about differences of a few percentage points. To se
 - −10.6 to +8.4 with timeouts and out-of-memory counted as failures;
 - −9.3 to +7.0 with all of them left out.
 
-Under both ways of counting the interval contains 0, and is not much narrower than the resolution of ±12. These data can say neither that the resources have an effect nor that they have none. All they can say is that the effect is probably no more than 10 percentage points.
+Under both ways of counting the interval contains 0, and is not much narrower than the resolution of ±12. These data do not show that the resources have an effect, and they do not show that they have none. They show only that the effect is probably no more than 10 percentage points.
 
 The exercise of that chapter uses two smaller sets of data, and the question it left is answered here (simulated data, 3 trials under each condition):
 
@@ -225,9 +225,9 @@ Switch to "left out" and the gap at 1 times almost disappears. The killed trials
 
 Ways of grading were divided in [@sec-decisions] into code, judge models, and people. A verdict by code gives the same result when it is rerun on the same transcript and brings no variance. (It may have systematic errors, which are the problem of [@sec-code-grading].) Judge models and people are different: grade the same transcript twice and the results may differ. This is a source of variance independent of the randomness of the trials, and it has to be estimated separately from verdicts by code.
 
-**Repeated grading by a judge model.** The agreement between repeated gradings in the companion data was reported in [@sec-model-grading]. For the binary grades of the travel project the two gradings are the same in 88.6% of cases. For the 1-to-5 scores of the research project the two are exactly the same in only 62.6%. Treat the two gradings as a facet nested within the trial, and its variance component can be estimated (simulated data):
+**Repeated grading by a judge model.** The agreement between repeated gradings in the companion data was reported in [@sec-model-grading]. For the binary grades of the travel project the two gradings are the same in 88.6% of cases. For the 1-to-5 scores of the research project the two are the same in only 62.6%. Treat the two gradings as a facet nested within the trial, and its variance component can be estimated (simulated data):
 
-- Travel project: 0.057, a standard deviation of about 24 percentage points, equal to more than 40% of the randomness of the trials (0.134). For binary grades this component is exactly half the share of cases in which the two gradings disagree, here 11.4%.
+- Travel project: 0.057, a standard deviation of about 24 percentage points, equal to more than 40% of the randomness of the trials (0.134). For binary grades this component is half the share of cases in which the two gradings disagree, here 11.4%.
 - Research project: 0.175, three quarters of the trial component (0.237).
 
 The variance of repeated grading, like that of trials, shrinks with the number of gradings: grade each trial twice and take the average, and this term is halved. Whether it is worth paying to bring it down has to be judged against the other sources. In the travel project, with each trial graded twice, Eρ² is 0.65. Only a few more trials per system, or a few more tasks, are needed to raise it by more.
@@ -238,9 +238,9 @@ A judge model has one more kind of error that does not shrink with repetition: i
 
 **Rater severity.** The research project has two experts, each of whom scores every trial of every system, so experts and systems are crossed. The result of the decomposition (simulated data):
 
-- Severity between experts, that is, one expert scoring higher overall than the other: variance 0.050, a standard deviation of about 0.22 points.
+- Severity between experts (one expert scoring higher overall than the other): variance 0.050, a standard deviation of about 0.22 points.
 - Interaction of expert and system: only 0.0016.
-- Interaction of expert and trial, that is, the two experts often giving different scores to the same trial: 0.474, the largest term.
+- Interaction of expert and trial (the two experts often giving different scores to the same trial): 0.474, the largest term.
 - Variance between systems: 0.080, a standard deviation of about 0.28 points.
 
 Eρ² is 0.90 and Φ is only 0.61. Rater severity acts on all systems alike, cancels out when systems are compared, and enters only the absolute error.
@@ -251,7 +251,7 @@ If each system were graded by an expert of its own, the severity of the experts 
 
 **Simulated roles.** When the temperature of the simulated user is not 0, the several trials of one task face several slightly different users ([@sec-simulated-users]). In the companion data this part of the fluctuation is mixed with the randomness of the trials. Estimating it on its own requires the seed of the simulated user and the seed of the agent to vary separately. For example, fix the agent's seed on a task and do several trials with different seeds for the simulated user, and then the reverse.
 
-Mostly there is no need to separate them: when systems are compared, both enter the relative error, and the treatment is the same, more trials. Separating them is worthwhile when the simulated user's part is so large that it outweighs the fluctuation of the agent itself. What should be examined then is the design of the simulated user, instead of adding trials.
+Mostly there is no need to separate them: when systems are compared, both enter the relative error, and the treatment is the same, more trials. Separating them is worthwhile when the simulated user's part is so large that it outweighs the fluctuation of the agent itself. In that case, examine the design of the simulated user instead of adding trials.
 
 ## Variance of the physical environment {#sec-variance-physical}
 
@@ -261,7 +261,7 @@ The 3 policies of the companion robot project share seeds. Take the seed as a fa
 
 Sharing seeds costs no extra money, and whatever cancels out is a gain, so use it whenever possible. Just do not expect it to take the place of more trials.
 
-On a real robot there are no seeds. The objects are never placed in exactly the same way, and the lighting changes with the time of day. The motors heat up when they work continuously, and grippers and sensors wear out. An observation of AutoEval was cited in [@sec-environments-physical]: after WidowX had run continuously for about 8 hours the motors overheated, and the scores began to drift [@zhou2025autoeval]. Some of these sources are random error (small differences in the initial positions) and some are drift (wear, heating), and they are handled differently.
+On a real robot there are no seeds. The objects are never placed in the same way twice, and the lighting changes with the time of day. The motors heat up when they work continuously, and grippers and sensors wear out. An observation of AutoEval was cited in [@sec-environments-physical]: after WidowX had run continuously for about 8 hours the motors overheated, and the scores began to drift [@zhou2025autoeval]. Some of these sources are random error (small differences in the initial positions) and some are drift (wear, heating), and they are handled differently.
 
 For the random part, control and record it as far as possible, as Kress-Gazit et al. recommend [@kressgazit2024robot]:
 
@@ -286,7 +286,7 @@ They acknowledged that the evaluations they were running at the time did not cap
 
 **Anchor sets and remeasurement.** The second line of defense is detection. Choose a set of tasks as the anchor set. Do them again with the same system under test, in every evaluation run or at fixed intervals, and compare with a baseline. The baseline is the three evaluation runs at the beginning of this chapter: they show how large the normal fluctuation between runs is. In the example of the coding project, with 60 tasks and 1 trial per task, the difference between two runs has a standard deviation of about 7.3 percentage points. Only a degradation of about 14 points or more, about two standard deviations, can be told apart from normal fluctuation in a single remeasurement.
 
-There are three ways to detect smaller drift: a larger anchor set, more trials per task, or tasks with strong discrimination. A task that almost always succeeds on the baseline has results with little variance, and stands out as soon as it starts to fail. Anthropic's postmortem does not say what exactly the evaluations that tell working implementations from broken ones more reliably look like; this book reads them as evaluations of this kind.
+There are three ways to detect smaller drift: a larger anchor set, more trials per task, or tasks with strong discrimination. A task that almost always succeeds on the baseline has results with little variance, and stands out as soon as it starts to fail. Anthropic's postmortem does not say what the evaluations that tell working implementations from broken ones more reliably look like; this book reads them as evaluations of this kind.
 
 Remeasuring an anchor set detects a change, not its cause. When a fall is seen, first check three things for a change: the model identifier and serving party, the environment's snapshot and dependencies, and the rate of infrastructure errors. If all three are unchanged, then suspect that the serving stack has changed under the same name.
 
@@ -324,7 +324,7 @@ Whether to treat the harness as random or as fixed depends on how far the conclu
 - with the harness random, Eρ² is only 0.08;
 - with the harness as a fixed facet, Eρ² is 0.93 (95% interval 0.86 to 1.00), about the same as for ranking the 6 fixed systems.
 
-The whole difference lies in the pairing effect of model and harness. When the harness is random, it is error. When the harness is fixed, it belongs to the conclusion itself, and the conclusion becomes "when paired with these two harnesses, model A is better than model B". A conclusion with a wider scope takes more harnesses; with only two harnesses, the honest way to write it is to narrow the conclusion.
+The whole difference comes from the pairing effect of model and harness. When the harness is random, it is error. When the harness is fixed, it belongs to the conclusion itself, and the conclusion becomes "when paired with these two harnesses, model A is better than model B". A conclusion with a wider scope takes more harnesses; with only two harnesses, the honest way to write it is to narrow the conclusion.
 
 This is taken apart in @fig-c16-split. Once the object of measurement is chosen, the figure shows which part each variance component falls into. The figure uses the true values with which the data were generated, not the estimates above. For ranking models with the harness random, Eρ² in the figure is 0.57, while the estimate is only 0.08. Why the two differ so much was discussed in [@sec-validity].
 
@@ -336,7 +336,7 @@ This is taken apart in @fig-c16-split. Once the object of measurement is chosen,
 
 The last question is the budget. One trial of the coding project takes about 100,000 to 1 million tokens (the estimate of [@sec-validity]). One more task needs someone to write the task and its grader, and in addition every system has to do $k$ trials on it, $Sk$ trials for $S$ systems. One more harness needs another integration.
 
-The best allocation for one system was computed in [@sec-one-system-budget]. When $S$ systems are compared on shared tasks, the difficulty of the tasks cancels out in the comparison. The same derivation then gives the best number of trials per task, $k^* = \sqrt{c\,\sigma^2_\varepsilon / (S\,\sigma^2_{st})}$. Here $c$ is the cost of writing one task, expressed as a number of trials. The numerator has the trial component, $\sigma^2_\varepsilon$, and the denominator has the interaction of system and task, $\sigma^2_{st}$. The more expensive a task and the more random the trials, the more trials each task should get. The more systems and the larger the interaction, the fewer trials, with the money going to tasks.
+The best allocation for one system was computed in [@sec-one-system-budget]. When $S$ systems are compared on shared tasks, the difficulty of the tasks cancels out in the comparison. The same derivation then gives the best number of trials per task, $k^* = \sqrt{c\,\sigma^2_\varepsilon / (S\,\sigma^2_{st})}$. Here $c$ is the cost of writing one task, expressed as a number of trials. The numerator has the trial component, $\sigma^2_\varepsilon$, and the denominator has the interaction of system and task, $\sigma^2_{st}$. When tasks are more expensive and trials more random, each task should get more trials. With more systems and a larger interaction, each task should get fewer trials, and the money should go to tasks.
 
 In the coding project the trial component is about 12 times the interaction, so with 6 systems $k^* \approx \sqrt{2c}$. That is about 4.5 trials when writing one task is worth 10 trials, and about 3 when it is worth 5 (simulated data). The data already have 5 per cell, so the next money should go to trials only if writing one task costs more than about 12.5 trials; otherwise add tasks. Projects with a large interaction have a smaller $k^*$ and have more reason to add tasks. When the conclusion is about models, add harnesses, or narrow the conclusion. For how to allocate when two systems are compared in pairs, see [@sec-comparison].
 
@@ -533,7 +533,7 @@ Once trials with infrastructure errors are left out, the numbers of trials in th
 
 1. Fill in the missing trials with the average of the cell, which gives a balanced array;
 2. Change the degrees of freedom at the level of trials to the actual $\sum_{st}(k_{st} - 1)$, so that $M_\varepsilon$ is still an unbiased estimate of the variance within cells;
-3. In the expected mean squares of the upper levels, change the coefficient of $\sigma^2_\varepsilon$ from 1 to $k \cdot \overline{1/k_{st}}$, that is, $k$ times the average of $1/k_{st}$ over the cells.
+3. In the expected mean squares of the upper levels, change the coefficient of $\sigma^2_\varepsilon$ from 1 to $k \cdot \overline{1/k_{st}}$, which is $k$ times the average of $1/k_{st}$ over the cells.
 
 The reason for step 3 is that the trial error variance of a cell average $\bar Y_{st\cdot}$ is $\sigma^2_\varepsilon / k_{st}$. After the cell averages have been filled in, the part of the upper mean squares that comes from the trials has expectation $\sigma^2_\varepsilon$ times $k \cdot \overline{1/k_{st}}$, and not $\sigma^2_\varepsilon$. Doing only step 1 and computing as usual amounts to pretending that the filled-in values are independent trials as well. Then $M_\varepsilon$ is too small, and the estimate of the interaction, $(M_{st} - M_\varepsilon)/k$, is too large.
 
@@ -557,7 +557,7 @@ where $m_j$ is the observed mean square. The interval is computed as follows:
 
 In repeated simulations under the normal model, the coverage of the intervals of the system, task, interaction, and trial components is between 92% and 96%. A check in `test_recovery.py` confirms with the same simulation that the coverage is not below 90%.
 
-For binary outcomes there are two points to note. First, the assumption of normality does not hold. But the averages of tasks and cells are approximately normal, and in simulations the intervals of the system, task, and interaction components still come close to the nominal coverage. Second, the trial component is the average of $p(1-p)$ over these cells and changes with the tasks that happen to be drawn. Its interval reflects only repeated measurement on the same cells, and is too narrow for another set of tasks. In a simulation with 6 systems and 60 tasks, its coverage is only about 76%. Fortunately the estimate of the trial component is precise to begin with, and this deviation rarely affects a conclusion.
+For binary outcomes there are two points to note. First, the assumption of normality does not hold. But the averages of tasks and cells are approximately normal, and in simulations the intervals of the system, task, and interaction components still come close to the nominal coverage. Second, the trial component is the average of $p(1-p)$ over these cells and changes with the tasks that happen to be drawn. Its interval reflects only repeated measurement on the same cells, and is too narrow for another set of tasks. In a simulation with 6 systems and 60 tasks, its coverage is only about 76%. The estimate of the trial component is already precise, so this deviation rarely affects a conclusion.
 
 #### Mixed-effects models for binary outcomes {#sec-variance-glmm}
 
@@ -567,7 +567,7 @@ $$
 \operatorname{logit} \Pr(Y_{str} = 1) = \mu + \tau_s + \beta_t + \gamma_{st} ,
 $$
 
-with each effect following a normal distribution. This is a logistic mixed-effects model, one of the generalized linear mixed models (GLMM). Its variance components are on the log-odds scale and are not compressed when the success rate is close to 0 or 1. The price is that the level of trials has no variance component that can be estimated. In terms of the latent variable, the variance of the logistic distribution is $\pi^2/3 \approx 3.29$. This is used as the variance at the level of trials when the shares of the components are compared [@nakagawa2010repeatability].
+with each effect following a normal distribution. This is a logistic mixed-effects model, one of the generalized linear mixed models (GLMM). Its variance components are on the log-odds scale and are not compressed when the success rate is close to 0 or 1. But the level of trials then has no variance component that can be estimated. In terms of the latent variable, the variance of the logistic distribution is $\pi^2/3 \approx 3.29$. This is used as the variance at the level of trials when the shares of the components are compared [@nakagawa2010repeatability].
 
 The random effects in the likelihood have to be integrated out, and there is no closed form. Breslow and Clayton discussed the Laplace approximation and penalized quasi-likelihood in 1993 [@breslow1993approximate]; lme4 in R uses the Laplace approximation or adaptive Gauss-Hermite quadrature [@bates2015fitting].
 
@@ -588,7 +588,7 @@ The analysis of agent leaderboards by Hardy et al. uses a mixed-effects model: a
 
 #### Other methods of estimation {#sec-variance-other}
 
-When the data are unbalanced, the estimates of the analysis of variance are not unique. Restricted maximum likelihood (REML) is the more general approach; on balanced data, when all the estimates are positive, it gives the same estimates as the analysis of variance. Bayesian fitting gives the posterior distribution of the components and is more natural than the generalized confidence interval with small samples. The price is that a prior has to be chosen, and for facets with only two or three levels the prior has a large influence on the result. For multivariate generalizability theory, which analyzes several scores at once (for example success rate and cost), see the second half of Brennan's book.
+When the data are unbalanced, the estimates of the analysis of variance are not unique. Restricted maximum likelihood (REML) is the more general approach; on balanced data, when all the estimates are positive, it gives the same estimates as the analysis of variance. Bayesian fitting gives the posterior distribution of the components and is more natural than the generalized confidence interval with small samples. But a prior has to be chosen, and for facets with only two or three levels the prior has a large influence on the result. For multivariate generalizability theory, which analyzes several scores at once (for example success rate and cost), see the second half of Brennan's book.
 :::
 
 ## Design exercises {#sec-variance-exercises .unnumbered}

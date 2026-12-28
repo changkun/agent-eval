@@ -323,7 +323,7 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
     },
   },
   "exr-c06-2": {
-    general: "Without opening `truth.json`, read off the flagged tasks with `items.py` on the companion data of the robot, long-running business, or open-ended research project; for each, write down whether it looks more like a defect or truly hard, what evidence is still missing, and whether to keep, fix, or drop it, and then open `defects` and compare. Finally, use @fig-c06-count to set the number of tasks for the task set of @exr-c06-1",
+    general: "Without opening `truth.json`, read off the flagged tasks with `items.py` on the companion data of the robot, long-running business, or open-ended research project; for each, write down whether it looks more like a defect or a sound but very hard task, what evidence is still missing, and whether to keep, fix, or drop it, and then open `defects` and compare. Finally, use @fig-c06-count to set the number of tasks for the task set of @exr-c06-1",
     entries: {
       coding: [{
         how: "The text has already named the defective tasks, so for steps 1 to 3 use the data of the robot, long-running business, or open-ended research project; what to do and the reference values are in the rows of those three projects. For step 4, go by your own task set: for example, with an expected success rate of 50% and 3 trials per task (set for illustration), plus or minus 10 percentage points takes about 58 tasks; if the issues in which the code should not be changed are 5%, proportional sampling needs 208 tasks to draw 6 of them with 95% confidence, while with a quota you simply write 6",
@@ -338,13 +338,13 @@ export const ROWS_EN: Record<string, ExerciseEn> = {
         ],
       }],
       research: [{
-        how: "All 3 flagged topics are ones that all systems fail, and Q20 also has large disagreement between raters. Compared with `defects`, 2 of them are defects and 1 is a truly hard topic, and none is missed (simulated data): all of them fail every time, and telling them apart depends on whether the reference conclusion can be reproduced and on how the two experts read the question. Step 4: with only 1 trial per topic and a success rate of 50% (set for illustration), plus or minus 15 percentage points takes about 43 topics",
+        how: "All 3 flagged topics are ones that all systems fail, and Q20 also has large disagreement between raters. Compared with `defects`, 2 of them are defects and 1 is a sound but very hard topic, and none is missed (simulated data): all of them fail every time, and telling them apart depends on whether the reference conclusion can be reproduced and on how the two experts read the question. Step 4: with only 1 trial per topic and a success rate of 50% (set for illustration), plus or minus 15 percentage points takes about 43 topics",
         refs: [
           { expect: ["Flagged items (3)", "Q01         0.00", "Q18         0.00", "Q20         0.00", "raters disagree often (45% of trials disagree, median 10%)"], says: "3 are flagged: all systems fail Q01, Q18, and Q20, and on Q20 the two experts also disagree on 45% of the trials" },
         ],
       }],
       robot: [{
-        how: "The 4 flagged tasks are, in turn, one on which almost all trials succeed, one with negative discrimination, one that all systems fail, and one with more than a third infrastructure errors. Compared with `defects`, 3 of them are defects and 1 is a truly hard task, and none is missed (simulated data). You can also turn on \"Mark defective tasks\" in @fig-c06-spread. Step 4: if tasks whose object is not in the scene are only 2% (set for illustration), proportional sampling needs 149 tasks to draw 1 of them with 95% confidence",
+        how: "The 4 flagged tasks are, in turn, one on which almost all trials succeed, one with negative discrimination, one that all systems fail, and one with more than a third infrastructure errors. Compared with `defects`, 3 of them are defects and 1 is a sound but very hard task, and none is missed (simulated data). You can also turn on \"Mark defective tasks\" in @fig-c06-spread. Step 4: if tasks whose object is not in the scene are only 2% (set for illustration), proportional sampling needs 149 tasks to draw 1 of them with 95% confidence",
         refs: [
           { expect: ["Flagged items (4)", "B01         1.00", "almost all trials succeed", "negative discrimination (correlation -0.60, a = -0.32)", "B21         0.00", "all systems fail", "infrastructure errors 35%"], says: "4 are flagged: B01, on which almost all trials succeed; B20, with negative discrimination (correlation −0.60); B21, which all systems fail; and B28, with 35% infrastructure errors" },
         ],

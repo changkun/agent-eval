@@ -40,7 +40,7 @@ const labels = {
     k_wrong_reference: "wrong reference answer", k_leak: "leaked answer or lenient check", k_negative_discrimination: "negative discrimination",
     k_infra: "failures mostly from infrastructure", k_ambiguous: "two readings of the task",
     read: "{n} items × {s} systems under test. Flagged items, {f}: {fl}.",
-    readDef: "Defects planted on purpose when the data were generated, {d}: {dl}. Flagged: {caught}; missed: {miss}. Flagged items without a defect: {clean}{cl}; they are truly hard, truly easy, or have a negative correlation by chance.",
+    readDef: "Defects planted on purpose when the data were generated, {d}: {dl}. Flagged: {caught}; missed: {miss}. Flagged items without a defect: {clean}{cl}; they are sound items that are very hard or very easy, or have a negative correlation by chance.",
     readHidden: "Read the flagged items first, then turn on \"Mark planted defects\" to check your answers.",
     caughtMark: " (flagged)", missMark: " (not flagged)", list: ": {x}", none: "",
     describe: "Result matrix of the {name} project: {n} items × {s} systems under test, sorted by difficulty; items.py flags {f} items. Simulated data.",

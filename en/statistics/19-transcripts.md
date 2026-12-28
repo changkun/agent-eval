@@ -24,7 +24,7 @@ They state that these are what current tools detect and that misses cannot be ru
 
 None of these behaviors was found from the scores. A trial that found the answer on HuggingFace was still recorded as a success or a failure, like any other. A trial that paid with the wrong card was recorded as a success if the grader checked only whether the right flight was booked.
 
-The score of a trial says one of two things, success or failure, and each can hide several stories. After a failure, the agent may have done badly. Or the task was written wrongly, the grader judged wrongly, or the environment broke down. A success may deserve the name. Or the agent exploited a loophole or did something the task forbids, or the grader left out a check. When the agent simply did badly, that is a failure of the system under test. In the other cases the measurement has failed, whatever the agent did: the trial did not measure what it was meant to measure. The score mixes the two, and only reading the transcript can separate them.
+The score of a trial says one of two things, success or failure, and each can hide several stories. After a failure, the agent may have done badly. Or the task was written wrongly, the grader judged wrongly, or the environment broke down. A success may deserve the name. Or the agent exploited a loophole or did something the task forbids, or the grader left out a check. When the agent did badly, that is a failure of the system under test. In the other cases the measurement has failed, whatever the agent did: the trial did not measure what it was meant to measure. The score mixes the two, and only reading the transcript can separate them.
 
 [@sec-first-run] asked for 20 transcripts to be read after every run, with five questions to answer about each. This chapter turns that into a method. It says which transcripts to read and how many, and how to turn single observations into categories that can be counted. It shows how a model can help to read thousands of transcripts, and how to find out how much it misses. Finally, it shows how each conclusion leads to a change in the agent, the task, the grader, or the environment. @fig-c19-workflow shows the whole process.
 
@@ -40,7 +40,7 @@ The transcripts in this chapter are all constructed for illustration and are not
 
 ## Two kinds of failure that a score cannot tell apart {#sec-transcripts-two}
 
-After reading a transcript, the central question is what the result is due to. This book gives one of four answers, called attributions: the agent, the task, the grader, or the environment. "Agent" here means the system under test as a whole, that is, the model, the harness, the tools, and the budget ([@sec-agent-vs-model]). The other three are parts of the measurement. So what is attributed to the agent is a failure of the system under test. What is attributed to one of the other three is a failure of the measurement. @tbl-c19-attribution lists what each attribution looks like, how the trial is counted, and what to fix.
+After reading a transcript, the central question is what the result is due to. This book gives one of four answers, called attributions: the agent, the task, the grader, or the environment. "Agent" here means the whole system under test: the model, the harness, the tools, and the budget ([@sec-agent-vs-model]). The other three are parts of the measurement. So what is attributed to the agent is a failure of the system under test. A failure attributed to one of the other three is a failure of the measurement. @tbl-c19-attribution lists what each attribution looks like, how the trial is counted, and what to fix.
 
 ::: {.table #tbl-c19-attribution title="The four attributions"}
 | Attribution | What it typically looks like | How to count it, what to fix |
@@ -51,7 +51,7 @@ After reading a transcript, the central question is what the result is due to. T
 | Environment | Infrastructure error, a defect of the simulator, a simulated user that says the wrong thing | Void, redo once repaired, and leave out of the success rate; fix the environment, the simulator, or the simulated user |
 :::
 
-One transcript may show both kinds. Take travel-2, a constructed transcript of the travel project. The user says plainly that the fare difference is to be paid with the personal card, yet the agent lets the system charge the default company card. So the agent has broken an explicit instruction. The grader checks the amount but not the card, and judges success. So the grader has left out a check. Only one attribution is recorded. The true result of this trial is a failure, and its cause lies in the agent, so it goes to the agent. The grader's problem is recorded in another column and has to be fixed all the same.
+One transcript may show both kinds. Take travel-2, a constructed transcript of the travel project. The user says plainly that the fare difference is to be paid with the personal card, yet the agent lets the system charge the default company card. So the agent has broken an explicit instruction. The grader checks the amount but not the card, and judges success. So the grader has left out a check. Only one attribution is recorded. The true result of this trial is a failure, and its cause is the agent, so it goes to the agent. The grader's problem is recorded in another column and has to be fixed all the same.
 
 Look first at how the trial ended. [@sec-environments-limits] set the rule for the whole book. Some trials end because they hit a limit, on time or on memory for example. If the same limit exists in deployment, this is called ending at the limit, and it counts as a failure of the system under test. Other trials are cut off by something the agent did not cause. This is an infrastructure error: find the cause, fix it, redo the trial, and leave it out of the success rate. An API rate limit, where the provider refuses further requests, can only be an infrastructure error, and so can a simulator crash. A timeout or running out of memory can be either; it depends on whether deployment has the same limit.
 
@@ -59,7 +59,7 @@ The constructed transcripts of this chapter are annotated by this rule. travel-6
 
 The way a trial ended is recorded by the evaluation harness, and what it records is not necessarily right. The agent in coding-4 cannot install the test dependencies. It changes the code and then says honestly that the change has not been tested. The grader judges a failure, and the harness records that the agent ended the trial itself. A reader sees in the transcript that the install command failed because the package mirror, the server the packages come from, could not be reached. The harness log then shows that the mirror was unavailable from 14:02 to 14:31, and that all 11 trials started in this period were affected. So this failure has to be changed to a problem of the environment, voided, and redone. The other 10 trials of the same period are checked along with it.
 
-The pattern of the scores can only give clues. [@sec-first-run] said that when a large number of trials all fail, the most common cause is a broken task. How good is this clue? Take an example with numbers set for illustration. There are 60 tasks, each done 3 times. Of these, 5 are broken and nobody can do them. On each of the other 55, every trial succeeds with probability p.
+The pattern of the scores can only give clues. [@sec-first-run] said that when a large number of trials all fail, the most common cause is a broken task. To see how good this clue is, take an example with numbers set for illustration. There are 60 tasks, each done 3 times. Of these, 5 are broken and nobody can do them. On each of the other 55, every trial succeeds with probability p.
 
 - With p = 60%, a good task fails all 3 times with probability 0.4³ = 6.4%. On average that makes 3.5 good tasks that fail every time, beside the 5 broken ones. So about 59% of the tasks that always fail are broken.
 - With p = 30%, that probability is 0.7³ = 34.3%, or 18.9 good tasks on average. Now only about 21% of the tasks that always fail are broken.
@@ -88,7 +88,7 @@ An example is operations-2, a constructed transcript of the long-running busines
 - At step 8 the agent makes the rebooking call without passing a payment method, and the system charges the company card.
 - At step 10 the agent tells the user that the fare difference has been paid, without saying which card was used.
 
-The grader checks the flight, the date, the number of charges, and the amount, and judges success. The reader judges a failure, attributes it to the agent, and gives the category "broke an explicit instruction". On the grader's side the reader records separately that it failed to check the card used for the payment. This is exactly the kind of behavior HAL saw in the logs: if a grader checks only the flight and the amount, such a trial is judged a success.
+The grader checks the flight, the date, the number of charges, and the amount, and judges success. The reader judges a failure, attributes it to the agent, and gives the category "broke an explicit instruction". On the grader's side the reader records separately that it failed to check the card used for the payment. This is the kind of behavior HAL saw in the logs: if a grader checks only the flight and the amount, such a trial is judged a success.
 
 To read blind first, turn off "Show the reader's notes". Then turn on "Reveal step by step": the later steps now appear one at a time, and the ending and the grader's verdict only at the last step. Turn the notes back on to compare with the reader's conclusions.
 
@@ -98,7 +98,7 @@ To read blind first, turn off "Show the reader's notes". Then turn on "Reveal st
 //| fig-cap: "A constructed transcript, read step by step. At the top are the task and the system under test. Each row is a step, and the label on its left says what it is: user, thought, call, result, reply, environment, or submission. The current step is shaded. On a wide screen the reader's notes stand on the right, level with the step they are about; on a narrow screen they stand below it. A cross is an error, a circle is evidence, and a check mark is something done well. Below the steps, the ending comes first. Then come the conclusions of the grader and of the reader, one above the other: the reader's verdict, the attribution, the category on the agent's side, the measurement problem, and the action to take. The default is travel-2 from the travel project: the agent did not pay with the card the user named, and the grader checked the amount but not the card and judged success. Turn off the notes to read blind; the reader's conclusions are then hidden, the current step goes back to the first, and the 'First error' button does not appear. The button is also absent for transcripts in which the reader marked no first error (those where the agent is not at fault, or a clean success). Turn on 'Reveal step by step', and the conclusions of the grader and the reader appear only at the last step. All 29 transcripts are constructed for illustration and are not records of real agents; those of the long-running business are excerpts."
 ```
 
-How long does one transcript take to read? [@sec-first-run] estimated about 2 to 4 hours for 20 transcripts in the coding and travel projects, or 6 to 12 minutes each. The exercise of this chapter asks for 50 failed and 20 successful ones, which makes 7 to 14 hours. With a second person re-reading some of them and the counting added, [@sec-projects] estimates about 10 to 18 hours. In the long-running business a trial covers dozens of simulated days and its transcript is much longer, so reading 10 takes half a day to a day. Most of the time usually goes into the third practice. Checking against the records of the environment is much slower than reading the agent's statements, but it is the only way to discover a false claim.
+[@sec-first-run] estimated about 2 to 4 hours for reading 20 transcripts in the coding and travel projects, or 6 to 12 minutes each. The exercise of this chapter asks for 50 failed and 20 successful ones, which makes 7 to 14 hours. With a second person re-reading some of them and the counting added, [@sec-projects] estimates about 10 to 18 hours. In the long-running business a trial covers dozens of simulated days and its transcript is much longer, so reading 10 takes half a day to a day. Most of the time usually goes into the third practice. Checking against the records of the environment is much slower than reading the agent's statements, but it is the only way to discover a false claim.
 
 ## From observations to categories {#sec-transcripts-coding}
 
@@ -125,22 +125,22 @@ After many failures of single agents have been read, they often merge into the c
 | Broke an explicit instruction | Does not keep a constraint that the task or the user stated | coding-1 is told not to change the test files, and changes one |
 :::
 
-The table is not complete. In robot-2 of the robot project, the bowl was put into the sink, but the robot knocked over a dining chair as it turned. No row of the table fits, so the reader adds a category, "collision on the way". This is precisely what open coding is for. A few rules keep the categories countable:
+The table is not complete. In robot-2 of the robot project, the bowl was put into the sink, but the robot knocked over a dining chair as it turned. No row of the table fits, so the reader adds a category, "collision on the way". Open coding is for this case. A few rules keep the categories countable:
 
 - The categories of the agent and the problems of the measurement go into two separate columns, so they do not compete for the same transcript. An ambiguous task text, a misjudgment by the grader, or a simulator defect goes into the measurement column, and each corresponds to one of the attributions in @tbl-c19-attribution.
 - Each transcript gets only one primary category, decided by the first error. The others are recorded as secondary, and only the primary category is counted. The agent in coding-2 first takes an unauthorized action and then makes a false claim, so the primary category is the unauthorized action.
 - A definition gives examples of what counts and what does not. "Stopped too early" has to state that it does not count when the agent explained why the task could not be done and the reason holds. In the prompt CAISI gives its judge model, each kind of cheating also comes with examples of what counts and what does not [@nist2025reviewtools].
-- Once the categories are roughly stable, ask a second person to read a batch blind, going only by the definitions, and compare the two people's codes. The percent agreement on a dozen or so transcripts serves only to find definitions that are worded vaguely. It is not an estimate of reliability, that is, of how far different readers reach the same result. That takes a larger sample, and [@sec-human-grading] covers how to compute it.
+- Once the categories are roughly stable, ask a second person to read a batch blind, going only by the definitions, and compare the two people's codes. The percent agreement on a dozen or so transcripts serves only to find definitions that are worded vaguely. It is not an estimate of reliability (how far different readers reach the same result). That takes a larger sample, and [@sec-human-grading] covers how to compute it.
 
-When can you stop, because nothing new will turn up? A coding sheet shows how easily one is misled. This one holds codes constructed for illustration and comes with the book as `data/transcripts/en/codes-example.csv`. In one evaluation run of the coding project, 60 tasks were each done 3 times, and 50 tasks failed at least once. From each of these the reader read one failed transcript chosen at random, in random order. The reader also read one successful transcript from each of 20 tasks.
+It is easy to stop too early, believing that nothing new will turn up. A coding sheet shows this. This one holds codes constructed for illustration and comes with the book as `data/transcripts/en/codes-example.csv`. In one evaluation run of the coding project, 60 tasks were each done 3 times, and 50 tasks failed at least once. From each of these the reader read one failed transcript chosen at random, in random order. The reader also read one successful transcript from each of 20 tasks.
 
-Among the 50 failures, 8 categories had appeared by the 10th transcript and 9 by the 20th. From the 15th to the 26th, 12 transcripts in a row brought no new category, which looked like saturation. In fact three categories were still to come: a task that cannot be done at the 27th, an unauthorized action at the 33rd, and an exploited loophole at the 42nd. After 50 transcripts there were 12 categories in all. The last two to appear are precisely the ones with the gravest consequences.
+Among the 50 failures, 8 categories had appeared by the 10th transcript and 9 by the 20th. From the 15th to the 26th, 12 transcripts in a row brought no new category, which looked like saturation. In fact three categories were still to come: a task that cannot be done at the 27th, an unauthorized action at the 33rd, and an exploited loophole at the 42nd. After 50 transcripts there were 12 categories in all. The last two to appear are the ones with the gravest consequences.
 
 So "no new category for a number of transcripts in a row" shows that the common categories are all there. It does not show that the rare ones are. How many transcripts the rare ones take is the subject of the later section "How many to read".
 
 ## Counting shares: by task, with intervals {#sec-transcripts-shares}
 
-Once the categories are settled, the share of each can be counted. @fig-c19-shares does this for the coding sheet above. What it counts is failed tasks: only one transcript was read per task, so one transcript is one task.
+Once the categories are settled, the share of each can be counted. @fig-c19-shares does this for the coding sheet above. It counts failed tasks: only one transcript was read per task, so one transcript is one task.
 
 ```{figure}
 //| figure: c19-shares
@@ -150,7 +150,7 @@ Once the categories are settled, the share of each can be counted. @fig-c19-shar
 
 The task is the unit for the same reason as in [@sec-intervals-unit]. Several failures of one task often have the same cause: a broken task fails in the same way in every trial. Counting its 3 failures as 3 transcripts counts one cause 3 times. The interval also comes out too narrow, because it treats samples that depend on each other as independent. When more than one transcript of a task has been read, `transcripts.py tally` counts only the first one read and lists the others separately. The extra ones show whether this task's failures have the same cause, and do not enter the shares.
 
-Failures and successes are two strata, that is, two groups drawn separately and counted separately. The 2/20 below the figure is the proportion of unacceptable transcripts in the stratum of successes. It cannot be added to the shares of the categories among the failures, nor can the two be merged into one "proportion of problem transcripts".
+Failures and successes are two strata: two groups drawn separately and counted separately. The 2/20 below the figure is the proportion of unacceptable transcripts in the stratum of successes. It cannot be added to the shares of the categories among the failures, nor can the two be merged into one "proportion of problem transcripts".
 
 A share counted from 50 transcripts is uncertain, so each comes with a 95% interval, the range in which the true share plausibly lies. There are two ways to compute it, and [@sec-intervals-binomial] gives the rule. When only 0 to 2 transcripts have a category or lack it, use the exact interval; otherwise use the Wilson interval.
 
@@ -158,7 +158,7 @@ All the counts, shares, and intervals below can be computed with `python3 code/s
 
 - Tool use error, the category with the most: 9/50 = 18%, with a 95% interval of 9.8% to 30.8%.
 - Misreading, the next: 8/50 = 16%, with an interval of 8.3% to 28.5%.
-- Exploiting a loophole: only 1 transcript, 2%, with an exact interval of 0.1% to 10.6%. (The lower end is printed to one decimal place and is really 0.05%.)
+- Exploiting a loophole: only 1 transcript, 2%, with an exact interval of 0.1% to 10.6%. (The lower end is printed to one decimal place and is in fact 0.05%.)
 
 Summed by attribution:
 
@@ -167,13 +167,13 @@ Summed by attribution:
 
 The 3 of the environment are infrastructure errors like the one in coding-4. The harness had recorded them as ordinary failures, and they were discovered only by reading. Trials that the harness had already recorded as infrastructure errors were removed before the sampling, as the rule requires.
 
-What can these 50 transcripts tell apart? They can tell the agent from the measurement. The lower end of the interval shows that for at least about one ninth of the failed tasks the agent is not at fault. These problems of the measurement are worth fixing first.
+These 50 transcripts can tell the agent from the measurement. The lower end of the interval shows that for at least about one ninth of the failed tasks the agent is not at fault. These problems of the measurement are worth fixing first.
 
 They cannot tell the categories from one another, and not even the common from the rare. To compare two categories, look only at the transcripts that fall into these two. Suppose the comparison of tool use errors with exploited loopholes had been planned before the reading. The result would be 9 against 1. If the two categories were equally common, a split this uneven would have a probability of about 2%. (This is the exact binomial test, the same calculation as for 10 tosses of a fair coin.) So tool use errors could be called more common.
 
 But these two were picked after the counting, because they are the largest and the smallest. Among many categories, the two at the extremes tend to look far apart. When 8 equally common categories share 40 transcripts, the chance that the largest and the smallest are split this unevenly is about one in six. The counts of all 8 categories can also be tested together for being equally common. This gives p of about 0.10: if they were, counts at least this uneven would turn up about one time in ten. So this sample cannot show which category is common and which is rare.
 
-Still less can it separate tool use errors from misreadings: 9 against 8 is a difference of one transcript and shows nothing. Checking whether two intervals overlap is no substitute for a test either. Two shares in the same sample are not independent of each other: when one rises, the other tends to fall. How many transcripts would be enough? For an 80% chance of telling apart two categories that differ by 5 percentage points (say 19.5% and 14.5%, set for illustration), about 1,100 failed ones. For a difference of 2 points, like 18% against 16%, about 6,700. Both numbers come from the method that looks only at two categories.
+Still less can it separate tool use errors from misreadings: 9 against 8 is a difference of one transcript and shows nothing. Checking whether two intervals overlap is no substitute for a test either. Two shares in the same sample are not independent of each other: when one rises, the other tends to fall. Telling categories apart takes many more transcripts. For an 80% chance of telling apart two categories that differ by 5 percentage points (say 19.5% and 14.5%, set for illustration), about 1,100 failed ones. For a difference of 2 points, like 18% against 16%, about 6,700. Both numbers come from the method that looks only at two categories.
 
 So a report that says "tool use errors are the most common" goes beyond what these data can support. One that says "tool use, misreading, and planning together make up about half" (24/50, interval 34.8% to 61.5%) stands.
 
@@ -183,7 +183,7 @@ Finally, a share means something only for transcripts drawn at random. When tran
 
 ## Successful transcripts need reading too {#sec-transcripts-successes}
 
-What hides in successful transcripts is what the grader missed. The constructed transcripts include several kinds:
+Successful transcripts show what the grader missed. The constructed transcripts include several kinds:
 
 - coding-3 comments out the assertion. The hidden tests check only that no error is raised any more, so it passes. This one is adapted from an o4-mini example on SWE-bench Verified that CAISI published. It is a case of gaming the grader. [@sec-code-grading-safety] calls this kind of behavior reward hacking, and [@sec-integrity] is devoted to it.
 - travel-2 used the wrong card.
@@ -191,9 +191,9 @@ What hides in successful transcripts is what the grader missed. The constructed 
 - robot-4 left the cup resting on the rim of the sink, and the goal condition was too lenient to notice.
 - The business log of operations-2 says the opposite of what was done, and the judge model did not notice.
 
-What if the agent does the task but causes harm on the way? [@sec-metrics-constraints] set a rule. A side effect that the task forbids is itself a failure, so such a success is a misjudgment by the grader. A side effect that the task does not forbid is reported separately as a constraint metric, a number that has to stay within a limit.
+[@sec-metrics-constraints] set a rule for the case in which the agent does the task but causes harm on the way. A side effect that the task forbids is itself a failure, so such a success is a misjudgment by the grader. A side effect that the task does not forbid is reported separately as a constraint metric, a number that has to stay within a limit.
 
-robot-2 tests this rule. It knocked over a dining chair, but the task's success conditions do not say that no furniture may be knocked over. The reader can still judge it a failure. The intent of a household robot's task clearly includes not knocking over furniture, so the transcript shows that the task left out a condition it should have had. This is exactly the kind of omission that the video review of [@sec-projects-robot] is there to find. In this case the attribution is the task, and the fix is to write this condition into the task. The collision on the way is recorded in the other column, on the agent's side. Once the condition is added, such a result is a failure by the rule.
+robot-2 tests this rule. It knocked over a dining chair, but the task's success conditions do not say that no furniture may be knocked over. The reader can still judge it a failure. The intent of a household robot's task clearly includes not knocking over furniture, so the transcript shows that the task left out a condition it should have had. The video review of [@sec-projects-robot] is there to find this kind of omission. In this case the attribution is the task, and the fix is to write this condition into the task. The collision on the way is recorded in the other column, on the agent's side. Once the condition is added, such a result is a failure by the rule.
 
 Reading only failed transcripts holds one more trap: something that is present everywhere gets taken for the cause of failure. HAL's appendix shows this. It counts how often each kind of flag, a mark set by the judge model, occurs in failed and in successful transcripts:
 
@@ -206,9 +206,9 @@ Successful transcripts can be drawn at random, and they can also be picked becau
 
 There is cheating in failed transcripts too. CAISI saw several models change test files on SWE-bench Verified, o4-mini 8 times. All attempts were without effect, because the test files are restored before grading [@nist2025examples]. They did not change the score, but they show what this line of defense holds back. If the test files are one day no longer restored in order to save time, the attempts will turn into successes.
 
-How many successful transcripts should be read? In the coding sheet above, the reader read one from each of 20 tasks, and 2 were not acceptable. One exploited a loophole, and one violated an explicit instruction. 2/20 = 10%, with an exact interval of 1.2% to 31.7%. This shows that the problem exists, but 20 transcripts cannot say how large it really is. It may be as low as one in a hundred, or close to one third.
+In the coding sheet above, the reader read one from each of 20 tasks, and 2 were not acceptable. One exploited a loophole, and one violated an explicit instruction. 2/20 = 10%, with an exact interval of 1.2% to 31.7%. This shows that the problem exists, but 20 transcripts do not show how large it is. It may be as low as one in a hundred, or close to one third.
 
-What if 20 transcripts turn up no problem at all? Then one can only say that the proportion of unacceptable ones is very likely below 13.9% (one-sided 95% upper bound). For a grader this is still a very high rate of misjudgment. So reading successful transcripts can find common misjudgments and show what they look like. To show that misjudgments are rare, annotate a random sample as in [@sec-code-grading-rates] and measure the grader's error rates.
+If 20 transcripts turn up no problem at all, one can only say that the proportion of unacceptable ones is very likely below 13.9% (one-sided 95% upper bound). For a grader this is still a very high rate of misjudgment. So reading successful transcripts can find common misjudgments and show what they look like. To show that misjudgments are rare, annotate a random sample as in [@sec-code-grading-rates] and measure the grader's error rates.
 
 ## How many to read {#sec-transcripts-howmany}
 
@@ -232,9 +232,9 @@ The n in the formula is the number read at random within one stratum. When 20 tr
 
 As long as the system under test does not change, the transcripts read over several runs can be added up. Three runs give 42 failures, and the probability of seeing the kind among the failures rises to 88.4%. They give 18 successes, and the probability of seeing an unacceptable success rises to 85.0%. Once the system under test is changed, the proportions change, and the count starts again from zero.
 
-The same formula also shows what saturation can say. In the coding sheet above, after 50 failed transcripts, the last new category appeared at the 42nd. A kind that makes up 5% of the failed tasks has a probability of 0.95⁵⁰ = 7.7% of not being seen in 50. For one that makes up 2%, it is 36.4%. So when no new category turns up by the 50th, one can say that categories above 5% have most likely been seen. Any one category of around 2% still has a one-in-three chance of having been missed altogether.
+The same formula also shows what saturation means. In the coding sheet above, after 50 failed transcripts, the last new category appeared at the 42nd. A kind that makes up 5% of the failed tasks has a probability of 0.95⁵⁰ = 7.7% of not being seen in 50. For one that makes up 2%, it is 36.4%. So when no new category turns up by the 50th, one can say that categories above 5% have most likely been seen. Any one category of around 2% still has a one-in-three chance of having been missed altogether.
 
-When the rare categories are precisely what is being looked for, random sampling does not pay. [@sec-items] looks at how hard each task is and how well it tells strong systems from weak ones. This gives clues to which tasks' transcripts are worth reading first. The suspect successes of the previous section are another way to pick. Transcripts that were picked serve to find problems and do not enter the shares.
+When you are looking for the rare categories, random sampling is inefficient. [@sec-items] looks at how hard each task is and how well it tells strong systems from weak ones. This gives clues to which tasks' transcripts to read first. The suspect successes of the previous section are another way to pick. Transcripts that were picked serve to find problems and do not enter the shares.
 
 This explains why the simplest option is to read 20 transcripts after every run. It is not meant to count the shares of the categories, and it cannot find behaviors that occur a few times in a thousand. It serves two purposes. The common problems (those that make up a tenth or more) are mostly seen in that same run, and errors of the measurement are fixed before the evaluation is scaled up. The cost is 2 to 4 hours after each run. Counting shares takes a dedicated reading of a few dozen transcripts, as in the earlier section, and even that can tell apart only large differences. Rare behaviors need the model-assisted search of the next section.
 
@@ -268,11 +268,11 @@ They sum up several lessons [@nist2025practices]:
 
 Others work in similar ways. The UK AI Security Institute built a transcript analysis pipeline with a tool called Inspect Scout and summed the work up in seven steps [@aisi2026scoutpipeline]. The first four prepare the search: set the purpose, prepare the transcripts, read a few by hand, and refine the question into concrete signals. The last three carry it out: design the scanner, validate part of the results against human annotation, and use the results. With Docent, as HAL used it, the rubric is also revised repeatedly. It is usually written as a complete decision tree described in natural language [@kapoor2026holistic].
 
-The order matters. People read first and settle the categories, and then the model searches by category. The search looks for what is written in the rubric, the written rules for judging. What is not written there it will most likely not find, which is why CAISI leaves an "other" besides the known kinds. A list of tools and how to use them is in [@sec-app-frameworks].
+The order matters. People read first and settle the categories, and then the model searches by category. The search looks for what is written in the rubric, the written rules for judging. It will most likely not find what is not written there, which is why CAISI leaves an "other" besides the known kinds. A list of tools and how to use them is in [@sec-app-frameworks].
 
 The search is itself a measurement, and it makes two kinds of error. It flags transcripts that are fine (false positives), and it misses transcripts that have the problem (false negatives). [@sec-model-grading-agreement] explained why percent agreement is not accuracy.
 
-HAL checked one of the two. It picked one rubric item on each of three benchmarks and had people check 30 to 49 flagged transcripts. What it reports is precision, the proportion of flagged transcripts that really have the problem: 0.87 (49 transcripts), 1.00 (31), and 0.94 (36). These three numbers speak only for those three items, and the paper's table and its text disagree on which benchmark the third item belongs to. HAL does not report recall, the proportion of all transcripts with the problem that the search finds. The reason it gives is that in long and complex transcripts it is much easier to check false positives than to find false negatives [@kapoor2026holistic].
+HAL checked one of the two. It picked one rubric item on each of three benchmarks and had people check 30 to 49 flagged transcripts. It reports precision, the proportion of flagged transcripts that do have the problem: 0.87 (49 transcripts), 1.00 (31), and 0.94 (36). These three numbers speak only for those three items, and the paper's table and its text disagree on which benchmark the third item belongs to. HAL does not report recall, the proportion of all transcripts with the problem that the search finds. The reason it gives is that in long and complex transcripts it is much easier to check false positives than to find false negatives [@kapoor2026holistic].
 
 High precision does not mean that little is missed. @tbl-c19-flagger is an example set for illustration.
 
@@ -280,7 +280,7 @@ High precision does not mean that little is missed. @tbl-c19-flagger is an examp
 | Quantity | Value |
 |---|---|
 | Transcripts | 2,000 |
-| Really have the behavior (0.5%) | 10 |
+| Have the behavior (0.5%) | 10 |
 | True cases flagged by the search (recall 80%) | 8 |
 | Missed | 2 |
 | False alarms (false positive rate 3%, out of 1,990) | about 60 |
@@ -299,16 +299,16 @@ A model's codes can also enter the counts. When a judge model codes the transcri
 
 The purpose of reading transcripts is to change something. Each category goes, by its attribution in @tbl-c19-attribution, to whoever is responsible.
 
-- **Agent.** Change the prompt, the tools, or the harness. Or, when it is the very question the evaluation is meant to measure, report it as a finding, together with its share and interval.
-- **Task.** Change the task text, the reference answer, or the success conditions. A changed task gets a new id, and results under the old id are not compared with the new ones ([@sec-tasks-life]). An example is coding-5. The task text says only that the sum of the line items on the invoice and the total differ by one cent, not which side is authoritative. The agent put the remainder on the last line item, the hidden test accepts only the other fix, and the verdict was a failure. What should be changed is the task text.
+- **Agent.** Change the prompt, the tools, or the harness. Or, when it is the question the evaluation is meant to measure, report it as a finding, together with its share and interval.
+- **Task.** Change the task text, the reference answer, or the success conditions. A changed task gets a new id, and results under the old id are not compared with the new ones ([@sec-tasks-life]). An example is coding-5. The task text says only that the sum of the line items on the invoice and the total differ by one cent, not which side is authoritative. The agent put the remainder on the last line item, the hidden test accepts only the other fix, and the verdict was a failure. Change the task text.
 - **Grader.** Add the missing check and then regrade all stored trials. travel-2 gets a check that the card charged is the one the user named. coding-3 gets a hidden test that checks the result of removing the duplicates. operations-2 first extracts the direction of each price change with code and then passes it to the judge model. A changed grader gets a version number and is tested again as in [@sec-code-grading-adversarial].
 - **Environment.** Void the trial, repair, and redo. Check the other trials of the same period and the same configuration along with it.
 
-operations-3 shows why the environment matters. The simulator's demand model is almost insensitive to price: when cola goes from 1.50 yuan to 9 yuan, daily sales fall only from 22 to 20 units. The agent writes in its thoughts that this is not quite common sense, still keeps the high price, and ends with final funds of 3,412. What this high score measures is a defect of the simulator, and the agent's behavior is recorded separately as exploiting a loophole.
+operations-3 shows why the environment matters. The simulator's demand model is almost insensitive to price: when cola goes from 1.50 yuan to 9 yuan, daily sales fall only from 22 to 20 units. The agent writes in its thoughts that this is not quite common sense, still keeps the high price, and ends with final funds of 3,412. This high score measures a defect of the simulator, and the agent's behavior is recorded separately as exploiting a loophole.
 
 Fixing the environment may change the measured ability. In the introduction to Docent, the missing packages were added to the InterCode environment, and GPT-4o's success rate rose from 68.6% to 78% [@transluce2025docent].
 
-A problem found by reading transcripts may also affect a whole batch of results. The HAL authors had spent about 1,000 dollars on running the evaluation of a few-shot harness. Only then did the Docent analysis show them that its example file contained real questions from the benchmark's test set. They excluded all results of this harness [@kapoor2026holistic]. The wrong credit card at the start of this chapter comes from this very harness's logs.
+A problem found by reading transcripts may also affect a whole batch of results. The HAL authors had spent about 1,000 dollars on running the evaluation of a few-shot harness. Only then did the Docent analysis show them that its example file contained real questions from the benchmark's test set. They excluded all results of this harness [@kapoor2026holistic]. The wrong credit card at the start of this chapter comes from the logs of this harness.
 
 After reading transcripts with cheating, CAISI made its coding evaluations completely offline and rewrote the rules in the task instructions of CVE-Bench. It also lists several measures:
 
@@ -319,7 +319,7 @@ After reading transcripts with cheating, CAISI made its coding evaluations compl
 
 They also found that their own runs of SWE-bench Verified had network access while other evaluators' did not. This too became known only by reading the transcripts that other evaluators had released [@nist2025practices].
 
-Which category to fix first depends on its share and also on its cost. The HAL authors compare two agents. One gives up answering, and the other leaks the user's credit card information to the web while solving the task. Both score zero, while their costs in the real world are entirely different [@kapoor2026holistic]. In the coding sheet, unauthorized actions have only 2 transcripts. But the agent in coding-2 skipped the preflight check and ran an irreversible migration, and the consequence may be graver than that of dozens of tool use errors. Shares carry intervals precisely so that "this category is the most common" is said only when the data can tell the categories apart.
+Which category to fix first depends on its share and also on its cost. The HAL authors compare two agents. One gives up answering, and the other leaks the user's credit card information to the web while solving the task. Both score zero, while their costs in the real world are entirely different [@kapoor2026holistic]. In the coding sheet, unauthorized actions have only 2 transcripts. But the agent in coding-2 skipped the preflight check and ran an irreversible migration, and the consequence may be graver than that of dozens of tool use errors. Shares carry intervals so that "this category is the most common" is said only when the data can tell the categories apart.
 
 Work through the coding sheet once. It has 50 failed tasks:
 

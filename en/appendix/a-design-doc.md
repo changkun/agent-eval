@@ -122,13 +122,13 @@ This section says for whom, and for which choice, the evaluation is done. The ba
 
   Travel project example: one before every release; about 52 a year with weekly releases (set for illustration).
 
-- **Evaluation purpose**: testing the capability ceiling, or testing a product that is about to be released. A test of the ceiling has to elicit capability, that is, bring out as much of it as possible. A test of a product must use the configuration that will be released. See [@sec-system-config-purpose].
+- **Evaluation purpose**: testing the capability ceiling, or testing a product that is about to be released. A test of the ceiling has to elicit capability: bring out as much of it as possible. A test of a product must use the configuration that will be released. See [@sec-system-config-purpose].
 
   Travel project example: testing the product.
 
 - **Precision required**: the power the decision rule requires, and the number of tasks and trials derived from it. This number is computed from the rule; do not copy it from the number of items in some benchmark. See [@sec-decisions-order] and [@sec-comparison-power].
 
-  Travel project example: a non-inferiority test with a margin of 3 percentage points is to be passed with 80% power when the two versions are truly the same. With the standard deviation of the per-task differences estimated at 0.306, this takes about 817 tasks.
+  Travel project example: a non-inferiority test with a margin of 3 percentage points is to be passed with 80% power when the two versions are in fact the same. With the standard deviation of the per-task differences estimated at 0.306, this takes about 817 tasks.
 
 ### Project properties {#sec-app-design-doc-properties}
 
@@ -148,7 +148,7 @@ Write a value and a one-sentence note for each of the seven properties. You can 
 
 ### The nine design variables {#sec-app-design-doc-variables}
 
-Write three columns for each variable: value, basis, and cost. The basis states where the value comes from: which sentence of the purpose section, or which value of which project property. A value without a basis was most likely copied from existing practice. The cost gives the number of tasks, the number of trials, tokens, and hours of people's time. Each variable also needs a way of checking it, that is, of confirming that this value was really achieved. For what determines each of the nine variables, see @tbl-c05-lookup.
+Write three columns for each variable: value, basis, and cost. The basis states where the value comes from: which sentence of the purpose section, or which value of which project property. A value without a basis was most likely copied from existing practice. The cost gives the number of tasks, the number of trials, tokens, and hours of people's time. Each variable also needs a check that this value was achieved. For what determines each of the nine variables, see @tbl-c05-lookup.
 
 - **Construct**: one sentence that states which capability is measured, under what conditions, what is not included, and which decision the score is used for. It points to the conclusion in the decision rule. For tasks that allow shortcuts, also state the boundary of the construct. A web agent, for example, may be tested on "completing the task through the interface" or on "completing the task by any means". The action channel and the grader are both set accordingly. Basis: the decision. Check: the extrapolation step of the validity argument. See [@sec-validity-construct], [@sec-web-construct], and [@sec-validity-argument].
 
@@ -200,7 +200,7 @@ Write three columns for each variable: value, basis, and cost. The basis states 
 
   Travel project example: human review of 5%, about 400 transcripts, about 60 hours; about half a day to write the report.
 
-- **Fallback if it is not affordable**: widen the margin; accept lower power and write into the rule "if there is no conclusion, keep using the old version"; or release on a small scale first and then expand. State what additional risk the decision maker takes on as a result. The decision maker chooses among these before the evaluation. Quietly reducing the number of tasks is not one of the choices. See [@sec-decisions-order].
+- **Fallback if it is not affordable**: widen the margin; accept lower power and write into the rule "if there is no conclusion, keep using the old version"; or release on a small scale first and then expand. State what additional risk the decision maker takes on as a result. The decision maker chooses among these before the evaluation. Reducing the number of tasks without saying so is not one of the choices. See [@sec-decisions-order].
 
   Travel project example: with the margin widened to 5 percentage points, about 294 tasks, 2,940 trials, and about 290 million to 2.9 billion tokens.
 
@@ -313,7 +313,7 @@ Some of the numbers come from the companion simulated data: the variances comput
 - Total number of trials: 28 scenarios × 3 seeds × 2 versions = 168.
 - Tokens: 10 million to more than 100 million per trial, about 1.7 billion to more than 17 billion in total.
 - People: about 28 hours to write 28 scenarios; 1 to 2 weeks to build the simulator; about 8 hours to review 30 logs; about half a day to write the report.
-- Fallback if it is not affordable: the number of scenarios can be reduced, but not below 19. With 18 scenarios the upper bound is about 15.3% even if none goes bankrupt, and the rule would never replace; with 19 it is about 14.6%. If even 19 are not affordable, the decision maker chooses before the evaluation: widen the margin on the funds and accept lower power, change the bankruptcy condition to a comparison with M2-H1, or try the new version on one kind of business first. Quietly reducing the number of scenarios is not one of the choices.
+- Fallback if it is not affordable: the number of scenarios can be reduced, but not below 19. With 18 scenarios the upper bound is about 15.3% even if none goes bankrupt, and the rule would never replace; with 19 it is about 14.6%. If even 19 are not affordable, the decision maker chooses before the evaluation: widen the margin on the funds and accept lower power, change the bankruptcy condition to a comparison with M2-H1, or try the new version on one kind of business first. Reducing the number of scenarios without saying so is not one of the choices.
 
 **Known limitations.**
 

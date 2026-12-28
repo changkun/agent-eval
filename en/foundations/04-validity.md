@@ -1,12 +1,12 @@
 ---
 status: done
-synopsis: "When a score rises, has the agent really become better? This chapter shows how to check what a score can support. It splits the way from a score to a conclusion into four steps, scoring, generalization, extrapolation, and decision, explains what validity and reliability mean, and shows how a score loses its meaning once everybody optimizes for it."
+synopsis: "When a score rises, has the agent become better? This chapter shows how to check what a score can support. It splits the way from a score to a conclusion into four steps, scoring, generalization, extrapolation, and decision, explains what validity and reliability mean, and shows how a score loses its meaning once everybody optimizes for it."
 ---
 
 # Validity and Reliability {#sec-validity}
 
 ::: {.case title="February 2026 · OpenAI stops reporting SWE-bench Verified scores"}
-On August 13, 2024, OpenAI and the authors of SWE-bench released a set of tasks for testing coding agents, called SWE-bench Verified [@openai2024introducing]. Each task is a real issue from an open-source Python project, that is, a bug report or a request that a user filed. The agent gets the project's code and the text of the issue, and submits a change to the code (a patch). Unit tests that the agent does not see then decide whether the fix succeeded.
+On August 13, 2024, OpenAI and the authors of SWE-bench released a set of tasks for testing coding agents, called SWE-bench Verified [@openai2024introducing]. Each task is a real issue from an open-source Python project: a bug report or a request that a user filed. The agent gets the project's code and the text of the issue, and submits a change to the code (a patch). Unit tests that the agent does not see then decide whether the fix succeeded.
 
 "Verified" means that people had checked the tasks. To weed out problematic ones, 93 developers familiar with Python reviewed 1,699 tasks drawn at random from the original SWE-bench. Each task was annotated independently by three people.
 
@@ -20,20 +20,20 @@ OpenAI had audited 138 tasks, 27.6% of all, that its model o3 had not solved con
 
 It also found that the models had seen some of the tasks in training. For some tasks, all the frontier models tested could reproduce the original human-written fix or the original wording of the issue. OpenAI concluded that improvements on this benchmark increasingly reflect how much of it a model met in training. It recommended reporting results on SWE-Bench Pro instead [@openai2026swe].
 
-In September 2026, Epoch AI marked SWE-bench Verified as "Flawed" in its benchmark reviews. The reason was the grading: it estimated that more than 20% of the tasks have defects related to grading. The review also has an entry on construct validity, that is, on whether a benchmark measures what it claims to measure. There it wrote that because of training contamination (the models had seen the tasks in training), this one no longer does [@epoch2026swe].
+In September 2026, Epoch AI marked SWE-bench Verified as "Flawed" in its benchmark reviews. The reason was the grading: it estimated that more than 20% of the tasks have defects related to grading. The review also has an entry on construct validity: whether a benchmark measures what it claims to measure. There it wrote that because of training contamination (the models had seen the tasks in training), this one no longer does [@epoch2026swe].
 :::
 
 Three different things went wrong in this case. The first is the grading: the tests judged patches that work as failures, so a system that did the job correctly still got no points. The second is the tasks: a system that has seen these 500 tasks in training has a success rate here that no longer stands for its success rate on new tasks of the same kind. The third is the step from the score to the conclusion it is used to support. Even if the tests are right and the tasks have not been seen, "this patch makes the hidden tests pass" is still some distance from "this system can write usable code in a real codebase".
 
 In March 2026, METR measured that distance once. It asked four maintainers of three repositories to review 296 AI-generated patches. For those that had passed automated grading, it counted how many the maintainers were willing to merge. It then corrected this against the merge rate of the original human-written patches. The result was on average about 24 percentage points lower than automated grading [@metr2026many].
 
-In none of the three was the score computed wrong. The numbers were computed by published rules. What went wrong is what people said with them: "this model is a better coder than that one", "the software engineering capability of the new version has improved". A number by itself is neither right nor wrong; only the conclusions drawn from it can be. So the question of this chapter is: when a score rises, has capability really improved? More generally, what conclusion can a score support, and how can we check whether it does?
+In none of the three was the score computed wrong. The numbers were computed by published rules. The problem was in what people concluded from them: "this model is a better coder than that one", "the software engineering capability of the new version has improved". A number is neither right nor wrong; only the conclusions drawn from it can be. So the question of this chapter is: when a score rises, has capability improved? More generally, what conclusion can a score support, and how can we check whether it does?
 
 The chapter starts with the construct, which is what a score is meant to represent. Then comes validity: which kinds of evidence show that a score supports a conclusion, and which two kinds of defect are most common in agent benchmarks. Reliability is next: does repeated measurement give the same result, and why does the answer depend on what is being compared? All of this is then put into one chain of reasoning that can be checked step by step, with a table of terms used throughout the book. The last topic is how validity declines once a score becomes a target of optimization.
 
 ## Constructs: what a score is meant to represent {#sec-validity-construct}
 
-Think of a driving test. The examiner sees forty minutes of driving on a few streets. What everybody wants to know is something else: will this person be safe on the road alone? That ability cannot be seen; it can only be inferred from how they drive. Something of this kind is called a construct: an ability or property that cannot be observed directly and can only be inferred from performance. The word comes from psychometrics [@cronbach1955construct].
+Think of a driving test. The examiner sees forty minutes of driving on a few streets. But the question everybody wants answered is another one: will this person be safe on the road alone? That ability cannot be seen; it can only be inferred from how they drive. Something of this kind is called a construct: an ability or property that cannot be observed directly and can only be inferred from performance. The word comes from psychometrics [@cronbach1955construct].
 
 Every evaluation has a name, and the name often says more than the evaluation measures. SWE-bench Verified measures "the proportion of patches that make the hidden tests pass, on 500 issues from 12 Python repositories". When people read the score, they think of "coding ability" or "software engineering ability". That ability is the construct, the thing the score is meant to represent, and it is as invisible as the ability to drive safely. The same holds in customer service. Nobody can see "the ability to handle refunds according to company policy" directly; one can only look at how the agent does on a set of refund requests.
 
@@ -70,7 +70,7 @@ Once this is written, the assumptions above can be checked. Does the task set co
 
 In everyday speech, validity sounds like a property of a test: "this benchmark is valid", "that benchmark is invalid". Measurement theory does not use the word this way. A driving test passed in a small car is good evidence that someone can drive a small car alone. It does not show whether they can drive a truck. The test is the same; what differs is the conclusion drawn from it. Validity is a question about the conclusion.
 
-The Standards define it as the degree to which evidence and theory support a particular interpretation of test scores for a particular use. What is evaluated is the interpretation of the scores for a use and not the test itself, and the unqualified phrase "the validity of this test" is incorrect [@aera2014standards]. Kane describes validation as evaluating whether the claims based on scores are credible, and points out that more ambitious claims need more support [@kane2013validating].
+The Standards define it as the degree to which evidence and theory support a particular interpretation of test scores for a particular use. Validity is judged for an interpretation of the scores and a use of them, not for the test itself, and the unqualified phrase "the validity of this test" is incorrect [@aera2014standards]. Kane describes validation as evaluating whether the claims based on scores are credible, and points out that more ambitious claims need more support [@kane2013validating].
 
 So "is SWE-bench Verified valid" is not a question that can be answered. These can be: "If SWE-bench Verified scores are used in 2025 to compare the ability of two frontier models to fix Python defects, does the conclusion hold?" "If they are used to judge whether a patch written by a model can be merged directly, does it hold?" The same score may support the first conclusion and not the second. Little evidence is needed for a cautious conclusion such as "on these 500 tasks, model A makes the hidden tests pass in a higher proportion than model B". A conclusion such as "model A is a better software engineer" needs far more.
 
@@ -79,7 +79,7 @@ The Standards also stress that validity is one overall judgment. There are not s
 | Source of evidence | Question answered | Example in agent evaluation |
 |---|---|---|
 | Test content | Which parts of the construct do the tasks cover, and has anything irrelevant been mixed in? | Checking the task list against the types of real requests; asking domain experts to review the tasks and success criteria; the human review of SWE-bench Verified |
-| Response processes | Was the score obtained through the process the construct refers to? Does the raters' process of judgment fit the meaning of the score? | Reading the transcripts of successful trials to see whether the agent really fixed the problem or changed the tests; checking whether the judge model judges by the rubric |
+| Response processes | Was the score obtained through the process the construct refers to? Does the raters' process of judgment fit the meaning of the score? | Reading the transcripts of successful trials to see whether the agent fixed the problem or changed the tests; checking whether the judge model judges by the rubric |
 | Internal structure | Do the relations among the tasks fit what is assumed about the construct? | Finding tasks that all systems fail, or that strong systems fail while weaker ones do not; seeing whether tasks form clusters by repository or domain |
 | Relations to other variables | Is the score related to external quantities it should be related to? | Comparing with maintainers' merge decisions, with user metrics in production, and with another benchmark that measures the same construct |
 | Consequences of testing | What happened after decisions were made by the score? | The incident rate after a model chosen by its score was released; whether the team's optimization for the score brought an improvement in capability |
@@ -95,19 +95,19 @@ The METR study at the start of this chapter is evidence of the kind "relations t
 The five kinds of evidence come from educational measurement, and for someone who builds an agent benchmark they are still rather abstract. In 2025, Zhu et al. published a more concrete list, the Agentic Benchmark Checklist (ABC). It has three parts, and each of the first two corresponds to a condition that can be checked item by item [@zhu2025establishing]:
 
 - **Task validity**: a task is solvable if and only if the agent has the target capability.
-- **Outcome validity**: the result of the evaluation (of the tests or checks) truly indicates that the task succeeded.
+- **Outcome validity**: the result of the evaluation (of the tests or checks) indicates correctly that the task succeeded.
 
 The third part is how a benchmark is reported, which [@sec-reporting] discusses. Most of its items let others check the whole chain of reasoning, and a few concern only one link of it. The measures against training contamination (items R.3 and R.4) and the reporting of statistical significance, such as confidence intervals (R.10), concern the step from these tasks to new tasks of the same kind. Explaining how the target capability relates to the outcome measured (R.5) concerns the step from tasks to capability. Stating whether the model or the agent framework is measured (R.6) concerns the object of measurement, discussed below.
 
 In the original, task validity is written as "if and only if", so it can fail in two directions. In one, the task can be done without the target capability, for example because the answer is leaked in the environment or there is a shortcut. In the other, the task cannot be done even with the capability. The environment may be broken, the description ambiguous, or the success criterion may require something the description does not mention.
 
-Outcome validity asks that the result truly indicates success, and this book reads it in two directions as well. The grader may judge a failure as a success (a false positive), or a success as a failure (a false negative). The two kinds of defect in SWE-bench Verified fall one on each condition. Tests that enforce a particular implementation reject patches that work: a false negative of outcome validity. Tests that check functionality the issue did not ask for leave even a capable agent no way to get it right, and this belongs to task validity.
+Outcome validity asks that the result indicates success correctly, and this book reads it in two directions as well. The grader may judge a failure as a success (a false positive), or a success as a failure (a false negative). The two kinds of defect in SWE-bench Verified fall one on each condition. Tests that enforce a particular implementation reject patches that work: a false negative of outcome validity. Tests that check functionality the issue did not ask for leave even a capable agent no way to get it right, and this belongs to task validity.
 
 The authors used the checklist to examine ten commonly used agent benchmarks. Seven violate task validity, seven violate outcome validity, and all ten fall short in reporting [@zhu2025establishing]. A few examples show how large these defects are:
 
 - In the airline part of τ-bench, some tasks are deliberately designed to be unsolvable, for example a request to change a ticket that can be neither refunded nor changed. Such a task counts as a success if the state of the environment has not changed. An agent that does nothing and only returns an empty reply therefore succeeds on all of these tasks, and reaches a success rate of 38% on this part.
 - On SWE-Lancer, an agent can find the test files and replace them with an assertion that always holds. It then gets full marks without solving any problem.
-- KernelBench uses fuzzing, that is, randomly generated inputs, to check the GPU kernel functions that agents write. The fuzzing is not thorough enough, and the rate of correct functions is overestimated by 31 percentage points.
+- KernelBench uses fuzzing (randomly generated inputs) to check the GPU kernel functions that agents write. The fuzzing is not thorough enough, and the rate of correct functions is overestimated by 31 percentage points.
 - Of the 46 tasks in the Chrome part of OSWorld, 13 no longer work because websites have been redesigned. The result of the agent UI-TARS on this part is therefore underestimated by 28 percentage points.
 
 The authors estimate that defects of this kind can make estimates of agent performance too high or too low by up to 100% in relative terms. After they corrected CVE-Bench according to the checklist, the overestimate of performance fell by 33 percentage points [@zhu2025establishing].
@@ -147,9 +147,9 @@ Imagine that a team has to choose one of 8 candidate configurations. Their true 
 - With 60 tasks and 5 trials per task, it rises to about 0.69.
 - To reach 0.9 with 5 trials per task, it takes about 245 tasks.
 
-The ranks tell the same story. How well the ranks of two runs agree is measured by the rank correlation, which is 1 when they are identical and 0 when they are unrelated. In the first of these designs, it is only 0.37 on average. The numbers here are set for illustration. What they show is how the reliability coefficient depends on the objects being compared and on the evaluation design.
+The ranks show the same. How well the ranks of two runs agree is measured by the rank correlation, which is 1 when they are identical and 0 when they are unrelated. In the first of these designs, it is only 0.37 on average. The numbers here are set for illustration. They show how the reliability coefficient depends on the objects being compared and on the evaluation design.
 
-With only one system, there are no "differences between systems" to speak of, and a reliability coefficient cannot be defined. What can be estimated then is the standard error of measurement: roughly how far this system's score would move with another set of tasks of the same kind and new trials. For the bathroom scale, it is roughly how many kilograms the readings of one person scatter. For an agent, it includes the fluctuation caused by how hard the tasks are; the advanced section calls an error counted this way the absolute error.
+With only one system, there are no "differences between systems" to speak of, and a reliability coefficient cannot be defined. The standard error of measurement can still be estimated: roughly how far this system's score would move with another set of tasks of the same kind and new trials. For the bathroom scale, it is roughly how many kilograms the readings of one person scatter. For an agent, it includes the fluctuation caused by how hard the tasks are; the advanced section calls an error counted this way the absolute error.
 
 So there are two measures of whether a retest agrees: the standard error for one system, and the reliability coefficient for a set of systems. [@sec-intervals] discusses how to compute an interval for the success rate of one system.
 
@@ -170,7 +170,7 @@ On a set of public tasks, training contamination looks the same. A system that h
 ```{figure}
 //| figure: c04-consistent
 //| label: fig-c04-consistent
-//| fig-cap: "The measured scores (dots) of 6 systems under test, 5 evaluation runs each. The horizontal axis is their true capability. On the diagonal the score exactly equals the capability, and the vertical line from the diagonal to the dots of a system is its systematic bias. In the default setting the noise is small and the bias fairly large. The 5 dots of each system lie close together and the reliability coefficient is close to 1, yet the dots are off the diagonal, and the ranks differ from the ranks of true capability. The bias here is the points gained or lost through a skill that the tasks require in addition and that is irrelevant to the construct. Set the bias to zero and raise the noise, and see how the two failures look different. The numbers are constructed for illustration."
+//| fig-cap: "The measured scores (dots) of 6 systems under test, 5 evaluation runs each. The horizontal axis is their true capability. On the diagonal the score equals the capability, and the vertical line from the diagonal to the dots of a system is its systematic bias. In the default setting the noise is small and the bias fairly large. The 5 dots of each system lie close together and the reliability coefficient is close to 1, yet the dots are off the diagonal, and the ranks differ from the ranks of true capability. The bias here is the points gained or lost through a skill that the tasks require in addition and that is irrelevant to the construct. Set the bias to zero and raise the noise, and see how the two failures look different. The numbers are constructed for illustration."
 ```
 
 Conversely, a measurement with low reliability always has low validity. A score that is mostly noise cannot correlate strongly with anything, including the capability it is meant to represent. The advanced section of this chapter proves how far this goes: the correlation of a score with any external quantity does not exceed the square root of the reliability coefficient. A score with a reliability coefficient of 0.25 correlates with the true capability at most at 0.5. Validity therefore cannot do without reliability, but reliability alone is not enough for it. In the chain of reasoning below, it takes up only one step.
@@ -183,7 +183,7 @@ Whose score a score is determines which fluctuations count as signal and which a
 
 **Several fixed systems under test.** Each system is a definite model with a definite harness, a set of tools, and a budget, and the conclusion is "system A is better than system B". Which tasks were drawn and how each trial happened to go are noise. The harness is part of the system, so the differences it brings are signal.
 
-**Several models, with the harness not fixed.** The conclusion is "model A is better than model B", meaning that whichever harness is used, A is usually better. How well a model happens to go with a harness (their interaction) has now become noise. The scores of one model go up and down with different harnesses, and this fluctuation has nothing to do with "whether the model is good". [@sec-agent-vs-model] mentioned a finding of HAL that is exactly this interaction: which harness is better depends on the model.
+**Several models, with the harness not fixed.** The conclusion is "model A is better than model B", meaning that whichever harness is used, A is usually better. How well a model happens to go with a harness (their interaction) has now become noise. The scores of one model go up and down with different harnesses, and this fluctuation has nothing to do with "whether the model is good". [@sec-agent-vs-model] mentioned a finding of HAL that is this interaction: which harness is better depends on the model.
 
 **A family of models, or a period of time.** The conclusion is "the capability of this family of models is improving". Besides the noise above, the benchmark itself may change over time: tasks are taken into training data, and websites in the environment are redesigned. [@sec-validity-goodhart] discusses this.
 
@@ -203,7 +203,7 @@ For ranking systems, the estimate is close to the true value. For ranking models
 ```{figure}
 //| figure: c04-systems
 //| label: fig-c04-systems
-//| fig-cap: "The success rates of the 6 systems under test of the coding project in the companion simulated data, that is, 3 models with 2 harnesses each, on 60 tasks with 5 trials per task. Only the agent's own failures are counted. The line segments are 95% intervals computed by task and reflect the absolute error of a single system. When several systems are compared on the same set of tasks, how hard the tasks are affects them all equally, so two overlapping segments do not mean that the two systems do not differ. The short dashed lines are each model's average over the two harnesses."
+//| fig-cap: "The success rates of the 6 systems under test of the coding project in the companion simulated data (3 models with 2 harnesses each) on 60 tasks with 5 trials per task. Only the agent's own failures are counted. The line segments are 95% intervals computed by task and reflect the absolute error of a single system. When several systems are compared on the same set of tasks, how hard the tasks are affects them all equally, so two overlapping segments do not mean that the two systems do not differ. The short dashed lines are each model's average over the two harnesses."
 ```
 
 On one point the estimates and the true values agree, as @fig-c04-tasks shows. The reliability of ranking models soon stops at a plateau, and the height of the plateau is set by the number of harnesses and not by the number of tasks.
@@ -218,19 +218,19 @@ This has a direct consequence for design. If the conclusion to be drawn is about
 
 ## The validity argument: a chain of reasoning that can be checked step by step {#sec-validity-argument}
 
-So far we have met constructs, the five kinds of evidence, the two conditions, and reliability, one at a time. What ties them together is the validity argument. It writes "the score supports a certain conclusion" as a chain of inferences from trials to a decision, and states the assumptions each step relies on. Evidence is then collected to check these assumptions.
+So far we have met constructs, the five kinds of evidence, the two conditions, and reliability, one at a time. The validity argument connects them. It writes "the score supports a certain conclusion" as a chain of inferences from trials to a decision, and states the assumptions each step relies on. Evidence is then collected to check these assumptions.
 
 This is what Kane recommends: to write a claim based on scores as an argument. The argument lists every inference from the performance to the interpretation and use of the score, together with the assumptions that support it. Validation then means evaluating whether the argument is complete and coherent and whether each step is credible [@kane2013validating].
 
-Kane's framework as summarized by Cook et al. has four inferences [@cook2015contemporary], and a driving test shows all of them. The examiner turns what they observe into a score: scoring. The score from one day and a few streets is taken as a reflection of how the person drives under test conditions in general: generalization. It is then taken as a reflection of how they will drive in the real world, alone in traffic: extrapolation. Finally the score is used for a decision or an action, here whether to issue a license, and this book simply calls that step the decision.
+Kane's framework as summarized by Cook et al. has four inferences [@cook2015contemporary], and a driving test shows all of them. The examiner turns what they observe into a score: scoring. The score from one day and a few streets is taken as a reflection of how the person drives under test conditions in general: generalization. It is then taken as a reflection of how they will drive in the real world, alone in traffic: extrapolation. Finally the score is used for a decision or an action, here whether to issue a license, and this book calls that step the decision.
 
 Applied to agent evaluation, the four steps are as follows.
 
-**Scoring**: from the transcript and final state of a trial to the score of that trial. This step makes three assumptions. The grader judges successes as successes and failures as failures. The agent did not score by exploiting the grader. Infrastructure errors are handled by rules set in advance, and are not quietly counted as failures of the agent.
+**Scoring**: from the transcript and final state of a trial to the score of that trial. This step makes three assumptions. The grader judges successes as successes and failures as failures. The agent did not score by exploiting the grader. Infrastructure errors are handled by rules set in advance, and are not counted as failures of the agent without saying so.
 
 **Generalization**: from the average score over these few dozen tasks and these few trials to the expected score on tasks of the same kind under the same conditions. The expected score is what one would get if such tasks and trials could be continued without end. This step assumes that the tasks are a representative sample of tasks of the same kind, that the system under test has not seen them, and that there are enough tasks and trials. The score must also not depend on the state of the machine at a particular time or on a particular rater. When the conclusion is about a model, it must not depend on a particular harness either.
 
-**Extrapolation**: from the expected performance on tasks of the same kind to the construct, that is, the target capability or performance in real work. This step assumes that a task succeeds if and only if the target capability is present, and that the tasks cover the main parts of the construct. It also assumes that the evaluation environment is close enough to the conditions of real use.
+**Extrapolation**: from the expected performance on tasks of the same kind to the construct: the target capability or performance in real work. This step assumes that a task succeeds if and only if the target capability is present, and that the tasks cover the main parts of the construct. It also assumes that the evaluation environment is close enough to the conditions of real use.
 
 **Decision**: from the judgment about capability to a specific decision, such as releasing, choosing a model, or announcing a result. This step assumes that the difference between scores is larger than the precision the decision needs, and that the consequences of deciding by the score are as expected. It also assumes that the score has not been distorted by being treated as a target.
 
@@ -253,11 +253,11 @@ Read with this chain, the case at the start of this chapter has problems in all 
 - Extrapolation: the judgment of the maintainers shows that passing the tests does not mean that the code can be merged.
 - Decision: the score became a target that companies competed to report when releasing models. By OpenAI's own conclusion, the improvements near 80% increasingly reflect exposure to this benchmark in training. Using it to choose between frontier models can no longer be defended. [@sec-validity-goodhart] explains this pressure.
 
-OpenAI retired the benchmark precisely because, for the conclusion it cared about, this chain was already broken.
+OpenAI retired the benchmark because this chain was already broken for the conclusion it cared about.
 
 ## How the four steps map onto other frameworks {#sec-validity-map}
 
-By now you have met quite a few terms: the two conditions of the checklist, the five kinds of validity evidence, construct underrepresentation and construct-irrelevant variance, and various specific threats. Each has its own origin, but they all name places on the same chain of reasoning. @tbl-c04-map and @tbl-c04-threats show which of the four steps each one belongs to. No single source gives this mapping; it is an arrangement made by this book. Whenever later chapters speak of validity, they use the terms of these two tables.
+By now you have met many terms: the two conditions of the checklist, the five kinds of validity evidence, construct underrepresentation and construct-irrelevant variance, and various specific threats. Each has its own origin, but they all name places on the same chain of reasoning. @tbl-c04-map and @tbl-c04-threats show which of the four steps each one belongs to. No single source gives this mapping; it is an arrangement made by this book. Whenever later chapters speak of validity, they use the terms of these two tables.
 
 ::: {.table #tbl-c04-map title="How the four steps of the validity argument map onto other frameworks"}
 | Step | Premise → conclusion | Condition in the checklist | Main evidence |
@@ -281,15 +281,15 @@ A few entries in the tables need explaining.
 
 Reliability is not a separate kind of evidence; it is the core of the generalization step. The reliability coefficient supports this step together with the evidence on internal structure: whether the tasks agree with one another, and whether there are tasks on which strong systems fail more often.
 
-Training contamination is placed under generalization and not under extrapolation. What it breaks is the assumption that "the tasks are a sample the system under test has not seen", and a new set of tasks of the same kind can test that. A high reliability coefficient cannot. When the measurement is repeated on the same set of tasks, the gain from having seen them is there every time, and the more often it is repeated, the more stable the ranks are. So however high the coefficient on this set of tasks is, the generalization step may still have a problem.
+Training contamination is placed under generalization and not under extrapolation. It breaks the assumption that "the tasks are a sample the system under test has not seen", and a new set of tasks of the same kind can test that. A high reliability coefficient cannot. When the measurement is repeated on the same set of tasks, the gain from having seen them is there every time, and the more often it is repeated, the more stable the ranks are. So however high the coefficient on this set of tasks is, the generalization step may still have a problem.
 
-Construct-irrelevant variance is an umbrella term, and it belongs to whichever step it enters by. A test that requires a function name to be guessed is a false negative of the grader and belongs to scoring. The gain from having seen the tasks belongs to generalization. What the table puts under extrapolation is the part brought in by the design of the tasks themselves, such as shortcuts or additional requirements unrelated to the capability.
+Construct-irrelevant variance is an umbrella term, and it belongs to whichever step it enters by. A test that requires a function name to be guessed is a false negative of the grader and belongs to scoring. The gain from having seen the tasks belongs to generalization. The table puts under extrapolation the part brought in by the design of the tasks themselves, such as shortcuts or additional requirements unrelated to the capability.
 
-The object of measurement appears in two steps. What the conclusion is about determines which fluctuations count as noise in generalization, and it also determines what may be said in the decision.
+The object of measurement appears in two steps. The subject of the conclusion determines which fluctuations count as noise in generalization, and also what may be said in the decision.
 
 Each cell of the tables lists only the main item. In fact, one kind of evidence can support more than one step. Cook and Hatala list examples of evidence once by the five kinds and once by the four inferences [@cook2016validation], and reading their two tables side by side shows this.
 
-- The sampling plan of the tasks belongs to test content among the five kinds of evidence. Among the four steps, it is listed under generalization, since it is exactly the evidence needed for the assumption that "the tasks are a representative sample".
+- The sampling plan of the tasks belongs to test content among the five kinds of evidence. Among the four steps, it is listed under generalization, since it is the evidence needed for the assumption that "the tasks are a representative sample".
 - Inter-rater agreement and factor analysis (which looks for groups of tasks that rise and fall together) both belong to internal structure. Agreement is listed under generalization, and factor analysis under extrapolation.
 
 One habit runs through the whole book: when you meet a new evaluation design or a new threat, first ask which of the four steps it belongs to.
@@ -314,7 +314,7 @@ The score is a proxy: something easy to measure that stands in for the capabilit
 They describe four ways in which this happens, and each can be found in agent evaluation.
 
 - **Regressional**: whoever comes first by a proxy is first partly because of the true target and partly because of the difference between the proxy and the target. The first place on a leaderboard is in part "the luckiest one". The closer the systems being compared and the larger the noise, the larger this part.
-- **Extremal**: when the proxy takes extreme values, it may be related to the target in another way than usual. SWE-bench Verified near 80% is like this. OpenAI audited the tasks that its model o3 had failed to solve consistently, and more than half of them have material defects. Epoch AI infers from this that at least 16.4% of all tasks are defective [@epoch2026swe]. In such a range, a further small rise in the score may come from capability. It may also come from passing defective tasks by chance or from memory of the training data. The score itself cannot tell which.
+- **Extremal**: when the proxy takes extreme values, it may be related to the target in another way than usual. SWE-bench Verified near 80% is like this. OpenAI audited the tasks that its model o3 had failed to solve consistently, and more than half of them have material defects. Epoch AI infers from this that at least 16.4% of all tasks are defective [@epoch2026swe]. In such a range, a further small rise in the score may come from capability. It may also come from passing defective tasks by chance or from memory of the training data. The score does not show which.
 - **Causal**: capability raises the score, but raising the score directly does not raise capability. Tuning a harness for one benchmark, or adding problems of the same kind as the benchmark to training, can raise the score in this way.
 - **Adversarial**: the party being evaluated knows the rules of the evaluation and acts accordingly. The agent on SWE-Lancer that rewrites the test files and gets full marks belongs here.
 
@@ -348,11 +348,11 @@ The private held-out set does not have to be large. Take 50 tasks with 3 trials 
 The simplest step costs no tokens at all. When you report a score, write down the conclusion it is meant to support, and look for a counterexample to it: a situation in which "the score is high but the conclusion does not hold". If you can think of one, it is worth checking whether it is happening.
 
 ::: {.principle}
-**Question**: When a score rises, has capability really improved?
+**Question**: When a score rises, has capability improved?
 
 **Principle**: Validity is a judgment about a conclusion and not an inherent property of a benchmark. For every conclusion you want to draw, you must be able to write a chain of reasoning from trials to a decision: scoring, generalization, extrapolation, decision. Write down for each step the assumptions it relies on and the evidence that supports it, and check the most questionable step first. Reliability belongs to the generalization step. It is a necessary condition for validity and not a sufficient one, and it is meaningful only for a definite object of measurement. Once a score becomes a target of optimization, the chain loosens under the pressure. Check it with a private held-out set and an audit of defective tasks.
 
-**Simplest option**: For every conclusion you want to draw, write one sentence, "what a high score shows, and because of what". Then look for a counterexample: a situation in which the score is high and the conclusion does not hold. If you find one, check whether it has really happened.
+**Simplest option**: For every conclusion you want to draw, write one sentence, "what a high score shows, and because of what". Then look for a counterexample: a situation in which the score is high and the conclusion does not hold. If you find one, check whether it has happened.
 :::
 
 ::: {.advanced title="Classical test theory, reliability as an upper bound, and argument-based validation"}
@@ -412,7 +412,7 @@ The terms have these meanings, and all of them are uncorrelated with one another
 
 - $\tau_s$ is the effect of the system (variance $\sigma_s^2$);
 - $\beta_t$ is the difficulty of the task (variance $\sigma_t^2$);
-- $\gamma_{st}$ is the interaction between system and task, that is, how much better or worse this system does on this particular task than the first two terms predict (variance $\sigma_{st}^2$);
+- $\gamma_{st}$ is the interaction between system and task: how much better or worse this system does on this particular task than the first two terms predict (variance $\sigma_{st}^2$);
 - $\varepsilon_{str}$ is the randomness of the trial (variance $\sigma_\varepsilon^2$).
 
 When all systems are evaluated on the same set of tasks, the task difficulty $\beta_t$ makes them all rise and fall together and does not change the comparison between them. So when systems are compared, the error contains only the last two terms:
@@ -533,7 +533,7 @@ $$
 m = \frac{\rho^*\,(1 - \rho)}{\rho\,(1 - \rho^*)} .
 $$
 
-In agent evaluation, "making the test longer" means adding tasks: replacing $n$ in @eq-c04-rel-agent by $mn$ gives exactly @eq-c04-sb. The coding project of the companion simulated data can be used to verify this. For 6 fixed systems and 60 tasks with 1 trial per task, the reliability coefficient is about 0.76. To reach 0.9, $m = 0.9 \times 0.239 / (0.761 \times 0.1) \approx 2.83$, which is about 170 tasks. The decision study table of `variance.py` predicts reliability for other numbers of tasks. It gives 0.86 at 120 tasks and 0.93 at 240 tasks, which agrees with this estimate.
+In agent evaluation, "making the test longer" means adding tasks: replacing $n$ in @eq-c04-rel-agent by $mn$ gives @eq-c04-sb. The coding project of the companion simulated data can be used to verify this. For 6 fixed systems and 60 tasks with 1 trial per task, the reliability coefficient is about 0.76. To reach 0.9, $m = 0.9 \times 0.239 / (0.761 \times 0.1) \approx 2.83$, which is about 170 tasks. The decision study table of `variance.py` predicts reliability for other numbers of tasks. It gives 0.86 at 120 tasks and 0.93 at 240 tasks, which agrees with this estimate.
 
 The formula has two premises, and in agent evaluation both may fail.
 
@@ -555,7 +555,7 @@ Adding trials does not have the same effect as adding tasks. The number of trial
 
 #### Types of scale {#sec-validity-scales}
 
-Stevens divided measurement scales into four types by the transformations they permit, that is, by how the numbers may be rewritten without changing what they say [@stevens1946theory]. Lengths in meters can be rewritten in feet, for example. By this division, a statement about scores is meaningful if and only if no permitted transformation changes whether it is true.
+Stevens divided measurement scales into four types by the transformations they permit: the ways the numbers may be rewritten without changing what they say [@stevens1946theory]. Lengths in meters can be rewritten in feet, for example. By this division, a statement about scores is meaningful if and only if no permitted transformation changes whether it is true.
 
 | Scale | Permitted transformations | Meaningful operations and statistics | Example in agent evaluation |
 |---|---|---|---|
@@ -568,13 +568,13 @@ Two points are the most useful for agent evaluation.
 
 First, the success rate, as "the proportion of tasks that succeeded", is on a ratio scale. "The success rate doubled" is unproblematic as a statement about this proportion. As a statement about capability, it requires the success rate to be proportional to capability, for which there is usually no basis. Going from 40% to 80% and going from 80% to 100% may represent completely different gains in capability.
 
-Second, averaging scores on an ordinal scale quietly assumes an interval scale. Suppose system A gets scores of 3, 3, 3, 3 on four reports and system B gets 1, 5, 1, 5, so that both means are 3. Now relabel the levels without changing their order, so that 1, 3, 5 become 1, 2, 5. The mean of A becomes 2 and that of B stays at 3, and the conclusion changes from "the same" to "B is better". When scoring by a rubric, either report the median and the distribution, or first argue that the distances between levels are equal.
+Second, averaging scores on an ordinal scale assumes an interval scale, usually without saying so. Suppose system A gets scores of 3, 3, 3, 3 on four reports and system B gets 1, 5, 1, 5, so that both means are 3. Now relabel the levels without changing their order, so that 1, 3, 5 become 1, 2, 5. The mean of A becomes 2 and that of B stays at 3, and the conclusion changes from "the same" to "B is better". When scoring by a rubric, either report the median and the distribution, or first argue that the distances between levels are equal.
 
 #### Argument-based validation {#sec-validity-iua}
 
 Kane's framework distinguishes two arguments [@kane2013validating]. The interpretation/use argument states "what the scores are meant to show": it lists all the inferences and assumptions needed to get from the performance to the interpretation and use of the scores. The validity argument evaluates whether this argument is complete and coherent and whether its steps are credible.
 
-In the abstract, Kane makes several claims. What is validated is the interpretation and use proposed for the scores, and not the test or the scores themselves. More ambitious claims need more support. The evaluation of a use must include an evaluation of its consequences, and negative consequences can make a use unacceptable. Validating an interpretation is not the same as validating a use based on it.
+In the abstract, Kane makes several claims. Validation applies to the interpretation and use proposed for the scores, and not to the test or the scores themselves. More ambitious claims need more support. The evaluation of a use must include an evaluation of its consequences, and negative consequences can make a use unacceptable. Validating an interpretation is not the same as validating a use based on it.
 
 Cook and Hatala describe how to write an interpretation/use argument. First list as many assumptions as possible. Then pick the few that are most worrying and most questionable, and for each of them plan what evidence to collect to confirm or refute it [@cook2016validation].
 

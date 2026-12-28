@@ -724,7 +724,7 @@ labels	边栏	sidebar
 labels	延伸阅读	further reading	
 labels	对照表	comparison table	
 labels	速查	reference	
-recurring	被测对象	subject under test	被测系统 is system under test
+recurring	被测对象	system under test	the same English as 被测系统
 recurring	评估者	evaluator	
 recurring	评估套件	evaluation suite	
 recurring	任务集	task set	

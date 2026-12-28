@@ -3,7 +3,7 @@ status: done
 ---
 # Preface {#sec-preface .unnumbered}
 
-Suppose you have built an agent, and it does well whenever you try it. The decisions that come next are harder. Can it be released? After a change to the prompt, is the new version really better than the old one? A new model has come out: is it worth switching to? This book explains how to answer such questions with an evaluation. The agent does a set of tasks, each attempt is judged right or wrong, and then you work out what the resulting score shows and what it does not.
+Suppose you have built an agent, and it does well whenever you try it. The decisions that come next are harder. Can it be released? After a change to the prompt, is the new version better than the old one? A new model has come out: is it worth switching to? This book explains how to answer such questions with an evaluation. The agent does a set of tasks, each attempt is judged right or wrong, and then you work out what the resulting score shows and what it does not.
 
 The book is for engineers and researchers who build or evaluate agents, and for people who publish or review agent benchmarks. A benchmark is a set of tasks published so that different parties can compare their results on it. Readers need to be able to write code, and to know how a large language model calls tools and how an agent completes a task step by step. No earlier study of statistics or measurement theory is needed: the main text explains both from the beginning.
 
@@ -19,7 +19,7 @@ The book follows the order in which an evaluation is designed. First settle what
 | III Statistics and the Interpretation of Results | 14 to 20 | Is an observed difference real, and why did things fail? |
 | IV Evaluation Infrastructure | 21 to 24 | How is an evaluation built into a system that can be run repeatedly? |
 | V Evaluation Design by Domain | 25 to 32 | How are the same principles weighed in different domains? |
-| VI Evaluation Under Safety and Adversarial Conditions | 33 to 36 | Does the measurement still hold when the subject under test or a third party does not cooperate? |
+| VI Evaluation Under Safety and Adversarial Conditions | 33 to 36 | Does the measurement still hold when the system under test or a third party does not cooperate? |
 | VII Production and Organizations | 37 to 39 | How does evaluation connect to real use and to decisions in an organization? |
 | VIII Open Problems | 40 to 43 | Which questions can existing methods not answer yet? |
 :::

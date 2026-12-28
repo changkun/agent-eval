@@ -8,9 +8,9 @@ synopsis: "An offline score is a prediction of what will happen with real users,
 ::: {.case title="June to November 2026 · Agent Arena assigns configurations at random on real sessions"}
 Arena is a platform that ranks models by user feedback. In its Agent Mode, users hand real work to an agent. At the start of each session, the platform draws an agent configuration at random, independently of other sessions. A configuration includes at least the orchestrator, the main model that directs the work. Tools, system prompts, and the harness, the program around the model, are to be included later. As of the October version of the method description, the leaderboard compares only orchestrators.
 
-Why draw at random? Because then, apart from chance, two groups of sessions differ only in the configuration, so a difference in their results can be attributed to it. The method description, published on June 4, 2026, and updated once on October 15, calls this approach causal tracing [@arena2026agent]. Every estimate comes with a 95% interval, τ̂ ± 1.96 SE (the estimate plus or minus 1.96 standard errors), and newer data get more weight. The scale is large. In a recent slice of 7 days, Agent Mode received 160,480 tasks in 128,244 sessions, and 75.6% of the sessions called a tool at least once.
+The configuration is drawn at random so that, apart from chance, two groups of sessions differ only in the configuration. A difference in their results can then be attributed to it. The method description, published on June 4, 2026, and updated once on October 15, calls this approach causal tracing [@arena2026agent]. Every estimate comes with a 95% interval, τ̂ ± 1.96 SE (the estimate plus or minus 1.96 standard errors), and newer data get more weight. In a recent slice of 7 days, Agent Mode received 160,480 tasks in 128,244 sessions, and 75.6% of the sessions called a tool at least once.
 
-How does one tell whether a real user was served well? In June the platform used five signals:
+In June the platform used five signals to tell whether a real user was served well:
 
 - whether the user's last click was approval or disapproval;
 - whether praise outnumbers complaints;
@@ -23,7 +23,7 @@ The page of signal definitions updated on November 18 [@arena2026signals] change
 The description also has a remark on price. Counted by what a session actually consumes, some models with a lower list price are more expensive in practice. They take more steps per turn, or the user needs a few more rounds to be satisfied. All this is the content of the two pages as of December 2026.
 :::
 
-This example brings together several things that an offline evaluation cannot do. The tasks come from real users, and the users decide what is asked and how often. The results are judged by the users themselves, or extracted from the transcripts of real sessions. The configurations are assigned at random, so the difference between two groups can be read as an effect of the configuration.
+This example does several things that an offline evaluation cannot do. The tasks come from real users, and the users decide what is asked and how often. The results are judged by the users themselves, or extracted from the transcripts of real sessions. The configurations are assigned at random, so the difference between two groups can be read as an effect of the configuration.
 
 An offline evaluation answers "how well does the system do on these tasks, with this simulated user". After release the question is another one: "is the new version better for real users". Between the two lies a step of inference: the offline score has to extrapolate to deployment ([@sec-validity-argument]). Whether this step is right can be tested only with results from production.
 
@@ -45,15 +45,15 @@ An online controlled experiment (also called an A/B test) splits real traffic at
 //| fig-cap: "The parts of an online experiment. The assignment service assigns each user permanently to A or B by user id, and the assignment record is written directly to the tracing system before the user is served; the sessions of both versions are recorded by the tracing system too; the analysis first checks the sample ratio, then compares one primary metric and a few constraint metrics by assigned arm. The dashed lines are shadow traffic: a copy of the user's request goes to a candidate version, whose replies and actions are only recorded and not returned to the user."
 ```
 
-**The unit of random assignment.** Assignment can be by request, by session, or by user, and also by a larger group (a company, a class). Which to choose depends on whether the influence of the new version can seep from one unit into another. With agents it often does. A user learns in one session how to talk to the new version and brings the habit to the next. A ticket booked by the new version is changed next time by the old one. An agent with a memory feature leaves what it wrote this time for the next time.
+**The unit of random assignment.** Assignment can be by request, by session, or by user, and also by a larger group (a company, a class). Which to choose depends on whether the influence of the new version can pass from one unit to another. With agents it often does. A user learns in one session how to talk to the new version and brings the habit to the next. A ticket booked by the new version is changed next time by the old one. An agent with a memory feature leaves what it wrote this time for the next time.
 
-If assignment is by session in these cases, the same user moves back and forth between the two versions. The effect observed is then mixed with the influence of the other version. One of the requirements for assignment summarized by Fabijan et al. is exactly this: the same user has to land in the same arm on every return [@fabijan2019srm].
+If assignment is by session in these cases, the same user moves back and forth between the two versions. The effect observed is then mixed with the influence of the other version. One of the requirements for assignment summarized by Fabijan et al. is this: the same user has to be in the same arm on every return [@fabijan2019srm].
 
 Agent Arena draws the configuration independently for each session, so returning users meet different orchestrators one after another. Such a design has to deal with the influence between a user's earlier and later sessions. Its advantage is that it saves traffic, as computed below.
 
 **Compute the interval by the unit of random assignment.** This is the rule of [@sec-intervals-unit] moved into production. Often assignment is by user but the success rate is computed by session, so that the unit assigned at random is a group of analysis units. Deng et al. call this a cluster randomized experiment. They point out that most user-randomized experiments have metrics at both the user level and the page level [@deng2018delta]. The sessions of one user resemble each other, and treating them as independent samples makes the interval too narrow.
 
-How much too narrow? That is measured by the design effect of [@sec-one-system-clusters], 1 + (m − 1)ρ, the factor by which the variance grows. Here ρ is the correlation between the results of two sessions of the same user, and m is the number of sessions per user. When users differ in their number of sessions, m is the average weighted by sessions, Σn²/Σn, in which people who come often weigh more.
+The design effect of [@sec-one-system-clusters], 1 + (m − 1)ρ, shows how much too narrow. It is the factor by which the variance grows. Here ρ is the correlation between the results of two sessions of the same user, and m is the number of sessions per user. When users differ in their number of sessions, m is the average weighted by sessions, Σn²/Σn, in which people who come often weigh more.
 
 The computation is the delta method that Deng et al. use (used in [@sec-model-grading-correction]). Write the success rate of each arm as a ratio, the sum of the users' successes divided by the sum of their sessions, and compute its variance over users.
 
@@ -95,7 +95,7 @@ Do not stop early on a good-looking day. If the results are looked at every day 
 
 **Analyze by assigned arm.** When the new version fails or times out, the system often falls back to the old version for the answer. Then "assigned to arm B" and "answered by B" are not the same. In the companion simulated data, about 2% of the sessions in arm B are answered by the configuration of A.
 
-The comparison has to be made by assigned arm, whichever version answered. This is called intention-to-treat analysis. The sessions that fell back are exactly those where the new version did worst. Grouping by the version that actually served would move them out of arm B, and the two arms would no longer be the ones split at random.
+The comparison has to be made by assigned arm, whichever version answered. This is called intention-to-treat analysis. The sessions that fell back are the ones where the new version did worst. Grouping by the version that actually served would move them out of arm B, and the two arms would no longer be the ones split at random.
 
 ## When the two arms do not have the expected sizes {#sec-online-srm}
 
@@ -103,9 +103,9 @@ The experiment sets A and B at 50% each, and the result is 5,993 users in arm A 
 
 Sample ratio mismatch is not rare. Fabijan et al. studied online experiments at four companies, including Microsoft and Booking.com, and report that about 6% of the experiments at Microsoft showed such a mismatch. In one example they give, the arms have 821,588 and 815,482 users, a ratio of 50.2 to 49.8. The probability of being off this far by chance is less than one in 500,000 [@fabijan2019srm]. Their conclusion is that a mismatch means that the sample entering the analysis has been filtered. A comparison after the filtering cannot be interpreted causally, and no conclusion should be drawn before the cause is found.
 
-An experiment at MSN shows how misleading it can be. The cards in a carousel were increased from 12 to 16, and too few users of arm B entered the analysis. The reason was that some users in arm B clicked so many cards that they passed the threshold of the bot detection and were removed as bots. Those removed were exactly the most engaged people. After this was corrected the conclusion reversed, and the feature was finally released.
+An experiment at MSN shows how misleading it can be. The cards in a carousel were increased from 12 to 16, and too few users of arm B entered the analysis. The reason was that some users in arm B clicked so many cards that they passed the threshold of the bot detection and were removed as bots. Those removed were the most engaged people. After this was corrected the conclusion reversed, and the feature was finally released.
 
-When checking the sample ratio, count the unit of random assignment. If assignment is by user, count the users in the two arms and not the sessions. The new version can genuinely change how often users come, and that belongs to the effect. The number of users is decided by the assignment alone.
+When checking the sample ratio, count the unit of random assignment. If assignment is by user, count the users in the two arms and not the sessions. The new version can in fact change how often users come, and that belongs to the effect. The number of users is decided by the assignment alone.
 
 Fabijan et al. compile 25 causes in all, spread over assignment, serving, logging, data cleaning, and interference between experiments. Finding the cause of one case may take minutes or months. In experiments with agents, a few causes are especially common:
 
@@ -119,18 +119,18 @@ The mismatch in the companion simulated data is of the first kind, as the genera
 - Mostly users with low success rates were lost. This raises the success rate of arm A by 0.6 percentage points and that of arm B by 1.7.
 - Among the users who remain, B is 6.7 points above A. Over all assigned users, the true difference is 5.0.
 
-So the measured difference is 1.7 points too large. About 1.1 of these come from the lost users: it is the difference between the amounts by which the two arms are raised (1.7 − 0.6). The remaining 0.6 or so is chance. The users who happened to be assigned to the two arms differ somewhat to begin with, and the results of sessions have sampling error too.
+So the measured difference is 1.7 points too large. About 1.1 of these come from the lost users: it is the difference between the amounts by which the two arms are raised (1.7 − 0.6). The remaining 0.6 or so is chance. The users who happened to be assigned to the two arms already differ somewhat, and the results of sessions have sampling error too.
 
 A real experiment has no `truth.json` to look into. So when a mismatch is seen, stop and find the cause, and rerun after it is fixed. There is no reliable way to correct the estimate itself. The fix here is to have the assignment service write the record at the moment of assignment, without waiting for the reply.
 
-There is a cheaper check as well: an A/A test, that is, one run in which both arms use the same version. The two arms should be exactly alike. If the results differ, or the ratio is off, the fault is in the pipeline of assignment, logging, or analysis. An A/A test recorded by Fabijan et al. did show a mismatch, and the cause was a defect in the assignment service. When an experiment system is set up for the first time, run an A/A test first.
+There is a cheaper check as well: an A/A test: one run in which both arms use the same version. The two arms should then give the same results. If the results differ, or the ratio is off, the fault is in the pipeline of assignment, logging, or analysis. An A/A test recorded by Fabijan et al. did show a mismatch, and the cause was a defect in the assignment service. When an experiment system is set up for the first time, run an A/A test first.
 
 ## Effects change over time {#sec-online-time}
 
 The effect in an online experiment is not necessarily from day one what it will be in the long run. Kohavi et al. distinguish two opposite cases [@kohavi2012puzzling]:
 
 - The primacy effect works against the new version. A website changes its navigation, and users familiar with the old one are at first less efficient. The benefit shows only after they get used to it.
-- The novelty effect works in its favor. A new feature goes live, some users click around out of curiosity, and the metrics rise for a while. If the feature is not really useful, the rise soon disappears.
+- The novelty effect works in its favor. A new feature goes live, some users click around out of curiosity, and the metrics rise for a while. If the feature is not useful, the rise soon disappears.
 
 Agents have both. Users need a few sessions to learn how to ask the new version for things, which works against it. Its new ways of doing things make users pay special attention at first, which works in its favor.
 
@@ -138,7 +138,7 @@ To look at this, plot the difference between the arms over time. But Kohavi et a
 
 Among the experiments they have run, they also looked for a result that was significant in one direction and, because of these two effects, became significant in the other. They found none. So for an early trend, look at the interval first, and do not extrapolate from a few points.
 
-How can a true effect be told from an artifact? Kohavi et al. suggest looking at new users only. People who had not used the product before the experiment have no old habits to compare with and are not affected by primacy or novelty. Another way is to split by "days since this user's first session", so that all sessions in one segment are at the same stage of the user's contact with the new version.
+To tell a true effect from an artifact, Kohavi et al. suggest looking at new users only. People who had not used the product before the experiment have no old habits to compare with and are not affected by primacy or novelty. Another way is to split by "days since this user's first session", so that all sessions in one segment are at the same stage of the user's contact with the new version.
 
 @fig-c38-novelty draws both with the companion simulated data. The generator gives returning users a novelty effect. On the first day with B, the log odds of success are higher by 0.5, and this bonus then decays with a time constant of 2.5 days. New users have none. It shows in the data, as the amount by which B is above A:
 
@@ -188,7 +188,7 @@ The comparison used only three benchmarks that overlap with these 10 models on a
 
 **Real work of developers.** METR published a randomized controlled trial in July 2025, on 246 real tasks of 16 experienced open-source developers. It compared allowing and not allowing the use of AI tools (the most advanced between February and June 2025). When the tools were allowed, completing a task took 19% longer [@becker2025metr], with a 95% interval of +2% to +39% [@metr2026uplift]. The developers had predicted that they would be 24% faster, and after the work still believed they had been 20% faster.
 
-Why does this not match scores on coding benchmarks and people's impressions from use? METR discusses the question in its article introducing the trial, and lists three kinds of possibility. This trial may underestimate capability. Benchmarks and personal impressions may overestimate it. Or the several kinds of evidence may all be basically sound and only measure parts of real work that differ in difficulty. The article discusses evidence for and against each, and does not decide which holds [@metr2025early].
+This does not match scores on coding benchmarks or people's impressions from use. METR discusses why in its article introducing the trial, and lists three kinds of possibility. This trial may underestimate capability. Benchmarks and personal impressions may overestimate it. Or the several kinds of evidence may all be basically sound and only measure parts of real work that differ in difficulty. The article discusses evidence for and against each, and does not decide which holds [@metr2025early].
 
 **Conversations.** The study with real people by Zhou et al. in [@sec-simulated-users-calibration] is one more example, on conversational agents. Success and failure as judged by the benchmark differ considerably from the judgment of real people.
 
@@ -224,15 +224,15 @@ When offline and online results do not match, the causes fall into roughly three
 
 **Different task distributions.** The offline task set is chosen by the designer of the evaluation; online requests are made by users. In the companion simulated data, the six business domains have 10 offline tasks each (9 to 10 after removing the three defective ones). Online, one-way flights alone make up 30% of requests, and they happen to be the hardest domain offline.
 
-Reweight each configuration's offline success rates by domain to the online mix of categories, and the offline scores generally fall by about 5 to 8.5 percentage points. M2-H1, for example, goes from 43.5% to 35.0%. What the weighting changes is mainly the level. The rank correlation goes from 0.57 to 0.43, but the intervals of both rank correlations run from negative numbers to about 0.9, so this small change shows nothing.
+Reweight each configuration's offline success rates by domain to the online mix of categories, and the offline scores generally fall by about 5 to 8.5 percentage points. M2-H1, for example, goes from 43.5% to 35.0%. The weighting mainly changes the level. The rank correlation goes from 0.57 to 0.43, but the intervals of both rank correlations run from negative numbers to about 0.9, so this small change shows nothing.
 
 This step can be done for one's own system too. Count the category mix of online requests from the tracing data, weight the offline results by it ([@sec-tasks-count]), and then look at the difference that remains.
 
 **Different user behavior.** A simulated user follows the instructions it was given. Real users leave midway, rephrase, come back the next day, and do not answer questions.
 
-M1-H2 shows this. Offline its success rate is 50.2%, second only to M2-H1+ among the seven configurations and 6.7 percentage points above M2-H1. Online its success rate is 45.3%, 3 points below M2-H1 instead, and almost the same as M2-H2. The interval of each online success rate is about ±3 points, so neighboring ranks such as fourth and fifth cannot be told apart. What can be seen is the change in level. The cause is set in the generator: this configuration asks too many questions, and real users cannot wait and leave.
+M1-H2 shows this. Offline its success rate is 50.2%, second only to M2-H1+ among the seven configurations and 6.7 percentage points above M2-H1. Online its success rate is 45.3%, 3 points below M2-H1 instead, and almost the same as M2-H2. The interval of each online success rate is about ±3 points, so neighboring ranks such as fourth and fifth cannot be told apart. The change in level can be seen. The cause is set in the generator: this configuration asks too many questions, and real users cannot wait and leave.
 
-Agent Arena observed that costs rise when users need a few more rounds to be satisfied. That, too, is a difference made by user behavior [@arena2026agent]. [@sec-simulated-users-calibration] explained how to calibrate a simulated user with conversations of real people. The online data here are exactly the material for that calibration.
+Agent Arena observed that costs rise when users need a few more rounds to be satisfied. That, too, is a difference made by user behavior [@arena2026agent]. [@sec-simulated-users-calibration] explained how to calibrate a simulated user with conversations of real people. The online data here are the material for that calibration.
 
 **Different metrics.** The offline grader checks the final state: whether the order exists and whether it meets the constraints the user stated. The primary metric online also requires that the booking not be canceled within 7 days.
 
@@ -256,13 +256,13 @@ The causes found go back into the offline task set. Add tasks for missing catego
 
 [@sec-decisions-simple] listed the preconditions of an online experiment: errors can be undone, a single error does little harm, and there is enough traffic. A change that does not meet these preconditions cannot be tested by an online experiment.
 
-**Irreversible actions.** Payments, refunds, deleting data, sending messages on a user's behalf, and executing commands on production systems cannot be taken back once done wrong. Suppose a new version may overcharge. Trying it on some real users makes these users bear the price of the measurement. Risks of this kind have to be cleared up before release, with offline evaluation, red teaming, and shadow mode. What can be done online is to take another look, on a small share of traffic, at a version already judged ready for release.
+**Irreversible actions.** Payments, refunds, deleting data, sending messages on a user's behalf, and executing commands on production systems cannot be taken back once done wrong. Suppose a new version may overcharge. Trying it on some real users makes these users bear the price of the measurement. Risks of this kind have to be cleared up before release, with offline evaluation, red teaming, and shadow mode. Online, a version already judged ready for release can be checked once more on a small share of traffic.
 
 **Rare requests and rare errors.** The sample size of an online experiment is computed for the primary metric, where a difference of a few percentage points takes tens of thousands of sessions. An error that occurs a few times in ten thousand appears only a handful of times in a sample of this size, and can be neither estimated accurately nor compared. An error that occurs a few times in a hundred thousand mostly does not appear at all.
 
 When it has not appeared once, only an upper bound can be stated. With zero in n sessions, the one-sided 95% upper bound is 1 − 0.05^(1/n), about 0.03% with 10,000 sessions in arm B. This treats sessions as independent units. The sessions of one user are correlated, so when errors concentrate on a few users, n has to be the number of users, and the bound widens accordingly. To show that "double charges are below 0.1%", arm B needs at least 2,995 sessions without a single occurrence. If it has occurred, compare the one-sided 95% upper bound with this threshold.
 
-Dangerous requests are often exactly the rare ones. To be measured, they have to be put into the offline task set by quota ([@sec-tasks-count]).
+Dangerous requests are often the rare ones. To be measured, they have to be put into the offline task set by quota ([@sec-tasks-count]).
 
 **Gradual rollout.** A change that has to be verified online gets more traffic in stages: first 1%, then 5%, 25%, 50%. For each stage, fix in advance the limits of the constraint metrics and three rules:
 
@@ -274,7 +274,7 @@ Also keep a switch that returns to the old version immediately.
 
 The first stage is short of data. At the 2,000 sessions a day used above, 1% of traffic is only 20 sessions a day. If nothing goes wrong once in the 140 sessions of a week, the one-sided 95% upper bound is still 2.1% (numbers set for illustration). For a constraint metric with a limit lower than this, one can only stay in the first stage and collect more. This is no reason to roll back.
 
-The data of every stage first have to pass the sample ratio check. The stages have different shares of traffic, so their data cannot simply be pooled for a comparison. They have to be stratified by stage, that is, compared within each stage first.
+The data of every stage first have to pass the sample ratio check. The stages have different shares of traffic, so their data cannot be pooled for a comparison. They have to be stratified by stage (compared within each stage first).
 
 ## Cost: time and real users {#sec-online-cost}
 
@@ -282,11 +282,11 @@ Online experiments are slow. An offline evaluation run gives results in a few ho
 
 They also take up real users. Suppose the new version is in fact 2 points worse. Among the more than ten thousand sessions of arm B in two weeks, over two hundred requests that could have been taken care of were then not (numbers set for illustration). On the engineering side there are the assignment service, version columns, the logging pipeline, and the analysis to build, and an A/A test to run once when it is first set up.
 
-So online experiments come at the end of the evaluation chain. They are used only for versions already judged ready for release, and answer only questions that offline evaluation cannot. Offline evaluation remains responsible for screening: which versions are not worth releasing, and which risks have to be ruled out first. The results of online experiments in turn calibrate offline evaluation. Each one adds a pair of offline and online results, and the next time it is clearer how far the offline scores can be trusted.
+So online experiments come at the end of the evaluation chain. They are used only for versions already judged ready for release, and answer only questions that offline evaluation cannot. Offline evaluation remains responsible for screening: which versions are not worth releasing, and which risks have to be ruled out first. The results of online experiments also calibrate offline evaluation. Each one adds a pair of offline and online results, and the next time it is clearer how far the offline scores can be trusted.
 
 ## Uplift studies with human participants {#sec-online-uplift}
 
-The experiments above compare two versions of an agent. Another kind of study compares having an agent with not having one. Some people are assigned at random to use an agent and others not to, and their work results are compared. What is measured is the combination of person and agent. [@sec-safety-uplift] calls this an uplift study and uses it to measure how much more a model lets a person do on a dangerous task. Here it measures how much an agent helps in everyday work. Whether a product has really helped its users is in the end measured this way.
+The experiments above compare two versions of an agent. Another kind of study compares having an agent with not having one. Some people are assigned at random to use an agent and others not to, and their work results are compared. They measure the combination of person and agent. [@sec-safety-uplift] calls this an uplift study and uses it to measure how much more a model lets a person do on a dangerous task. Here it measures how much an agent helps in everyday work. In the end, this is how to measure whether a product has helped its users.
 
 METR's trial is an uplift study. The 16 developers each proposed real tasks to be done in their own projects, mature open-source ones to which they had contributed for 5 years on average. They completed 246 of these tasks in all. Before work on a task began, chance decided whether AI tools were allowed for it. Developers were paid 150 dollars an hour [@becker2025metr].
 
@@ -307,7 +307,7 @@ This shows three difficulties particular to uplift studies:
 
 - The control condition has to be acceptable to the participants. Otherwise the people and tasks that do not accept it withdraw on their own, and the two arms split at random are no longer comparable. This is the same problem as sample ratio mismatch.
 - The effects that participants report themselves are unreliable. METR's developers thought they were faster while they were slower.
-- Results go out of date quickly. Tools have changed, and so has the way people use them. An uplift measured a year ago says nothing about today.
+- Results go out of date quickly. Tools have changed, and so has the way people use them. An uplift measured a year ago does not describe today.
 
 ## Protecting participants {#sec-online-participants}
 
@@ -319,7 +319,7 @@ Both online experiments and uplift studies have real people as their subjects. [
 
 In controlled experiments run by product teams, users usually do not know that they are in an experiment. The Belmont Report discusses such incomplete disclosure. It is justified only when three conditions all hold:
 
-- incomplete disclosure is truly necessary for the purpose of the research;
+- incomplete disclosure is necessary for the purpose of the research;
 - the undisclosed risks are no more than minimal;
 - participants are debriefed at a suitable time and told the results.
 
@@ -363,11 +363,11 @@ The study was approved by an institutional review board. Participants received t
 | Configuration of the system under test | The model, the system prompt, and the step-by-step solutions written in advance, frozen during the study |
 | Grading method | Pre-test and post-test written by people who do not teach the course, with scoring rules fixed in advance; the tests do not affect the grade |
 | Metrics | Primary metric: post-test score (with the pre-test as baseline). Secondary: self-rated engagement and motivation, time spent learning. Delayed test: score on the same knowledge points at the end of the term |
-| Number of trials | Once per condition per student; the sample size is computed by the unit of random assignment, that is, the number of groups or classes |
+| Number of trials | Once per condition per student; the sample size is computed by the unit of random assignment (the number of groups or classes) |
 | Statistical method | Intervals clustered by the unit of random assignment; in a crossover design, check the influence of the order; offline evaluation is used only to screen whether the tutor's answers are correct |
 | Audience of the report | The instructor, the department that manages teaching, and the ethics review board; state the population and the range of content it applies to |
 
-**The unit of assignment is the group.** For this decision, assigning whole groups has one more advantage. If classmates who discuss together were split between the two arms, they would carry what one arm learned to the other, and assigning whole groups avoids this seepage. The price is that the interval has to be computed by group. The following numbers are set for illustration. With 2.5 people per group and an intraclass correlation of 0.2 (how alike the results within a group are), the design effect is 1 + 1.5 × 0.2 = 1.3. An interval computed by person is then about 12% too narrow. The main model of Kestin et al. clusters by student. They also ran a regression clustered by group, with the same conclusion (p < 0.001).
+**The unit of assignment is the group.** For this decision, assigning whole groups has one more advantage. If classmates who discuss together were split between the two arms, they would carry what one arm learned to the other, and assigning whole groups avoids this. The interval then has to be computed by group. The following numbers are set for illustration. With 2.5 people per group and an intraclass correlation of 0.2 (how alike the results within a group are), the design effect is 1 + 1.5 × 0.2 = 1.3. An interval computed by person is then about 12% too narrow. The main model of Kestin et al. clusters by student. They also ran a regression clustered by group, with the same conclusion (p < 0.001).
 
 When such tutoring is extended to a whole school, the unit of assignment is often the class or the instructor. Killip et al. give an example from primary care [@killip2004icc]. In it, 4 physicians recruit 32 patients each. The intraclass correlation is only 0.017, yet the design effect is 1.527. The 128 patients are worth only 84 independent samples, and the power is only 61%. With the same 128 people spread over 32 physicians, 4 each, the power is 78%. More groups are far more effective than more people per group.
 
@@ -382,7 +382,7 @@ When such tutoring is extended to a whole school, the unit of assignment is ofte
 Design an online experiment for the next version of the project you chose, written up on one page. This is a design on paper; for reference values per project see [@sec-app-exercises-c38-1] in [@sec-app-exercises].
 
 1. State the two versions compared, and why the new version is already ready for release (cite the results of the offline evaluation).
-2. Choose the unit of random assignment (request, session, user, or a larger group) and give the reason: can the influence of the new version seep from one session into the next?
+2. Choose the unit of random assignment (request, session, user, or a larger group) and give the reason: can the influence of the new version pass from one session to the next?
 3. Write down one primary metric (from the record of the final state) and two to three constraint metrics, each with a limit. Say which metrics exist only when the user answers, and how the response rates of the two arms are checked.
 4. Compute how many days to run. Estimate the traffic per day, the baseline of the primary metric, and the difference to detect, and use @fig-c38-days or `python3 code/stats/online.py plan --p 0.5 --delta 0.02 --m 3.6 --rho 0.09 --per-day 2000 --lang en` (with your own numbers). Fewer than 7 days count as 7. Write down the stopping condition: a fixed number of days, or a sequential method as in [@sec-comparison-sequential].
 5. Write down how the sample ratio is checked: which unit is counted, what the threshold is, and at which moment the assignment record is written.

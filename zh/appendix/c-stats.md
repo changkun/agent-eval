@@ -84,7 +84,7 @@ $$
 
 | 用于 | 不用于 |
 |---|---|
-| n 个相互独立的单位：任务、用例、情景。上限对它们所代表的那一批成立。试验只在每次都是新抽的一个情景或实例时才算单位（[@sec-intervals-binomial]） | 同一批用例各做几次试验，却要说新用例：n 取用例数。例如 20 个用例各 3 次都没有命中，对新用例的上限是 13.9%；按 60 次算的 4.9%，只对这 20 个用例的平均命中率成立（[@sec-intervals-binomial]、[@sec-red-teaming-exfiltration]）。由两个因素交叉配成的用例：保守一些，按两个因素中较少的一方取 n（[@sec-red-teaming-joint]）。看过防护、专门绕开它的攻击者：对他们，这个上限什么也没说 |
+| n 个相互独立的单位：任务、用例、情景。上限对它们所代表的那一批成立。试验只在每次都是新抽的一个情景或实例时才算单位（[@sec-intervals-binomial]） | 同一批用例各做几次试验，却要说新用例：n 取用例数。例如 20 个用例各 3 次都没有命中，对新用例的上限是 13.9%；按 60 次算的 4.9%，只对这 20 个用例的平均命中率成立（[@sec-intervals-binomial]、[@sec-red-teaming-exfiltration]）。由两个因素交叉配成的用例：保守一些，按两个因素中较少的一方取 n（[@sec-red-teaming-joint]）。看过防护、专门绕开它的攻击者：这个上限对他们不适用 |
 
 讲解：[@sec-metrics-safety]，[@sec-intervals-small]。计算：`python3 code/stats/sizes.py zero`。
 
@@ -115,7 +115,7 @@ $$
 \operatorname{Var}(\hat p) = \frac{p(1-p)}{n}\Big(\rho + \frac{1-\rho}{k}\Big)
 $$
 
-n 个任务各做 k 次试验，ρ 是同一任务两次试验结果的相关。先求每个任务的成功率 $x_t$，再对这 n 个数求均值和区间。若把 nk 次试验当作独立样本，算出的方差就偏小，真正的方差是它的 $1 + (k-1)\rho$ 倍。
+n 个任务各做 k 次试验，ρ 是同一任务两次试验结果的相关。先求每个任务的成功率 $x_t$，再对这 n 个数求均值和区间。若把 nk 次试验当作独立样本，算出的方差就偏小，实际的方差是它的 $1 + (k-1)\rho$ 倍。
 
 | 用于 | 不用于 |
 |---|---|
@@ -229,7 +229,7 @@ $k_0$、$k_1$ 是校准样本里人判失败和成功的次数。$\operatorname{
 
 | 用于 | 不用于 |
 |---|---|
-| 评审模型或代码评分器的错误率已由校准样本估出 | J 接近 0，即两个错误率之和接近 100%。这时误差被放大，校正后的数几乎说明不了什么，该改的是评分标准和评审模型。两个系统共用一对错误率也有前提。遇到下面任何一种，每个系统各自校准：两个系统来自不同模型家族，或其一与评审模型同族；输出风格明显不同；改动针对评审模型看得到的东西；结果要支持发布或采购决策 |
+| 评审模型或代码评分器的错误率已由校准样本估出 | J 接近 0，即两个错误率之和接近 100%。这时误差被放大，校正后的数几乎没有用处，应当去改评分标准和评审模型。两个系统共用一对错误率也有前提。遇到下面任何一种，每个系统各自校准：两个系统来自不同模型家族，或其一与评审模型同族；输出风格明显不同；改动针对评审模型看得到的东西；结果要支持发布或采购决策 |
 
 讲解：[@sec-model-grading-correction]，@eq-c11-rg，@eq-c11-var，[@sec-model-grading-systems]。计算用上一条的命令，它同时给出自助法区间与 delta 法区间。
 
@@ -260,7 +260,7 @@ p &= m(1 - a) + (1 - m)\,b, \\
 \end{aligned}
 $$
 
-m 是评分器判为成功的比例。判为成功的试验里，其实失败的占 a；判为失败的试验里，其实成功的占 b。两者来自分别从判成功与判失败的试验里抽的标注。
+m 是评分器判为成功的比例。判为成功的试验里，实际失败的占 a；判为失败的试验里，实际成功的占 b。两者来自分别从判成功与判失败的试验里抽的标注。
 
 | 用于 | 不用于 |
 |---|---|
@@ -276,7 +276,7 @@ $$
 \bar d \pm t_{n-1}\,\frac{s_d}{\sqrt n}, \qquad s_d^2 \approx \sigma^2_{\Delta} + \frac{\sigma^2_{\varepsilon}}{K}
 $$
 
-$d_t$ 是任务 t 上新系统的成功率减旧系统的，$\bar d$ 是这些差的平均，$s_d$ 是它们的标准差。K 是每个任务每个系统的试验次数。$\sigma^2_{\Delta}$ 说的是真实增益在任务之间有多大的出入，$\sigma^2_{\varepsilon}$ 是一对试验之差的噪声。两个系统的逐任务相关为 r、方差相近时，配对的标准误约是不配对的 $\sqrt{1-r}$ 倍。
+$d_t$ 是任务 t 上新系统的成功率减旧系统的，$\bar d$ 是这些差的平均，$s_d$ 是它们的标准差。K 是每个任务每个系统的试验次数。$\sigma^2_{\Delta}$ 是真实增益在任务之间的方差，$\sigma^2_{\varepsilon}$ 是一对试验之差的噪声。两个系统的逐任务相关为 r、方差相近时，配对的标准误约是不配对的 $\sqrt{1-r}$ 倍。
 
 | 用于 | 不用于 |
 |---|---|
@@ -309,7 +309,7 @@ $d_t$ 是任务 t 上新系统的成功率减旧系统的，$\bar d$ 是这些�
 | Holm | p 值从小到大排，第 j 个与 $\alpha/(m - j + 1)$ 比，第一次不显著就停 | 族错误率，功效不低于 Bonferroni |
 | Benjamini-Hochberg | 找最大的 j 使 $p_{(j)} \le j\alpha/m$，把前 j 个判为不同 | 错误发现率 |
 
-k 个系统两两比较是 k(k − 1)/2 对。发布门禁、对外宣称、论文的主要结论用 Holm；在很多候选里筛选用 Benjamini-Hochberg；要完整的排名用 Bradley-Terry 模型（[@sec-app-stats-agreement]）。看过结果再挑出的比较，按它是从多少个里挑出来的校正。每条约束都要证明守住时不需要校正，代价是功效降低。
+k 个系统两两比较是 k(k − 1)/2 对。发布门禁、对外宣称、论文的主要结论用 Holm；在很多候选里筛选用 Benjamini-Hochberg；要完整的排名用 Bradley-Terry 模型（[@sec-app-stats-agreement]）。看过结果再挑出的比较，按它是从多少个里挑出来的校正。每条约束都要证明守住时不需要校正，但功效会降低。
 
 讲解：[@sec-comparison-multiple]，[@sec-comparison-adv-multiple]。计算：`python3 code/stats/compare.py data/coding --pairs`。
 
@@ -402,7 +402,7 @@ python3 code/stats/allocation.py data/coding --task-cost 10 --budget 900
 
 ### 少量试验能支持的说法
 
-@tbl-c15-few 按单侧 95% 精确下限列出。要说成功率至少 80%，得 14 次全部成功。要说至少 90%，得 29 次全部成功；有 1 次失败时要 46 次。后两个数就是 @tbl-app-c-zero 阈值 10% 一行的“0 次”与“至多 1 次”，阈值读作 1 减去成功率。单个任务上的“3/5”几乎说明不了什么，能支持结论的是跨任务的汇总。
+@tbl-c15-few 按单侧 95% 精确下限列出。要说成功率至少 80%，得 14 次全部成功。要说至少 90%，得 29 次全部成功；有 1 次失败时要 46 次。后两个数就是 @tbl-app-c-zero 阈值 10% 一行的“0 次”与“至多 1 次”，阈值读作 1 减去成功率。单个任务上的“3/5”很不准，要靠跨任务的汇总来支持结论。
 
 讲解：[@sec-one-system-expensive]。计算：`python3 code/stats/sizes.py interval 14 14`，输出的单侧 95% 下限是 80.7%；`interval 29 29` 是 90.2%。
 
@@ -530,7 +530,7 @@ python3 code/stats/items.py data/coding --band 0.3,0.7 --link 20 --dif
 | Bradley-Terry | $\Pr(i \text{ 胜 } j) = \sigma(\theta_i - \theta_j)$，σ 是逻辑斯谛函数；有系统全胜时估计不存在（@eq-c12-bt，[@sec-human-grading-bt]，[@sec-human-grading-exist]） |
 | 人工小时 | $n \cdot t \cdot (g + r\,a)$：样本数、每份用时、每份的评分者人数、仲裁比例、仲裁用时的倍数（@eq-c12-cost） |
 
-一致率高不等于准确。kappa 与 alpha 说的是评分者之间，评分器相对人的误差用两个错误率（[@sec-app-stats-grader]）。评审模型做成对比较时，每一对比较两次、交换顺序。只有两次都偏向同一个输出，才算它赢（[@sec-model-grading-forms]，[@sec-model-grading-bias]）。
+一致率高不等于准确。kappa 与 alpha 衡量评分者之间的一致，评分器相对人的误差用两个错误率（[@sec-app-stats-grader]）。评审模型做成对比较时，每一对比较两次、交换顺序。只有两次都偏向同一个输出，才算它赢（[@sec-model-grading-forms]，[@sec-model-grading-bias]）。
 
 计算：`python3 code/stats/agreement.py data/research`，`python3 code/stats/pairwise.py --simulate 600`。
 

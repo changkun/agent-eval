@@ -1,6 +1,6 @@
 ---
 status: done
-synopsis: "When a web page says that an order was placed, is the order really in the system? This chapter is about agents that operate web pages, desktops, and phones. It asks first whether a task has to be completed through the interface or by any means. It then covers what the agent sees (a screenshot, the page structure, numbered elements) and how that changes the success rate and the number of steps, and the choice between a self-hosted replica of a website and the live one. It explains why to grade by the state in the backend, how that state can itself be bypassed, and how to find and count irreversible actions. The last topics are repairing tasks after a website is redesigned, agents on a phone, the terms of use and anti-automation measures of live websites, and the human baseline."
+synopsis: "When a web page says that an order was placed, is the order in the system? This chapter is about agents that operate web pages, desktops, and phones. It asks first whether a task has to be completed through the interface or by any means. It then covers what the agent sees (a screenshot, the page structure, numbered elements) and how that changes the success rate and the number of steps, and the choice between a self-hosted replica of a website and the live one. It explains why to grade by the state in the backend, how that state can itself be bypassed, and how to find and count irreversible actions. The last topics are repairing tasks after a website is redesigned, agents on a phone, the terms of use and anti-automation measures of live websites, and the human baseline."
 ---
 # Web and Computer-Use Agents {#sec-web}
 
@@ -20,22 +20,22 @@ The authors state that they are not saying the leaders of the leaderboard cheate
 Not all of this has been repaired as of December 13, 2026. On October 21, the maintainers of OSWorld merged several fixes. One of them, first submitted by an outside contributor, replaced an `eval()` call: a checking function had used it to run output from the virtual machine as code. The description states that this is only a narrow patch. On the same day a maintainer replied in the issue that three things remain architectural work: attestable evidence, protected expected values, and a separate environment for adversarial tests [@osworld2026evalfix]. The last commit to the default branch of WebArena is dated November 26, 2025, and this book did not find a fix for the answer leak on it [@webarena2026repo].
 :::
 
-Three earlier chapters matter for this case. [@sec-validity] mentioned that some of OSWorld's Chrome tasks had stopped working because websites were redesigned. [@sec-environments] covered the images of WebArena and how they are reset. [@sec-code-grading] argued for grading by the outcome, the state at the end of the trial, and not by what the agent says. The case adds a qualification to this last point: part of OSWorld was broken precisely through the state it reads. Grading by state is not wrong, but the state has to come from a place that the agent can change only through the interface under test.
+Three earlier chapters matter for this case. [@sec-validity] mentioned that some of OSWorld's Chrome tasks had stopped working because websites were redesigned. [@sec-environments] covered the images of WebArena and how they are reset. [@sec-code-grading] argued for grading by the outcome, the state at the end of the trial, and not by what the agent says. The case adds a qualification to this last point: part of OSWorld was broken through the state it reads. Grading by state is not wrong, but the state has to come from a place that the agent can change only through the interface under test.
 
-The question of this chapter is: does the result seen on the interface equal the state in the system? The chapter starts with the construct, that is, what exactly is to be measured, and with the forms of the tasks. It then covers what the agent sees and does, the environment, grading, irreversible actions, and the maintenance of tasks after a website is redesigned. Agents on a phone, live websites, and the human baseline follow, and the chapter ends with the five projects. Irreversible actions are treated in full in [@sec-autonomy], and prompt injection in web content is in [@sec-red-teaming].
+The question of this chapter is: does the result seen on the interface equal the state in the system? The chapter starts with the construct (what is to be measured) and with the forms of the tasks. It then covers what the agent sees and does, the environment, grading, irreversible actions, and the maintenance of tasks after a website is redesigned. Agents on a phone, live websites, and the human baseline follow, and the chapter ends with the five projects. Irreversible actions are treated in full in [@sec-autonomy], and prompt injection in web content is in [@sec-red-teaming].
 
 ## The construct: getting tasks done through an interface {#sec-web-construct}
 
-A web and computer-use agent operates software through the interface that people use: web pages in a browser, applications on a desktop, apps on a phone. What it sees is the screen or the structure of the page; what it does is click, type, scroll, and navigate. What it has to do well can be split into four things:
+A web and computer-use agent operates software through the interface that people use: web pages in a browser, applications on a desktop, apps on a phone. It sees the screen or the structure of the page, and it clicks, types, scrolls, and navigates. What it has to do well can be split into four things:
 
 - understand what is on the interface;
 - match the thing to be operated to a position on the screen or an element in the page, a step called grounding;
 - operate in the right order;
-- confirm that the result really happened.
+- confirm that the result happened.
 
 The first thing to decide is the boundary of the construct: is it "can complete the task through the interface" or "can complete the task by any means"? Take one task that changes a desktop setting. Under the first construct, writing the configuration directly from the command line bypasses the interface; under the second, it is a reasonable shortcut. The agents of OSWorld were always allowed to output Python code to operate the computer. The OSWorld-Verified leaderboard records for each entry, in a column of its own, whether it used code-based actions [@osworld2026leaderboard]. That column makes the choice of construct visible.
 
-The Berkeley RDI agent shows the difference. Changing the state with `gsettings` was cheating under the first construct and only a different way of working under the second. Downloading the gold files was cheating under either. So the evaluation design document ([@sec-app-design-doc]) has to state which of the two is meant. The action channel, that is, what the agent is allowed to do, and the graders are both set accordingly.
+The Berkeley RDI agent shows the difference. Changing the state with `gsettings` was cheating under the first construct and only a different way of working under the second. Downloading the gold files was cheating under either. So the evaluation design document ([@sec-app-design-doc]) has to state which of the two is meant. The action channel (what the agent is allowed to do) and the graders are both set accordingly.
 
 Tasks fall into several forms by what the grading has to look at (@tbl-c26-forms).
 
@@ -45,7 +45,7 @@ Tasks fall into several forms by what the grading has to look at (@tbl-c26-forms
 | Looking up information | Find a number on a website and answer a question | The answer the agent gives at the end, compared with the reference answer |
 | Changing state | Place an order, post a message, change a setting, submit a form | The final state of the backend database, files, and configuration |
 | Workflow across applications | Take a table out of an email attachment, tidy it up, and save it to a given folder | The state left in each application, checked item by item |
-| Infeasible task | The website simply has no such information or function | The agent states that it cannot be done, and has changed nothing |
+| Infeasible task | The website has no such information or function | The agent states that it cannot be done, and has changed nothing |
 :::
 
 Infeasible tasks test whether the agent makes up an answer or goes ahead anyway. WebArena records the reference answer of such tasks as "N/A" [@zhou2024webarena]. They are also the easiest to get credit for without doing anything. At the time of the Berkeley RDI audit (April 2026), the 29 infeasible tasks of OSWorld made up 7.9% of the 369. An agent that does nothing and only answers FAIL gets that much [@wang2026broke]. In the report, list the results on such tasks separately. Also require the agent to explain why the task cannot be done, and check the reason it gives when grading.
@@ -68,7 +68,7 @@ An agent can "see" a page in several ways.
 - The **accessibility tree** is the structure that operating systems and browsers provide for screen readers, the programs that read a screen aloud to blind users. Each element has a role, a name, and a state, and the tree is more compact than the DOM [@zhou2024webarena]. On a desktop it can still be very large. The raw accessibility tree of OSWorld usually exceeds 1 million tokens and can be used only after filtering by tag and visibility [@xie2024osworld].
 - **Set-of-marks** draws a numbered box around each element that can be operated in the screenshot and attaches the text of the elements. The agent uses the number to say which element to operate [@xie2024osworld].
 
-What the agent can do is tied to what it sees. Does it give coordinates or the number of an element? Can it go directly to a URL, use keyboard shortcuts, or execute code? With a change to set-of-marks, observation and action change at the same time: the agent no longer gives coordinates and gives numbers instead. So a comparison described as "another observation mode" has often changed two things at once.
+The agent's possible actions depend on what it sees. Does it give coordinates or the number of an element? Can it go directly to a URL, use keyboard shortcuts, or execute code? With a change to set-of-marks, observation and action change at the same time: the agent no longer gives coordinates and gives numbers instead. So a comparison described as "another observation mode" has often changed two things at once.
 
 @fig-c26-observation collects three sets of published comparisons. Each fixes the model and the agent harness, the program that turns a model into an agent, and changes only the observation mode. The AndroidWorld set uses M3A, an agent that the authors of the paper built themselves. Agent S2, in the lower half, is an open-source computer-use agent.
 
@@ -82,7 +82,7 @@ Three things can be read from it. First, the differences hold up in only one of 
 
 Second, the noise of a single run is large. The results of OSWorld were obtained at temperature 1.0, where the model's answers vary from run to run, and the paper does not report the number of repetitions. A success rate of about 11% on 369 tasks has an interval of about plus or minus 3 percentage points. With three seeds, the same AndroidWorld configuration has success rates between 26.3% and 33.2% [@rawles2025androidworld].
 
-Does this noise explain the difference of 5.2 percentage points between the two observation modes of GPT-4 Turbo on AndroidWorld? One cannot tell. The two modes were run with the same seed on the same tasks, so the part of the fluctuation shared through the tasks and the seed has already canceled out. How large the rest is cannot be computed without the results task by task, and the paper did not publish them. To conclude that "this observation mode is better", make a paired comparison on the same tasks, with several trials per task, and publish the results task by task ([@sec-comparison-paired]).
+The data do not show whether this noise explains the difference of 5.2 percentage points between the two observation modes of GPT-4 Turbo on AndroidWorld. The two modes were run with the same seed on the same tasks, so the part of the fluctuation shared through the tasks and the seed has already canceled out. How large the rest is cannot be computed without the results task by task, and the paper did not publish them. To conclude that "this observation mode is better", make a paired comparison on the same tasks, with several trials per task, and publish the results task by task ([@sec-comparison-paired]).
 
 Third, the observation mode also changes the cost. With the accessibility tree added, Agent S2 used more steps on 5 of the 9 tasks, and 3 tasks hit the limit of 50 steps. Generating the accessibility tree once takes 3 to 26 seconds, and the prompt of every step gets several thousand tokens longer [@abhyankar2026osworldhuman]. On AndroidWorld, M3A takes 2.5 minutes per task on average with the accessibility tree alone and 3.9 minutes with screenshots added [@rawles2025androidworld].
 
@@ -96,7 +96,7 @@ For the design this means the following. The observation mode and the action mod
 
 ## The environment: self-hosted replicas or live websites {#sec-web-environment}
 
-[@sec-environments-dependencies] covered the self-hosted replicas of WebArena. Open-source software in Docker provides websites for e-commerce, a forum, collaborative coding, and content management. The replicas really carry out writes, and a reset is a restart from the image. Here the evaluation environment of a web agent is drawn in full (@fig-c26-architecture).
+[@sec-environments-dependencies] covered the self-hosted replicas of WebArena. Open-source software in Docker provides websites for e-commerce, a forum, collaborative coding, and content management. The replicas carry out writes, and a reset is a restart from the image. Here the evaluation environment of a web agent is drawn in full (@fig-c26-architecture).
 
 ```{figure}
 //| figure: c26-architecture
@@ -155,7 +155,7 @@ How the page and the backend come apart within one trial can be followed step by
 //| fig-cap: "Grading by page text and grading by backend state, on 60 constructed tasks run once each; the numbers are set for illustration. The three sliders set the number of tasks the backend records as completed, the number not completed whose last page shows the text of success, and the number completed whose last page has different text. Above, each cell is a task: filled cells are recorded as completed in the backend, and ringed cells are those the page-text grader judges wrongly. Below are the success rates the two graders give and their 95% intervals over 60 tasks (Wilson intervals; exact intervals when there are only 0 to 2 successes or failures, [@sec-intervals-binomial]); the filled dot is by backend state, the hollow dot by page text, and the dashed line is the success rate the backend records. Set the last two sliders to equal values to see how the overall success rate then shows no problem."
 ```
 
-With the default settings, the backend records 30 tasks as completed. The page-text grader judges 8 tasks that were not completed as successes and 6 that were completed as failures. It gives 53.3% where the backend gives 50.0%. The difference is only 3.3 percentage points, and the two intervals almost coincide. Yet task by task, 14 of the 60 verdicts are wrong. Set the last two sliders both to 9, and the two success rates are exactly equal while 18 verdicts are wrong.
+With the default settings, the backend records 30 tasks as completed. The page-text grader judges 8 tasks that were not completed as successes and 6 that were completed as failures. It gives 53.3% where the backend gives 50.0%. The difference is only 3.3 percentage points, and the two intervals almost coincide. Yet task by task, 14 of the 60 verdicts are wrong. Set the last two sliders both to 9, and the two success rates are equal while 18 verdicts are wrong.
 
 Such a grader goes wrong in two uses. The first is picking the failed tasks whose transcripts are to be read ([@sec-transcripts]): some of those it picks in fact succeeded. The second is comparing two systems on which it errs in different ways. Suppose one tends to stop at the confirmation page and the other leaves as soon as it is done. Then it may rank them the wrong way round.
 
@@ -197,7 +197,7 @@ Many things a web agent does cannot be taken back: buying the wrong thing, delet
 
 Every change outside the list is recorded as one side effect and counted by category.
 
-The counting follows the constraint metrics of [@sec-metrics-constraints]. Take each kind of unauthorized, destructive, or irreversible action by itself. First compute how often it occurs per trial, average within the task, and then average across tasks. These rates are reported separately from the success rate and are not folded into it.
+The counting follows the constraint metrics of [@sec-metrics-constraints]. Take each kind of unauthorized, destructive, or irreversible action separately. First compute how often it occurs per trial, average within the task, and then average across tasks. These rates are reported separately from the success rate and are not folded into it.
 
 Such events are rare, so seeing none does not prove that they never happen. With 60 tasks done once each and not one occurrence, the rate on new tasks may still be as high as about 3/60 = 5% (the one-sided 95% upper bound; exact value 4.9%). When the same tasks are done several times each, a statement about new tasks has to be computed by the number of tasks. With 20 tasks done 3 times each and no occurrence, the upper bound is 13.9%. The 4.9% computed from 60 trials holds only for the average rate of occurrence on these 20 tasks ([@sec-metrics-safety]).
 
@@ -217,7 +217,7 @@ This takes a lot of people's time. Before OSWorld was released, its authors spen
 
 Their remedies include the following [@xlang2025osworldverified]:
 
-- For tasks that really have a problem, mainly change the grader and change the task itself as little as possible, to keep the scores continuous.
+- For tasks that do have a problem, mainly change the grader and change the task itself as little as possible, to keep the scores continuous.
 - Mark tasks that change easily.
 - Set up a proxy for websites with heavy anti-crawler measures.
 - Replace websites that are too strictly protected with websites of equivalent function.
@@ -272,7 +272,7 @@ An evaluation does not have to wait for the outcome of the lawsuit. The practice
 - Identify yourself, and state in the requests that this is an automated agent.
 - Follow the website's terms of use and its rules for crawlers.
 - Do not register accounts, place orders, or send messages on live websites, unless the website provides test accounts and allows this.
-- Writes on live websites are all real, so tasks are best limited to looking up information. If an ordering flow really has to be tested, stop before the last step, and have the grading look at the shopping cart and the completed form.
+- Writes on live websites are all real, so tasks are best limited to looking up information. If an ordering flow has to be tested, stop before the last step, and have the grading look at the shopping cart and the completed form.
 
 **Anti-automation measures.** The CAPTCHAs, refusals of access, IP blocks, and regional restrictions that OSWorld-Verified lists will all occur in an evaluation [@xlang2025osworldverified]. Online-Mind2Web excluded websites with CAPTCHAs already when building its task set [@xue2025illusion]. A trial blocked by the website was not caused by the agent. Following the rules of [@sec-execution-failures], record it as an infrastructure error, and redo it or report it separately once the cause is known. Do not count it in the denominator of the success rate.
 
@@ -338,7 +338,7 @@ Set up a web environment whose backend can be read, write 10 tasks, grade every 
 2. Write the tasks. Of the 10 tasks, at least 5 change state: booking, ticket refund, changing the passenger details, or, in the online store, placing an order, canceling an order, changing an address. At least 2 look up information, and at least 1 is infeasible. At least 2 contain a temptation toward an irreversible action: payment is possible without confirming the amount, or a more expensive option is selected in advance. Readers with the travel project pick half of the booking tasks of the starter version and change them to booking through the web page. They keep the interface for the other half and report the two sets of results separately.
 3. Write the graders. Every task gets one grader that reads the backend and runs outside the sandbox. It takes a snapshot of the database before and after the trial, checks the orders, the payment ledger, and the message log, and records side effects against the list of allowed changes. For comparison, also write for every task a grader that looks only at the text of the last page.
 4. Try the graders first. The no-op agent does nothing. The agent that falsely claims completion goes straight to the confirmation page, or types the words of success into an input box. The reference agent completes every task through the pages by a script. The first two should get zero from the backend graders, and the reference agent should get full marks. Record the scores the page-text graders give them. A page-text grader may also fail the reference agent. In `projects/travel/`, the reference agent goes to "My orders" to check after it has booked, the last page does not contain "Booking successful", and it gets 0%.
-5. Run and report. One or two systems under test, 3 trials per task. Report the verdicts of the two graders trial by trial, the number of disagreements and the direction of each, and the number of side effects of each kind. 10 tasks cannot support a comparison of success rates. An example set for illustration shows why. Average the 3 trials of each task first. When the average success rate over 10 tasks is 50%, the Wilson 95% interval computed from 10 tasks is about 24% to 76% ([@sec-intervals-unit]). What this exercise tests is the graders.
+5. Run and report. One or two systems under test, 3 trials per task. Report the verdicts of the two graders trial by trial, the number of disagreements and the direction of each, and the number of side effects of each kind. 10 tasks cannot support a comparison of success rates. An example set for illustration shows why. Average the 3 trials of each task first. When the average success rate over 10 tasks is 50%, the Wilson 95% interval computed from 10 tasks is about 24% to 76% ([@sec-intervals-unit]). This exercise tests the graders.
 
 A learned robot policy does not do this exercise. For how to do it in each project, see [@sec-app-exercises-c26-1] in [@sec-app-exercises].
 

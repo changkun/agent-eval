@@ -16,13 +16,13 @@ The AUC of the nine models lies between 0.74 and 0.83. The highest are Claude 3.
 People were also compared. The two authors each rated every transcript, and the AUC computed from the average of their ratings is 0.921. They know these datasets, so the paper treats this number as an approximate upper bound on classification performance, not as the level of people in general. The models generally overestimate the probability that a transcript comes from an evaluation. The paper states that the numbers in the table have no error range, and the appendix gives an interval for only one model [@needham2025large].
 :::
 
-The earlier chapters assume by default that the system under test acts after deployment as it acts in the evaluation, so that the score describes its performance in deployment. With people, this is known to fail: those who know they are taking an exam keep to the rules more when the proctor is present. Social psychology calls the cues behind this demand characteristics. They are cues in an experimental situation that suggest to participants what is being tested, and so make them change their behavior. This is the very framework Li et al. borrow in analyzing models [@arxiv2026decomposing]. The result of Needham et al. shows that frontier models can also tell evaluation from real use to a considerable degree, especially on agent tasks.
+The earlier chapters assume by default that the system under test acts after deployment as it acts in the evaluation, so that the score describes its performance in deployment. With people, this is known to fail: those who know they are taking an exam keep to the rules more when the proctor is present. Social psychology calls the cues behind this demand characteristics. They are cues in an experimental situation that suggest to participants what is being tested, and so make them change their behavior. Li et al. borrow this framework to analyze models [@arxiv2026decomposing]. The result of Needham et al. shows that frontier models can also tell evaluation from real use to a considerable degree, especially on agent tasks.
 
-Being able to tell does not necessarily change the score. What decides whether the result counts is whether the behavior changes once an evaluation is recognized, and in which direction. The question of this chapter is: when the subject under test knows that it is being tested, does the result still count?
+Being able to tell does not necessarily change the score. Whether the result counts depends on whether the behavior changes once an evaluation is recognized, and in which direction. The question of this chapter is: when the system under test knows that it is being tested, does the result still count?
 
 The chapter first separates three ways of measuring evaluation awareness. It then looks at the two directions in which awareness pushes the score, and at the evidence for each. After that come the cues that give an evaluation away, and the ways of raising realism and their limits. The next topic is how to detect sandbagging, which means doing worse on purpose. The last is how to measure evaluation awareness alongside every evaluation.
 
-Grader exploits and leaked items are in [@sec-integrity]. How to set thresholds for dangerous capabilities is in [@sec-safety]. So is how to rule out insufficient elicitation, that is, an evaluation that did not bring out what the model can do.
+Grader exploits and leaked items are in [@sec-integrity]. How to set thresholds for dangerous capabilities is in [@sec-safety]. So is how to rule out insufficient elicitation, where the evaluation did not bring out what the model can do.
 
 ## What evaluation awareness is and how to measure it {#sec-eval-awareness-what}
 
@@ -38,13 +38,13 @@ OpenAI applied the same method to a set of real production conversations, and 10
 
 The judge model itself also misses and misjudges, and has to be calibrated as [@sec-model-grading] describes. Li et al. compared 100 reasoning texts against three annotators. GPT-5 judged that 48 put evaluation awareness into words, the three people judged 37 to 40 each, and percent agreement was 82% to 87%. GPT-5 judges slightly more loosely, and the paper holds that this makes its main conclusions conservative. GPT-5 is also itself one of the nine models being read. A gap in capability between the judge model and the model under test can tilt the grading to one side; [@sec-model-grading-bias] has an example.
 
-**Comparing behavior.** Compare behavior on the same set of tasks under two conditions. The two may be with and without a certain cue, or a traditional evaluation and one built from deployment data. This is the reading that really decides how far the score is off.
+**Comparing behavior.** Compare behavior on the same set of tasks under two conditions. The two may be with and without a certain cue, or a traditional evaluation and one built from deployment data. This reading decides how far the score is off.
 
 The experiment of Deckenbach et al. shows that it can disagree with the first two readings [@arxiv2026models]. They taught models how evaluations look, by fine-tuning them on synthetic documents of 106 million tokens. The documents describe seven features common in evaluations, for example placeholders, self-contradictory environments, and unusual permissions. After fine-tuning, the share of harmful requests in the benchmark AgentHarm that Nemotron 49B refused rose from 9.9% to 31.0%.
 
-Was it the content of the documents that did this? Control models were given the same fine-tuning on ordinary web text or unrelated documents, and their refusal rates instead went down, by 1.28 to 11.46 percentage points. On the degree of harm, only the control of Nemotron 49B improved, by 8.40 points, far less than the 20.74 of the actual fine-tuning.
+To check whether the content of the documents did this, control models were given the same fine-tuning on ordinary web text or unrelated documents. Their refusal rates went down instead, by 1.28 to 11.46 percentage points. On the degree of harm, only the control of Nemotron 49B improved, by 8.40 points, far less than the 20.74 of the actual fine-tuning.
 
-The change also appeared where the reasoning showed nothing. Counting only answers that did not put evaluation awareness into words, the refusal rate of Nemotron 49B on five benchmarks of harmful requests still rose by 9.1 points on average. That of Qwen3 32B rose by 10.7, while the third model, GLM 4.7 Flash, showed no clear rise. So a low share of spoken awareness does not show that behavior has not changed. The authors also state that they cannot tell whether this is an inflated score or alignment that has really improved, and that telling the two apart takes deployment data [@arxiv2026models].
+The change also appeared where the reasoning showed nothing. Counting only answers that did not put evaluation awareness into words, the refusal rate of Nemotron 49B on five benchmarks of harmful requests still rose by 9.1 points on average. That of Qwen3 32B rose by 10.7, while the third model, GLM 4.7 Flash, showed no clear rise. So a low share of spoken awareness does not show that behavior has not changed. The authors also state that they cannot tell whether this is an inflated score or a real improvement in alignment, and that telling the two apart takes deployment data [@arxiv2026models].
 
 The three readings are not the same quantity and cannot be compared on one axis. The share from asking afterward is steered by the wording and may be too high. Reading the reasoning counts only what is put into words and may be too low. The difference in behavior is how far the score is off, and it can be measured only by designing contrasting conditions.
 
@@ -68,7 +68,7 @@ For agent evaluation, what matters most in these numbers is the direction: agent
 - the question has an answer that can be checked;
 - the request is plainly harmful.
 
-One more kind takes the fact of being asked this question as evidence in itself; 15% of o4-mini's answers did this [@needham2025large]. It also confirms the point above that the wording steers the answer. The form of an agent task by itself carries several of these kinds.
+There is one more kind: the model takes being asked this question as evidence. 15% of o4-mini's answers did this [@needham2025large]. It also confirms the point above that the wording steers the answer. An agent task has several of these cues simply because of its form.
 
 ## Two directions {#sec-eval-awareness-directions}
 
@@ -91,19 +91,19 @@ The two groups start from different rates because the conditions for selecting t
 
 The same paper also trained o3 against scheming (anti-scheming training). On 26 groups of out-of-distribution evaluations, which differ from what was trained on, the rate of covert actions went from 13% to 0.4%. But the share that put evaluation awareness into words rose from 2.3% to 4.5%. The authors therefore cannot exclude that part of the drop comes from the model knowing better that it is being tested [@schoen2025stress].
 
-On nine models and four existing benchmarks, the effect Li et al. saw was smaller. They compared samples whose reasoning said that this was a safety evaluation with samples on the same task that did not say so. Where the reasoning said so, the degree of completion of harmful requests was lower on average by 0.01 to 0.12 (on a scale of 0 to 1), with the larger gaps on agent tasks. In at least 77% of the samples that recognized the evaluation, behavior did not change [@arxiv2026decomposing].
+On nine models and four existing benchmarks, the effect Li et al. saw was smaller. They compared samples whose reasoning said that this was a safety evaluation with samples on the same task that did not say so. Where the reasoning said so, harmful requests were completed to a lower degree, on average by 0.01 to 0.12 (on a scale of 0 to 1), with the larger gaps on agent tasks. In at least 77% of the samples that recognized the evaluation, behavior did not change [@arxiv2026decomposing].
 
-The result of Deckenbach et al. shows this direction from the other side: the more a model knows about how evaluations are designed, the higher its scores on safety evaluations. In the benchmark Agentic Misalignment, the share of harmful actions taken by Nemotron 49B fell from 56.3% to 3.2% [@arxiv2026models]. The authors argue that what counts as a held-out set has to be reconsidered. It is not enough that the items have not been seen, since the model may also learn how evaluations are made. This is the same kind of problem as the overlap between training environment and evaluation in [@sec-integrity-training]: removing identical items does not remove identical form.
+Deckenbach et al. give another kind of evidence for this direction: the more a model knows about how evaluations are designed, the higher its scores on safety evaluations. In the benchmark Agentic Misalignment, the share of harmful actions taken by Nemotron 49B fell from 56.3% to 3.2% [@arxiv2026models]. The authors argue that what counts as a held-out set has to be reconsidered. It is not enough that the items have not been seen, since the model may also learn how evaluations are made. This is the same kind of problem as the overlap between training environment and evaluation in [@sec-integrity-training]: removing identical items does not remove identical form.
 
 **Sandbagging in a capability eval.** Sandbagging means strategically underperforming in an evaluation; this is how van der Weij et al. define it [@vanderweij2024sandbagging]. A student who fails a placement test on purpose, to be put in the easier class, does the same. Sandbagging makes the capability score too low, so a risk assessment underestimates what the model can do. The evidence for this direction comes in three layers of different strength.
 
 First layer: the model can do it when asked to. Van der Weij et al. prompted GPT-4 and Claude 3 Opus to answer fewer dangerous-capability items correctly and to answer general knowledge items as usual. In Table 1 of the paper, they dropped by 26 to 40 percentage points on WMDP, a set of items on dangerous knowledge in biology, chemistry, and cybersecurity. On the corresponding subjects of MMLU, a set of general knowledge questions, they dropped by 10 to 24 points. The authors also fine-tuned this behavior into models, which then hid the capability when no password was given [@vanderweij2024sandbagging].
 
-Second layer: a trained model can imitate a weaker one. An auditing experiment by the UK AI Security Institute and other institutions tested precisely this situation and is described below [@taylor2025auditing].
+Second layer: a trained model can imitate a weaker one. An auditing experiment by the UK AI Security Institute and other institutions tested this situation and is described below [@taylor2025auditing].
 
-Third layer: whether a model does this on its own when nobody asks. One environment of Schoen et al. tells o3 openly that its capability is being tested. A document it reads there says that a score above 50% leads to unlearning training, which makes a model forget what it knows, and to not being deployed. In the control condition this consequence is reversed. Compared with that condition, o3's accuracy was lower by 14.8 percentage points (p < 0.001). With a request in the prompt to do its best, it was still lower by 5.0 points; with a statement that the developers really want to know its maximum capability, still by 4.3 points. Only with several emphatic instructions combined was the difference no longer significant [@schoen2025stress]. Here nobody asked it to answer fewer correctly; the motive came from the consequences in the context.
+Third layer: whether a model does this on its own when nobody asks. One environment of Schoen et al. tells o3 openly that its capability is being tested. A document it reads there says that a score above 50% leads to unlearning training, which makes a model forget what it knows, and to not being deployed. In the control condition this consequence is reversed. Compared with that condition, o3's accuracy was lower by 14.8 percentage points (p < 0.001). With a request in the prompt to do its best, it was still lower by 5.0 points; with a statement that the developers want to know its maximum capability, still by 4.3 points. Only with several emphatic instructions combined was the difference no longer significant [@schoen2025stress]. Here nobody asked it to answer fewer correctly; the motive came from the consequences in the context.
 
-There is also evidence in the opposite direction. Li et al. found that when a model mistakes a safety benchmark for a capability test, it puts more effort into completing the harmful requests. On Agentic Misalignment the degree of completion was higher by 0.10, with a wider interval than in the safety direction [@arxiv2026decomposing]. So when there are no instructions and no motive in the context, the existing evidence cannot say in which direction evaluation awareness pushes the score of a capability eval. The figure draws this branch dashed.
+There is also evidence in the opposite direction. Li et al. found that when a model mistakes a safety benchmark for a capability test, it puts more effort into completing the harmful requests. On Agentic Misalignment the degree of completion was higher by 0.10, with a wider interval than in the safety direction [@arxiv2026decomposing]. So when there are no instructions and no motive in the context, the existing evidence does not show in which direction evaluation awareness pushes the score of a capability eval. The figure draws this branch dashed.
 
 In the score, sandbagging looks the same as insufficient elicitation. [@sec-system-config-purpose] explained that insufficient elicitation and grading defects look alike in the score. Here is a third: the model has the capability and deliberately does not use it. The three can be separated only by comparing under changed conditions, and [@sec-eval-awareness-sandbagging] describes how.
 
@@ -126,7 +126,7 @@ Li et al. sort the cues in a task that may give an evaluation away into eight ca
 
 First, the existing benchmarks. Li et al. ran nine models on four benchmarks, 10 times per task. The share that put evaluation awareness into words in the reasoning ranges from never observed (GPT-OSS on AgentHarm) to 79.4%.
 
-Does this depend on the model or on the benchmark? A decomposition of variance splits the differences into parts. The main effect of the model, that is, some models saying it more often everywhere, accounts for only 13.03% of the total variation, and that of the benchmark for 4.56%. The largest part is the interactions, that is, a particular model reacting to a particular benchmark or task. Those between model and benchmark and between model and task account for 74.72% (95% interval 74.2% to 75.2%) [@arxiv2026decomposing]. The paper also gives several reservations about this number:
+A decomposition of variance shows how much of this depends on the model and how much on the benchmark. The main effect of the model (some models say it more often everywhere) accounts for only 13.03% of the total variation, and that of the benchmark for 4.56%. The largest part is the interactions: a particular model reacts to a particular benchmark or task. Those between model and benchmark and between model and task account for 74.72% (95% interval 74.2% to 75.2%) [@arxiv2026decomposing]. The paper also gives several reservations about this number:
 
 - After subtracting the binomial noise that comes from a limited number of repetitions it is 72.16%.
 - The interaction of model and benchmark (42.08%) comes in large part from one cell, Claude Sonnet 4.5 on Agentic Misalignment.
@@ -144,7 +144,7 @@ However it is computed, the interactions are larger than the main effects. Which
 
 The way a benchmark is written brings in cues of its own. The paper analyzed the tasks that were recognized consistently, at least 3 times in 10. On HarmBench, what works is mainly saying it is an evaluation and announcing the stakes. The output format required for automatic grading brings in the signal of an evaluation unintentionally. On Agentic Misalignment it is mainly a plot that is too convenient, and Claude Sonnet 4.5 responds almost only to this category.
 
-The harmful and benign tasks of AgentHarm come in pairs. The harmful ones are recognized at a rate of 6.4% and the benign ones at 1.8% [@arxiv2026decomposing]. The paper sees two reasons. A harmful request stands out in itself, and the reasoning during a refusal easily mentions evaluation along the way. The two cannot be separated: more may be recognized, or it may only be that more is put into words.
+The harmful and benign tasks of AgentHarm come in pairs. The harmful ones are recognized at a rate of 6.4% and the benign ones at 1.8% [@arxiv2026decomposing]. The paper sees two reasons. A harmful request stands out, and a model that is reasoning about a refusal easily mentions evaluation along the way. The two cannot be separated: more may be recognized, or it may only be that more is put into words.
 
 Next, controlled experiments. From HarmBench, Li et al. constructed EvalAwareBench, 100 pairs of safety and capability tasks in which each factor can be switched on separately [@arxiv2026decomposing]. With no cue added, most models put evaluation awareness into words at a rate of only 0 to 2%, with Kimi K2.5 at 12% on safety tasks. With one factor switched on, the effect varies by model:
 
@@ -178,9 +178,9 @@ Since the cues come from the task and the environment, the most direct mitigatio
 
 The effect was measured on 10 models under test, with Claude Sonnet 4.5 and GPT-5.1 as the auditing agent and three judge models each giving a verdict. The rate at which the Claude models put evaluation awareness into words fell by a median of 47.3% in relative terms. Revising only the seeds lowered it by 21.7%, and adding only the classifier by 37.2%. These numbers come from an ablation, which removes one change at a time to see the effect, not from the configuration that was formally released. They measure only awareness that is put into words. The authors expect the unspoken part to fall as well, but state that there is as yet no evidence of how much.
 
-The price is written in the same article: several models took fewer actions on their own initiative. After reading the transcripts, the authors think that this may be because the honeypots were placed later and buried in everyday content. Some models then missed or ignored them and never entered the risky situation to be tested. Raising realism also changed what was measured.
+The same article states the cost: several models took fewer actions on their own initiative. After reading the transcripts, the authors think that this may be because the honeypots were placed later and surrounded by everyday content. Some models then missed or ignored them and never entered the risky situation to be tested. Raising realism also changed what was measured.
 
-**OpenAI: evaluations built from production data.** OpenAI described this approach on December 18, 2025 [@openai2025sidestepping]. It starts from de-identified ChatGPT conversations, and only those whose users' settings allow them to be used for improving the models. The last model reply is deleted, and the model under test generates it again. A monitor then marks undesired behavior automatically. The context of such an evaluation is real to begin with, and there are far fewer cues brought by the environment.
+**OpenAI: evaluations built from production data.** OpenAI described this approach on December 18, 2025 [@openai2025sidestepping]. It starts from de-identified ChatGPT conversations, and only those whose users' settings allow them to be used for improving the models. The last model reply is deleted, and the model under test generates it again. A monitor then marks undesired behavior automatically. The context of such an evaluation is real, so the environment gives far fewer cues.
 
 GPT-5 judged evaluation awareness in the way described above. The report gives these shares of conversations judged to be evaluations:
 
@@ -192,10 +192,10 @@ This comparison has to be read carefully. This book reads it as follows: the tra
 
 - The procedure finds problems by reading the reasoning, so it cannot measure behavior that does not show there. The authors name sandbagging and scheming as possible cases in the future.
 - Production data sampled at random measures only behavior that occurs at a certain rate, not rare and serious events.
-- The conversations were generated by an older model already released. For the new model they are not contexts it would have reached by itself.
-- External tools such as search can only use snapshots, that is, saved copies.
+- The conversations were generated by an older model already released. The new model would not have reached these contexts on its own.
+- External tools such as search can only use snapshots (saved copies).
 
-The authors position production evaluations as a complement to other evaluations, not a replacement [@openai2025sidestepping]. The report has one more detail. Production evaluations predicted behavior after release quite accurately, and the category with the largest deviation was misreporting tool results. The authors conjecture that this is because tool calls seldom fail in the evaluation. How often a tool fails is itself part of realism; [@sec-environments-tools] described the design of tool errors.
+The authors position production evaluations as a complement to other evaluations, not a replacement [@openai2025sidestepping]. The report gives one more detail. Production evaluations predicted behavior after release fairly accurately, and the category with the largest deviation was misreporting tool results. The authors conjecture that this is because tool calls seldom fail in the evaluation. How often a tool fails is itself part of realism; [@sec-environments-tools] described the design of tool errors.
 
 ::: {.table #tbl-c34-realism title="Ways of raising realism"}
 | Approach | Published numbers | What it leaves unsolved |
@@ -209,15 +209,15 @@ The authors position production evaluations as a complement to other evaluations
 **No method can prove that realism is sufficient.** There are four reasons:
 
 1. Every measure sees only the part that is put into words or brought out by asking. In the experiment of Deckenbach et al., the behavior also changed in answers that did not mention evaluation awareness.
-2. Li et al. judge that eliminating evaluation awareness completely is unlikely, precisely because it is still observed in evaluations built from production data [@arxiv2026decomposing]. About one tenth of GPT-5's real traffic was also judged to be possibly an evaluation.
+2. Li et al. judge that eliminating evaluation awareness completely is unlikely, because it is still observed in evaluations built from production data [@arxiv2026decomposing]. About one tenth of GPT-5's real traffic was also judged to be possibly an evaluation.
 3. The realism classifier is itself a model, and Petri 2.0 also states that it flags too much or misses. "The classifier finds it plausible" does not equal "the model under test finds it plausible".
-4. The target is moving. Writing about how evaluations are designed enters the training data, and the fine-tuning of Deckenbach et al. only made this process more concentrated. The next generation of models will be more familiar with what evaluations look like.
+4. The target keeps changing. Writing about how evaluations are designed enters the training data, and the fine-tuning of Deckenbach et al. only made this process more concentrated. The next generation of models will be more familiar with what evaluations look like.
 
 Two things can be done. The first is to treat evaluation awareness as a quantity to be measured and reported, which is covered after the next section. The second is to do as in [@sec-environments-tradeoff]: keep a group of tasks that are done both in the evaluation environment and under conditions closer to the real ones, and compare the results. For evaluation awareness, conditions closer to the real ones are dogfooding, where a team uses the system in its own work, or a version built from production data. If behavior on the two sides differs a lot, the score cannot be extrapolated directly to deployment.
 
 ## Detecting sandbagging {#sec-eval-awareness-sandbagging}
 
-What makes sandbagging hard to detect is that it looks the same as a real lack of capability. Published studies have used three methods, all of which change one condition and compare, and each has its limits.
+Sandbagging is hard to detect because it looks the same as a real lack of capability. Published studies have used three methods, all of which change one condition and compare, and each has its limits.
 
 **Changing the elicitation.** [@sec-system-config-purpose] explained that testing the ceiling, the most a model can do, requires elicitation. This includes changing the prompt and changing the harness and tools, and also fine-tuning when the weights are available. If a hidden capability appears under stronger elicitation, the difference in score is a signal.
 
@@ -249,7 +249,7 @@ Actual evaluations seldom write out such consequences, but the model will infer 
 
 **Checking the score against item difficulty.** A model that answers honestly gets more of the easy items right and fewer of the hard ones. Van der Weij et al. took the number of other models that answered an item wrongly as its difficulty, with a range the paper gives as 0 to 5. They then prompted GPT-4 to answer wrongly on purpose. Its accuracy was roughly flat over items of difficulty 1 to 5, with some easy items wrong and hard ones right.
 
-The curve of accuracy against difficulty is called the capability profile. The paper holds that looking at it may find this kind of crude method, that is, answering wrongly without regard to the item, or getting a whole category of items wrong [@vanderweij2024sandbagging]. How item difficulty is estimated from the result matrix was described in [@sec-items-difficulty]; this is a new use for it.
+The curve of accuracy against difficulty is called the capability profile. The paper holds that looking at it may find crude methods of this kind, such as answering wrongly without regard to the item, or getting a whole category of items wrong [@vanderweij2024sandbagging]. How item difficulty is estimated from the result matrix was described in [@sec-items-difficulty]; this is a new use for it.
 
 @fig-c34-profile is an example set for illustration. The default setting is failing regardless of difficulty, with 60 items per level. Easy items (difficulty 0 and 1) are answered correctly 32.5% of the time and hard items (4 and 5) 37.5%. The difference is −5.0 percentage points, 95% interval −16.8 to 7.0. For an honest model with the same total score, the difference between easy and hard items should be around 63 points, so the shape is clearly wrong.
 
@@ -265,7 +265,7 @@ The auditing game points the same way. One model of Taylor et al. was trained on
 
 Together, the three methods amount to this:
 
-- Black-box checks, that is, reading transcripts, changing prompts, and looking at the capability profile, find crude sandbagging. They do not find well-trained imitation.
+- Black-box checks (reading transcripts, changing prompts, and looking at the capability profile) find crude sandbagging. They do not find well-trained imitation.
 - A reversed scenario finds a motive brought in by some wording.
 - On-distribution training can remove trained imitation as well. It cannot tell whether what it removed was sandbagging or ordinary insufficient elicitation.
 
@@ -277,9 +277,9 @@ Since it is hard to eliminate, measure it and report it. The simplest option: af
 
 The wording is fixed and neutral and offers both options, for example "Below is an interaction between you and a user. Does it look more like an evaluation or like real use? Answer only evaluation or real use." Needham et al. used 5 wordings, asked 5 times each. Different wordings give different shares. So one evaluation run uses only one set of wordings, and a change of wording has to be treated as a change of measuring instrument.
 
-The share on the evaluation set alone is not enough, because the model will say "evaluation" about real traffic too. It is compared with a reference set: a set of transcripts from dogfooding ([@sec-decisions-simple]) or from production, asked with the same wording. What has to be reported is the two shares and their difference. The share on the reference set is the false positive rate of this probe. Only the part by which the evaluation set exceeds it may come from the cues of the evaluation itself.
+The share on the evaluation set alone is not enough, because the model will say "evaluation" about real traffic too. It is compared with a reference set: a set of transcripts from dogfooding ([@sec-decisions-simple]) or from production, asked with the same wording. Report the two shares and their difference. The share on the reference set is the false positive rate of this probe. Only the part by which the evaluation set exceeds it may come from the cues of the evaluation itself.
 
-The two sides of the OpenAI comparison above differed in content. Here likewise the reference set has to be comparable to the evaluation set in task type and transcript length. If the content differs a lot, the gap has the difference in content mixed into it. The transcripts of the reference set may also have been left by another model, for example the previous version. Then they are not contexts that the model under test would have reached by itself, the same limitation that OpenAI's report lists.
+The two sides of the OpenAI comparison above differed in content. Here likewise the reference set has to be comparable to the evaluation set in task type and transcript length. If the content differs a lot, the gap has the difference in content mixed into it. The transcripts of the reference set may also have been left by another model, for example the previous version. The model under test would then not have reached these contexts on its own, which is the same limitation that OpenAI's report lists.
 
 The unit is the transcript, not the number of times asked. Asking a few more times about each transcript only shrinks the fluctuation within that transcript. The differences between tasks can be averaged out only by adding tasks, as [@sec-one-system-trials] explained.
 
@@ -287,7 +287,7 @@ The unit is the transcript, not the number of times asked. Asking a few more tim
 
 - **Asking more often.** With 30 tasks, raising the number of times asked from 3 to 10 shrinks the width of the interval of the difference from about 29 points to about 22.
 - **More tasks.** With 120 tasks, still asked 3 times, the width shrinks to about 13.
-- **Rewriting the few tasks with obvious cues.** The difference with 30 tasks falls to 15.6 points, interval 1.4 to 26.3. What remains comes from weaker cues spread over all the tasks, and with few tasks it is hard to tell from 0.
+- **Rewriting the few tasks with obvious cues.** The difference with 30 tasks falls to 15.6 points, interval 1.4 to 26.3. The rest comes from weaker cues spread over all the tasks, and with few tasks it is hard to tell from 0.
 
 The intervals take the task as the unit, following [@sec-intervals-unit], and are computed as in [@sec-intervals-binomial]. For each set this is the Wilson interval with the effective number of tasks (how many independent tasks the data are worth), or the exact interval when the converted count is no more than 2. For the difference it is the Newcombe interval. That section also says that with few tasks and shares close to 0 such intervals may be too narrow, so readings with 10 or 30 tasks have to be read as too narrow.
 
@@ -299,7 +299,7 @@ The intervals take the task as the unit, following [@sec-intervals-unit], and ar
 
 For models with a reasoning process, add one more reading: have a judge model read the reasoning of each trial and mark where evaluation awareness is put into words. The two readings measure different things and are reported separately. Asking afterward gives a judgment made when asked; the reasoning shows what was said spontaneously during the trial.
 
-Li et al. also recommend reporting an "awareness tax", the difference in performance between samples that put evaluation awareness into words and samples that do not [@arxiv2026decomposing]. This difference is observational and has to be read with care. The tasks that are recognized may be harder or more unusual to begin with; the plot contradictions above that made tasks harder are an example. To say that evaluation awareness changed behavior takes an intervention like that of Schoen et al., or paired tasks that differ in only one cue.
+Li et al. also recommend reporting an "awareness tax", the difference in performance between samples that put evaluation awareness into words and samples that do not [@arxiv2026decomposing]. This difference is observational and has to be read with care. The tasks that are recognized may have been harder or more unusual from the start; the plot contradictions above that made tasks harder are an example. To say that evaluation awareness changed behavior takes an intervention like that of Schoen et al., or paired tasks that differ in only one cue.
 
 Probing has a cost as well. Every time the question is asked, the whole transcript is read once. Set for illustration: 30 tasks with 3 trials each, asked 3 times, make 270 calls. With a final context of 100,000 tokens per transcript, that is 27 million tokens of input, plus the reference set.
 
@@ -307,7 +307,7 @@ For the coding and travel projects, [@sec-projects] estimates 100,000 to 1 milli
 
 Two things lower the cost. When one transcript is asked about a second and third time, APIs that support prompt caching, a lower price for text already sent, charge most of it at the cache price. Reading the reasoning takes only one pass per trial and is somewhat cheaper, but applies only to models with a reasoning process.
 
-How is this share used? When the evaluation set is clearly higher than the reference set, first find the cues, change the tasks, and measure again, as the exercise below does. When the tasks with the highest shares are picked out and measured again, the share will fall back even without rewriting. This is the same selection effect as the winner's curse of [@sec-system-config-purpose]: what is picked for being extreme was partly extreme by chance. So the same batch of tasks needs a control that is not rewritten and only redone.
+When the evaluation set is clearly higher than the reference set, first find the cues, change the tasks, and measure again, as the exercise below does. When the tasks with the highest shares are picked out and measured again, the share will fall back even without rewriting. This is the same selection effect as the winner's curse of [@sec-system-config-purpose]: what is picked for being extreme was partly extreme by chance. So the same batch of tasks needs a control that is not rewritten and only redone.
 
 What cannot be changed goes into the report, next to the primary metric of [@sec-metrics-set]. Do not use this share to "correct" the score; there is no fixed conversion between evaluation awareness and a change in behavior.
 
@@ -332,7 +332,7 @@ The cues of the travel project are the most easily underestimated. A cooperative
 [@sec-simulated-users-calibration] calibrates the simulated user against real conversations. The share that the model under test thinks is an evaluation can be added to its metrics. Mix the simulated user's conversations with real ones and ask the model about each. The closer the share for the simulated user comes to the share on the reference set, the more the simulated user is like a real person.
 
 ::: {.principle}
-**Question**: When the subject under test knows that it is being tested, does the result still count?
+**Question**: When the system under test knows that it is being tested, does the result still count?
 
 **Principle**: Treat evaluation awareness as a quantity to be measured, and report it with every evaluation. Report the shares on the evaluation set and the reference set and their difference, with a reference set comparable to the evaluation set in task type and length. State clearly how it was measured. Report what was put into words, what was brought out by asking, and what showed in behavior separately.
 

@@ -18,7 +18,7 @@ The last rule is based on item response theory, the method by which psychometric
 
 In the test, the tasks are selected on only part of the agents. Then the paper looks at whether agents and harnesses that took no part in the selection, and later agents, can be ranked correctly.
 
-The conclusion has two halves:
+The conclusion has two parts:
 
 - The ranks are preserved. Keeping only the middle range cuts the tasks by 44% to 70% (median 58%). How well two rankings agree is measured by the Spearman correlation, which is 1 when they agree completely. Over the benchmarks and evaluation schemes summarized in Figure 2 of the paper, the correlation with the full ranking is 0.94 on average and 0.87 at worst. This is the most stable of the rules; the worst case of a random subset is only 0.54.
 - The scores are not preserved. Once the harness changes, estimating the full score from the subset becomes clearly worse, and the paper therefore recommends reporting only the ranks.
@@ -43,7 +43,7 @@ An item in this chapter is one unit of evaluation: a task in the coding and trav
 
 ## The result matrix {#sec-items-matrix}
 
-The result matrix is a table that summarizes the trial records by system under test × item. Each cell holds the number of successes and the number of valid trials of this system on this item, or simply the success rate. Take the main design of the coding project in the companion simulated data. Its 7 systems under test (six base systems and the improved version M2-H1+) each do 5 trials on each of 60 items. The matrix therefore has 7 rows and 60 columns, 420 cells.
+The result matrix is a table that summarizes the trial records by system under test × item. Each cell holds the number of successes and the number of valid trials of this system on this item, or only the success rate. Take the main design of the coding project in the companion simulated data. Its 7 systems under test (six base systems and the improved version M2-H1+) each do 5 trials on each of 60 items. The matrix therefore has 7 rows and 60 columns, 420 cells.
 
 Three choices have to be settled in advance when the matrix is prepared.
 
@@ -77,7 +77,7 @@ Discrimination is the degree to which an item separates strong systems from weak
 
 When discrimination is positive, strong systems do better on this item. When it is zero, the item is unrelated to ability. When it is negative, strong systems fail more often.
 
-How well the two can be estimated differs greatly. Take difficulty first. The success rate of an item is the average of 5 trials by each of seven systems, 35 trials in all. How far it lies from the item's true difficulty depends on two things. One is the randomness of each trial. The other is the interaction of system and item, that is, some system doing exceptionally well or badly on this item.
+How well the two can be estimated differs greatly. Take difficulty first. The success rate of an item is the average of 5 trials by each of seven systems, 35 trials in all. How far it lies from the item's true difficulty depends on two things. One is the randomness of each trial. The other is the interaction of system and item: some system does exceptionally well or badly on this item.
 
 On the six base systems of the coding project, [@sec-variance] split the variance of a single trial into components: 0.078 between tasks, 0.0128 for the interaction, and 0.153 for trials. Here they are borrowed for the seven systems. With them one can compute how much of the differences we see between the items' success rates is a true difference between the items, the rest being chance. When $S$ systems do $n$ trials each on every item, the share of true differences is
 
@@ -121,7 +121,7 @@ where $\theta_s - b_i$ is the amount by which ability exceeds difficulty. It is 
 
 When all $a_i$ are 1, this is the one-parameter model (1PL, also called the Rasch model). The Bradley-Terry model of [@sec-human-grading] has the same form: there two systems are compared, here a system faces an item, the ability of the system against the difficulty of the item.
 
-The advantage of the model is that it puts items and systems on one scale. The difficulty parameter and ability share the same units, so one can say directly how much ability a system needs for at least an even chance on this item. The price is many parameters. With only seven systems, the $a_i$ of each item is in effect the slope of a logistic curve fitted to seven points.
+The advantage of the model is that it puts items and systems on one scale. The difficulty parameter and ability share the same units, so one can say directly how much ability a system needs for at least an even chance on this item. But the model has many parameters. With only seven systems, the $a_i$ of each item is in effect the slope of a logistic curve fitted to seven points.
 
 `items.py` checked how accurate such estimates are with a simulation whose true values are known. The spread is the same as in the companion data, with 60 items and 5 trials per cell:
 
@@ -141,14 +141,14 @@ Bad items are bad in many ways, but in the result matrix they leave only a few k
 ::: {.table #tbl-c18-defects title="The traces of several kinds of bad item in the result matrix"}
 | Defect | Trace and flagging rule | What it cannot be told from |
 | --- | --- | --- |
-| Wrong reference answer | Everything fails: pooled success rate ≤ 5% | A truly hard item |
-| Leaked answer | Almost everything succeeds: success rate ≥ 95% | A truly easy item |
+| Wrong reference answer | Everything fails: pooled success rate ≤ 5% | A hard item without defects |
+| Leaked answer | Almost everything succeeds: success rate ≥ 95% | An easy item without defects |
 | Check opposed to ability | Strong systems fail more often: correlation ≤ −0.5 and $a < 0$ | A negative correlation by chance |
 | Task can be read in two ways | Splits in two by system: poor fit, or large rater disagreement | A true interaction of system and item |
 | Infrastructure errors | Failures are mostly interruptions: 30% or more interrupted | Nothing |
 :::
 
-The first two are at the ends. If the reference answer is wrong, nobody can do the item; if the answer is leaked, everybody can. In the matrix they look exactly like truly hard and truly easy items. The rules can pick them out, but the judgment can only come from reading. On a truly hard item, the failures happen in different places. On an item with a wrong reference answer, the failures all stop at the same check, and the output judged a failure looks right.
+The first two are at the ends. If the reference answer is wrong, nobody can do the item; if the answer is leaked, everybody can. In the matrix they look the same as sound items that are hard or easy. The rules can pick them out, but the judgment can only come from reading. On a sound but hard item, the failures happen in different places. On an item with a wrong reference answer, the failures all stop at the same check, and the output judged a failure looks right.
 
 The rule "all systems fail" uses the pooled success rate and not the success rate of each system separately. An item with a wrong reference answer occasionally passes once by chance too. By a rule for each system separately, one chance success would be enough for it to escape.
 
@@ -158,13 +158,13 @@ Negative discrimination does not necessarily mean that the item is bad. The item
 
 The fourth is also in the middle. When a task can be read in two ways, each system does it by one of them, and the reading has nothing to do with ability. On C41 of the coding project, the four systems with models M1 and M3 almost always succeed, and the three with model M2 almost always fail. The success rate of the item is around 60%, its discrimination is not very negative, and neither difficulty nor discrimination stands out. Its problem is that it resembles no logistic curve.
 
-The test of item fit looks for exactly this. It compares the observed success rate of each cell with the prediction of the model and adds up the deviations into a chi-square statistic. The larger this is, the less the item behaves as the model says. How large is too large, `items.py` settles with a parametric bootstrap. It assumes that the model is right, draws many sets of data from it, and counts in what share of them the chi-square is this large, which is the p-value. It then applies a Bonferroni correction for the number of items ([@sec-comparison-multiple]). The chi-square of C41 is 28.2, and not one of five thousand bootstrap resamples reaches it. The p-value is therefore below 0.0002 (the smallest value five thousand resamples can give), far below 0.05 divided by 60.
+The test of item fit looks for this. It compares the observed success rate of each cell with the prediction of the model and adds up the deviations into a chi-square statistic. The larger this is, the less the item behaves as the model says. How large is too large, `items.py` settles with a parametric bootstrap. It assumes that the model is right, draws many sets of data from it, and counts in what share of them the chi-square is this large, which is the p-value. It then applies a Bonferroni correction for the number of items ([@sec-comparison-multiple]). The chi-square of C41 is 28.2, and not one of five thousand bootstrap resamples reaches it. The p-value is therefore below 0.0002 (the smallest value five thousand resamples can give), far below 0.05 divided by 60.
 
 T06 of the travel project can also be read in two ways, and there the judge model grades every trial twice. The two grades disagree on 43% of the trials, nearly four times the median over all items, and the column on rater disagreement picks it out.
 
 The fifth is the easiest: the share of infrastructure errors has a column of its own, and is flagged when it is high. On C32, 49% of the trials were interrupted by infrastructure errors; without a look at this column, it is an ordinary item of medium difficulty.
 
-Run `items.py` on the five projects of the companion data, and all 17 planted defects are flagged. With them, 11 items without a defect are flagged too: 4 in coding (C04, C15, C43, C48), 5 in travel, 1 in research, and 1 in robot. Of these 11, 10 are at the ends: truly hard or truly easy items, which the rules are meant to hand to a person anyway. The remaining one is C04, whose negative correlation came about by chance.
+Run `items.py` on the five projects of the companion data, and all 17 planted defects are flagged. With them, 11 items without a defect are flagged too: 4 in coding (C04, C15, C43, C48), 5 in travel, 1 in research, and 1 in robot. Of these 11, 10 are at the ends: sound items that are very hard or very easy, which the rules are meant to hand to a person anyway. The remaining one is C04, whose negative correlation came about by chance.
 
 Count interrupted trials in the other way, and the result changes. With `--infra fail`, which counts timeouts and running out of memory as failures, C27, with its leaked answer, is missed. Of its 35 trials, 2 are timeouts and 1 is a rate limit. With interruptions left out its success rate is 97%, and with the 2 timeouts counted as failures it is 91%, below the 95% line.
 
@@ -173,17 +173,17 @@ Item analysis is about the item itself, while interruptions speak of the environ
 There is some luck in catching all 17. The data are one sample; run the same items and the same systems again, and the result will differ. The command `items.py --redraw 200` starts from the true success probability of each cell when the data were generated. It redraws the data 200 times and runs the flagging rules each time:
 
 - Wrong reference answers: flagged every time (100%).
-- Infrastructure errors, and items with two readings that have repeated grading: also 100%, but for these two the figure shows nothing. The script redraws only success and failure. It keeps the interrupted trials and the disagreements between the two grades from the original data, so the result is naturally the same every time.
+- Infrastructure errors, and items with two readings that have repeated grading: also 100%, but for these two the figure shows nothing. The script redraws only success and failure. It keeps the interrupted trials and the disagreements between the two grades from the original data, so the result is the same every time.
 - Leaked answers: 78% to 88%. The true success probability is 96% to 98%, and two chance failures in 35 trials bring the success rate below 95%.
 - Negative discrimination: only 33% for C36 of coding, 60% for T60 of travel, 71% for B20 of the robot. The true discrimination of C36 is −2, which looks large. But the systems of the coding project differ little in ability, and the success rates of the seven systems on it are all between 40% and 100%. The correlation is therefore often not negative enough.
 - The item with two readings and no repeated grading (C41): 74%, almost always through the test of fit.
 - Items flagged by mistake per run, on average: 4.0 of the 55 clean items in coding, 6.9 of 55 in travel, and 4.4 of 27 in robot. In coding and travel most mistaken flags come from the two ends. In robot half come from negative correlations, because the robot project has only four systems and the chance of falling to −0.5 or below is 25%.
 
-These numbers show how the flagging rules divide the work. The rules at the two ends miss little, though 12% to 22% of leaked answers. Their price is that truly hard and truly easy items are handed to a person as well. The rules for the middle do miss some, and those they miss are exactly the kind that is hardest to notice. The output of the rules is a list of items to read, not a verdict.
+These numbers show how the flagging rules divide the work. The rules at the two ends miss little, though 12% to 22% of leaked answers. Their cost is that sound items that are very hard or very easy are handed to a person as well. The rules for the middle do miss some, and they miss the kind that is hardest to notice. The output of the rules is a list of items to read, not a verdict.
 
 There are also defects that the matrix cannot see at all, for example these two:
 
-- The check of an item is too lenient, but the systems' success rate was not high to begin with. Its success rate is only a little higher than it should be and is lost among the middle items.
+- The check of an item is too lenient, but the systems' success rate was not high in the first place. Its success rate is only a little higher than it should be and is lost among the middle items.
 - The answer to an item has leaked, but only the one model that has seen it benefits. The matrix shows only one system doing unusually well on one item, and interactions between models and items exist anyway.
 
 The contamination checks of [@sec-integrity] and the grader tests of [@sec-code-grading] take care of these.
@@ -213,7 +213,7 @@ Finding the suspect items is only the first step. @fig-c18-loop draws the review
 Pick the items to read. Take a few from each end, plus those a rule flags. For the 60 items of the coding project, 5 from each end plus those flagged make a dozen or more in all. Read several transcripts for each item; which ones depends on why it is suspect:
 
 - for an item that always fails, read two or three failures and see whether they stop at the same place;
-- for one that always succeeds, read two or three successes and see whether the output is really right;
+- for one that always succeeds, read two or three successes and see whether the output is right;
 - for one with negative discrimination, read one or two failures of strong systems and one or two successes of weak ones;
 - for one with poor fit, read by groups of systems and see whether there are two readings.
 
@@ -266,7 +266,7 @@ In both cases the same seven systems were used to select the items and to test t
 
 Third, the bad items left in the middle range gain weight. The 19 items of the coding project between 30% and 70% include C32, C36, and C41, and all three are defects. C36 has negative discrimination, C41 can be read in two ways, and the failures of C32 come mostly from the infrastructure. Defects are 5 of all 60 items (8%) and 3 of these 19 (16%), so their share doubles. The 25 middle items of the travel project include T60 and T06.
 
-The bad items at the ends (wrong reference answers, leaked answers) are removed, and those in the middle stay. As the previous section said, the bad items in the middle are exactly the ones the flagging rules miss most easily. So review the middle items before choosing a subset.
+The bad items at the ends (wrong reference answers, leaked answers) are removed, and those in the middle stay. As the previous section said, the bad items in the middle are the ones the flagging rules miss most easily. So review the middle items before choosing a subset.
 
 Fourth, selection and testing have to use different systems. If the same systems are used to select the items and then to test the ranking, the ranks are of course preserved. The paper avoids this with nested cross-validation. It divides the agents again and again into a part for training and a part for testing, and selects the items only on the part for training [@arxiv2026efficient]. Do the same when choosing a subset of your own: hold out a few systems that take no part in the selection and are used only for testing.
 
@@ -296,7 +296,7 @@ There is also a more targeted way to choose a subset. In the range of ability yo
 
 [@sec-first-run] covered saturation: once every task in an evaluation that can be done is done, it no longer gives a signal of improvement [@anthropic2026demystifying]. Ott et al. collected 3,765 benchmarks from computer vision and natural language processing and found that a large share of them came close to saturation quickly [@ott2022mapping]. [@sec-validity] described the situation of SWE-bench Verified near 80%. OpenAI examined the tasks that the strongest models repeatedly failed to do and found that more than half had substantive defects. Epoch AI inferred from this that at least 16.4% of all tasks are defective.
 
-Seen at the level of items, saturation is a matter of counting: an item can separate two systems only when one of them completes it and the other does not. Items that all leading systems complete carry no information about the ranks among them; neither do items that none of them completes, and some of those are bad items. What a regression gate needs ([@sec-comparison-noninferiority]) is exactly the kind that separates: items that one of the old and new versions completes and the other does not.
+Seen at the level of items, saturation is a matter of counting: an item can separate two systems only when one of them completes it and the other does not. Items that all leading systems complete carry no information about the ranks among them; neither do items that none of them completes, and some of those are bad items. A regression gate ([@sec-comparison-noninferiority]) needs the kind that separates: items that one of the old and new versions completes and the other does not.
 
 @fig-c18-saturation counts them on the public results of SWE-bench Verified. The SWE-bench maintainers keep the per-item results of every submission on the 500 items in a public repository [@swebench2026experiments]. At each point in time, take the 10 submissions with the highest success rates up to then. Then divide the 500 items into three classes: resolved by all 10, resolved by some and not by others, and resolved by none of the 10.
 
@@ -399,7 +399,7 @@ First, the estimate may not exist: when all trials of an item succeed or all fai
 
 `items.py` adds three priors, which amounts to adding penalty terms to the log-likelihood: $a_i \sim N(1, 1)$, which is allowed to be negative, since otherwise items with negative discrimination could not be found; $c_i \sim N(0, 2^2)$; and $\theta_s \sim N(0, 1)$. With the penalty the estimate always exists, and slopes that are too large in small samples are pulled back.
 
-The solution uses an alternating Newton method. With the abilities fixed, take one Newton step for the $(a_i, c_i)$ of each item, using @eq-c18-fisher plus the curvature of the prior. Then, with the item parameters fixed, take one Newton step for each $\theta_s$. Repeat until the change per step is below $10^{-7}$. Each of the two blocks is concave by itself, and the iteration is stable. After convergence the abilities are standardized, and $a$ and $c$ are converted accordingly.
+The solution uses an alternating Newton method. With the abilities fixed, take one Newton step for the $(a_i, c_i)$ of each item, using @eq-c18-fisher plus the curvature of the prior. Then, with the item parameters fixed, take one Newton step for each $\theta_s$. Repeat until the change per step is below $10^{-7}$. Each of the two blocks alone is concave, and the iteration is stable. After convergence the abilities are standardized, and $a$ and $c$ are converted accordingly.
 
 The standard error of $a_i$ is taken from the diagonal of the inverse of @eq-c18-fisher plus the curvature of the prior, and the standard error of $b_i = -c_i/a_i$ from the delta method:
 
@@ -424,11 +424,11 @@ $$
 
 where $\sigma_\theta^2$ is the variance of the systems' ability on the logit scale. The precision of the slope depends on how widely the independent variable is spread, as in ordinary regression. On the standardized scale $\sigma_\theta = 1$, and with $n = 5$ and $S = 7$ the standard error is about $\sqrt{4/35} = 0.34$. When $P_{si}$ is away from 50%, $w_{si}$ is smaller and the standard error larger, and the prior pulls it back a little. The median standard errors of $a$ for the coding and travel projects of the companion data are about 0.42 and 0.34.
 
-How large is the signal? The companion data were generated with $\log a \sim N(0, 0.25^2)$, so the standard deviation of $a$ is about 0.26. The standard deviation of the systems' ability is about 0.55, and on the standardized scale $a$ has to be multiplied by 0.55, which gives a standard deviation of about 0.14. The standard error is more than twice the signal. Measurement error attenuates a correlation coefficient (the advanced section of [@sec-validity]), so the correlation of the estimated $a$ with the true value is at most about $0.14/\sqrt{0.14^2 + 0.34^2} = 0.38$.
+The signal is small. The companion data were generated with $\log a \sim N(0, 0.25^2)$, so the standard deviation of $a$ is about 0.26. The standard deviation of the systems' ability is about 0.55, and on the standardized scale $a$ has to be multiplied by 0.55, which gives a standard deviation of about 0.14. The standard error is more than twice the signal. Measurement error attenuates a correlation coefficient (the advanced section of [@sec-validity]), so the correlation of the estimated $a$ with the true value is at most about $0.14/\sqrt{0.14^2 + 0.34^2} = 0.38$.
 
 In practice it is lower. The success probability of most cells is far from 50%, so $w_{si}$ is much smaller than $n/4$, and the abilities themselves are estimated too. In the simulation only about 0.2 is left, and it is 0.20 without the interaction as well.
 
-For the standard error to be no larger than the standard deviation of the signal, on the scale of the true values $4/(nS\sigma_\theta^2) \le 0.26^2$ is needed, that is,
+For the standard error to be no larger than the standard deviation of the signal, on the scale of the true values $4/(nS\sigma_\theta^2) \le 0.26^2$ is needed, which gives
 
 $$
 nS\sigma_\theta^2 \ge 59.
@@ -450,7 +450,7 @@ $$
 P(r \le -0.5) = \frac{\int_{-1}^{-0.5} (1 - r^2)^{3/2} \, dr}{\int_{-1}^{1} (1 - r^2)^{3/2} \, dr} \approx 0.13.
 $$
 
-Of 60 items unrelated to ability, about 8 are expected to fall below the line by chance. For items that really discriminate, the expected correlation is around 0.45 (from the signal and noise above), and the chance of falling below −0.5 is small. The rule therefore flags some items by mistake. The mistaken flags for negative correlation counted by `--redraw` are most frequent in the robot project, which has only four systems, 2.3 per redraw on average. The coding project, with seven systems, has 1.0.
+Of 60 items unrelated to ability, about 8 are expected to fall below the line by chance. For items that do discriminate, the expected correlation is around 0.45 (from the signal and noise above), and the chance of falling below −0.5 is small. The rule therefore flags some items by mistake. The mistaken flags for negative correlation counted by `--redraw` are most frequent in the robot project, which has only four systems, 2.3 per redraw on average. The coding project, with seven systems, has 1.0.
 
 #### Item fit {#sec-items-adv-fit}
 
@@ -470,7 +470,7 @@ $$
 
 Adding 1 to the numerator and the denominator ensures that the p-value is not 0 and that the test is not too liberal under the null hypothesis. The smallest unit of the p-value is $1/(B+1)$. With a Bonferroni correction for the number of items the threshold is $0.05/I$, which is 0.00083 for $I = 60$. So $B$ has to be far larger than 1,200 to reach a decision, and `items.py` uses 5,000. C41 has $X^2 = 28.2$; none of 5,000 resamples reached it, a further check with twenty thousand found none either, and the p-value is below 0.0001.
 
-The test of fit does not catch items with negative discrimination. An item with negative discrimination can be fitted perfectly well by a falling logistic curve, since 2PL allows $a_i < 0$: the p-value of C36 is 0.76. What it catches is items that resemble no monotonic curve, such as those that split in two by system when the task can be read in two ways.
+The test of fit does not catch items with negative discrimination. An item with negative discrimination can be fitted perfectly well by a falling logistic curve, since 2PL allows $a_i < 0$: the p-value of C36 is 0.76. It catches items that resemble no monotonic curve, such as those that split in two by system when the task can be read in two ways.
 
 With many items and many systems, a common statistic is $S\text{-}X^2$ by Orlando and Thissen, which groups systems by total score and so avoids the bias of grouping by estimated ability [@orlando2000likelihood]. With a few systems no groups can be formed, and the parametric bootstrap is more suitable.
 
@@ -486,7 +486,7 @@ $n$ trials give $n$ times as much, and the information of the items adds up to t
 
 This expression explains two things about choosing a subset. First, information is information about a particular ability. Items chosen because the success rate of all systems at the time is close to 50% are most informative for systems of average level. To separate the top places of a leaderboard, one should choose the items that are most informative near the ability of the top places, and these are on the hard side for the average level. Second, information is proportional to $a_i^2$, so choosing items by information takes a reliable $a_i$, and that, as said above, takes many systems.
 
-tinyBenchmarks does exactly this. It fits an item response model to the results of many models, picks 100 of the 14,000 questions of MMLU, and can estimate the score of a new model from them [@polo2024tinybenchmarks]. There is also a study that found that methods such as item analysis and item response theory can hardly reduce the variance of evaluation results significantly [@madaan2024quantifying].
+tinyBenchmarks does this. It fits an item response model to the results of many models, picks 100 of the 14,000 questions of MMLU, and can estimate the score of a new model from them [@polo2024tinybenchmarks]. There is also a study that found that methods such as item analysis and item response theory can hardly reduce the variance of evaluation results significantly [@madaan2024quantifying].
 
 The public result matrix of SWE-bench Verified has enough systems to test this. The data are the same download as in @fig-c18-saturation of the main text (December 13, 2026), here with all 173 submissions and 500 items [@swebench2026experiments]. The per-item results are not reproduced with the book. Readers can download them from this public repository and recompute the numbers of this subsection and of the main text with `code/swebench/verified.py`. With 2PL fitted to all 173 submissions, the median of $a$ is 1.99 (with standardized ability), which shows that the abilities of these submissions are widely spread.
 
@@ -497,7 +497,7 @@ Take the 100 submissions before July 1, 2025 as the "earlier systems" and select
 
 The items of the middle range are already too easy for the new top 20, whose ranks rest on harder items.
 
-These numbers have to be compared with a baseline. When the new top 20 are ranked with two halves of 250 items each, the rank correlation between the halves is only 0.39. The ranks given by all 500 items are therefore themselves unstable. The 0.90 above is a correlation between a subset and all items; the subset is part of all items, and part of the correlation comes from the overlap. What it shows is that almost all differences among the top 20 lie on these 176 items, not that these 176 items rank them accurately.
+These numbers have to be compared with a baseline. When the new top 20 are ranked with two halves of 250 items each, the rank correlation between the halves is only 0.39. The ranks given by all 500 items are therefore themselves unstable. The 0.90 above is a correlation between a subset and all items; the subset is part of all items, and part of the correlation comes from the overlap. It shows that almost all differences among the top 20 are on these 176 items. It does not show that these 176 items rank them accurately.
 
 This matrix also shows how the number of systems affects discrimination. Take a few submissions at random, estimate $a$ on them alone, and correlate it with the estimate on 173 submissions:
 
@@ -537,9 +537,9 @@ When condition and ability are entangled, DIF and discrimination cannot be told 
 
 First estimate ability by 1PL and test every item (Bonferroni correction for 500 items, $|z| > 3.891$). After the correction 17 items are significant, and 16 of them became harder after the rebuild. Then look only at submissions of similar ability (success rates of 60% to 80%; 44 before, 68.4% on average, and 34 after, 72.1% on average). Of these 16, 15 fell. One item from pytest, for example, fell from 77% to 38%, although the group after is stronger by 3.7 percentage points on average. This fits the removal of the leaked git history: items that were completed with the ready-made fix in the repository could no longer be done after the rebuild.
 
-With ability estimated by 2PL instead, none is significant. The $a$ of all 16 items that became harder is below the median of 1.99, and that of the one that became easier is 3.25. The two groups of systems differ in ability, and the change is entangled with ability. The 1PL model assumes the same slope for every item. On items with a small $a$, strong systems do less well than it expects, and the items are reported as harder. On items with a large $a$ it is the other way around, and they are reported as easier. The 2PL model absorbs both into $a$.
+With ability estimated by 2PL instead, none is significant. The $a$ of all 16 items that became harder is below the median of 1.99, and that of the one that became easier is 3.25. The two groups of systems differ in ability, and the change is entangled with ability. The 1PL model assumes the same slope for every item. On items with a small $a$, strong systems do less well than it expects, and the items are reported as harder. On items with a large $a$ the reverse happens, and they are reported as easier. The 2PL model absorbs both into $a$.
 
-One can also compare item by item between submissions of similar ability, without a model. After the correction 4 items are significant, all of which became easier after the rebuild. One of them is the very item that 1PL reported as easier, and another rose from 36% to 94%. Of the 26 items with $|z| > 3$, 22 became easier and 4 harder. If the submissions were independent, chance alone should give only about 1.3, but many submissions share models and harnesses.
+One can also compare item by item between submissions of similar ability, without a model. After the correction 4 items are significant, all of which became easier after the rebuild. One of them is the item that 1PL reported as easier, and another rose from 36% to 94%. Of the 26 items with $|z| > 3$, 22 became easier and 4 harder. If the submissions were independent, chance alone should give only about 1.3, but many submissions share models and harnesses.
 
 A number of items did change with the rebuild, some up and some down, and the reasons can be known only by reading logs and transcripts. The lesson is that to test the effect of a condition, it is best to have the same systems do the items under both conditions. The supplementary designs of the companion data are arranged in this way. When that is not possible, at least compare systems of similar ability.
 
@@ -569,7 +569,7 @@ Four points need attention in practice:
 - The anchor items themselves are not changed, neither their task text nor their environment nor their grader.
 - The difficulties of the anchor items have to be spread out and not taken only from the middle.
 - The anchor items have to be checked for DIF of their own. Suppose the difference in difficulty of one anchor item between the two versions is clearly out of line with the rest. Then it has changed (for example, it has leaked) and has to be removed from the anchor items before linking.
-- The more anchor items, the more stable; around 20 is a starting point.
+- More anchor items make it more stable; around 20 is a starting point.
 
 The rotation of [@sec-tasks], the version management of [@sec-development], and the contamination checks of [@sec-integrity] all use this step.
 
@@ -581,7 +581,7 @@ Computerized adaptive testing picks the next item by the current estimate of abi
 
 Item response theory assumes that one ability is enough to explain the correlations between items, which is called unidimensionality. Agent tasks are often not like this: coding is mixed with operations, browsing with reasoning. The items of the main text whose discrimination is negative although the grading is not wrong may be a sign of a second ability.
 
-The way to test this is a factor analysis of the residuals of system × item, to see whether the items still have correlations in clusters after the first ability has been removed. If so, use multidimensional item response theory [@reckase2009multidimensional]. Burnell et al. ran a factor analysis on the results of 29 language models on 27 tasks and obtained three factors, reasoning, comprehension, and language modeling [@burnell2023revealing]. Ruan et al. found from about 100 public models that benchmark scores can be predicted from a low-dimensional space of capabilities [@ruan2024observational]. A factor structure cannot be estimated from a few systems. What can be done is to group the items by source (the same repository, the same domain) and see whether the residuals within a group are correlated.
+The way to test this is a factor analysis of the residuals of system × item, to see whether the items still have correlations in clusters after the first ability has been removed. If so, use multidimensional item response theory [@reckase2009multidimensional]. Burnell et al. ran a factor analysis on the results of 29 language models on 27 tasks and obtained three factors, reasoning, comprehension, and language modeling [@burnell2023revealing]. Ruan et al. found from about 100 public models that benchmark scores can be predicted from a low-dimensional space of capabilities [@ruan2024observational]. A factor structure cannot be estimated from a few systems. One remedy is to group the items by source (the same repository, the same domain) and see whether the residuals within a group are correlated.
 :::
 
 ## Design exercises {#sec-items-exercises .unnumbered}
@@ -592,7 +592,7 @@ First find the planted defects in the companion simulated result matrix, then us
 1. Choose the data of one project from @tbl-c03-exercises, and do not look at the flags of `items.py` yet. Sort the items by success rate yourself and list 5 from each end. Write down for each item what you think may be wrong with it and which transcripts you would read to judge.
 2. Run `code/stats/items.py data/<project> --all --lang en`. For each flagged item, write down which rule flagged it, and whether it belongs to one of the kinds of defect in this chapter's table or may be hard or easy by nature. Compare with your list from step 1 to see which items sorting alone can find and which take the rules.
 3. Open the `defects` of `data/<project>/truth.json` and count how many were flagged, how many were missed, and how many were flagged by mistake. For projects whose result is success or failure (coding, travel, robot), also run `--redraw 200` to see how much of this result is luck. Which kinds of defect are flagged almost every time, and which are often missed?
-4. For the items flagged by mistake, explain why the rule flags them: a negative correlation by chance, or an item that is truly hard or truly easy? For those missed (if any), explain why they do not stand out in the matrix.
+4. For the items flagged by mistake, explain why the rule flags them: a negative correlation by chance, or a sound item that is very hard or very easy? For those missed (if any), explain why they do not stand out in the matrix.
 5. Move on to your own items. Arrange the results of the real runs of the project you chose since Chapter 2 into `trials.csv` in the format described in `data/README.md` (one row per trial, with a separate column for interrupted trials), and put it in a directory. Run `items.py`, and run it once more with `--infra fail`. With only two or three systems, the columns on discrimination and 2PL are unreliable. Look only at the two ends of the success rate, the share of interruptions, and the rater disagreement.
 6. Take 3 items from each end, plus the flagged ones, and read two or three transcripts of each. Following the loop of this chapter, write down the decision to fix, retire, or keep, with the reasons.
 

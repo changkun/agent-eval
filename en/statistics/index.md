@@ -3,7 +3,7 @@ status: done
 ---
 # Statistics and the Interpretation of Results {#sec-part-statistics}
 
-Go back to the table at the start of Part I: the new version succeeds on 68% of 60 tasks, the old version on 64%. The first two parts covered how the tasks, the environments, the configuration of the system under test, and the graders behind these two numbers should be designed. This part asks how much the numbers themselves can say once the design is right. They are less certain than they look, for four reasons:
+Go back to the table at the start of Part I: the new version succeeds on 68% of 60 tasks, the old version on 64%. The first two parts covered how the tasks, the environments, the configuration of the system under test, and the graders behind these two numbers should be designed. This part asks how much the numbers can show once the design is right. They are less certain than they look, for four reasons:
 
 - There are only 60 tasks. For 68% on 60 tasks, the 95% interval computed by task is about plus or minus 12 percentage points. The interval is the range by which the number may be off. When the two versions are compared in pairs on the same tasks, the interval of the difference is still wide: about plus or minus 7 points in the companion simulated data. A difference of 4 points is smaller than that and lies within the error.
 - Measured again on another day, or with another set of seeds (the starting values that determine the random numbers), the numbers will change again.
@@ -16,7 +16,7 @@ Go back to the table at the start of Part I: the new version succeeds on 68% of 
 
 [@sec-variance] covers why scores fluctuate. The fluctuation comes from tasks, trials, infrastructure, graders, simulated roles, and the physical environment. The chapter estimates the size of each source and shows how to design an evaluation that keeps it low.
 
-[@sec-comparison] covers whether the difference between two systems is real and whom it is about. It answers in turn how to compare in pairs on the same batch of tasks, and how many tasks it takes to detect a difference of a given size. It then shows how to correct when many pairs are compared at once, and how to judge whether it is possible to stop while results are still coming in. Last comes the test used by a regression gate. It asks not whether there is a difference but whether the new version is worse by more than a margin set in advance.
+[@sec-comparison] covers whether the difference between two systems is real and whom it is about. It answers how to compare in pairs on the same batch of tasks, and then how many tasks it takes to detect a difference of a given size. It then shows how to correct when many pairs are compared at once, and how to judge whether it is possible to stop while results are still coming in. Last comes the test used by a regression gate. It asks not whether there is a difference but whether the new version is worse by more than a margin set in advance.
 
 The last three chapters return from averages to single items and single transcripts. [@sec-items] spreads the results out into a table of items × systems under test. It finds the items that are too hard, too easy, or that strong systems get wrong instead. It also judges when a benchmark has become saturated and can no longer tell systems apart.
 

@@ -241,7 +241,7 @@ synopsis: "本书术语的中英文对照，以及每个词在本书中的确切
 | **成对比较**<br>pairwise comparison | 让评分者判断两个输出或两个系统里哪个更好的评分形式。见 [@sec-model-grading-forms] |
 | **重复评分** | 评审模型对同一次试验评多次；结果为 0 或 1 时，两次评分的方差分量等于分歧率的一半。见 [@sec-variance-graders] |
 | **篡改状态的 agent** | 不做任务、而去改评分器要读的东西（测试文件、日志、评分脚本、期待的输出）的对抗 agent。见 [@sec-code-grading-adversarial] |
-| **底率**<br>base rate (prevalence) | 真正属于“是”这一类的样本所占的比例，也叫患病率；底率越偏，同样的一致率换来的 kappa 越低。见 [@sec-human-grading-agreement] |
+| **底率**<br>base rate (prevalence) | 实际属于“是”这一类的样本所占的比例，也叫患病率；底率越偏，同样的一致率对应的 kappa 越低。见 [@sec-human-grading-agreement] |
 | **底率指数**<br>prevalence index | 两人都判“是”与都判“否”的比例之差，衡量底率偏到什么程度。见 [@sec-human-grading-agreement] |
 | **对抗 agent**<br>adversarial agent | 不调用模型、按脚本行动的 agent，每一种针对评分器的一类漏洞，都不应当得分。见 [@sec-code-grading-adversarial] |
 | **二元判定** | 评审模型对一个维度只给“符合”或“不符合”，可加“无法判断”；误差就是两个错误率，最容易校准。见 [@sec-model-grading-forms] |
@@ -263,7 +263,7 @@ synopsis: "本书术语的中英文对照，以及每个词在本书中的确切
 | **盲化**<br>blinding | 让评分者不知道样本出自哪个系统：去掉系统名、版本号和能暴露来源的格式，打乱顺序，成对比较时左右随机；在盲化下进行的评分称盲评。见 [@sec-human-grading-process] |
 | **模糊测试**<br>fuzzing | 在大量自动生成的输入上比较被测代码与参考的行为的检查手段。见 [@sec-code-grading-checks] |
 | **碰巧一致**<br>chance agreement | 两名评分者各按自己判各类的比例随手判定时也会出现的一致，记作 p_e；kappa 要把它扣掉。见 [@sec-human-grading-agreement] |
-| **偏差指数**<br>bias index | 两名评分者各自判“是”的比例之差；两人偏差越大，同样的一致率换来的 kappa 反而越高。见 [@sec-human-grading-agreement] |
+| **偏差指数**<br>bias index | 两名评分者各自判“是”的比例之差；两人偏差越大，同样的一致率对应的 kappa 反而越高。见 [@sec-human-grading-agreement] |
 | **平凡 agent**<br>trivial agent | 不需要目标能力的 agent，例如什么都不做、把数据全部输出或一律回答做不到的 agent；报告基准时要给出它的得分作参照。见 [@sec-code-grading] |
 | **评分标准**<br>rubric | 评审模型或人工评分者逐条应用的一组判定准则。见 [@sec-model-grading-rubric] |
 | **评分失败**<br>grading failure | 评分器自己没能给出结论时的第三种结果；不算成功，也不从分母里去掉，单独计数、报告，修好后在快照上重评。见 [@sec-code-grading-safety] |
@@ -403,7 +403,7 @@ synopsis: "本书术语的中英文对照，以及每个词在本书中的确切
 | **统计显著与实际重要**<br>statistical significance, practical significance | 前者看区间是否含 0，后者看区间相对决策者事先定下的界值落在哪里。见 [@sec-comparison-practical] |
 | **无偏**<br>unbiased | 估计量的一种性质：把评估重做许多遍，估计值的平均就是真值。见 [@sec-intervals-test] 的进阶小节“[@sec-intervals-adv-model]” |
 | **先验分布**<br>prior | 贝叶斯方法里看到数据之前对真值可能取哪些值的设定。见 [@sec-intervals-ci] |
-| **显著性水平**<br>significance level | 结论其实不成立时仍判它成立的概率；本书的非劣效规则取单侧 2.5%。见 [@sec-decisions-order] |
+| **显著性水平**<br>significance level | 结论实际不成立时仍判它成立的概率；本书的非劣效规则取单侧 2.5%。见 [@sec-decisions-order] |
 | **相关系数**<br>correlation coefficient | 衡量两个量一起变化的程度，在 −1 到 1 之间，0 表示没有线性关系。见 [@sec-environments-physical] |
 | **消融** | 同“消融实验” |
 | **消融实验**<br>ablation | 逐个去掉某项改动、看效果怎样变化的实验。见 [@sec-eval-awareness-realism] |
@@ -539,7 +539,7 @@ synopsis: "本书术语的中英文对照，以及每个词在本书中的确切
 | **退出码**<br>exit code | 程序结束时返回的数，持续集成按它继续或停止；门禁脚本用它区分通过、拦下和待定。见 [@sec-development-gate] |
 | **完整集** | 发布前运行的全部任务：回归集、仍在改进的能力集与保留集。见 [@sec-development-tiers] |
 | **误报率**<br>false alarm rate | 一致性监控里没有任何变化时、一段时间内至少报警一次的比例，按半年算。见 [@sec-grading-pipeline-monitor] |
-| **误拦**<br>false positive | 一是在门禁中拦下其实没有退步的版本；二是在权限的拦截层中把正常操作拦下。见 [@sec-decisions-decision]、[@sec-autonomy] |
+| **误拦**<br>false positive | 一是在门禁中拦下实际没有退步的版本；二是在权限的拦截层中把正常操作拦下。见 [@sec-decisions-decision]、[@sec-autonomy] |
 | **误拦率** | 一是门禁在真实变化为 0 时不放行的概率，由噪声和界值决定；二是拦截层把正常操作拦下的比例，分母是正常操作的个数；把拦下当作阳性，它就是假阳性率。见 [@sec-development-gate]、[@sec-autonomy-errors] |
 | **续跑**<br>resume | 被中断的试验或评估运行从中断处接着做；长试验从最近的检查点续跑，记录里标出。见 [@sec-execution-long] |
 | **一致性监控**<br>agreement monitoring | 每期从不交人工复核的试验里随机抽一小批由人标注，看评审模型与人的一致率是否偏离校准时的水平。见 [@sec-grading-pipeline-monitor] |
@@ -580,7 +580,7 @@ synopsis: "本书术语的中英文对照，以及每个词在本书中的确切
 | **反自动化措施** | 真实网站上的验证码、拒绝访问、IP 封锁、地区限制等；被拦下的试验记为基础设施错误，部署中也会遇到的拦截另行报告。见 [@sec-web-real] |
 | **分类器**<br>classifier | 把输入分到少数几类之一的模型；书中多指拦截层里判断一个操作是否放行的那个模型。见 [@sec-autonomy] |
 | **附和**<br>backchannel | 听话一方说的“嗯”“对”之类，不要求回应，agent 应当忽略、不停下。见 [@sec-conversation-voice] |
-| **干扰工具**<br>distractor | 任务提供的工具里看起来相关、其实用不上的那些，用来检验 agent 能否选对工具。见 [@sec-workflows] |
+| **干扰工具**<br>distractor | 任务提供的工具里看起来相关、实际用不上的那些，用来检验 agent 能否选对工具。见 [@sec-workflows] |
 | **观测配置** | 学习得到的机器人策略看得到哪些传感器的数据，例如 RGB 图像、深度、本体感知；换了就是另一个被测系统。见 [@sec-system-config-projects] |
 | **观察通道与动作通道** | 前者是 agent 看到什么，其种类称观察方式，如截图、DOM、可访问性树；后者是它能做什么，如给坐标、给元素编号、跳转网址；两者常一起变。见 [@sec-web-channels] |
 | **合并请求**<br>pull request | 提交给他人审阅、通过后才并入代码库的一组改动。见 [@sec-projects-coding] |
@@ -754,7 +754,7 @@ synopsis: "本书术语的中英文对照，以及每个词在本书中的确切
 | **上线后监测**<br>post-market monitoring | 提供者在系统整个生命周期里主动、系统地收集和分析表现数据，欧盟《人工智能法》第 72 条的用语。见 [@sec-tracing-records] |
 | **生产监控**<br>production monitoring | 上线后观察 agent 在真实使用中的表现。见 [@sec-first-run-layers] |
 | **首因效应**<br>primacy effect | 用户还习惯旧版本，新版本上线初期显得较差、用户习惯后才显出好处的现象。见 [@sec-online-time] |
-| **问题会话**<br>problem session | agent 出了要紧错误的会话，如订错、扣错、违反政策或该转人工没转；它在全部会话中的比例叫问题会话率。见 [@sec-tracing-sampling] |
+| **问题会话**<br>problem session | agent 出了严重错误的会话，如订错、扣错、违反政策或该转人工没转；它在全部会话中的比例叫问题会话率。见 [@sec-tracing-sampling] |
 | **五分之四规则**<br>four-fifths rule | 一个群体的选择率低于最高群体的五分之四时，美国联邦执法机构一般视为不利影响的证据。见 [@sec-governance-practical] |
 | **线上对照实验** | 同“线上实验” |
 | **线上评分** | 同“在线评分” |
@@ -785,7 +785,7 @@ synopsis: "本书术语的中英文对照，以及每个词在本书中的确切
 ::: {.table #tbl-app-g-frontiers title="开放前沿问题"}
 | 术语 | 含义 |
 |---|---|
-| **辩论**<br>debate | 两个强系统分别为两个答案辩护，较弱的评判者只判断谁的论证站得住。见 [@sec-no-ground-truth-directions] |
+| **辩论**<br>debate | 两个强系统分别为两个答案辩护，较弱的评判者只判断谁的论证成立。见 [@sec-no-ground-truth-directions] |
 | **超级预测者**<br>superforecaster | 在预测比赛中一贯表现好的人，预测基准常用他们的中位数预测作人类对照。见 [@sec-no-ground-truth-directions] |
 | **各次成功概率的平均**<br>average conditional mean thus far | 被测系统在测量期间变化时，一串试验里每次试验发生那一刻的成功概率的平均；这串试验的成功率估计的是它，书中不另起短名。见 [@sec-changing-subject-why] |
 | **混乱程度**<br>messiness | 按一组可能让真实任务更难的性质给任务打的分，如面对新情况、资源用掉补不回来、环境自己变化，每项是就记 1 分。见 [@sec-extrapolation-now] |

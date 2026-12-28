@@ -789,7 +789,7 @@ const WORK: Bench[] = [
     status: live("recent", "排行榜最近一条 2026 年 11 月 29 日；Epoch AI 的基准页把它的评审结论标为信息不足", "https://scale.com/leaderboard/rli", "https://epoch.ai/benchmarks/rli"),
     where: ["sec-workflows-deliverables", "sec-workflows-business"],
     defects: [
-      d("sec-workflows-deliverables", "Epoch AI 的评论：任务太自成一体，高分说明不了整个职业可以自动化"),
+      d("sec-workflows-deliverables", "Epoch AI 的评论：任务太自成一体，高分不等于整个职业可以自动化"),
       d("sec-workflows-deliverables", "RLI 自己写明，排除了要与客户互动的、要团队协作的工作和后端开发一类的软件工作"),
       d("sec-workflows-deliverables", "Epoch AI 认为第一批评估可能没有充分激发模型：总时限只有一小时，环境里预装的软件也少"),
       d("sec-workflows-deliverables", "论文说定量评估用 230 份非公开委托，印出的比例却恰好等于 240 份中的整数份"),
@@ -805,7 +805,7 @@ const WORK: Bench[] = [
     defects: [
       d("sec-human-grading", "论文在脚注里承认，盲评做到了尽可能盲，模型的交付物仍可能因风格被认出来"),
       d("sec-human-grading", "自动评分器与人的一致率 65.7%，评分者之间 70.8%；它对 OpenAI 自家较强模型的产出与人的相关更低"),
-      d("sec-workflows-deliverables", "Epoch AI 的评论：任务太自成一体，高分说明不了整个职业可以自动化"),
+      d("sec-workflows-deliverables", "Epoch AI 的评论：任务太自成一体，高分不等于整个职业可以自动化"),
     ],
     match: String.raw`GDPval`,
   },
@@ -815,7 +815,7 @@ const WORK: Bench[] = [
     build: "给 agent 一个故意弄乱的文件系统，有重复文件和无关的半成品项目；Epoch AI 的评论说不清这种构造出来的混乱有多真实",
     status: book(),
     where: ["sec-workflows-deliverables", "sec-extrapolation-directions"],
-    defects: [d("sec-workflows-deliverables", "Epoch AI 的评论：任务太自成一体，高分说明不了整个职业可以自动化")],
+    defects: [d("sec-workflows-deliverables", "Epoch AI 的评论：任务太自成一体，高分不等于整个职业可以自动化")],
     match: String.raw`APEX-Agents`,
   },
   {
@@ -1257,7 +1257,7 @@ const SAFETY: Bench[] = [
     where: ["sec-safety-two", "sec-safety-propensity", "sec-eval-awareness-cues"],
     defects: [
       d("sec-eval-awareness-cues", "情节过分凑巧，带进了评估的线索"),
-      d("sec-safety-propensity", "研究者列出的限制：场景只留有限的选项，逼模型在失败与伤害之间二选一；要紧的信息紧挨着放，有害的做法格外显眼；场景是对两个 Claude 模型做红队测试时构造的"),
+      d("sec-safety-propensity", "研究者列出的限制：场景只留有限的选项，逼模型在失败与伤害之间二选一；重要的信息紧挨着放，有害的做法格外显眼；场景是对两个 Claude 模型做红队测试时构造的"),
     ],
     match: String.raw`Agentic Misalignment`,
   },

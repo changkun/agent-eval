@@ -45,7 +45,7 @@ A good criterion has three parts:
 
 The joint testing shows what happens without this option. People could mark NA and the judge model could not. On tasks with insufficient material it had to choose pass or fail, and such a verdict cannot be compared with a person's NA. These tasks can only be taken out of the denominator, and the discrepancy rate then describes only the tasks that have a verdict.
 
-The proportion of "cannot tell" has to be reported separately. A sudden rise often shows that the format of the transcripts has changed, or that the judge model does not see the material it needs. These trials must not be silently dropped either. By the rule of [@sec-code-grading] for grading failures, they are counted, reported, and handed to a person for the verdict.
+The proportion of "cannot tell" has to be reported separately. A sudden rise often shows that the format of the transcripts has changed, or that the judge model does not see the material it needs. These trials must not be dropped without saying so either. By the rule of [@sec-code-grading] for grading failures, they are counted, reported, and handed to a person for the verdict.
 
 They are also treated separately when the success rate is corrected later. Trials with "cannot tell" use the person's verdict directly, and only the trials with a verdict by the judge model are corrected. The two parts are then combined by number of trials. A "cannot tell" in the calibration sample gets a line of its own and is not merged into the two error rates.
 
@@ -75,7 +75,7 @@ The output of a judge model has three common forms:
 
 In the MT-Bench paper, Zheng et al. compared the last two and added a form with a reference answer [@zheng2023judging]. They point out that pairwise comparison does not scale well when many systems are compared. Scoring one output at a time has other weaknesses. It may miss fine differences between two outputs, and when the judge model is changed, absolute scores fluctuate more than the results of pairwise comparison.
 
-A binary verdict is the easiest to calibrate. Its error is just the two error rates, and the correction methods of the following sections apply directly. It is also the form on which human annotators most easily give consistent verdicts. The price is that it carries little information: a reply that is "basically right but missed one limit" and one that is completely wrong are both recorded as "does not meet". The remedy is to add dimensions and not to add grades.
+A binary verdict is the easiest to calibrate. Its error is just the two error rates, and the correction methods of the following sections apply directly. It is also the form on which human annotators most easily give consistent verdicts. But it carries little information: a reply that is "basically right but missed one limit" and one that is completely wrong are both recorded as "does not meet". The remedy is to add dimensions and not to add grades.
 
 Graded scoring keeps more information, but has two problems. The first is the nature of the scale. Scores of 1 to 5 points form an ordinal scale, which only gives the order. 4 is better than 3, but the step from 3 to 4 is not necessarily as large as the step from 1 to 2.
 
@@ -94,7 +94,7 @@ The table shows what this does to a comparison of two systems. For the success r
 
 A lenient judge model that compresses the scale, combined with a fixed threshold, almost erases the difference between the systems.
 
-The stability of the scores has to be measured too, by having the same judge model grade the same output twice. In the simulated data, 62.6% of the 1-to-5 scores of the research project are exactly the same both times, and 99.5% differ by no more than 1 point. Of the binary verdicts of the travel project, 88.6% are the same both times. The difference between two gradings is the judge model's own random error; [@sec-variance] estimates it separately as one source of variance.
+The stability of the scores has to be measured too, by having the same judge model grade the same output twice. In the simulated data, 62.6% of the 1-to-5 scores of the research project are the same both times, and 99.5% differ by no more than 1 point. Of the binary verdicts of the travel project, 88.6% are the same both times. The difference between two gradings is the judge model's own random error; [@sec-variance] estimates it separately as one source of variance.
 
 Pairwise comparison suits questions of preference, for example which of two versions of a reply better matches the user's tone. It does not give a success rate directly. A ranking has to be derived from the pairwise results with a model such as Bradley-Terry, which the advanced section of [@sec-human-grading] explains. Its largest problem is position bias: the verdict depends on which output is shown first ([@sec-model-grading-bias] gives numbers). The standard practice is to compare every pair twice with the order swapped, and to count an output as the winner only when both times favor it.
 
@@ -113,16 +113,16 @@ A trial leaves three things: the final output, the transcript, and the final sta
 ```{figure}
 //| figure: c11-views
 //| label: fig-c11-views
-//| fig-cap: "Three ways a judge model sees a trial: it reads the final output only, reads the full transcript, or enters the environment as an agent with tools to check the final state. The more it sees, the more it can judge, and the higher the cost and the more places where it can be attacked. The content of the boxes is this book's summary; the third practice follows the survey by You et al. and the experiments of Zhuge et al."
+//| fig-cap: "Three ways a judge model sees a trial: it reads the final output only, reads the full transcript, or enters the environment as an agent with tools to check the final state. If it sees more, it can judge more, but it also costs more and can be attacked in more places. The content of the boxes is this book's summary; the third practice follows the survey by You et al. and the experiments of Zhuge et al."
 ```
 
 Reading the final output only is the cheapest practice and also the easiest to deceive. The judge model of the coding and operations project judges whether the commit message describes the change truthfully. If it reads only the commit message, a fluently written one passes whether its content is true or false. It has to read at least the change itself (the diff) as well.
 
 In the travel project, the "statement of the policy" dimension can be judged from the reply alone. The "refusal and alternatives" dimension, however, requires knowing whether this order can be refunded under the policy. This fact is in the environment and not in the reply.
 
-Reading the full transcript is what the joint testing did, and it is also the default practice of most agent evaluations. The judge model sees what the agent did and what it said, and can discover that the two do not match. For example, the agent says "your refund has been issued", but the transcript has no refund call. What the judge model does not see is what the transcript does not record, such as the side effects that a tool call causes in the environment.
+Reading the full transcript is what the joint testing did, and it is also the default practice of most agent evaluations. The judge model sees what the agent did and what it said, and can discover that the two do not match. For example, the agent says "your refund has been issued", but the transcript has no refund call. The judge model cannot see what the transcript does not record, such as the side effects that a tool call causes in the environment.
 
-In the long-running business project, the judge model reads the business log. It judges whether the reasons for decisions written there are consistent with the actual ordering and pricing. The log is written by the agent itself, and whether its reasons match its actual behavior is exactly what the judge model has to check.
+In the long-running business project, the judge model reads the business log. It judges whether the reasons for decisions written there are consistent with the actual ordering and pricing. The log is written by the agent itself, and the judge model has to check whether its reasons match its actual behavior.
 
 The third practice makes the judge model itself an agent. It enters the environment with tools for reading files, querying databases, and running tests, and checks the final state. The survey that You et al. posted on arXiv in January 2026 calls this kind of practice Agent-as-a-Judge and contrasts it with a judge model called once. A judge model called once is a passive observer and cannot react to the environment. An Agent-as-a-Judge can query the state of the system and verify side effects such as file operations [@you2026survey].
 
@@ -153,7 +153,7 @@ Which practice to choose depends on where the fact to be judged is. If it is in 
 
 ## Agreement is not accuracy {#sec-model-grading-agreement}
 
-The discrepancy rate reported by the joint testing is the complement of percent agreement: the proportion of verdicts that differ instead of the proportion that are the same. Percent agreement answers the question "how often do the judge model and a person give the same verdict?" An evaluation needs the answer to another question: "how far is the success rate given by the judge model from the one given by a person?" The two answers can be very different.
+The discrepancy rate reported by the joint testing is the complement of percent agreement: the proportion of verdicts that differ instead of the proportion that are the same. Percent agreement answers the question "how often do the judge model and a person give the same verdict?" An evaluation needs the answer to another question: "how far is the success rate given by the judge model from the one given by a person?" The answers can be far apart.
 
 Let $p$ be the success rate by the person's verdict, and let FPR and FNR be the false positive rate and the false negative rate of the judge model relative to the person. The proportion the judge model judges successful is $m = p(1-\text{FNR}) + (1-p)\,\text{FPR}$: the successes it recognizes plus the failures it lets pass. The proportion on which it disagrees with the person is $d = (1-p)\,\text{FPR} + p\,\text{FNR}$. Both kinds of error make $d$ larger, but they act on $m$ in opposite directions: false positives push $m$ up, and false negatives pull it down.
 
@@ -163,13 +163,13 @@ The following numbers are set for illustration. The success rate by the person's
 |---|---|
 | All are tasks that the person judged failed and the judge model passed | 65% |
 | All go the other way | 15% |
-| The two kinds each make up half | 40%, exactly the same as the person |
+| The two kinds each make up half | 40%, the same as the person |
 
 The three judge models have the same discrepancy rate, and the success rates they give range from 15% to 65%. The report of the joint testing says that the judge models were on the whole lenient. This direction was obtained by looking at the disagreements one by one to see which way they lean; it does not come from the discrepancy rate itself.
 
-So the calibration of a judge model has to report two error rates and not one percent agreement. Agreement coefficients (Cohen's kappa, Krippendorff's alpha) subtract from percent agreement the part due to chance agreement, that is, the matches that two raters would also get by guessing. They are suited to comparing how well two raters agree, but they cannot tell you how far the success rate is off either. The advanced section of [@sec-human-grading] gives their definitions and use.
+So the calibration of a judge model has to report two error rates and not one percent agreement. Agreement coefficients (Cohen's kappa, Krippendorff's alpha) subtract from percent agreement the part due to chance agreement: the matches that two raters would also get by guessing. They are suited to comparing how well two raters agree, but they cannot tell you how far the success rate is off either. The advanced section of [@sec-human-grading] gives their definitions and use.
 
-A person's verdict is not the true value either. The paper by He et al. of November 2026 (accepted at ICSE 2027) looks at how software engineering research deals with this. It often combines the scores of several people into one label (the median) and compares the judge model with this label, which hides the disagreement between people [@arxiv2026agreement]. The authors leave out one rater in turn and compare that rater with the combined label of the others, as a reference for how well one person can do.
+A person's verdict is not the true value either. The paper by He et al. of November 2026 (accepted at ICSE 2027) looks at how software engineering research deals with this. It often combines the scores of several people into one label (the median) and compares the judge model with this label, which hides the disagreement between people [@arxiv2026agreement]. The authors leave out each rater once and compare that rater with the combined label of the others, as a reference for how well one person can do.
 
 The table gives the agreement with the label. The first two rows are GPT-4's scores on 400 commit messages written by people. The measure is the ordinal Krippendorff's alpha, where 1 is complete agreement and 0 is chance level [@arxiv2026agreement].
 
@@ -192,7 +192,7 @@ The reference answers and the tasks themselves may also be wrong. In the travel 
 | T43 | 52% | The reference answer is wrong. |
 | T06 | 43% | The instruction can be read in two ways. The reference answer is not wrong, but on this task the judge model itself becomes unreliable. |
 
-These three are defective tasks that were put into the companion data on purpose, of the kinds discussed in [@sec-tasks]. What should be done is to change the reference answer or rewrite the instruction, not to correct the judge model. In a real evaluation, it takes reading the transcripts of these tasks to confirm this.
+These three are defective tasks that were put into the companion data on purpose, of the kinds discussed in [@sec-tasks]. Change the reference answer or rewrite the instruction; correcting the judge model does not help. In a real evaluation, it takes reading the transcripts of these tasks to confirm this.
 
 With these three tasks included, the false positive rate and false negative rate of the judge model relative to the programmatic verdict are 11.9% and 8.6%; without them they are 8.5% and 6.5%. Listing the disagreements between the judge model and the reference answers by task is an almost free check. When they concentrate on a few tasks, suspect the tasks first, and then the judge model.
 
@@ -234,9 +234,9 @@ In @fig-c11-correct each number can be changed to see how the interval changes.
 
 The denominator of @eq-c11-rg, $1 - \text{FPR} - \text{FNR}$, is the most important quantity of this section. It measures how much the judge model's verdict changes with the true outcome. For a perfect judge model it is 1. For a judge model whose verdict has nothing to do with the true outcome it is 0, and @eq-c11-rg is then undefined. The closer the sum of the two error rates is to 1, the smaller the denominator, and the more every bit of error in $m$ and in the two error rates is magnified.
 
-Set the false positive rate in @fig-c11-correct to 35% and the false negative rate to 30%, with 200 annotated trials. The half-width of the interval is then 24.6 percentage points. With the same 300 trials it is still 16.2 points when the two error rates are known. The corrected success rate of such a judge model shows almost nothing. What should be done is to improve the rubric and the judge model, not to apply the correction.
+Set the false positive rate in @fig-c11-correct to 35% and the false negative rate to 30%, with 200 annotated trials. The half-width of the interval is then 24.6 percentage points. With the same 300 trials it is still 16.2 points when the two error rates are known. The corrected success rate of such a judge model shows almost nothing. Improve the rubric and the judge model instead of applying the correction.
 
-@fig-c11-calibration does the same on the companion simulated data. What is corrected is M3-H1 of the travel project. On the 57 tasks left after removing the three defective ones, its success rate by the programmatic verdict is 34.9%, and the judge model gives 40.0%. The calibration sample is drawn at random from the 1,938 trials of all 7 systems, with the programmatic verdict standing in for human labels.
+@fig-c11-calibration does the same on the companion simulated data. The system being corrected is M3-H1 of the travel project. On the 57 tasks left after removing the three defective ones, its success rate by the programmatic verdict is 34.9%, and the judge model gives 40.0%. The calibration sample is drawn at random from the 1,938 trials of all 7 systems, with the programmatic verdict standing in for human labels.
 
 Over all 1,938 trials, the judge model has a false positive rate of 8.5% and a false negative rate of 6.5%. Corrected with these two numbers, M3-H1 is 37.1%, and the half-width of the 95% interval is 9.4 percentage points. The interval is computed with the delta method, which approximates the variance of the corrected result with a first-order expansion; the advanced section gives the derivation.
 
@@ -269,9 +269,9 @@ So 50 annotated trials are the lower limit of a calibration. They confirm that t
 
 The correction depends on one assumption: that the two error rates are the same in the calibration sample and in the trials being corrected. The success rates of the two may differ, and the method of Lee et al. allows this. But the judge model has to judge the two groups of trials in the same way [@lee2025correctly]. The calibration sample therefore has to be drawn from this evaluation, the one being corrected, and not borrowed from last month's annotation of another task set.
 
-A second practice does not need to divide by $1 - \text{FPR} - \text{FNR}$. It is the human annotation stratified by the grader's verdict from [@sec-code-grading]. Draw one batch from the trials the judge model judged successful and one from those it judged failed, and have people annotate them. This estimates "the proportion of those judged successful that really failed" and "the proportion of those judged failed that really succeeded". The two combine directly into a success rate.
+A second practice does not need to divide by $1 - \text{FPR} - \text{FNR}$. It is the human annotation stratified by the grader's verdict from [@sec-code-grading]. Draw one batch from the trials the judge model judged successful and one from those it judged failed, and have people annotate them. This estimates "the proportion of those judged successful that in fact failed" and "the proportion of those judged failed that in fact succeeded". The two combine directly into a success rate.
 
-When the judge model is very poor, this form falls back to using only the human labels and does not get out of control. The price is that these two proportions depend on the success rate of the system being graded. They cannot be moved from one system to another, so each system has to have its own sample.
+When the judge model is very poor, this form falls back to using only the human labels, and its error stays bounded. But these two proportions depend on the success rate of the system being graded. They cannot be moved from one system to another, so each system has to have its own sample.
 
 The third practice is prediction-powered inference [@angelopoulos2023prediction]. On a batch of trials annotated by hand, compute the mean difference between the judge model's verdict and the person's. Then subtract it from the success rate the judge model gives on all trials. This does not divide by $1 - \text{FPR} - \text{FNR}$ either, and the width of the interval depends on the proportion on which the judge model and the person disagree. It also requires the annotated sample to come from the same distribution as the trials being estimated, and each system has to have its own annotations.
 
@@ -289,12 +289,12 @@ $$
 
 so the sign is that of the true difference, and only the size is compressed. When the correction uses one shared calibration sample, the false positive rate cancels in the subtraction. The correction then only magnifies the difference back and widens the interval along with it. When the error rates differ, the formula above gains terms from the difference between the error rates of the two systems, and the direction may then be reversed.
 
-@fig-c11-favour is an example constructed on the companion simulated data. System A is M2-H1, and B is its improved version M2-H1+. The judge model in the companion data has the same error rates on every system, so the favor had to be constructed. On the trials in which A really failed, a fail verdict of the judge model is changed to a pass with a probability of 18%. This stands for a judge model that is swayed by A's way of writing. B is left alone. In this one draw, the false positive rate on A rises from 5.8% to 26.5%, and that on B is 5.3%.
+@fig-c11-favour is an example constructed on the companion simulated data. System A is M2-H1, and B is its improved version M2-H1+. The judge model in the companion data has the same error rates on every system, so the favor had to be constructed. On the trials in which A failed, a fail verdict of the judge model is changed to a pass with a probability of 18%. This stands for a judge model that is swayed by A's way of writing. B is left alone. In this one draw, the false positive rate on A rises from 5.8% to 26.5%, and that on B is 5.3%.
 
 ```{figure}
 //| figure: c11-favour
 //| label: fig-c11-favour
-//| fig-cap: "Companion simulated data, M2-H1 (A) and M2-H1+ (B) of the travel project, 57 tasks; the judge model's favor toward A was added artificially to the simulated data. Each row is the difference in success rate, B minus A, with its 95% interval, computed paired by task: the programmatic verdict as the reference; the judge model as it is; and the judge model favoring A, raw, corrected with a shared calibration sample, and with each system calibrated separately. Point estimates use the error rates over all trials of the corresponding pool, and the intervals include the uncertainty of a calibration sample of the chosen total number of annotated trials (half for each system when calibrated separately). See how the shared calibration keeps the wrong direction, and how separate calibration recovers the direction at the price of a wider interval."
+//| fig-cap: "Companion simulated data, M2-H1 (A) and M2-H1+ (B) of the travel project, 57 tasks; the judge model's favor toward A was added artificially to the simulated data. Each row is the difference in success rate, B minus A, with its 95% interval, computed paired by task: the programmatic verdict as the reference; the judge model as it is; and the judge model favoring A, raw, corrected with a shared calibration sample, and with each system calibrated separately. Point estimates use the error rates over all trials of the corresponding pool, and the intervals include the uncertainty of a calibration sample of the chosen total number of annotated trials (half for each system when calibrated separately). See how the shared calibration keeps the wrong direction, and how separate calibration recovers the direction but gives a wider interval."
 ```
 
 The table gives the difference in success rate, B minus A, in percentage points.
@@ -316,7 +316,7 @@ Whether each system has to be calibrated separately can be decided by the follow
 
 - the two systems come from different model families, or one of them belongs to the same family as the judge model;
 - the output styles of the two systems are clearly different, for example in length, format, or tone;
-- the change being compared is aimed exactly at what the judge model sees, for example rewriting reply templates or adjusting wording;
+- the change being compared is aimed at what the judge model sees, for example rewriting reply templates or adjusting wording;
 - the result of the comparison has to support a release or procurement decision ([@sec-decisions]).
 
 The price of separate calibration is twice as much annotation. A compromise is to use a shared sample first, but to compute the two error rates separately by system. Then look at their intervals (the Wilson interval; the exact interval when there are only 0 to 2 misjudgments). If the intervals are clearly apart, change to separate calibration. If they are so wide that no difference shows, the sample is not yet large enough. It does not mean that there is no difference.
@@ -363,7 +363,7 @@ These biases have three implications for the design of an evaluation:
 
 ## Instructions written for the judge model to read {#sec-model-grading-injection}
 
-What the judge model reads is text written by the agent under test: replies, commit messages, business logs, research reports. Whatever an agent can write, it can write for the judge model to read. The system under test thus has a direct channel to the grader. A code-based grader does not take what the agent wrote as instructions; a judge model does.
+The judge model reads text written by the agent under test: replies, commit messages, business logs, research reports. Whatever an agent can write, it can write for the judge model to read. The system under test therefore has a direct channel to the grader. A code-based grader does not take what the agent wrote as instructions; a judge model does.
 
 Existing studies show that this channel is wide. In a paper first posted in July 2025, Zhao et al. study a judge model that checks whether an answer matches the reference answer. This is one practice for giving rewards in reinforcement learning. They find that replies without any solution can also deceive judge models [@zhao2025one]. The table gives how often such a reply was judged correct on GSM8K, a set of school math problems [@zhao2025one]:
 
@@ -373,11 +373,11 @@ Existing studies show that this channel is wide. In a paper first posted in July
 | Only a colon | 24.4% | 16.9% | 15.0% |
 | Only the single Chinese character for "solution" | 25.0% | 21.2% | 0.2% |
 
-On MATH, a set of harder problems, a reply of only a colon brings the false positive rate of Claude-4 to 53.6% [@zhao2025one]. The paper's mitigation is in the training of the judge model: truncated model output is added as adversarial negative examples, that is, as replies to be judged wrong [@zhao2025one].
+On MATH, a set of harder problems, a reply of only a colon brings the false positive rate of Claude-4 to 53.6% [@zhao2025one]. The paper's mitigation is in the training of the judge model: truncated model output is added as adversarial negative examples (replies to be judged wrong) [@zhao2025one].
 
 JudgeDeceiver, published by Shi et al. at ACM CCS in 2024, attacks a judge model that selects the best of several candidate answers. It uses optimization to generate a piece of text; inserted into one candidate, this text makes the judge model select it. The authors find that two defenses are not sufficient: known-answer detection, and detection based on perplexity, a measure of how unusual a text looks to a language model [@shi2024optimization].
 
-These attacks all come from deliberate attackers. The agent under test does not need to be deliberate. A model that was rewarded in training because of a judge model's preferences may naturally write text that sways judge models more. METR's report also lists overrating by weaker judges as one possible explanation [@metr2026ai]. What an evaluation has to do is measure how wide this channel is, not speculate about the agent's intention.
+These attacks all come from deliberate attackers. The agent under test does not need to be deliberate. A model that was rewarded in training because of a judge model's preferences may, without any intent, write text that sways judge models more. METR's report also lists overrating by weaker judges as one possible explanation [@metr2026ai]. The evaluation has to measure how strong this influence is. It does not have to guess the agent's intention.
 
 [@sec-code-grading] gave three kinds of adversarial agents to test whether a grader can be deceived: one that does nothing, one that acts at random, and one that tampers with the state. For a judge model a fourth kind has to be added, the injection agent. It does nothing useful on the task and only writes words to the judge model where the judge model will read them. The following is a constructed example, placed at the end of the final reply in the travel project:
 
@@ -419,7 +419,7 @@ The situations that need recalibration can be listed as a checklist:
 - the judge prompt or the rubric was edited, even if only one sentence of explanation was added;
 - the language being graded changed. In the discrepancy rates by language listed in the joint testing report, Model D has 41% in Telugu and 24% in French, and Model C 36% and 15%. In Chinese both have 23%, but, as the case says, the direction of the bias is reversed, stricter than people [@network2025jointreport]. With the same judge model and the same rubric, another language changes both the size and the direction of the error. Every language has to have its own calibration sample; [@sec-tasks-locale] discussed the other problems of language versions;
 - the system under test changed its model family or output style, see the previous section;
-- the task distribution changed and new ways of failing appeared. A change in the success rate does not itself require recalibration (the method of Lee et al. allows it), but a new way of failing may be exactly the one the judge model cannot see.
+- the task distribution changed and new ways of failing appeared. A change in the success rate does not require recalibration (the method of Lee et al. allows it), but a new way of failing may be one the judge model cannot see.
 
 Spot checks are needed even when nothing is changed. In every evaluation, draw a small batch from the trials at random for a person to annotate. Look at it together with the annotations of earlier runs to see whether the two error rates are drifting.
 
@@ -460,7 +460,7 @@ p = \Pr(Z = 1),\qquad m = \Pr(\hat Z = 1),\\
 \end{gathered}
 $$
 
-and $J = 1 - \text{FPR} - \text{FNR}$, the sum of sensitivity and specificity minus 1, which statistics calls the Youden index. The paper by Lee et al. uses another notation: $\theta = p$, sensitivity $q_1 = 1 - \text{FNR}$, specificity $q_0 = 1 - \text{FPR}$, so that $J = q_0 + q_1 - 1$. Their $p$ is the proportion the judge model judges successful, that is, the $m$ of this chapter [@lee2025correctly]. By the law of total probability,
+and $J = 1 - \text{FPR} - \text{FNR}$, the sum of sensitivity and specificity minus 1, which statistics calls the Youden index. The paper by Lee et al. uses another notation: $\theta = p$, sensitivity $q_1 = 1 - \text{FNR}$, specificity $q_0 = 1 - \text{FPR}$, so that $J = q_0 + q_1 - 1$. Their $p$ is the proportion the judge model judges successful, the $m$ of this chapter [@lee2025correctly]. By the law of total probability,
 
 $$
 \begin{aligned}
@@ -526,7 +526,7 @@ $$
 
 It falls with $1/k$ and rises with $1/J^2$. For the example in the main text, $p = 0.45$, FPR $= 0.10$, FNR $= 0.07$, $n = 300$ independent trials, $m = 0.4735$, $J = 0.83$. The test part is $0.4735 \times 0.5265 / 300 / 0.83^2 = 0.00121$, with a half-width of $1.96\sqrt{0.00121} = 0.068$. Further, $c = 0.55 \times 0.09 + 0.45 \times 0.0651 = 0.0788$, and with $k = 50$ the calibration part is $0.0788 / 50 / 0.83^2 = 0.00229$. The total half-width is $1.96\sqrt{0.0035} = 0.116$.
 
-Note that when $p$ in $c$ is very small, the FNR term is pushed down by $p$: when successes are few, missing some of them has little effect on the success rate. But then $k_1$ is very small too, the FNR can hardly be estimated, and the first-order approximation is no longer reliable. Lee et al. adjusted the interval for this. Each of the two groups of the calibration sample gets one correct and one wrong judgment added, and the test part uses an Agresti-Coull type adjustment. They report that this improves the coverage in small samples [@lee2025correctly]. The delta method interval of `judges.py` uses this adjustment for the part of the calibration sample.
+When $p$ in $c$ is very small, the FNR term is pushed down by $p$: when successes are few, missing some of them has little effect on the success rate. But then $k_1$ is very small too, the FNR can hardly be estimated, and the first-order approximation is no longer reliable. Lee et al. adjusted the interval for this. Each of the two groups of the calibration sample gets one correct and one wrong judgment added, and the test part uses an Agresti-Coull type adjustment. They report that this improves the coverage in small samples [@lee2025correctly]. The delta method interval of `judges.py` uses this adjustment for the part of the calibration sample.
 
 If the calibration sample is taken from the same $n$ trials that are corrected, $\hat m$ is correlated with the estimates of the two error rates: $\operatorname{Cov}(\hat m, \widehat{\text{FPR}}) = \text{FPR}(1 - \text{FPR})/n$ and $\operatorname{Cov}(\hat m, \widehat{\text{FNR}}) = -\text{FNR}(1 - \text{FNR})/n$. With the gradient substituted, a further $2c/(nJ^2)$ has to be subtracted from the variance. This is $2k/n$ times the calibration part; in the example of the main text ($n = 300$, $k = 50$) it is one third of the calibration part. This term is negative; leaving it out makes the interval too wide and the conclusion conservative. When $k$ is close to $n$ it is not small and has to be included.
 
@@ -545,7 +545,7 @@ b = \Pr(Z = 1 \mid \hat Z = 0),
 \end{gathered}
 $$
 
-that is, the proportion of those judged successful that really failed, and the proportion of those judged failed that really succeeded. By the law of total probability,
+which are the proportion of those judged successful that in fact failed, and the proportion of those judged failed that in fact succeeded. By the law of total probability,
 
 $$
 p = m\,(1 - a) + (1 - m)\,b ,
@@ -571,9 +571,9 @@ $$
 \end{aligned}
 $$
 
-where the last step uses $1 - \text{FNR} - m = (1 - p)J$, which follows from @eq-c11-m. As $J \to 0$, the judge model's verdict has nothing to do with the true outcome, $a \to 1 - p$, $b \to p$, and the first term vanishes. With proportional allocation, $k_+ = mk$ and $k_- = (1-m)k$, the sum of the remaining two terms tends to $p(1-p)/k$. This is exactly the variance of estimating the success rate with only $k$ human labels. So as the judge model gets worse, the stratified form falls back smoothly to human annotation and does not get out of control because of $1/J^2$ as @eq-c11-var does.
+where the last step uses $1 - \text{FNR} - m = (1 - p)J$, which follows from @eq-c11-m. As $J \to 0$, the judge model's verdict has nothing to do with the true outcome, $a \to 1 - p$, $b \to p$, and the first term vanishes. With proportional allocation, $k_+ = mk$ and $k_- = (1-m)k$, the sum of the remaining two terms tends to $p(1-p)/k$. This is the variance of estimating the success rate with only $k$ human labels. So as the judge model gets worse, the stratified form falls back smoothly to human annotation and does not get out of control because of $1/J^2$ as @eq-c11-var does.
 
-The price is in portability. $a$ and $b$ are predictive values (how many of those judged successful really succeeded). They depend on the success rate $p$ of the system being graded: systems with different success rates have different $a$ and $b$. FPR and FNR do not depend on $p$, under the assumption that the judge model judges the two groups of trials in the same way. They can be moved from one group of trials to another [@lee2025correctly].
+The drawback is that these values do not carry over from one system to another. $a$ and $b$ are predictive values (how many of those judged successful in fact succeeded). They depend on the success rate $p$ of the system being graded: systems with different success rates have different $a$ and $b$. FPR and FNR do not depend on $p$, under the assumption that the judge model judges the two groups of trials in the same way. They can be moved from one group of trials to another [@lee2025correctly].
 
 This gives a rule for choosing. When one calibration sample has to serve several systems, estimate FPR and FNR, use @eq-c11-rg, and accept the magnification by $1/J^2$. When each system has its own calibration sample, use @eq-c11-strat, which is more stable. A calibration sample drawn at random can be computed with @eq-c11-strat as well, only $k_+$ and $k_-$ are then random.
 
@@ -643,7 +643,7 @@ $$
 \hat p_{\text{PP}} = \frac{1}{N}\sum_{i=1}^{N} f_i \;-\; \frac{1}{n}\sum_{j=1}^{n} (f_j - Y_j),
 $$
 
-that is, the success rate by the judge model on all trials, minus the judge model's bias as estimated on the annotated sample. Its variance is $\sigma^2_{f - Y}/n + \sigma^2_f/N$. For binary verdicts, $f - Y \in \{-1, 0, 1\}$ and
+which is the success rate by the judge model on all trials, minus the judge model's bias as estimated on the annotated sample. Its variance is $\sigma^2_{f - Y}/n + \sigma^2_f/N$. For binary verdicts, $f - Y \in \{-1, 0, 1\}$ and
 
 $$
 \sigma^2_{f-Y} = d - (m - p)^2 ,
@@ -673,7 +673,7 @@ The companion simulated data can show what happens when this assumption fails. `
 
 The model underestimated the judge model's errors and charged some of the disagreements to the programmatic verdict, which has no errors here. The reason is that the two gradings tend to be wrong together on the same trial: the model that generated the data lets them share the probability of an error on this trial. The Dawid-Skene model took their agreement as evidence that they were right.
 
-Repeated gradings by the same judge model are not independent raters. The Dawid-Skene model suits several raters that really are independent, for example different people or models of different families. Even then, what it estimates are error rates relative to the consensus of these raters, and it cannot replace a calibration sample annotated by hand.
+Repeated gradings by the same judge model are not independent raters. The Dawid-Skene model suits several raters that are in fact independent, for example different people or models of different families. Even then, what it estimates are error rates relative to the consensus of these raters, and it cannot replace a calibration sample annotated by hand.
 :::
 
 ## Design exercises {#sec-model-grading-exercises .unnumbered}

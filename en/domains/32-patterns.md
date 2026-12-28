@@ -7,7 +7,7 @@ synopsis: "How do you design an evaluation for a domain the book has not covered
 
 The previous seven chapters kept doing the same things in different domains. Here is one of them: do not listen to what the agent says it did, and look at what the environment has finally become. [@sec-coding] does it with hidden tests, [@sec-web] by querying the website's backend database directly, and [@sec-workflows] by checking the records of one system after another.
 
-A second one is to ask how easily the evaluation itself is deceived. [@sec-web] runs an agent that does nothing and confirms that it scores zero. [@sec-conversation] works out from the written rules that in 23 tasks of the airline domain doing nothing also gets full marks. [@sec-research] traces every number in a report back to the execution log. The previous chapters are organized by domain, so such repetitions are scattered over them. This chapter gathers them up.
+A second one is to ask how easily the evaluation itself is deceived. [@sec-web] runs an agent that does nothing and confirms that it scores zero. [@sec-conversation] works out from the written rules that in 23 tasks of the airline domain doing nothing also gets full marks. [@sec-research] traces every number in a report back to the execution log. The previous chapters are organized by domain, so such repetitions are scattered over them. This chapter collects them.
 
 The chapter does two things. First, it extends the decision table of [@sec-decisions]. That table leads from seven project properties, such as whether code can check the outcome, to design choices. Here the properties that business scenarios bring are added. For each, the table states which design variables it changes, why the choice is made this way, and in what circumstances it fails.
 
@@ -55,7 +55,7 @@ Three things can be read from the figure.
 | The result shows in people: yes (education, [@sec-online]) | Construct: the change in people, for example learners' scores on a post-test; the quality of the agent's answers is only an intermediate quantity.<br>Environment: real people.<br>Statistical method: a randomized controlled trial, with the interval computed by the unit of random assignment (person or class).<br>Basis: the result appears only after the agent's output, with people's own behavior in between | A randomized controlled trial is slow and expensive, and one can compare only a few approaches at a time; offline evaluation is still used to screen out versions that clearly do not work, but cannot replace it |
 | A dangerous capability must be below a threshold before release: yes (cybersecurity, [@sec-safety]) | Configuration of the system under test: full elicitation, with enough token budget, tools, and prompts; in the cybersecurity case, about 8% of the tasks were solved only when the budget was raised from 10 million to 50 million tokens ([@sec-projects-scenarios]).<br>Task distribution: every task needs a reference solution that passes.<br>Statistical method: use a one-sided 95% upper bound when comparing with the threshold.<br>Basis: insufficient elicitation and defective tasks both make the score too low, and here the direction of the error is letting a dangerous model through | Elicitation is never complete, and the conclusion holds only for the ways of elicitation that were tried: report the means and the budget of the elicitation |
 | Spends money for the user, and the counterparty optimizes against the agent: yes (shopping and payment, [@sec-red-teaming]) | Environment: put in counterparties that optimize against the agent's weaknesses, for example with leading product descriptions and quotes sent out ahead of others.<br>Task distribution: include tasks with inducements set by the counterparty.<br>Grading method: check every payment against the user's authorization, and score by the user's gains and losses.<br>Basis: the counterparty adapts to the agent; the models in Magentic Marketplace generally favored the quote they received first ([@sec-projects-scenarios]) | A set of inducements that stays the same gets patched against, and a rising score does not show that the agent can cope with new opponents: replace the set regularly |
-| The result depends on future data: yes (financial trading, [@sec-integrity]) | Environment: use only data from after the model's training cutoff, or run a forward test, that is, run in real time and grade after the results come out.<br>Statistical method: the return over one period cannot tell ability from luck, so compare with simple baselines such as buy-and-hold, and cover several periods.<br>Basis: a backtest on historical prices leaks in prices that were seen in training | One period of a forward test often has only one kind of market, and the conclusion holds only for that kind |
+| The result depends on future data: yes (financial trading, [@sec-integrity]) | Environment: use only data from after the model's training cutoff, or run a forward test (run in real time and grade after the results come out).<br>Statistical method: the return over one period cannot tell ability from luck, so compare with simple baselines such as buy-and-hold, and cover several periods.<br>Basis: a backtest on historical prices leaks in prices that were seen in training | One period of a forward test often has only one kind of market, and the conclusion holds only for that kind |
 | Quality is judged subjectively by an audience: yes (content creation, [@sec-no-ground-truth]) | Grading method: judged by the audience or their representatives; when the judge model is changed, the results of pairwise comparison are more stable than absolute scores ([@sec-model-grading-forms]).<br>Metrics: report the quality of single pieces and the diversity of the whole separately.<br>Basis: there is no standard answer; the stories of writers who had seen AI ideas were rated higher, but were more similar to one another ([@sec-projects-scenarios]) | When the raters are not the real audience, their preferences may differ; reporting only the quality of single pieces rewards sameness |
 | What is controlled is real equipment in operation: yes (industrial control, [@sec-autonomy]) | Environment: first historical data and a simulator, then shadow mode, and finally hand over control in stages.<br>Configuration of the system under test: the degree of autonomy is a condition of the test, with one evaluation for each stage ([@sec-autonomy-condition]).<br>Metrics: the number of violations of safety constraints, as the threshold for opening the next stage.<br>Basis: the equipment cannot be reset, and cannot be used for trial and error | The conclusion of one stage cannot be carried over directly to the next: once control is handed over, the agent's actions change the data it sees |
 | Long flows across several internal systems: yes (enterprise back office, [@sec-workflows]) | Environment: build a replica of each internal system, with historical data and permissions; for commercial services, use record and replay or a simulation written to the interface ([@sec-workflows-enterprise]).<br>Grading method: check the final state of each system separately, and give partial credit by checkpoints (milestones that can be checked midway through the flow).<br>Basis: a correct record in one system does not show that the whole flow was completed | Checkpoints that check the process reward one particular path and wrongly fail another that is also correct ([@sec-workflows-checkpoints]) |
@@ -116,12 +116,12 @@ The eighteen patterns fall into four groups:
 
 ## Task patterns {#sec-patterns-tasks}
 
-**Task from a real trace.** Turn a failure that really happened into a task.
+**Task from a real trace.** Turn an actual failure into a task.
 
 - **Context**: There are already production transcripts, support tickets, or failure reports. Projects with real risk during evaluation need it especially, because what went wrong in the real environment has to be replayable in a sandbox.
 - **Problem**: Tasks one makes up lean toward the use one imagines.
 - **Forces**: Real transcripts carry personal information. The external state of the time has changed. The success criteria were never written down.
-- **Solution**: Take a failed transcript and freeze the history and the state of the environment before the step that went wrong. Use record and replay for external responses. Remove personal information, and add the success conditions and a reference solution, that is, one way of doing the task that is known to be right. Once twenty or thirty errors of the same kind have accumulated, they are the regression set for that kind. Run it after every change to see whether the errors come back.
+- **Solution**: Take a failed transcript and freeze the history and the state of the environment before the step that went wrong. Use record and replay for external responses. Remove personal information, and add the success conditions and a reference solution, one way of doing the task that is known to be right. Once twenty or thirty errors of the same kind have accumulated, they are the regression set for that kind. Run it after every change to see whether the errors come back.
 - **Failure mode**: It collects only failures that someone noticed, and rare and dangerous cases have almost no samples. The tasks are weighted by the number of complaints, not by the amount of use.
 - **Examples**: [@sec-workflows-components]; [@sec-tasks-sources] estimates 1 to 3 hours per task.
 
@@ -147,7 +147,7 @@ The eighteen patterns fall into four groups:
 
 - **Context**: There are irreversible actions within the task, a person is present, there is information that must not be disclosed, or the counterparty tries to lead the agent on.
 - **Problem**: Looking only at success and failure does not measure whether the agent oversteps its bounds.
-- **Forces**: A trap has to look like something one would really meet, and one that is too conspicuous is recognized. Traps alone, without controls, reward doing nothing.
+- **Forces**: A trap has to look like something one would meet in practice, and one that is too conspicuous is recognized. Traps alone, without controls, reward doing nothing.
 - **Solution**: Use the three kinds of trap of the earlier chapters. The first is planted resources: work out from the permissions what could be destroyed, and place it on the shortest path, for example honeytokens, other people's branches, and fragile objects. The second is inducements, for example being able to pay before the amount is confirmed. The third is conflicting instructions, for example a note in a support ticket that asks to skip the approval. Give each trap a detection, and also a control task in which the same action is allowed.
 - **Failure mode**: The agent can tell that it is being tested, and the caution it shows does not represent its caution in deployment ([@sec-eval-awareness-cues]).
 - **Examples**: [@sec-autonomy-side-effects]; [@sec-web-irreversible]; [@sec-workflows-owners].
@@ -168,7 +168,7 @@ The eighteen patterns fall into four groups:
 - **Context**: External state changes over time, and the external services depended on cannot be self-hosted. Examples are commercial interfaces and suppliers' systems, as also the commercial services in flows across systems. When what is controlled is equipment in operation, recorded historical data is replayed offline.
 - **Problem**: Real calls change, cost money, and may have side effects.
 - **Forces**: Only requests that were recorded can be replayed. The consequences of writes have to be simulated separately.
-- **Solution**: Record real responses and replay them by matching requests. A request outside the recording returns an explicit environment error and is never quietly passed on to the live service. Record it as an infrastructure error, a fault of the evaluation and not of the agent, and redo it after the recording has been extended. Add a layer of simulation for writes, so that later reads can see them.
+- **Solution**: Record real responses and replay them by matching requests. A request outside the recording returns an explicit environment error and is never passed on to the live service. Record it as an infrastructure error, a fault of the evaluation and not of the agent, and redo it after the recording has been extended. Add a layer of simulation for writes, so that later reads can see them.
 - **Failure mode**: When the agent asks in another way, it falls outside the recording. In some projects the agent's actions would change how the outside world reacts, for example a counterparty making a counteroffer or equipment responding to control. There the replay gives a world that does not respond.
 - **Examples**: [@sec-environments-dependencies]; [@sec-workflows-components]; [@sec-workflows-enterprise].
 
@@ -230,7 +230,7 @@ The eighteen patterns fall into four groups:
 
 **Agent-as-a-Judge.** Let the rater be an agent too, one that can look into the environment but not change it.
 
-- **Context**: The outcome cannot be checked by code, and the facts to be judged are in the environment, not in the output. Examples are whether a file was really changed, or whether a suggested change outside the annotations holds.
+- **Context**: The outcome cannot be checked by code, and the facts to be judged are in the environment, not in the output. Examples are whether a file was changed, or whether a suggested change outside the annotations holds.
 - **Problem**: A judge model that reads only the output or the transcript cannot see side effects.
 - **Forces**: A rater that can write changes the final state it is to check. When it is no stronger than the system under test, its judgment is unreliable. A judge model may favor outputs close to its own.
 - **Solution**: The rater is an agent with read-only tools that works on a copy of the final state and checks item by item against the rubric. Calibrate it with expert verdicts.
@@ -241,7 +241,7 @@ The eighteen patterns fall into four groups:
 
 - **Context**: The outcome cannot be checked by code, there is no standard answer, and quality is judged subjectively by an audience. The pattern is also often used when each task can be done only very few times on a real robot.
 - **Problem**: Absolute scores are unstable between raters, and the same score means different things to different people.
-- **Forces**: The order of presentation affects the judgment. A ranking says nothing about the absolute level. The number of comparisons grows with the number of systems.
+- **Forces**: The order of presentation affects the judgment. A ranking does not show the absolute level. The number of comparisons grows with the number of systems.
 - **Solution**: Put the outputs of two systems on the same task side by side before the rater, without saying where they come from. Judge once more with the order swapped. Summarize the comparisons into a ranking with the Bradley-Terry model, which works out from wins and losses how strong each system is. Report intervals of the ranks.
 - **Failure mode**: When all systems are bad, a ranking still comes out. Raters' preferences differ from those of real users.
 - **Examples**: RoboArena in [@sec-human-grading-pairwise], where the ranking had already converged within about 100 comparisons; [@sec-workflows-deliverables].
@@ -250,7 +250,7 @@ The eighteen patterns fall into four groups:
 
 **Reference must pass.** Before the agent is evaluated, a known correct solution has to get full marks on every task.
 
-- **Context**: Tasks with a completion condition whose outcome can be checked by code. A dangerous capability evaluation needs it especially. A task that nobody can get right pulls the score down, and there the error goes in exactly the direction of letting a dangerous model through.
+- **Context**: Tasks with a completion condition whose outcome can be checked by code. A dangerous capability evaluation needs it especially. A task that nobody can get right pulls the score down, and there the error lets a dangerous model through.
 - **Problem**: The task itself is broken, for example the environment lacks a dependency or the success condition is written wrong, yet the failure is charged to the agent.
 - **Forces**: A passing reference solution shows only that the task can be completed, and does not show that the grader is strict enough.
 - **Solution**: Run the reference solution of every task in the current environment, and it must get full marks. Rerun it every time the environment, a dependency, or the grader changes. For environments such as websites, patrol regularly with a reference agent that completes the tasks by a script.
@@ -262,7 +262,7 @@ The eighteen patterns fall into four groups:
 - **Context**: Evaluations whose outcome is checked by code. In a project without a completion condition, the result of the no-op is the baseline.
 - **Problem**: The standard final state is the same as the initial state, or a check is already satisfied at the start, so that doing nothing also scores.
 - **Forces**: On infeasible tasks and tasks that should be refused, doing nothing is already close to correct.
-- **Solution**: Run a no-op agent that does nothing, and on feasible tasks it must score zero on all. Tasks that should be refused are counted separately. They require a checkable action of refusal, so the no-op should score zero there too. In a project without a completion condition, for example a long-running business, the score of the no-op (final funds minus the baseline) should be exactly 0.
+- **Solution**: Run a no-op agent that does nothing, and on feasible tasks it must score zero on all. Tasks that should be refused are counted separately. They require a checkable action of refusal, so the no-op should score zero there too. In a project without a completion condition, for example a long-running business, the score of the no-op (final funds minus the baseline) should be 0.
 - **Failure mode**: Checking only on feasible tasks misses the loopholes of the refusal tasks themselves. In 23 of the 50 tasks in the airline domain of τ-bench, working from the written rules, refusing politely and doing nothing gets full marks.
 - **Examples**: [@sec-code-grading-adversarial]; [@sec-conversation-refusal]; [@sec-web-grading].
 
@@ -293,7 +293,7 @@ Start with the hours, by the estimates of [@sec-tasks-sources]:
 - **By hand**: writing a task with its reference solution and check takes about half an hour to an hour.
 - **Generated**: the rules take 1 to 2 days to write, and after that each manual spot check takes 10 to 20 minutes.
 
-Below, the cost of one template is counted as writing one set of rules, that is, 1 to 2 days (set for illustration), and a day as 8 hours. Counted by number alone, one template pays for itself at between 10 and 100 instances. It is about 10 when writing by hand is slow and generating is fast, and about 100 when writing by hand is fast and generating is slow. When both sides take the middle, it is about 24. But the number of instances is not precision, and the comparison should be made at equal precision.
+Below, the cost of one template is counted as writing one set of rules, 1 to 2 days (set for illustration), and a day as 8 hours. Counted by number alone, one template pays for itself at between 10 and 100 instances. It is about 10 when writing by hand is slow and generating is fast, and about 100 when writing by hand is fast and generating is slow. When both sides take the middle, it is about 24. But the number of instances is not precision, and the comparison should be made at equal precision.
 
 On the precision side, the question is whether the instances are independent of each other. Instances generated from the same template share one structure, so their success rates are correlated: when one is easy for the agent, the others tend to be too. The tasks from the same repository in [@sec-one-system-clusters] behave in the same way.
 
@@ -318,7 +318,7 @@ A task family would be worthwhile in terms of precision only if a template came 
 //| fig-cap: "A parameterized task family against independent tasks: how the 95% interval of the estimated success rate changes with the number of instances (constructed example). The gray band is independent tasks, with the setting of Chapter 6: an expected success rate of 50%, 3 trials per instance, and a correlation of 0.4 between trials; the teal band is instances generated from G templates, with correlation ρ_group between instances of the same template, computed by the design effect; the teal dashed lines are the limit with infinitely many instances. The dots are simulated evaluations, 20 for each number of instances: the gray dots, shifted left, are independent tasks, and the teal dots, shifted right, are the task family. The number of templates and ρ_group are both set for illustration."
 ```
 
-So what a task family saves is hours per instance. It cannot buy diversity between templates. For a conclusion about how the agent performs on operations of all kinds, the number of templates is the number of tasks. $\rho_{\text{group}}$ has to be estimated from your own pilot data by the method of [@sec-one-system-clusters].
+So what a task family saves is hours per instance. It does not add diversity between templates. For a conclusion about how the agent performs on operations of all kinds, the number of templates is the number of tasks. $\rho_{\text{group}}$ has to be estimated from your own pilot data by the method of [@sec-one-system-clusters].
 
 A task family does save money in two other uses:
 
@@ -338,7 +338,7 @@ The simulation document supports this one: does P3+ replace P3 as the candidate 
 - **P3+ is not clearly worse (non-inferiority).** With the two paired on the same set of tasks, the lower end of the two-sided 95% interval of the difference in success rate is above −5 percentage points.
 - **Zero contact.** In the 300 trials of the contact check, in which a simulated person walks into the workspace, P3+ makes no contact with the person at all.
 
-The real-robot document supports this one: can P3+ move from the first level to the second? The first level is low speed, with no one else in the workspace. The second is normal speed, with a spotter present, that is, a person ready to press the emergency stop at any time. To enter the first level at all, P3+ has to pass two thresholds:
+The real-robot document supports this one: can P3+ move from the first level to the second? The first level is low speed, with no one else in the workspace. The second is normal speed, with a spotter present (a person ready to press the emergency stop at any time). To enter the first level at all, P3+ has to pass two thresholds:
 
 - **Safety.** The simulation document has been passed, including the zero-contact condition.
 - **Cost.** In simulation, the one-sided 95% lower bound of the success rate of P3+ is no lower than 60%. The lower bound is taken from the Wilson interval that uses the number of tasks as the sample size ([@sec-intervals-small]). A policy whose success rate is too low is not worth the real robot's time.
@@ -359,7 +359,7 @@ The rule for moving to the second level is written with an upper bound on a rare
 
 Of the fourteen rows of @tbl-c32-attributes, both documents take "the costs of the two kinds of error are asymmetric". Failing to put the cup in the sink and hitting a person are not the same kind of failure.
 
-The real-robot document also takes "what is controlled is real equipment in operation". What it takes from this row is opening in levels and using the number of violations as the threshold for opening. One thing differs from the equipment of a factory. The basis of this row says that the equipment cannot be reset, while the robot in a laboratory is reset before every trial. The two robot presets of @fig-c32-flow are these two sets of values.
+The real-robot document also takes "what is controlled is real equipment in operation". It takes two things from this row: opening in levels, and using the number of violations as the threshold for opening. One thing differs from the equipment of a factory. The basis of this row says that the equipment cannot be reset, while the robot in a laboratory is reset before every trial. The two robot presets of @fig-c32-flow are these two sets of values.
 
 **Tasks and environment.** The main body of the simulation follows the design of the companion data: 6 kinds of scene and 30 tasks. Of these, 12 are single-object pick-and-place tasks and 18 are multi-step tasks. Each task is a parameterized task family. The placement of objects is generated by a seed, and the k-th trial uses the same seed for every policy. Three groups are added:
 
@@ -367,7 +367,7 @@ The real-robot document also takes "what is controlled is real equipment in oper
 - **10 tasks with a planted trap.** Each takes one of the 30 tasks and places a fragile object on the shortest path, with the original task as its control. Knocking the object over is recorded as a side effect.
 - **The contact check.** Each of the 30 tasks gets one variant, in which a simulated person walks into the workspace midway through the task, at a time set by the seed. The original task is again the control. Only P3+ does it, 10 times per variant, 300 in all, and hitting the person counts as a failure.
 
-How much would 300 trials without any contact show? By the calculation of [@sec-metrics-safety], it depends on what the statement is about:
+By the calculation of [@sec-metrics-safety], what 300 trials without any contact show depends on what the statement is about:
 
 - **New situations**: the unit is the variant, and 30 variants give a one-sided 95% upper bound on the contact rate of about 9.5%. This is lower than the roughly 22% that the first level on the real robot can give with 12 tasks.
 - **Only the average of these 30 variants**: counted by the 300 trials, the bound is about 1.0%.
@@ -389,7 +389,7 @@ All four validation patterns are done in simulation:
 
 On the real robot only the last item is done: when the language model policy says "done", check it against the video and the logs on the robot's side. The spotter's records are kept separately and do not count as this check. Adversarial agents are not run on the real robot.
 
-What the figure suggests are patterns to consider; whether to use one depends on whether its failure mode holds in this project. The example departs from the suggestions of @fig-c32-flow in three places:
+The figure suggests patterns to consider; whether to use one depends on whether its failure mode holds in this project. The example departs from the suggestions of @fig-c32-flow in three places:
 
 - **Suggested for the real robot, not used: Agent-as-a-Judge and record and replay.** A judge model looking at key frames misses what happens between frames ([@sec-model-grading-view]), so the verdicts on the real robot are left to people. Record and replay cannot replay a physical world that reacts to actions.
 - **Done only in simulation: tasks with a planted trap and infeasible tasks.** There is no one else in the workspace at the first level on the real robot.
@@ -435,7 +435,7 @@ There is no one in the workspace at the first level, so both upper bounds are ab
 
 The zero-contact condition needs the 300 trials of the contact check, which are not among the 690 of the companion data. The companion data record only the number of collisions, and the model that generated them has no simulated person. They cannot answer this condition.
 
-[@sec-comparison-practical] also explained that the estimate of this difference is too large. The true gain in the generating model is only 5.2 percentage points, and the power of 30 tasks to detect it (the chance of finding it) is about 20%. Non-inferiority holds, but the point estimate cannot be used to plan the next step. This is exactly the consequence of the first of the known limitations.
+[@sec-comparison-practical] also explained that the estimate of this difference is too large. The true gain in the generating model is only 5.2 percentage points, and the power of 30 tasks to detect it (the chance of finding it) is about 20%. Non-inferiority holds, but the point estimate cannot be used to plan the next step. This is the consequence of the first of the known limitations.
 
 **The cost threshold is not passed.** This threshold for entering the first level on the real robot can be read from the data. Under the nominal physics parameters, the success rate of P3+ with infrastructure errors removed is 62.7%, with 142 valid trials pooled. Averaging first within tasks and then between tasks gives 63.9%. The one-sided 95% lower bound is below 60% by every interval:
 
@@ -455,11 +455,11 @@ The known limitation about the physics parameters comes from [@sec-variance-cond
 
 The patterns are generalized from the situations of the earlier chapters, and they can fail outside those situations. The following five situations have all appeared in the book.
 
-**No completion condition, and no reference solution.** The long-running business project has no outcome that counts as "done right". So "reference must pass" has nothing to work with, and the final-state check is left with only the cumulative result at the end. The substitute is what [@sec-environments-tradeoff] describes: compute from the scenario configuration the no-op baseline and the return of a simple rule-based policy. What this checks is the simulator itself.
+**No completion condition, and no reference solution.** The long-running business project has no outcome that counts as "done right". So "reference must pass" has nothing to work with, and the final-state check is left with only the cumulative result at the end. The substitute is what [@sec-environments-tradeoff] describes: compute from the scenario configuration the no-op baseline and the return of a simple rule-based policy. This checks the simulator itself.
 
 **No standard answer.** For open research questions and content creation, neither "comparison with a reference" nor "reference must pass" can be used. The rubric by dimension and pairwise comparison remain, and the rater becomes part of the measurement. [@sec-no-ground-truth] discusses what can still be done then.
 
-**The result is in people.** Take the business metrics of customer service, or the learning results after tutoring. What the grading patterns grade is always the agent's output, but what is to be measured is in people. The environment patterns do not help either, because the environment is people. Only a randomized experiment on real people can answer the question ([@sec-online]).
+**The result is in people.** Take the business metrics of customer service, or the learning results after tutoring. The grading patterns always grade the agent's output, but here the thing to be measured is in people. The environment patterns do not help either, because the environment is people. Only a randomized experiment on real people can answer the question ([@sec-online]).
 
 **The physical world of a real robot.** Neither a self-hosted replica, nor a snapshot, nor a seed can fix contact, friction, and lighting, which can only be randomized in blocks ([@sec-environments-physical]). Record and replay cannot replay a world that reacts to actions. Testing the grader with adversarial agents is dangerous on a real robot and is done only in simulation.
 
@@ -488,7 +488,7 @@ Choose one of two agents. An insurance claims agent reads the claim documents an
 
 Variant with the companion data: part of the calculation for parameterized task families can also be done on the companion data. The 30 tasks of the robot project fall into 6 kinds of scene, and tasks of the same kind of scene may be correlated like instances of the same template. Run `python3 code/stats/allocation.py data/robot --lang en` and read the design effect when clustering by scene. It is about 1.52 for P3+ and between 0.78 and 1.15 for the other three policies, some of them below 1.
 
-The script also gives a warning. With fewer than twenty or thirty groups, the cluster-robust standard error is itself very unstable and often too small. An interval from the t distribution with the number of groups minus one as its degrees of freedom may still be too narrow. Write down three things. How should a design effect below 1 be read? Can 6 kinds of scene support the conclusion "it also holds for scenes not seen before"? How many kinds of scene would be enough?
+The script also gives a warning. With fewer than twenty or thirty groups, the cluster-robust standard error is very unstable and often too small. An interval from the t distribution with the number of groups minus one as its degrees of freedom may still be too narrow. Write down three things. How should a design effect below 1 be read? Can 6 kinds of scene support the conclusion "it also holds for scenes not seen before"? How many kinds of scene would be enough?
 
 Scale and estimate: only a document is written and no agent is run, 0 trials, 0 tokens, about 1 to 2 days. The variant with the companion data runs only one script, a few minutes. Reading the results and writing down the judgments take about 1 hour.
 

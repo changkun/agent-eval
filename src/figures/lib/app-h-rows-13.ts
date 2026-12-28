@@ -400,7 +400,7 @@ export const ROWS: Exercise[] = [
     entries: {
       coding: [{
         mode: "data",
-        how: "第 1 问：harness 当作随机时，模型 × harness 和模型 × harness × 任务都在相对误差里，固定 harness 后它们移进全域分数。前者回答换一个同类的 harness 模型的名次是否仍成立，这组数据不支持；后者只说用这两个 harness 时的名次。第 4 问：许多任务的成功率接近 0 或 1，对数几率尺度把这些地方拉开；潜变量尺度上的系数是潜在倾向平均值的信度，不能拿来说成功率名次的可靠程度",
+        how: "第 1 问：harness 当作随机时，模型 × harness 和模型 × harness × 任务都在相对误差里，固定 harness 后它们移进全域分数。前者回答换一个同类的 harness 模型的名次是否仍成立，这组数据不支持；后者只说用这两个 harness 时的名次。第 4 问：许多任务的成功率接近 0 或 1，对数几率尺度把这些地方拉开；潜变量尺度上的系数是潜在倾向平均值的信度，不能用来说明成功率名次的可靠程度",
         person: [1, 1],
         refs: [
           { cmd: "python3 code/stats/variance.py data/coding --design model", expect: ["模型×harness                             0.01063", "Eρ² = 0.081", "Eρ² 的 95% 区间 0.00 – 0.98"], says: "harness 当作随机：模型 × harness 0.01063，Eρ² 0.081（0.00 到 0.98）" },

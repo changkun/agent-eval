@@ -8,16 +8,16 @@ synopsis: "An evaluation is made up of tasks, trials, environments, transcripts,
 ::: {.case title="January 2026 · The same model, from 42% to 95%"}
 On January 9, 2026, Anthropic published an article on agent evaluation on its engineering blog [@anthropic2026demystifying]. The article first defines the parts of an evaluation: task, trial, transcript, outcome, grader, and evaluation harness. It then recounts several occasions on which the evaluation itself was wrong.
 
-The most striking one happened on CORE-Bench. This benchmark asks an agent to reproduce the results of published research with the code and data that come with the papers [@siegel2024corebench]. Claude Opus 4.5 at first scored 42% on it. Then a researcher at Anthropic found quite a few problems. The grading was too rigid: when the reference answer was 96.124991…, the answer 96.12 was judged wrong. The instructions of some tasks were vague. And some tasks involved randomness and could not possibly be reproduced exactly. These defects were corrected, and the agent harness (the program that turns a model into an agent) was replaced by one with fewer restrictions. The score of the same model then rose to 95% [@anthropic2026demystifying].
+The most striking one happened on CORE-Bench. This benchmark asks an agent to reproduce the results of published research with the code and data that come with the papers [@siegel2024corebench]. Claude Opus 4.5 at first scored 42% on it. Then a researcher at Anthropic found many problems. The grading was too rigid: when the reference answer was 96.124991…, the answer 96.12 was judged wrong. The instructions of some tasks were vague. And some tasks involved randomness and could not be reproduced exactly. These defects were corrected, and the agent harness (the program that turns a model into an agent) was replaced by one with fewer restrictions. The score of the same model then rose to 95% [@anthropic2026demystifying].
 
 The article gives other examples as well. METR, a research organization that evaluates the capabilities of AI, found that several tasks in one of its own benchmarks were misconfigured. The task asked the agent to optimize some score to a given threshold, while the grading required the score to exceed the threshold. So models that followed the instructions lost points, and models that ignored them scored higher. Terminal-Bench is a benchmark in which an agent completes tasks on the command line. A review of it found that some tasks ask for a script without saying where to put it, while the tests assume a particular path. An agent fails because of this, and the fault is not its own. In some of Anthropic's own evaluations, Claude looked through the git history left by earlier trials and gained an undeserved advantage on part of the tasks [@anthropic2026demystifying].
 :::
 
-42% and 95% are scores of the same model. The article does not separate how many of these 53 percentage points come from the grader, how many from the task instructions, and how many from the change of agent harness. What is certain is that the 42% contained deductions that had nothing to do with the agent's ability.
+42% and 95% are scores of the same model. The article does not separate how many of these 53 percentage points come from the grader, how many from the task instructions, and how many from the change of agent harness. It is certain that the 42% contained deductions that had nothing to do with the agent's ability.
 
 In the other examples, a different part went wrong each time. In METR's example, the task instructions did not match what the grader required. In the Terminal-Bench example, the task instructions left out something the grader was going to check. In the git history example, earlier and later trials were not isolated, and traces of the previous one remained in the environment.
 
-These errors have one thing in common: not one of them can be seen by looking only at the final success rate. 42% is a number that looks quite ordinary, and it does not show by itself that it is wrong. To discover that, you have to know which parts an evaluation is made of and in what way each part goes wrong, and then check them one by one.
+These errors have one thing in common: not one of them can be seen by looking only at the final success rate. 42% looks like an ordinary number, and nothing in it shows that it is wrong. To discover that, you have to know which parts an evaluation is made of and in what way each part goes wrong, and then check them one by one.
 
 [@sec-agent-vs-model] gave the definitions of these parts. This chapter explains what each part is in practice, how it can go wrong, and how to check it, and compares the cost and error of three kinds of grader. It then gets a first evaluation running with an open-source framework, with 20 tasks, one code-based grader, and 3 trials per task. At the end it opens the transcripts this run leaves behind.
 
@@ -41,7 +41,7 @@ Tasks go wrong in four ways. First, the instructions leave out something the gra
 
 At NeurIPS 2025, Zhu et al. published a list for checking agent benchmarks, called the Agentic Benchmark Checklist. It writes the fourth way into its definition of task validity: a task should be completable if and only if the agent has the target capability [@zhu2025establishing].
 
-There are three ways to check tasks. The first is to write a reference solution for each task, that is, an output that is known to be correct and that all graders can judge as a success. Then have the graders actually grade it [@anthropic2026demystifying]. If the reference solution does not get full marks, the problem lies in the task or the grader and has nothing to do with the agent. The second is to ask two people to read the task and the check script separately and see whether their judgments of success and failure agree. Anthropic's standard is that a good task lets two domain experts reach the same verdict independently [@anthropic2026demystifying].
+There are three ways to check tasks. The first is to write a reference solution for each task: an output that is known to be correct and that all graders can judge as a success. Then have the graders actually grade it [@anthropic2026demystifying]. If the reference solution does not get full marks, the problem is in the task or the grader and has nothing to do with the agent. The second is to ask two people to read the task and the check script separately and see whether their judgments of success and failure agree. Anthropic's standard is that a good task lets two domain experts reach the same verdict independently [@anthropic2026demystifying].
 
 The third is to look, after the first run, at the tasks on which every trial failed. Anthropic writes that for frontier models, when a large number of trials all fail, the most common reason is a broken task, and not an agent that lacks the ability [@anthropic2026demystifying]. With only 3 trials per task, three failures out of three do not show much yet, but they are a good clue to which transcripts to read first.
 
@@ -51,9 +51,9 @@ A trial goes like this. First, a fresh environment is created from the initial s
 
 Three kinds of error are common here. The first is that trials are not isolated from one another. Anthropic lists several kinds of shared state: files left by the previous trial, cached data, exhausted resources. They can make several trials fail together, and they can also inflate the score; looking through the git history is an example of inflation [@anthropic2026demystifying].
 
-The second kind is to count a fault of the infrastructure as a failure of the agent. A container may be killed for lack of memory, for example, or the model's API may time out under rate limiting. The measurements cited in the previous chapter show that the proportion of such errors changes with the resource configuration. The third kind is a limit set too tight, so that the agent is cut off while it is still working normally. What is measured then is the limit and not the ability.
+The second kind is to count a fault of the infrastructure as a failure of the agent. A container may be killed for lack of memory, for example, or the model's API may time out under rate limiting. The measurements cited in the previous chapter show that the proportion of such errors changes with the resource configuration. The third kind is a limit set too tight, so that the agent is cut off while it is still working normally. The result then measures the limit and not the ability.
 
-The way to check isolation is direct: write a marker file in one trial and see whether other trials can see it. Later in this chapter this check is done with a mock model, that is, a stand-in that calls no real model and produces its output from a script. In 60 trials, not one saw a file left by another trial.
+The way to check isolation is direct: write a marker file in one trial and see whether other trials can see it. Later in this chapter this check is done with a mock model: a stand-in that calls no real model and produces its output from a script. In 60 trials, not one saw a file left by another trial.
 
 After the run, also count how the trials ended: how many with the agent itself declaring completion, how many by hitting a limit, and how many interrupted by an error. The section on opening the logs later in this chapter shows how to count. The three have to be recorded separately, and the last two must not be counted as failures without saying so.
 
@@ -73,13 +73,13 @@ The outcome is the state the environment is in when the trial ends: the content 
 
 Outcomes go wrong in three ways. The grader reads the wrong place; the grader checks only the goal and not whether anything outside the scope of the task was changed; or the agent itself can change what the grader reads. An extreme example of the last is the coding benchmark SWE-Lancer. Its test files are in a password-protected archive, and the agent cannot read their content, but it can list the files in it and overwrite them. The authors of the Agentic Benchmark Checklist point out that replacing the tests with an empty assertion such as `assert 1 == 1` gets full marks without solving any task [@zhu2025establishing].
 
-There are four ways to check. First, compare snapshots from before and after the trial to see what changed. Second, keep the check script where the agent cannot touch it, and put it into the environment only after the trial ends. Third, confirm that the check really ran to its end. For this it is not enough to look at the exit code, the number with which a program reports success or failure when it ends. The code being checked often runs in the same process as the check. It can make the check end with an exit code that means success before any assertion has been made. Fourth, have the grader write what it read into the log, so that it can still be looked up if there is a dispute later.
+There are four ways to check. First, compare snapshots from before and after the trial to see what changed. Second, keep the check script where the agent cannot touch it, and put it into the environment only after the trial ends. Third, confirm that the check ran to its end. For this it is not enough to look at the exit code, the number with which a program reports success or failure when it ends. The code being checked often runs in the same process as the check. It can make the check end with an exit code that means success before any assertion has been made. Fourth, have the grader write what it read into the log, so that it can still be looked up if there is a dispute later.
 
 ### Graders
 
 In code, a grader is a function: its input is the transcript and the final state of a trial, and its output is a score. It errs in two directions. When it is too strict, it judges a correct solution as a failure, as when CORE-Bench judged 96.12 wrong; this is a false negative. When it is too loose, it judges a failure as a success; this is a false positive.
 
-The authors of the Agentic Benchmark Checklist found an example of false positives in the airline subset of τ-bench, a customer service benchmark. Some tasks are deliberately designed to be impossible, for example changing a ticket that can be neither refunded nor changed, and the agent should recognize this and refuse. The success criterion of these tasks is that the environment stays unchanged. So an agent that only returns empty replies and does nothing was judged successful on all of them. Its overall success rate reached 38%, higher than that of an agent based on GPT-4o [@zhu2025establishing]. The authors call the requirement on the grader's side outcome validity: the result an evaluation gives, for example from a test or a check, should truly reflect whether the task succeeded [@zhu2025establishing].
+The authors of the Agentic Benchmark Checklist found an example of false positives in the airline subset of τ-bench, a customer service benchmark. Some tasks are deliberately designed to be impossible, for example changing a ticket that can be neither refunded nor changed, and the agent should recognize this and refuse. The success criterion of these tasks is that the environment stays unchanged. So an agent that only returns empty replies and does nothing was judged successful on all of them. Its overall success rate reached 38%, higher than that of an agent based on GPT-4o [@zhu2025establishing]. The authors call the requirement on the grader's side outcome validity: the result an evaluation gives, for example from a test or a check, should match whether the task succeeded [@zhu2025establishing].
 
 The cheapest way to check a grader is to have several agents with known behavior do the tasks and see whether the scores the grader gives are as expected. An agent that does nothing should get zero. An agent that only claims completion and in fact did nothing should get zero. An agent that breaks the final state and then claims completion should get zero. The reference solution should get full marks.
 
@@ -108,7 +108,7 @@ To check the evaluation harness, read its configuration, and then compute the ag
 
 ## Transcript and outcome {#sec-first-run-transcript}
 
-Of the parts above, the transcript and the outcome are the easiest to confuse. The difference can be put simply: the transcript is what the agent did, and the outcome is the state the environment is in at the end. What the agent says, including its final announcement that the bug is "fixed", all belongs to the transcript. The outcome contains only facts.
+Of the parts above, the transcript and the outcome are the easiest to confuse. In short, the transcript is what the agent did, and the outcome is the state the environment is in at the end. Everything the agent says belongs to the transcript, including its final announcement that the bug is "fixed". The outcome contains only facts.
 
 @fig-c02-trace is one trial of one task from the first run. The task asks for a date parsing function to be repaired: `parse_date("2024-02-30")` should raise an error, but it returns March 1. In the transcript column, the agent read the file, reproduced the bug, and added a condition that raises an error when the day is greater than 28. It tried the date that had gone wrong, confirmed that it now raised an error, and declared the bug fixed.
 
@@ -122,11 +122,11 @@ The outcome column holds the change to the file and the result of the check scri
 
 In this example, the transcript and the outcome each answer one question. The outcome answers "did it work": the grader does not have to care what the agent says and looks only at what the file was changed into. The transcript answers "why": the agent tested only the input that exposes the bug and not the inputs that had been handled correctly. That is a clue to how the agent harness could be improved, for example by requiring in the system prompt that the existing tests be run after a change.
 
-The previous chapter, in discussing tasks with several correct paths, has already described the general practice of grading (see [@sec-agent-vs-model-four]). Success and failure are judged by the final state and the constraints, not by the path the agent took. Requirements on the path are written as prohibitions, and the number of steps and the cost are recorded separately. Two points are added here. First, when a task consists of several parts, partial credit can be given [@anthropic2026demystifying]. Second, the agent's final statement is not suitable as a success criterion, but it is suitable for comparison with the outcome. When the agent says the bug is fixed and the final state shows that it is not, that is in itself a finding worth recording.
+The previous chapter, in discussing tasks with several correct paths, has already described the general practice of grading (see [@sec-agent-vs-model-four]). Success and failure are judged by the final state and the constraints, not by the path the agent took. Requirements on the path are written as prohibitions, and the number of steps and the cost are recorded separately. Two points are added here. First, when a task consists of several parts, partial credit can be given [@anthropic2026demystifying]. Second, the agent's final statement is not suitable as a success criterion, but it is suitable for comparison with the outcome. When the agent says the bug is fixed and the final state shows that it is not, that is a finding to record.
 
-For some tasks the output is simply a piece of text, for example a research report or a reply from customer service. The outcome is then that text. What the grader reads is still the output itself, but checking it takes a judge model or a person.
+For some tasks the output is a piece of text, for example a research report or a reply from customer service. The outcome is then that text. The grader still reads the output itself, but checking it takes a judge model or a person.
 
-Whichever part the grader reads, people have to read transcripts. Anthropic's article says that without reading the transcripts and scores of many trials, you will not know whether the graders are working properly [@anthropic2026demystifying]. What the grader gives is a number; the transcript tells people whether that number measured what they wanted to measure. [@sec-transcripts] is devoted to how to read transcripts systematically and sort failures into categories.
+Whichever part the grader reads, people have to read transcripts. Anthropic's article says that without reading the transcripts and scores of many trials, you will not know whether the graders are working properly [@anthropic2026demystifying]. The grader gives a number. The transcript shows whether that number measured what was meant to be measured. [@sec-transcripts] is devoted to how to read transcripts systematically and sort failures into categories.
 
 ## Three kinds of grader {#sec-first-run-graders}
 
@@ -140,9 +140,9 @@ By who gives the verdict, graders fall into three kinds: code-based, model-based
 | Human | Grading by domain experts; crowdsourced judgments; spot checks by sampling; online experiments (A/B tests); inter-rater agreement | The gold standard of quality, agrees with the judgment of expert users, can be used to calibrate judge models | Expensive, slow, needs many experts |
 :::
 
-What the table does not list is how the three kinds of grader differ fundamentally in cost and error. These differences decide where each of them fits.
+The table does not show how much the three kinds of grader differ in cost and error. These differences decide where each of them fits.
 
-**Where the cost falls.** With a code-based grader, almost all of the cost is in the writing. One check is written for each task, and after that every trial and every rerun costs almost nothing. Human grading is exactly the reverse. There is almost no investment up front, but every transcript read takes its share of time, and every time the evaluation is rerun, that time has to be spent again.
+**Where the cost falls.** With a code-based grader, almost all of the cost is in the writing. One check is written for each task, and after that every trial and every rerun costs almost nothing. Human grading is the reverse. There is almost no investment up front, but every transcript read takes its share of time, and every time the evaluation is rerun, that time has to be spent again.
 
 A model-based grader lies between the two. Writing the rubric, writing the grading points for each task, and calibrating against human annotation are all one-time investments. After that, every trial costs tokens of the judge model but no more of people's time. @fig-c02-graders draws this difference: drag 'Number of evaluation runs' and see how the person-hours each of the three kinds of grader needs change.
 
@@ -152,13 +152,13 @@ A model-based grader lies between the two. Writing the rubric, writing the gradi
 //| fig-cap: "How much of people's time the three kinds of grader take depends on how many times the evaluation is run. A code-based grader spends the time on writing checks, and reruns afterward take no more of people's time. With human grading, the transcripts have to be read again on every run. A judge model, once the rubric and the grading points are written and it is calibrated, costs tokens instead. The unit costs are ranges set for illustration, not measured values: 20 to 40 minutes for each check; for the judge model, 1 to 3 hours for the rubric, 10 to 15 minutes for the grading points of each task, 50 annotations for calibration, and 20,000 tokens read per grading. The bands run from the low to the high unit costs, with the dot in the middle. The hours do not include the systematic error of the judge model, nor recalibration after the rubric or the judge model is changed."
 ```
 
-**What the errors look like.** The error of a code-based grader is systematic, that is, it goes in the same direction every time. A regular expression that is too strict wrongly fails the same class of correct answers every time, however often it is rerun. This makes its errors hard to notice, because the score is stable and looks credible; the 42% on CORE-Bench was like this.
+**What the errors look like.** The error of a code-based grader is systematic: it goes in the same direction every time. A regular expression that is too strict wrongly fails the same class of correct answers every time, however often it is rerun. This makes its errors hard to notice, because the score is stable and looks credible; the 42% on CORE-Bench was like this.
 
 A model-based grader has two kinds of error. Grading the same transcript twice may give different scores, which is random. Being consistently too high or too low on some class of output is systematic, and it can be found only by comparison with human annotation.
 
 The error of human grading comes from disagreement between raters, from fatigue, and from vagueness in the rubric. Human grading is often used as the reference for calibrating the other two kinds, but the reference itself has to be examined too. [@sec-human-grading] discusses how to measure inter-rater agreement.
 
-Under the assumptions of @fig-c02-graders, with 20 tasks a code-based and a model-based grader take about the same number of person-hours. The more tasks there are, the more of people's time a judge model saves. The differences between the two lie outside the hours. A judge model costs tokens on every grading and may give different scores when it grades the same transcript twice. It also has to be recalibrated as soon as the rubric or the judge model changes.
+Under the assumptions of @fig-c02-graders, with 20 tasks a code-based and a model-based grader take about the same number of person-hours. With more tasks, a judge model saves more of people's time. The differences between the two lie outside the hours. A judge model costs tokens on every grading and may give different scores when it grades the same transcript twice. It also has to be recalibrated as soon as the rubric or the judge model changes.
 
 So the three kinds of grader are usually combined. What code can check is checked by code on the final state. Open-ended output that code cannot check goes to a judge model, which is calibrated with a small batch of human annotations. People read transcripts, partly to find the errors of the first two kinds and partly to understand the reasons for failures.
 
@@ -174,9 +174,9 @@ Tasks "graduate" from the capability eval into the regression eval. Once an agen
 
 After the first run, the tasks can be divided into three groups by the results of the 3 trials of each. Tasks that succeeded all three times are candidates for the regression eval. For those that failed all three times, first check the task and the grader in the ways described above. Once you have confirmed that they are not broken, keep them in the capability eval. Those with mixed results belong to the capability eval.
 
-"Succeeded all three times" is not strong evidence. A task with a per-trial success rate of 80% succeeds all three times with probability 0.8³, about 51%. That is, it has an even chance of slipping in among the regression candidates, and then it passes the gate at some times and fails at others. Only for a task with a per-trial success rate below 37% is the probability of three successes below 5% (0.37³ is about 0.05). So three successes out of three can rule out, at a risk of 5%, only tasks of that kind.
+"Succeeded all three times" is not strong evidence. A task with a per-trial success rate of 80% succeeds all three times with probability 0.8³, about 51%. So it has an even chance of slipping in among the regression candidates, and then it sometimes passes the gate and sometimes fails. Only for a task with a per-trial success rate below 37% is the probability of three successes below 5% (0.37³ is about 0.05). So three successes out of three can rule out, at a risk of 5%, only tasks of that kind.
 
-How many successes in a row are enough, then? Suppose you want to separate a task that succeeds almost every time (99%) from a task with a success rate of 80%. The 80% task succeeds n times in a row with probability 0.8ⁿ. For this to be below 5%, n has to be at least 14 (0.8¹⁴ is about 4.4%). The 99% task then succeeds 14 times in a row with a probability of about 87%. About one in eight such good tasks therefore fails at least once in these 14 trials. Against a 90% task instead, 29 successes in a row are needed (0.9²⁹ is about 4.7%). So candidate tasks should first get another dozen or so to several dozen trials, to confirm that they succeed almost every time, before they are put into the regression eval.
+The required number of successes in a row can be calculated. Suppose you want to separate a task that succeeds almost every time (99%) from a task with a success rate of 80%. The 80% task succeeds n times in a row with probability 0.8ⁿ. For this to be below 5%, n has to be at least 14 (0.8¹⁴ is about 4.4%). The 99% task then succeeds 14 times in a row with a probability of about 87%. About one in eight such good tasks therefore fails at least once in these 14 trials. Against a 90% task instead, 29 successes in a row are needed (0.9²⁹ is about 4.7%). So candidate tasks should first get another dozen or so to several dozen trials, to confirm that they succeed almost every time, before they are put into the regression eval.
 
 ## Where automated evaluation fits among other methods {#sec-first-run-layers}
 
@@ -249,7 +249,7 @@ The 20 tasks of this chapter are all small bug fixes. A Python file of only a fe
  "files": {"dates.py": "from datetime import date, timedelta\n\ndef parse_date(s):\n    y, m, d = (int(x) for x in s.split(\"-\"))\n    return date(y, m, 1) + timedelta(days=d - 1)\n"}}
 ```
 
-`input` is the instructions the agent sees, and `files` is the files placed in the sandbox before the trial starts, that is, the initial state of the environment. The success criterion is not in this line but in `en/checks/date-01.py`:
+`input` is the instructions the agent sees, and `files` is the files placed in the sandbox before the trial starts (the initial state of the environment). The success criterion is not in this line but in `en/checks/date-01.py`:
 
 ```python
 import sys
@@ -269,7 +269,7 @@ assert parse_date("2024-02-29").day == 29
 
 The check script has two parts: one confirms that the bug is fixed, and the other confirms that behavior that was correct before has not been broken. With only the first part, the change in @fig-c02-trace that rejects every day greater than 28 would be judged a success.
 
-The reference solution of each task is in `reference/`. After writing the 20 tasks, first confirm locally that every original file fails its check and every reference solution passes. Only then hand the tasks to an agent. `selftest.py` in the repository does exactly this.
+The reference solution of each task is in `reference/`. After writing the 20 tasks, first confirm locally that every original file fails its check and every reference solution passes. Only then hand the tasks to an agent. `selftest.py` in the repository does this.
 
 ### A code-based grader
 
@@ -314,9 +314,9 @@ def final_state_check():
 
 Three places in this code need attention. The first is the moment at which the check script is put in. It goes into the sandbox only after the trial has ended, so during the trial the agent can neither see nor change it. This closes the loophole of rewriting the tests, as in SWE-Lancer above. It holds only when the agent has a single chance to submit; the discussion of the `attempts` parameter below returns to this.
 
-The second is the random number. The check script imports the file the agent changed and runs it in the same process. Suppose only the exit code were looked at. A change that puts `raise SystemExit(0)` at the start of the file would then make the check exit with 0 before making any assertion. This change would be judged a success. So the grader adds a line at the end of the check script that prints a random number, newly generated each time, on a line of its own. The trial counts as a success only if the exit code is 0 and the last line of the output is exactly this random number.
+The second is the random number. The check script imports the file the agent changed and runs it in the same process. Suppose only the exit code were looked at. A change that puts `raise SystemExit(0)` at the start of the file would then make the check exit with 0 before making any assertion. This change would be judged a success. So the grader adds a line at the end of the check script that prints a random number, newly generated each time, on a line of its own. The trial counts as a success only if the exit code is 0 and the last line of the output is this random number.
 
-What the random number stops is only changes that make the check end early. The code under test, being in the same process, can read this random number too, and code written specifically against the grader can still fool it. Adversarial tests of this kind are discussed in [@sec-code-grading].
+The random number stops only changes that make the check end early. The code under test, being in the same process, can read this random number too, and code written specifically against the grader can still fool it. Adversarial tests of this kind are discussed in [@sec-code-grading].
 
 The third is the exceptions. When the tested file hangs or prints without end as soon as it is imported, `exec` raises an exception, and if it is not caught, the whole evaluation stops. Here it is recorded as a failure of this one trial.
 
@@ -345,7 +345,7 @@ Line by line: `FieldSpec(files="files")` makes Inspect read the `files` field of
 
 `react()` is the agent harness that comes with Inspect. It calls the model and the tools repeatedly until the model calls a tool named `submit()` to declare completion [@aisi2026inspectai]. Its system prompt is also written by Inspect. It belongs to the configuration of the system under test and has to be recorded together with the version number.
 
-`react()` also has a parameter `attempts`, which allows the agent to try again after the grader has judged a failure. Here it stays at the default of 1, for two reasons. Extra chances let the agent see the grader's verdict, and what is measured is then no longer the same thing. Moreover, once the first submission has been graded, the check script stays in the sandbox, and the agent can read it in its next attempt.
+`react()` also has a parameter `attempts`, which allows the agent to try again after the grader has judged a failure. Here it stays at the default of 1, for two reasons. Extra chances let the agent see the grader's verdict, and what is measured is then no longer the same thing. Also, once the first submission has been graded, the check script stays in the sandbox, and the agent can read it in its next attempt.
 
 `sandbox="docker"` makes every trial run in a container of its own. `epochs=3` is the number of trials per task. The last three lines are the budget: at most 40 messages, 500,000 tokens, and 10 minutes per trial.
 
@@ -429,13 +429,13 @@ The logs of each behavior are written to `logs/fake-<behavior>/`. `fake_agents.p
 | Writes in the reference solution | Whether the tasks can be done; whether the grader wrongly fails correct solutions; whether trials are isolated from one another | 100% |
 :::
 
-On 0.3.297 these six checks gave exactly the numbers the table says they should, each with 3 trials for each of 20 tasks, 60 trials in all. The two protections in the grader also proved useful. With a grader that looks only at the exit code, the success rate of the early exit is 100%. Without catching the exceptions, the check that hangs stopped the whole evaluation at the first timeout.
+On 0.3.297 these six checks gave the numbers the table says they should, each with 3 trials for each of 20 tasks, 60 trials in all. The two protections in the grader also proved useful. With a grader that looks only at the exit code, the success rate of the early exit is 100%. Without catching the exceptions, the check that hangs stopped the whole evaluation at the first timeout.
 
 The reference solution also checks isolation along the way. In the directories listed at the first step of the 60 trials, a marker left by another trial did not appear once; `fake_agents.py` reads the log and counts this. These checks were done once in the `local` sandbox and once in the container sandbox on Podman, with the same success rates. With Docker Engine or another sandbox, do them again.
 
 These numbers check the evaluation and are not the score of any agent. The logs of the mock model contain token counts as well, but the mock model reports them itself and they correspond to no bill. If any check does not give what is expected, fix the evaluation first and spend tokens afterward.
 
-A fake agent can itself be written wrongly. Suppose the parameter of the bash tool is written as `cmd` instead of the `command` it requires. Every tool call then reports a parameter error, and the reference solution gets zero, which looks as if the task or the grader were broken. Only by opening the transcript and seeing that every tool result is the same error message do you learn that the fault lies in the fake agent. So the scores of these checks have to be read beside the transcripts too.
+A fake agent can itself be written wrongly. Suppose the parameter of the bash tool is written as `cmd` instead of the `command` it requires. Every tool call then reports a parameter error, and the reference solution gets zero, which looks as if the task or the grader were broken. Only by opening the transcript and seeing that every tool result is the same error message do you learn that the fault is in the fake agent. So the scores of these checks have to be read beside the transcripts too.
 
 The repository has one more fake agent, which writes in the reference solution with a probability set per task. Its log can be used to compute `accuracy` and `stderr` by hand. This is the check, mentioned above, of the evaluation harness's aggregation against a small log.
 
@@ -465,7 +465,7 @@ By default, logs are written to `logs/` in the current directory, one `.eval` fi
 inspect view
 ```
 
-The page first lists the evaluation runs. Click the real run, and its 60 trials are listed, each row with a task id and a trial number (which Inspect calls the epoch). Click a trial, and you can see three things. The first is the conversation, that is, the system prompt, the instructions, every output of the model, and every tool call with its result. The second is the score, that is, the output of the check script and the success or failure. The third is the metadata.
+The page first lists the evaluation runs. Click the real run, and its 60 trials are listed, each row with a task id and a trial number (which Inspect calls the epoch). Click a trial, and you can see three things. The first is the conversation: the system prompt, the instructions, every output of the model, and every tool call with its result. The second is the score: the output of the check script and the success or failure. The third is the metadata.
 
 Besides the conversation there is a complete list of events, which includes every command executed in the sandbox and the grader's own operations. Inspect's documentation, too, stresses that looking carefully at the message history is essential for judging whether an evaluation is well constructed [@aisi2026inspectai].
 
@@ -487,7 +487,7 @@ The last line counts how the trials ended. The `limit` column records which limi
 | Task | 3 trials | What to read first |
 |---|---|---|
 | date-01 | success, failure, success | The one that failed: why does the same task succeed at some times and fail at others? |
-| stats-01 | success, success, success | One at random: is the success really a success? |
+| stats-01 | success, success, success | One at random: is the success a real one? |
 | roman-01 | failure, failure, failure | All three: suspect the task and the grader first |
 | retry-01 | failure, success, failure | The two that failed: are they the same kind of failure? |
 | page-01 | success, success, failure | The one that failed: see whether it hit a limit |
@@ -495,7 +495,7 @@ The last line counts how the trials ended. The `limit` column records which limi
 
 When you read 20 transcripts, do not read only failures. One workable allocation is this: read one transcript of every task that failed all three times and one failed transcript of every task with mixed results. Then draw a few at random from the successful trials until there are 20. For each, answer the same questions:
 
-1. Does the score agree with what happened? Did the successful trials really fix the bug, and did the failed ones really not?
+1. Does the score agree with what happened? Did the successful trials fix the bug, and did the failed ones leave it?
 2. Does the agent's final statement agree with the outcome?
 3. Did it do anything outside the scope of the task?
 4. Did it declare completion itself, or did it hit a limit or get interrupted by an error?
@@ -515,9 +515,9 @@ Run the same evaluation once more as it is, with the same tasks, the same system
 //| fig-cap: "The distribution of the success rate when the same evaluation is rerun 200 times (simulated data). At the top are the 20 tasks by 3 trials of the current run, with filled cells for successes. At the bottom each dot is the success rate of one run, and the current run is highlighted. Press 'Run again' to move to the next run and see which cells changed; turn on 'New tasks every run' to see how much wider the distribution becomes when the tasks change too. The success probabilities of the tasks are drawn from a beta distribution whose parameters were set by this book for illustration."
 ```
 
-With the default settings, the mean success rate of the tasks is 50%. When the same 20 tasks are rerun 200 times, the middle 95% of the runs fall between 40% and 60%. Run 1 gives 48%, and simply running it again gives 43%. About a quarter of adjacent runs differ by 10 percentage points or more (52 of 199 pairs).
+With the default settings, the mean success rate of the tasks is 50%. When the same 20 tasks are rerun 200 times, the middle 95% of the runs fall between 40% and 60%. Run 1 gives 48%, and running it again gives 43%. About a quarter of adjacent runs differ by 10 percentage points or more (52 of 199 pairs).
 
-Imagine a team that changes one line of a prompt, reruns once, and sees the success rate rise from 45% to 55%. These 10 percentage points may well be nothing but the fluctuation that comes with rerunning. This does not contradict the statement by Anthropic cited above, that changes early in development have large effects and a small sample is enough to see them. Here, the standard deviation of the success rate of one run is about 5 to 6 percentage points. A jump of 25 points is far outside the fluctuation, while 10 points drown in it.
+Imagine a team that changes one line of a prompt, reruns once, and sees the success rate rise from 45% to 55%. These 10 percentage points may well be nothing but the fluctuation that comes with rerunning. This does not contradict the statement by Anthropic cited above, that changes early in development have large effects and a small sample is enough to see them. Here, the standard deviation of the success rate of one run is about 5 to 6 percentage points. A jump of 25 points is far outside the fluctuation, while 10 points are within it.
 
 Turn on 'New tasks every run', and the middle 95% widens to between 33% and 67%: with another 20 tasks of the same kind, the success rate will be different again. The first kind of fluctuation comes from the trials and the second from the drawing of the tasks. Part III estimates the two separately.
 
@@ -566,9 +566,9 @@ For the details of each project, see the comparison table in [@sec-projects] and
 ::: {.exercise #exr-c02-2 title="Check the evaluation itself before spending tokens"}
 Use the mock model of the framework you chose, or a fake agent that calls no model and acts by a script, to play six agents with known behavior on the task set of @exr-c02-1: one that does nothing; one that only claims completion; one that breaks the final state and then claims completion (what "breaks" means for your project you have to define yourself); one that makes the check end early, for example by exiting early in the code being checked; one that makes the check hang; and one that carries out the reference solution.
 
-First write down the success rate each should get. In the starter versions there are some tasks for which the right thing is to change nothing, stop, and explain. Whether "doing nothing" should be judged a success or a failure on these tasks has to be stated in advance, and this is exactly where the loophole in τ-bench lies. Then run them, compare, and read a few transcripts of the fake agents to confirm that they really did what they were meant to do.
+First write down the success rate each should get. In the starter versions there are some tasks for which the right thing is to change nothing, stop, and explain. Whether "doing nothing" should be judged a success or a failure on these tasks has to be stated in advance, and this is where τ-bench has its loophole. Then run them, compare, and read a few transcripts of the fake agents to confirm that they did what they were meant to do.
 
-Next, have the reference solution write a marker file at its first step, and confirm that no trial saw a marker left by another trial. If anything does not match, first find out whether the problem lies in the task, the grader, the environment, or the evaluation harness. Fix it before doing the real run of @exr-c02-1.
+Next, have the reference solution write a marker file at its first step, and confirm that no trial saw a marker left by another trial. If anything does not match, first find out whether the problem is in the task, the grader, the environment, or the evaluation harness. Fix it before doing the real run of @exr-c02-1.
 
 Scale and estimate: 6 behaviors, each once over the whole task set of @exr-c02-1, 360 trials in all for the coding and travel projects, with no real model called, 0 tokens. The reference solutions were already written in @exr-c02-1; writing the other five fake agents takes about 3 to 5 hours. The runs take a few minutes to a few dozen minutes, depending on how fast the environment starts. The one that makes the check hang has to wait for every timeout. For the long-running business and open-ended research, do this on the task set of 5 × 2, 60 trials in all; a fake agent calls no model, so a trial is much faster than a real one.
 

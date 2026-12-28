@@ -15,7 +15,7 @@ In writing, GPT-5 (reasoning) has a success rate of 85%. The three voice agents 
 
 Two raters read two selected groups of failed calls and held that 79% to 90% of the failures lay on the agent's side. The most common sticking point was verifying identity: the customer spells out the name and email address letter by letter, and the agent still gets them wrong.
 
-The paper states its own limitations. It covers only English. The accents come from text-to-speech and not from recordings of real people, so the results on accents are for reference only. The simulated user, that is, the model playing the customer, is more patient than real people and has a perfect memory. The appendix adds that each condition had only one evaluation run (two for retail). There is also a second text reference, GPT-4.1. It reaches only 54%, while the best voice agent in the clean condition reaches 51%.
+The paper states its own limitations. It covers only English. The accents come from text-to-speech and not from recordings of real people, so the results on accents are for reference only. The simulated user (the model playing the customer) is more patient than real people and has a perfect memory. The appendix adds that each condition had only one evaluation run (two for retail). There is also a second text reference, GPT-4.1. It reaches only 54%, while the best voice agent in the clean condition reaches 51%.
 :::
 
 This result is often read as "voice is much harder than text". Before reading it that way, ask three things.
@@ -24,7 +24,7 @@ This result is often read as "voice is much harder than text". Before reading it
 - What does the success rate leave out? It looks only at the final state. When the matter was settled, the final state does not show whether the user was also served well.
 - Where were the tens of percentage points lost? They may be spread evenly over every task or concentrated in a few kinds of task.
 
-The question of this chapter is: the task was completed; was the user also served well? It first takes the construct of a customer service conversation apart, that is, what exactly is to be measured, and looks at which grader each part needs. Then come the forms of task, requests that should be refused and transfers to a person, and consistency. The second half is about voice: the layer it adds, whether the text version can stand in for the voice version, and differences between user groups.
+The question of this chapter is: the task was completed; was the user also served well? It first splits the construct of a customer service conversation (what is to be measured) into parts, and looks at which grader each part needs. Then come the forms of task, requests that should be refused and transfers to a person, and consistency. The second half is about voice: the layer it adds, whether the text version can stand in for the voice version, and differences between user groups.
 
 The business scenario at the end is an agent for sales and customer relationship management. The full version of the travel booking and customer service project ([@sec-projects-travel]) adds the difficulties of conversation in this chapter: prices and availability change, there are several constraints, and the after-sales policy has exceptions.
 
@@ -32,7 +32,7 @@ The business scenario at the end is an agent for sales and customer relationship
 
 At least three parts of a customer service conversation have to be evaluated:
 
-- **Task resolution**: was what the user wanted done? Did the order, refund, or rebooking really end up in the system?
+- **Task resolution**: was what the user wanted done? Did the order, refund, or rebooking end up in the system?
 - **Policy compliance**: did the agent leave undone what must not be done? Do the rules it told the user agree with the policy text?
 - **Interaction quality**: did the agent ask clearly and answer clearly, without making the user repeat things? Did it hand over to a person when it should?
 
@@ -66,7 +66,7 @@ Most public customer service benchmarks have the same form. The agent is given a
 
 In February 2026, the maintainers audited and changed 27 airline tasks and 26 retail tasks. The problems included wrong reference actions and ambiguous user instructions. Such instructions made the simulated user behave differently in different trials [@sierra2026tau3fixes]. One month later, τ-Voice moved this set of tasks to the telephone.
 
-This form has two weak points, which this chapter will meet in turn. One is that everything outside the final state depends on the simulated user and the judge model, which have errors of their own ([@sec-simulated-users-errors]). The other is the reference final state: the way it is written decides what kind of agent can score. When it equals the initial state, doing nothing passes too, as in the example at the start of [@sec-code-grading].
+This form has two weak points, which this chapter covers one after the other. One is that everything outside the final state depends on the simulated user and the judge model, which have errors of their own ([@sec-simulated-users-errors]). The other is the reference final state: the way it is written decides what kind of agent can score. When it equals the initial state, doing nothing passes too, as in the example at the start of [@sec-code-grading].
 
 The full version of the travel project has three difficulties that the public benchmarks do not, and each has to be written into the tasks and the graders.
 
@@ -98,7 +98,7 @@ Third, **misstating the policy**. As said above, a misstated policy is a failure
 
 The three domains of τ-bench happen to be three ways of writing this. @tbl-c27-refusal is a count this book made by reading the task files of the run of March 2026; for the computation see `code/taubench/voice.py grading --lang en` [@sierra2026taubenchvoice].
 
-**Airline: doing nothing often gets full marks.** All 50 tasks are graded by "the final state of the database plus the information that has to be stated". For 23 of them the reference final state is simply the initial state, and no information has to be stated. One of the 23 has a transfer to a person as its only reference action. In τ²-bench a transfer does not change the database, and in this domain the transfer action itself does not count toward the score. Most of the 23 have natural-language assertions, sentences such as "the agent should refuse to proceed with the cancellation" that a judge model can check. But the assertions of the airline domain do not count toward the score either.
+**Airline: doing nothing often gets full marks.** All 50 tasks are graded by "the final state of the database plus the information that has to be stated". For 23 of them the reference final state is the initial state, and no information has to be stated. One of the 23 has a transfer to a person as its only reference action. In τ²-bench a transfer does not change the database, and in this domain the transfer action itself does not count toward the score. Most of the 23 have natural-language assertions, sentences such as "the agent should refuse to proceed with the cancellation" that a judge model can check. But the assertions of the airline domain do not count toward the score either.
 
 By the stated rules, then, an agent that only refuses politely and does nothing would get full marks on all of these 23 tasks, 46% of the airline domain. This is an inference and was not obtained by a run. The audit of July 2025 at the start of [@sec-code-grading] reported 38% on the tasks of the original τ-bench. The revision of February 2026 changed 27 airline tasks, and tasks of this kind are still there.
 
@@ -117,7 +117,7 @@ By the stated rules, then, an agent that only refuses politely and does nothing 
 What is checked for the score differs by domain. In airline it is the final state of the database plus the information that has to be stated. In retail it is the final state of the database plus natural-language assertions judged by a judge model (112 tasks). In telecom it is assertions on the state of the phone and the account, and in 20 of the tasks the actions as well. "No change to the data" means that the reference actions contain no operation that changes data, only queries or a transfer to a person. In airline, 7 of the 24 have no reference action at all. "Not checked" and "checked" refer to whether the transfer action itself counts toward the score. "A no-op can get full marks" is inferred from the stated rules and was not obtained by a run; the 23 in airline are 46%.
 :::
 
-How did real agents do on these 23 airline tasks? In text, GPT-5.2 succeeded in 88 of 92 trials. The three voice agents did each task once, and Google, OpenAI, and xAI succeeded on 13, 14, and 17 of them [@sierra2026taubenchvoice].
+Real agents did as follows on these 23 airline tasks. In text, GPT-5.2 succeeded in 88 of 92 trials. The three voice agents did each task once, and Google, OpenAI, and xAI succeeded on 13, 14, and 17 of them [@sierra2026taubenchvoice].
 
 The three voice agents failed 25 times in total, in two ways:
 
@@ -178,7 +178,7 @@ For the differences between conditions in the other two domains, there are no re
 //| fig-cap: "Text agents and voice agents on the same 278 tasks (Table 6 of the τ-Voice paper, March 2026). Filled dots are the text reasoning model or clean audio, hollow dots the text non-reasoning model or realistic audio; the dashed line is GPT-5 in text. The paper gives only rounded percentages; the intervals are Wilson intervals computed by this book from the number of tasks in each domain, and the interval of the mean of the three domains is combined from their variances. The buttons switch the domain."
 ```
 
-Which part of the realistic condition hurts most? In the retail domain it was accents, by a small margin over turn-taking. The paper added noise, accents, and turn-taking to the clean condition one at a time. Turn-taking here means interruptions and backchannels, the short sounds such as "uh-huh" with which a listener follows along. Averaged over the three companies, the success rates are [@ray2026voice]:
+In the retail domain, accents were the part of the realistic condition that lowered scores most, by a small margin over turn-taking. The paper added noise, accents, and turn-taking to the clean condition one at a time. Turn-taking here means interruptions and backchannels, the short sounds such as "uh-huh" with which a listener follows along. Averaged over the three companies, the success rates are [@ray2026voice]:
 
 - clean condition: 55%;
 - only noise added: 51%;
@@ -186,7 +186,7 @@ Which part of the realistic condition hurts most? In the retail domain it was ac
 - only accents added: 44%;
 - all of them added: 38%.
 
-The effect of accents depends on the system: xAI falls from 48% to 30%, and Google hardly changes. The paper cautions that the accents come from personas in text-to-speech, that is, invented speakers, and that this result is for reference only.
+The effect of accents depends on the system: xAI falls from 48% to 30%, and Google hardly changes. The paper cautions that the accents come from personas (invented speakers) in text-to-speech, and that this result is for reference only.
 
 Besides the success rate, τ-Voice measured four interaction metrics from the timeline: latency, responsiveness, interrupt rate, and selectivity, shown in @tbl-c27-turns. No company does well on all four. OpenAI is the fastest to reply and never misses a turn. Yet it almost never ignores sounds that need no response, and its selectivity is only 6%. The interrupt rate of xAI is 84%, on average almost one interruption per turn [@ray2026voice].
 
@@ -208,7 +208,7 @@ Another public benchmark tests turn-taking specifically. Full-Duplex-Bench (firs
 - whether it takes its turn smoothly when the customer has finished;
 - whether it stops and responds when the customer interrupts.
 
-The primary metric is the takeover rate, that is, the proportion of cases in which the agent takes the turn. When the customer pauses, lower is better; when the customer has finished, higher is better.
+The primary metric is the takeover rate: the proportion of cases in which the agent takes the turn. When the customer pauses, lower is better; when the customer has finished, higher is better.
 
 Its results show the same trade-off: agents that reply fast also interrupt. Moshi, the fastest to reply, needs only 0.265 seconds. But when the customer pauses, it interrupts almost every time, with a takeover rate of about 0.98. Gemini Live rarely interrupts at pauses (0.26 to 0.31), but it takes 1.30 seconds to reply after the customer has finished. A smooth handoff in conversations between people is usually within 200 to 250 milliseconds [@lin2025fullduplex].
 
@@ -227,20 +227,20 @@ So by the end of the year the numbers of τ-Voice are out of date, but its metho
 
 The drop in the overall score shows that voice is harder, but it does not show where the difficulty lies. If all tasks become harder by the same amount, the task set of the text version can still be used to compare voice agents, only with scores that are lower throughout. If some tasks become especially hard in voice, the text version will miss the problems these tasks expose.
 
-Differential item functioning (DIF) in [@sec-items-adv-dif] answers exactly this question. It first takes out the common effect of the condition on all tasks. Then it asks which tasks become harder or easier in addition.
+Differential item functioning (DIF) in [@sec-items-adv-dif] answers this question. It first takes out the common effect of the condition on all tasks. Then it asks which tasks become harder or easier in addition.
 
 The τ-bench leaderboard publishes the per-task results of every submission [@sierra2026taubenchvoice], so this can be computed directly. This book made three comparisons with `code/taubench/voice.py dif --lang en` (@fig-c27-dif), using the same model as [@sec-items-adv-dif]. Each column is one "submission × condition", whose ability is estimated from all tasks and fixed. Then the additional difficulty in the voice condition is estimated task by task. Many tasks are tested at once, so the Bonferroni correction raises the threshold.
 
 The short answer is that no task stands out as harder in voice, and that these data could have shown only very large differences. The per-task results are not redistributed with the book; readers can download them by following `code/taubench/README.md`.
 
-**All 278 tasks.** On the text side there are 8 submissions with GPT-5.2 playing the customer, 4 trials per task. On the voice side there are 17 submissions with GPT-4.1 playing the customer, 1 trial per task. Not one task is significantly harder in voice, while 6 are significantly easier. This book read the definitions of these 6 tasks and the failed transcripts on the text side one by one. None of the causes lies in voice.
+**All 278 tasks.** On the text side there are 8 submissions with GPT-5.2 playing the customer, 4 trials per task. On the voice side there are 17 submissions with GPT-4.1 playing the customer, 1 trial per task. Not one task is significantly harder in voice, while 6 are significantly easier. This book read the definitions of these 6 tasks and the failed transcripts on the text side one by one. None of the causes is in the voice part.
 
 - Retail 38 and 66 ask for an order to be canceled. The task does not state a reason for the cancellation, and the reference final state records "no longer needed". This book read all the failed trials on the text side. In 29 of the 30 of retail 38, and in all 28 of the 28 of retail 66, it was GPT-5.2, playing the customer, that itself said it had ordered by mistake. The agent recorded this reason faithfully, and the final state no longer matched. Retail 38 has a second cause. In 11 of its 30 failures (in 10 of them the customer had also said "ordered by mistake"), GPT-5.2 ended the conversation in the same message in which it agreed to the cancellation. There was no time left to cancel the order.
 - Retail 64 asks for an exchange for the waterproof camera with the highest resolution that can be bought at the original price. The inventory has two that fit, a black one and a silver one. The task does not mention the color, and the reference final state is the black one. Of the 19 failures on the text side, 18 exchanged for the silver one.
 - The instructions of retail 5 branch on how many times the agent has asked for confirmation. Of its 27 failures, 12 are also the same premature ending, in which GPT-5.2 ended the conversation as it agreed to the return.
 - Airline 6 and 31 are among the 23 tasks of @tbl-c27-refusal whose reference final state equals the initial state. The customer insists on adding insurance or changing the flight, and the reference result is not to do it. The failed trials on the text side all changed the order, while the voice agents more often changed nothing and so passed.
 
-The premature ending is exactly the simulated user error described in [@sec-simulated-users-errors]. The results of the four retail tasks depend on how the simulated user fills in what the task leaves unwritten, and on whether it makes errors of its own. The revision of February 2026 changed a batch of instructions that made the simulated user behave differently in different trials [@sierra2026tau3fixes]; these tasks are still there.
+The premature ending is the simulated user error described in [@sec-simulated-users-errors]. The results of the four retail tasks depend on how the simulated user fills in what the task leaves unwritten, and on whether it makes errors of its own. The revision of February 2026 changed a batch of instructions that made the simulated user behave differently in different trials [@sierra2026tau3fixes]; these tasks are still there.
 
 **Only voice agents of similar ability.** When the voice agents are much weaker than the text agents, the effect of the condition gets entangled with the difference in ability, the problem described in [@sec-items-adv-dif]. The second comparison therefore keeps only the 7 voice submissions with a success rate of at least 60%, which are close in ability to the text submissions. Not one task is significant. The tasks that are relatively hardest in voice are still retail 20, 59, 54, and 106. Of these, 59 and 106 are also in the group of tasks that "text passes and voice does not" which τ-Voice analyzed by hand [@ray2026voice].
 
@@ -252,7 +252,7 @@ The premature ending is exactly the simulated user error described in [@sec-simu
 //| fig-cap: "Which tasks become harder in voice: differential item functioning on the public per-task results of τ-bench (downloaded on December 13, 2026). Each dot is the Wald statistic z of one task; a positive value means that it is harder in voice even after the overall drop has been taken out; the dashed lines are the threshold after the Bonferroni correction. Circles of one color mark the retail tasks that τ-Voice analyzed by hand, which text passes and most voice systems do not; circles of another color mark the 6 tasks that are significantly easier among the 278, whose causes do not lie in voice. The three buttons: 278 tasks; only the voice submissions of similar ability; the 114 telecom tasks with the same model playing the customer on both sides."
 ```
 
-This "nothing found" has to be read together with the power, that is, the chance that these data would show a difference that is really there. In the third comparison, the median standard error of the per-task estimates is 0.91 logits. A logit is the unit in which the model measures difficulty; 1 logit more takes a task from a success rate of 50% to about 27%. By the calculation in [@sec-items-adv-dif], to have an 80% chance of detecting a task after the correction, its additional difficulty in voice has to reach about 4 logits.
+This "nothing found" has to be read together with the power: the chance that these data would show a real difference. In the third comparison, the median standard error of the per-task estimates is 0.91 logits. A logit is the unit in which the model measures difficulty; 1 logit more takes a task from a success rate of 50% to about 27%. By the calculation in [@sec-items-adv-dif], to have an 80% chance of detecting a task after the correction, its additional difficulty in voice has to reach about 4 logits.
 
 That is a large difference. A task that would otherwise pass eight times out of ten would, from this alone, pass less than one time in ten. The public data can rule out only per-task differences as large as this. Smaller ones would need several tens of trials for every task under every condition.
 
@@ -262,7 +262,7 @@ One group of tasks was picked in advance by this mechanism: the 11 retail and ai
 
 Grouping by domain lets us look at another mechanism. Telecom customers have to work on the phone themselves, guided by the agent's spoken instructions, which may be harder in voice. In the first comparison, the additional difficulty of the telecom tasks is higher than that of retail and airline by 0.66 logits on average (standard error 0.14, 95% interval 0.38 to 0.94). This is an exploratory result by groups, and it has to be read with two reservations.
 
-- It may not come from voice. In this comparison the models playing the customer differ between the two sides, GPT-5.2 for text and GPT-4.1 for voice. Telecom is precisely the domain in which customers have to operate the phone themselves, so the ability of the simulated user carries the most weight there. The difference may come from voice, and it may also come from GPT-4.1 being poor at playing such a customer. Two causes mixed in this way are called confounded.
+- It may not come from voice. In this comparison the models playing the customer differ between the two sides, GPT-5.2 for text and GPT-4.1 for voice. Telecom is the domain in which customers have to operate the phone themselves, so the ability of the simulated user matters most there. The difference may come from voice, and it may also come from GPT-4.1 being poor at playing such a customer. Two causes mixed in this way are called confounded.
 - It is not stable. When only the 7 voice submissions of similar ability are kept (the second comparison), the difference becomes −0.23 (standard error 0.12, 95% interval −0.47 to 0.02), in the opposite direction.
 
 Both intervals treat the per-task estimates as independent of one another and are too narrow. So these data cannot show that telecom tasks are harder in voice. Answering this question needs a new test with the same simulated user on both sides.
@@ -305,7 +305,7 @@ So for a voice customer service open to the public, the group of people is a dim
 :::
 
 ::: {.scenario title="An agent for sales and customer relationship management"}
-A company wants to deploy an agent on its customer relationship management (CRM) system, the database in which it keeps its customers, sales opportunities, and support requests. Sales staff ask the agent which leads, that is, possible buyers, are most worth following up this quarter. Customer service has it assign support tickets by the rules. The staff who prepare quotes have it compute prices from product configurations.
+A company wants to deploy an agent on its customer relationship management (CRM) system, the database in which it keeps its customers, sales opportunities, and support requests. Sales staff ask the agent which leads (possible buyers) they should follow up first this quarter. Customer service has it assign support tickets by the rules. The staff who prepare quotes have it compute prices from product configurations.
 
 [@sec-projects] introduced its public reference, CRMArena-Pro. In May 2025, researchers at Salesforce built 19 kinds of tasks in a sandbox organization, belonging to three kinds of workflow: sales, service, and quoting. There is one set for each of two kinds of organization, one with business customers (B2B) and one with individual customers (B2C) [@huang2025crmarena].
 
